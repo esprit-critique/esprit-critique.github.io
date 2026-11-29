@@ -5,6 +5,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # init et analyze de CodeQL doivent garder la même version : une PR par action fait échouer CodeQL
+    groups:
+      codeql:
+        patterns:
+          - "github/codeql-action*"
   - package-ecosystem: npm
     directory: /
     schedule:
