@@ -15,7 +15,7 @@
 // toutes les réponses sont vérifiées par le calcul.
 const QUESTIONS_CRT = [
   { id: "batte", niveau: 1, texte: "Une batte et une balle coûtent 1,10 € au total. La batte coûte 1 € de plus que la balle. Combien coûte la balle ?", unite: "centimes", juste: 5, intuitive: 10, euros: true,
-    explication: "Si la balle coûtait 10 centimes, la batte coûterait 1,10 € et le total 1,20 €. Avec x le prix de la balle : x + (x + 1) = 1,10, donc x = 0,05 €.", reussite: 48 },
+    explication: "Si la balle coûtait 10 centimes, la batte coûterait 1,10 € et le total 1,20 €. Avec x le prix de la balle : x + (x + 1) = 1,10 ; donc x = 0,05 €.", reussite: 48 },
   { id: "machines", niveau: 1, texte: "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps faut-il à 100 machines pour fabriquer 100 objets ?", unite: "minutes", juste: 5, intuitive: 100,
     explication: "Chaque machine fabrique un objet en 5 minutes. 100 machines fabriquent donc 100 objets en 5 minutes.", reussite: 34 },
   { id: "nenuphars", niveau: 1, texte: "Dans un lac, une étendue de nénuphars double de surface chaque jour. Il lui faut 48 jours pour couvrir tout le lac. Combien de jours lui faut-il pour en couvrir la moitié ?", unite: "jours", juste: 47, intuitive: 24,
@@ -30,9 +30,9 @@ const QUESTIONS_CRT = [
     explication: "Aucun : un trou est vide. Le calcul 3 × 3 × 3 = 27 s'impose avant la question elle-même.", reussite: 16 },
   // Variantes : même structure que les questions publiées, autres nombres (réponses vérifiées par le calcul)
   { id: "stylo", niveau: 2, texte: "Un stylo et une gomme coûtent 2,40 € au total. Le stylo coûte 2 € de plus que la gomme. Combien coûte la gomme ?", unite: "centimes", juste: 20, intuitive: 40, euros: true,
-    explication: "Avec x le prix de la gomme : x + (x + 2) = 2,40, donc x = 0,20 €. À 40 centimes, le stylo coûterait 2,40 € à lui seul." },
+    explication: "Avec x le prix de la gomme : x + (x + 2) = 2,40 ; donc x = 0,20 €. À 40 centimes, le stylo coûterait 2,40 € à lui seul." },
   { id: "raquette", niveau: 2, texte: "Une raquette et un volant coûtent 3,30 € au total. La raquette coûte 3 € de plus que le volant. Combien coûte le volant ?", unite: "centimes", juste: 15, intuitive: 30, euros: true,
-    explication: "Avec x le prix du volant : x + (x + 3) = 3,30, donc x = 0,15 €. À 30 centimes, le total serait de 3,60 €." },
+    explication: "Avec x le prix du volant : x + (x + 3) = 3,30 ; donc x = 0,15 €. À 30 centimes, le total serait de 3,60 €." },
   { id: "imprimantes", niveau: 2, texte: "Si 3 imprimantes impriment 3 affiches en 3 minutes, combien de temps faut-il à 60 imprimantes pour imprimer 60 affiches ?", unite: "minutes", juste: 3, intuitive: 60,
     explication: "Chaque imprimante imprime une affiche en 3 minutes : 60 imprimantes impriment 60 affiches en 3 minutes." },
   { id: "virus", niveau: 2, texte: "Un virus informatique double chaque heure le nombre de fichiers infectés. Il lui faut 10 heures pour infecter tout le disque. Combien d'heures lui faut-il pour en infecter la moitié ?", unite: "heures", juste: 9, intuitive: 5,
@@ -52,7 +52,7 @@ const QUESTIONS_CRT = [
   { id: "escargot", niveau: 3, texte: "Un escargot grimpe le long d'un mur de 10 m. Chaque jour, il monte de 3 m ; chaque nuit, il redescend de 2 m. En combien de jours atteint-il le haut du mur ?", unite: "jours", juste: 8, intuitive: 10,
     explication: "Chaque jour suivi d'une nuit le fait monter de 1 m : au matin du 8e jour, il est à 7 m. Ce jour-là, il monte de 3 m et atteint le haut, sans redescendre."  },
   { id: "batte-gant", niveau: 4, texte: "Une batte, une balle et un gant coûtent 1,65 € au total. La batte coûte 1 € de plus que la balle, et le gant 50 centimes de plus que la balle. Combien coûte la balle ?", unite: "centimes", juste: 5, intuitive: 15, euros: true,
-    explication: "Avec x le prix de la balle : x + (x + 1) + (x + 0,50) = 1,65, donc 3x = 0,15 et x = 0,05 €. À 15 centimes, le total serait de 1,95 €." },
+    explication: "Avec x le prix de la balle : x + (x + 1) + (x + 0,50) = 1,65 ; donc 3x = 0,15 et x = 0,05 €. À 15 centimes, le total serait de 1,95 €." },
   { id: "machines-quatre", niveau: 4, texte: "Si 6 machines fabriquent 6 objets en 6 minutes, combien de temps faut-il à 3 machines pour fabriquer 12 objets ?", unite: "minutes", juste: 24, intuitive: 12,
     explication: "Chaque machine fabrique un objet en 6 minutes. 3 machines fabriquent 3 objets en 6 minutes ; pour 12 objets, il faut quatre fois plus de temps : 24 minutes." },
   { id: "peintres", niveau: 4, texte: "3 peintres peignent 3 clôtures en 3 heures. Combien de clôtures 6 peintres peignent-ils en 6 heures ?", unite: "clôtures", juste: 12, intuitive: 6,
@@ -332,7 +332,7 @@ const PROBLEMES = [
     enonce: "On lance un dé quatre fois. La probabilité d'obtenir au moins un six dépasse-t-elle une chance sur deux ?",
     options: ["Oui, elle est d'environ 52 %", "Non, elle est d'environ 33 %", "Oui, elle est de 4 chances sur 6, soit 67 %"], juste: 0,
     resultat: "Calcul : 1 − (5/6)⁴ ≈ 0,518.",
-    explication: "On ne peut pas additionner les chances (4 × 1/6) : ce calcul compterait deux fois les parties où plusieurs six sortent. On calcule plutôt la probabilité de n'avoir aucun six, (5/6)⁴ ≈ 0,482, et son complément." },
+    explication: "On ne peut pas additionner les chances (4 × 1/6) : ce calcul compterait deux fois les parties où plusieurs six sortent. On calcule plutôt la probabilité de n'avoir aucun six ((5/6)⁴ ≈ 0,482), puis son complément." },
   { id: "vitesse-moyenne", niveau: 2, titre: "L'aller et le retour", type: "nombre",
     enonce: "Vous faites un trajet aller à 60 km/h, puis le même trajet retour à 40 km/h. Quelle est votre vitesse moyenne sur l'ensemble ?",
     unite: "km/h", reponse: 48, tolerance: 0.5,
@@ -341,7 +341,7 @@ const PROBLEMES = [
   { id: "interets", niveau: 2, titre: "1 % par mois", type: "nombre",
     enonce: "Un placement rapporte 1 % par mois, et les intérêts sont réinvestis chaque mois. Combien rapporte-t-il en un an, en pourcentage ? (Une décimale.)",
     unite: "%", reponse: 12.7, tolerance: 0.15,
-    resultat: "Calcul : 1,01¹² ≈ 1,1268, soit 12,7 % par an.",
+    resultat: "Calcul : 1,01¹² ≈ 1,1268 : une hausse de 12,7 % par an.",
     explication: "La réponse intuitive, 12 %, oublie que les intérêts de chaque mois rapportent à leur tour : c'est l'effet des intérêts composés, qui croît vite avec la durée." },
   { id: "taxi-30", niveau: 3, titre: "Le taxi, autre ville", type: "nombre",
     enonce: "Dans une autre ville, 70 % des taxis sont verts et 30 % sont bleus. Un témoin affirme que le taxi d'un accident était bleu ; testé dans les mêmes conditions, il reconnaît la bonne couleur 80 fois sur 100. Quelle est la probabilité que le taxi ait vraiment été bleu ?",
@@ -437,7 +437,7 @@ const PROBLEMES = [
   { id: "projet", niveau: 4, titre: "Dix étapes sans accroc", type: "nombre",
     enonce: "Un projet comporte 10 étapes indépendantes les unes des autres. Chacune a 95 % de chances de se dérouler sans accroc. Quelle est la probabilité que les 10 étapes se déroulent toutes sans accroc ?",
     unite: "%", reponse: 60, tolerance: 1.5,
-    resultat: "Calcul : 0,95¹⁰ ≈ 0,599, soit environ 60 %.",
+    resultat: "Calcul : 0,95¹⁰ ≈ 0,599 : environ 60 %.",
     explication: "Chaque étape paraît presque sûre, mais il faut que toutes réussissent : les probabilités se multiplient. Il y a donc 4 chances sur 10 qu'au moins une étape connaisse un accroc. Dans une étude de Bar-Hillel (1973), la plupart des participants préféraient parier sur un tel événement « conjonctif » plutôt que sur un événement simple, pourtant un peu plus probable. Tversky et Kahneman (1974) voient dans cette surestimation des événements conjonctifs une source d'optimisme injustifié sur les chances qu'un plan réussisse ou qu'un projet soit terminé à temps.",
     liens: [["#biais/planification", "Erreur de planification"], ["#biais/conjonction", "Erreur de conjonction"]] },
   { id: "berkson", niveau: 5, titre: "L'école de cinéma", type: "choix",
@@ -743,7 +743,7 @@ const EXPERIENCES = [
       const suites = [];   // valeurs proposées, pour le bilan
       const essais = [];
 
-      zone.appendChild(paragraphe(T("J'ai en tête une règle qui s'applique à des suites de trois nombres. La suite {0} la respecte.", graine.map(fr).join(", ")) + (budget < Infinity ? " " + T("Vous avez droit à {0} suites : choisissez-les bien.", budget) : "")));
+      zone.appendChild(paragraphe(T("J'ai en tête une règle qui s'applique à des suites de trois nombres. La suite {0} la respecte.", listeNombres(graine)) + (budget < Infinity ? " " + T("Vous avez droit à {0} suites : choisissez-les bien.", budget) : "")));
       zone.appendChild(paragraphe("Proposez autant de suites que vous voulez : je vous dirai si chacune respecte la règle. Quand vous pensez avoir trouvé, écrivez votre hypothèse, puis demandez la réponse.", "source"));
 
       const ligne = el("div", "ligne");
@@ -778,7 +778,7 @@ const EXPERIENCES = [
         const ok = regle.test(v[0], v[1], v[2]);
         essais.push(ok);
         suites.push(v);
-        const li = el("li", ok ? "juste-texte" : "faux-texte", v.map(fr).join(", ") + " — " + (ok ? "oui, respecte la règle" : "non, ne respecte pas la règle"));
+        const li = el("li", ok ? "juste-texte" : "faux-texte", listeNombres(v) + " — " + (ok ? "oui, respecte la règle" : "non, ne respecte pas la règle"));
         journal.appendChild(li);
         champs.forEach(c => { c.value = ""; });
         if (suites.length >= budget) {

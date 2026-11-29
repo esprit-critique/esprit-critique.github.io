@@ -190,7 +190,7 @@ const PROBLEMES_GROUPE = [
     explication: "Il faut vérifier l'âge du buveur de bière et la boisson du client de 16 ans. C'est la même structure logique que la tâche abstraite, mais on la réussit beaucoup plus souvent." },
   { id: "batte", enonce: "Une batte et une balle coûtent 1,10 € au total. La batte coûte 1 € de plus que la balle. Combien coûte la balle ?",
     options: ["10 centimes", "5 centimes", "1 centime", "15 centimes"], juste: 1,
-    explication: "Si la balle coûtait 10 centimes, la batte coûterait 1,10 € et le total 1,20 €. Avec x le prix de la balle : x + (x + 1) = 1,10, donc x = 0,05 €." },
+    explication: "Si la balle coûtait 10 centimes, la batte coûterait 1,10 € et le total 1,20 €. Avec x le prix de la balle : x + (x + 1) = 1,10 ; donc x = 0,05 €." },
   { id: "machines", enonce: "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps faut-il à 100 machines pour fabriquer 100 objets ?",
     options: ["100 minutes", "5 minutes", "20 minutes", "1 minute"], juste: 1,
     explication: "Chaque machine fabrique un objet en 5 minutes : 100 machines fabriquent 100 objets en 5 minutes." },
@@ -691,7 +691,7 @@ EXPERIENCES.push(
             entete(zone, i + 1, 6, "Estimation");
             zone.appendChild(el("p", "consigne", T(manche === 1 ? "Manche {0} : sans voir les autres" : "Manche {0} : en voyant les réponses précédentes", manche)));
             zone.append(el("p", "consigne", "Votre estimation :"), el("p", "cas", T(q.q) + (q.unite ? " " + T("(en {0})", T(q.unite)) : "")));
-            if (manche === 2 && valeurs.length) zone.appendChild(paragraphe(T("Réponses des joueurs précédents : {0}.", valeurs.map(v => fr(v)).join(" ; ")), "source"));
+            if (manche === 2 && valeurs.length) zone.appendChild(paragraphe(T("Réponses des joueurs précédents : {0}.", listeNombres(valeurs)), "source"));
             const champ = el("input", "champ");
             champ.inputMode = "decimal";
             champ.setAttribute("aria-label", "Votre estimation");
@@ -715,7 +715,7 @@ EXPERIENCES.push(
             const mieux = valeurs.filter(v => ecart(v) < ecart(moyenne)).length;
             const retour = el("div", "retour-quiz");
             retour.appendChild(el("p", "verdict", T("Réponse : {0}.", fr(q.v) + (q.unite ? " " + T(q.unite) : ""))));
-            retour.appendChild(paragraphe(T("Vos estimations : {0}. Moyenne du groupe : {1}, à {2} % de la réponse.", valeurs.map(v => fr(v)).join(" ; "), fr(Number(moyenne.toPrecision(3))), Math.round(100 * ecart(moyenne))) + " " + (mieux ? T(mieux > 1 ? "{0} joueurs ont fait mieux que la moyenne." : "{0} joueur a fait mieux que la moyenne.", mieux) : T("Personne n'a fait mieux que la moyenne du groupe."))));
+            retour.appendChild(paragraphe(T("Vos estimations : {0}. Moyenne du groupe : {1}, à {2} % de la réponse.", listeNombres(valeurs), fr(Number(moyenne.toPrecision(3))), Math.round(100 * ecart(moyenne))) + " " + (mieux ? T(mieux > 1 ? "{0} joueurs ont fait mieux que la moyenne." : "{0} joueur a fait mieux que la moyenne.", mieux) : T("Personne n'a fait mieux que la moyenne du groupe."))));
             retour.appendChild(boutonSuivant(i === 5 ? "Voir le bilan" : i === 2 ? "Manche 2" : "Estimation suivante", () => { i++; question(); }));
             zone.appendChild(retour);
           });
