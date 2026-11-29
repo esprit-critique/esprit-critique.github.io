@@ -26,6 +26,8 @@ function tousLesAteliers() {
 
 // Nombre à la française (en anglais : point décimal et virgule entre les milliers) : virgule décimale, espace fine entre les milliers (y compris pour 1 000 à 9 999)
 const fr = n => LANGUE === "en" ? Number(n).toLocaleString(LOCALE) : Number(n).toLocaleString(LOCALE).replace(/^(-?\d)(\d{3})(?=,|$)/, "$1\u202f$2");
+// Liste de nombres : en français, la virgule décimale rendrait « 1,5, 3 » illisible, d'où le point-virgule
+const listeNombres = v => v.map(fr).join(LANGUE === "en" ? ", " : " ; ");
 
 // Convertit une saisie (« 0,05 », « 5 ct », « 12 000 »…) en nombre, ou NaN
 function lireNombre(texte) {
