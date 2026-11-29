@@ -805,7 +805,7 @@ const JEUX = [
         zone.appendChild(calculEnDetail([
           "Pour une fourchette [b, h] donnée au niveau de confiance 1 − α, et une vraie valeur v :",
           "= coût = (h − b) + (2/α) × (b − v) si v est en dessous ; + (2/α) × (v − h) si v est au-dessus",
-          "À 90 %, α = 0,1, donc 2/α = 20 : sortir de la fourchette coûte vingt fois plus cher que de l'élargir. À 50 %, 2/α = 4. Le score est une règle propre (Gneiting et Raftery, 2007) : on obtient le meilleur score moyen en donnant des fourchettes qui reflètent exactement son incertitude.",
+          "À 90 %, α = 0,1 et 2/α = 20 : sortir de la fourchette coûte vingt fois plus cher que de l'élargir. À 50 %, 2/α = 4. Le score est une règle propre (Gneiting et Raftery, 2007) : on obtient le meilleur score moyen en donnant des fourchettes qui reflètent exactement son incertitude.",
           "Les écarts se mesurent en ordres de grandeur (log₁₀ : un facteur 10 vaut 1) ; les années, en siècles.",
           T("= Votre fourchette la plus coûteuse : « {0} », de {1} à {2} pour {3} : coût {4}", T(questions[pire].q), fr(reponses[pire][0]), fr(reponses[pire][1]), fr(questions[pire].v), fr(Number(couts[pire].toFixed(2)))),
           double ? T("= Score moyen à 50 % : {0} ; à 90 % : {1}", fr(Number((couts50.reduce((a, b) => a + b, 0) / 10).toFixed(2))), fr(Number(moyenneCout.toFixed(2)))) : T("= Score moyen : {0} sur {1} fourchettes", fr(Number(moyenneCout.toFixed(2))), questions.length)
