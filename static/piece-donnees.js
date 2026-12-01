@@ -4,7 +4,8 @@
 // tests/piece-a-relire.md et tests/piece-journal.md.
 
 // Relecture des textes par le propriétaire (sur le modèle de RELECTURE_GT) : tant qu'elle n'est pas déclarée, rien n'est publié
-const RELECTURE_PIECE = { relu: false };
+// Déclarée par le propriétaire le 1er décembre 2026, après lecture de tests/piece-a-relire.md
+const RELECTURE_PIECE = { relu: true, date: "2026-12-01" };
 
 // ===================== Mondes =====================
 // Chaque monde fournit des groupes nominaux complets (articles et élisions compris) : les gabarits de piece.js les
@@ -110,14 +111,36 @@ const PIECE_FORMATS = {
     zones: ["bandeau", "bilan-avant", "bilan-apres", "chiffres", "citation", "phrase-changement", "phrase-option", "objectif-initial", "objectif-verdict", "source"] }
 };
 
+// ===================== Mentions exigées (brief, § 4.4) =====================
+// Une pièce saine les porte toutes ; aux niveaux 4 et 5, une pièce piégée peut en omettre une (un « manque »), que le
+// joueur signale par « Il manque quelque chose ». role : la zone qui la porte, par format. effet : sur le verdict, le
+// même que celui du procédé voisin (source vague : source-absente ; financeur : conflit ; effectif trop petit :
+// petit-echantillon ; donnée sans date : perime). La comparaison d'une étude n'en est pas une : sans elle, le verdict
+// dépendrait de ce que le joueur suppose du protocole.
+const PIECE_MENTIONS = {
+  source: { nom: "La source des chiffres", effet: "non-etablie", formats: { breve: "source", bulletin: "source", sondage: "source", etude: "source" },
+    pourquoi: "Sans source, rien ne permet de vérifier d'où viennent les chiffres." },
+  financeur: { nom: "Le financeur de l'étude", effet: "aucun", formats: { etude: "methode-financeur" },
+    pourquoi: "Savoir qui paie une étude ne la rend ni juste ni fausse, mais dit qui pourrait avoir intérêt à son résultat." },
+  effectif: { nom: "Le nombre de personnes interrogées", effet: "non-etablie", formats: { sondage: "fiche-effectif" },
+    pourquoi: "Sans l'effectif, impossible de savoir si l'écart dépasse le hasard de l'échantillon." },
+  dates: { nom: "La date de l'enquête", effet: "non-etablie", formats: { sondage: "fiche-dates" },
+    pourquoi: "Sans date, rien ne dit que l'opinion mesurée est encore celle d'aujourd'hui." }
+};
+const pieceMentionsFormat = format => Object.keys(PIECE_MENTIONS).filter(id => PIECE_MENTIONS[id].formats[format]);
+
 // ===================== Niveaux (brief, § 4.7) =====================
 // zones [min, max] ; pieges [min, max] ; saines : part de pièces sans piège sur 20 jours ; leurres [min, max] ;
-// familles permises ; intensite ; choix : nombre de procédés proposés pour « Nommer », dont voisins ; chiffrer : mode
+// familles permises ; intensite ; choix : nombre de procédés proposés pour « Nommer », dont voisins ; chiffrer : mode ;
+// manques [min, max] : mentions exigées omises sur une pièce piégée
 const PIECE_NIVEAUX = {
   1: { zones: [4, 5], pieges: [1, 1], saines: 0, leurres: [0, 0], familles: ["G", "R"], intensite: "forte", choix: 3, voisins: 0, chiffrer: null, annonce: true },
   2: { zones: [5, 7], pieges: [1, 1], saines: 5, leurres: [1, 1], familles: ["G", "C", "R"], intensite: "forte", choix: 4, voisins: 0, chiffrer: null },
   3: { zones: [7, 9], pieges: [1, 2], saines: 4, leurres: [2, 2], familles: ["G", "C", "M", "R", "S"], intensite: "moyenne", choix: 5, voisins: 1, chiffrer: "choix" },
-  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre" }
+  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre", manques: [0, 1] },
+  // Niveau 5 : un dossier de deux feuilles ; règles par feuille (zones 12 à 16, pièges ordinaires 0 à 2 plus un procédé
+  // « dossier », leurres 2 à 4, manques 0 à 2 en tout). choix « famille » : « Nommer » propose toute la famille
+  5: { zones: [6, 8], pieges: [0, 1], saines: 2, leurres: [1, 2], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: "famille", voisins: 2, chiffrer: "libre", manques: [0, 1], dossier: true }
 };
 
 // ===================== Procédés en service (lot P1) =====================
@@ -211,7 +234,17 @@ const PIECE_PROCEDES = {
   "perime": { nom: "Donnée ancienne présentée comme actuelle", famille: "S", niveau: 3, effet: "non-etablie", fiche: null,
     formats: { breve: ["source"], publicite: ["source"], bulletin: ["source"] }, voisins: ["source-absente", "fenetre"], incompatibles: ["source-absente"],
     intensites: { forte: 10, moyenne: 7, faible: 5 },
-    trompe: "La donnée date de plusieurs années, et elle est présentée comme actuelle." }
+    trompe: "La donnée date de plusieurs années, et elle est présentée comme actuelle." },
+  // Procédés « dossier » (niveau 5) : posés sur la première feuille, prouvés par la seconde ; ils ne se décident qu'en
+  // recoupant les deux. formats vide : jamais tirés pour une pièce seule. dossier.a / dossier.b : zone par format
+  "circulaire": { nom: "Deux sources qui se citent l'une l'autre", famille: "S", niveau: 5, effet: "non-etablie", fiche: null, formats: {},
+    dossier: { a: { breve: "source", bulletin: "source", sondage: "source", etude: "source", publicite: "source" }, b: { breve: "source", bulletin: "source", sondage: "source", etude: "source", publicite: "source" } },
+    voisins: ["source-absente", "perime"], incompatibles: [],
+    trompe: "Chaque pièce donne l'autre pour source : aucune des deux ne dit d'où viennent les chiffres." },
+  "citation-tronquee": { nom: "Citation coupée de son contexte", famille: "S", niveau: 5, effet: "contredite", fiche: "sophismes:hors-contexte", formats: {},
+    dossier: { a: { breve: "phrase-citation", bulletin: "citation" }, b: { breve: "phrase-citation", bulletin: "citation", reseau: "reponse-2" } },
+    voisins: ["autorite", "source-absente"], incompatibles: [],
+    trompe: "La citation est coupée : la phrase complète, dans l'autre pièce, dit presque le contraire." }
 };
 
 // ===================== Leurres =====================

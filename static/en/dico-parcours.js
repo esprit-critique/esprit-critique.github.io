@@ -59,10 +59,11 @@ EN_AJOUTER([
   ["Lire la fiche « {0} »", "Read the card “{0}”"],
   ["Une première série de quiz", "A first quiz series"],
   ["Quiz ciblé : cinq situations sur les notions du parcours, 4 sur 5 pour valider", "Targeted quiz: five situations on the path’s concepts, 4 out of 5 to pass"],
-  ["Des chemins à travers les fiches et les ateliers, avec un début, un ordre et une fin. Rien n'est verrouillé : un parcours propose un ordre, il n'interdit rien.", "Routes through the cards and workshops, with a beginning, an order and an end. Nothing is locked: a path suggests an order, it forbids nothing."],
+  ["{0} parcours · de {1} à {2} min · rien n'est verrouillé", "{0} paths · {1} to {2} min · nothing is locked"],
   ["Terminé", "Completed"],
   ["{0} étapes", "{0} steps"],
   ["← Tous les parcours", "← All paths"],
+  ["Parcours · {0}", "Path · {0}"],
   ["Suivre ce parcours", "Follow this path"],
   ["Parcours suivi : {0}. Sa prochaine étape est sur l'accueil.", "Path followed: {0}. Its next step is on the home page."],
   ["{0} étapes faites sur {1}.", "{0} of {1} steps done."],
@@ -73,10 +74,12 @@ EN_AJOUTER([
   ["Bravo : un parcours de plus à votre actif.", "Well done: one more path completed."],
   ["Choisir un autre parcours", "Choose another path"],
   ["Sceau du parcours « {0} »", "Seal of the path “{0}”"],
+  ["5 situations · 4 bonnes réponses valident l'étape", "5 situations · 4 right answers complete the step"],
   ["Quiz ciblé", "Targeted quiz"],
-  ["Cinq situations sur les notions du parcours « {0} ». Quatre bonnes réponses sur cinq valident l'étape.", "Five situations on the concepts of the path “{0}”. Four correct answers out of five complete the step."],
   ["Étape validée.", "Step completed."],
   ["Il en faut quatre sur cinq : relisez les fiches du parcours, puis réessayez.", "You need four out of five: reread the path’s cards, then try again."],
   ["Revenir au parcours", "Back to the path"],
-  ["Réessayer", "Try again"]
+  ["Réessayer", "Try again"],
+  ["Des chemins à travers les fiches et les ateliers, avec un début, un ordre et une fin. Rien n'est verrouillé : un parcours propose un ordre, il n'interdit rien.", "Routes through the cards and workshops, with a beginning, an order and an end. Nothing is locked: a path suggests an order, it forbids nothing."],
+  ["Cinq situations sur les notions du parcours « {0} ». Quatre bonnes réponses sur cinq valident l'étape.", "Five situations on the concepts of the path “{0}”. Four correct answers out of five complete the step."]
 ]);

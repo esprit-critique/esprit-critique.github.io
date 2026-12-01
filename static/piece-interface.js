@@ -19,7 +19,7 @@ const PIECE_ARCHIVES = 30;
 const pieceNiveauJoueur = () => Math.min(niveauMax("piece"), niveauAtelier("piece").niveau);
 function afficherPiece(id) {
   const vue = $("vue-piece");
-  const libre = /^([1-4])-(\d{1,9})$/.exec(id || ""), archive = /^j-(\d{1,6})$/.exec(id || "");
+  const libre = /^([1-5])-(\d{1,9})$/.exec(id || ""), archive = /^j-(\d{1,6})$/.exec(id || "");
   const auj = aujourdHui(), jourArchive = archive ? Number(archive[1]) : null;
   const archiveValide = jourArchive !== null && jourArchive < auj && jourArchive >= Math.max(PIECE_JOUR_UN, auj - PIECE_ARCHIVES);
   const origine = libre ? "libre" : archiveValide ? "archive" : "jour";
@@ -29,33 +29,44 @@ function afficherPiece(id) {
     // Le niveau est figé à l'ouverture : celui de la pièce jouée, sinon celui du joueur
     const niveau = libre ? Number(libre[1]) : dejaJouee ? memo.niveau : pieceNiveauJoueur();
     const piece = libre ? pieceLibre(niveau, Number(libre[2])) : pieceDuJour(origine === "archive" ? jourArchive : auj, niveau);
-    pieceEnCours = { cle, origine, piece, etape: "reperer", ordre: [], noms: {}, rien: false, certitude: null, chiffres: [], verdict: null, verso: false, resultat: null };
+    pieceEnCours = { cle, origine, piece, etape: "reperer", ordre: [], noms: {}, manques: [], ouvrirManques: false, rien: false, certitude: null, chiffres: [], verdict: null, verso: false, resultat: null };
     if (dejaJouee) pieceReprendre(pieceEnCours, memo.reponse || {});
   }
   vue.replaceChildren();
   const p = pieceEnCours.piece;
   const tete = el("div", "pdj-tete");
   const vueOrigine = pieceEnCours.origine;
-  tete.append(el("p", "surtitre", vueOrigine === "libre" ? "Pièce libre" : vueOrigine === "archive" ? "Archives : sans point" : "La pièce du jour"),
-    el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"),
-    el("p", "page-intro", "Un document fictif, peut-être truqué. Repérez ce qui trompe, nommez le procédé, puis lisez la contre-expertise."));
+  tete.append(el("p", "surtitre", vueOrigine === "libre" ? "Pièce libre · document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"),
+    el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"));
+  // Pas de phrase grise sous le titre : la barre d'étapes (Repérer, Nommer…) et sa consigne disent quoi faire
   const mise = el("div", "pdj-mise");
   mise.style.setProperty("--c", p.couleur);
   const rail = el("aside", "pdj-rail");
   rail.setAttribute("aria-label", T("Expertise"));
   // Barre d'étapes : collante en haut de l'écran sur téléphone, en tête du rail sur ordinateur (grille, style.css)
-  mise.append(el("div", "pdj-barre"), pieceFeuille(p, pieceEnCours.verso), rail);
+  mise.append(el("div", "pdj-barre"), pieceFeuilles(p, pieceEnCours.verso), rail);
   vue.append(tete, mise);
   pieceRail();
   if (pieceEnCours.resultat) pieceAnnoter(false);
 }
 
 // ===================== La feuille =====================
+// Une pièce, ou les deux feuilles d'un dossier (niveau 5), l'une sous l'autre : la seconde sert à recouper la première
+function pieceFeuilles(p, verso) {
+  if (!p.feuilles) return pieceFeuille(p, verso);
+  const dossier = el("div", "pdj-dossier");
+  p.feuilles.forEach((f, k) => dossier.appendChild(pieceFeuille({ ...p, format: f.format, decor: f.decor, zones: p.zones.filter(z => z.feuille === k), feuille: k }, verso)));
+  return dossier;
+}
+// La feuille ou le dossier affiché (le retournement remplace l'un ou l'autre)
+const pieceFeuillesAffichees = () => document.querySelector("#vue-piece .pdj-mise > .pdj-feuille, #vue-piece .pdj-mise > .pdj-dossier");
 // Étiquette, puis les zones dans l'ordre de lecture du format. verso : la pièce rectifiée (textes honnêtes)
 function pieceFeuille(p, verso) {
   const feuille = el("article", "pdj-feuille pdj-" + p.format);
-  feuille.setAttribute("aria-label", verso ? T("Pièce rectifiée") : T("Pièce à expertiser"));
-  feuille.appendChild(el("p", "pdj-etiquette", (p.libre ? T("Pièce libre") : T("Pièce n° {0}", p.numero)) + " · "
+  const dossier = p.feuille !== undefined;
+  feuille.setAttribute("aria-label", dossier ? T("Pièce {0} du dossier", p.feuille + 1) + (verso ? ", " + T("rectifiée") : "") : verso ? T("Pièce rectifiée") : T("Pièce à expertiser"));
+  feuille.appendChild(el("p", "pdj-etiquette", (dossier ? T("Pièce {0} sur 2 : {1}", p.feuille + 1, pieceMinuscule(T(PIECE_FORMATS[p.format].nom))) + " · " : "")
+    + (p.libre ? T("Pièce libre") : dossier ? T("Dossier n° {0}", p.numero) : T("Pièce n° {0}", p.numero)) + " · "
     + T("Niveau {0}, {1}", p.niveau, NOMS_NIVEAUX[p.niveau]) + " · " + T("Document fictif") + (verso ? " · " + T("Version rectifiée") : "")));
   const m = PIECE_MONDES.find(x => x.id === p.monde);
   const role = r => p.zones.find(z => z.role === r);
@@ -230,6 +241,13 @@ function pieceToucher(id) {
   pieceRail();
 }
 const pieceCompte = n => n === 0 ? T("Aucune marque posée") : n === 1 ? T("1 marque posée") : T("{0} marques posées", n);
+// Le relevé en une phrase : marques, puis mentions signalées comme manquantes
+const pieceReleve = e => pieceCompte(e.ordre.length) + (e.manques.length === 1 ? " · " + T("1 mention manquante signalée") : e.manques.length > 1 ? " · " + T("{0} mentions manquantes signalées", e.manques.length) : "");
+// Mentions que le joueur peut signaler comme manquantes : toutes celles du format (jamais seulement les absentes, qui
+// trahiraient la réponse), aux niveaux qui ont des manques
+const pieceMentionsOffertes = p => pieceMentionsDe(p);
+// Nom d'une mention à signaler ; dans un dossier, avec la pièce qui devrait la porter (« 2:source »)
+const pieceNomMention = cle => { const [k, id] = cle.includes(":") ? cle.split(":") : [null, cle]; return k ? T("{0} (pièce {1})", T(PIECE_MENTIONS[id].nom), k) : T(PIECE_MENTIONS[id].nom); };
 
 // ===================== Le rail : étapes et contrôles =====================
 function pieceRail(focus) {
@@ -245,7 +263,17 @@ function pieceRail(focus) {
     if (id === courante) li.setAttribute("aria-current", "step");
     etapes.appendChild(li);
   });
-  document.querySelector("#vue-piece .pdj-barre").replaceChildren(etapes);
+  const barre = document.querySelector("#vue-piece .pdj-barre");
+  barre.replaceChildren(etapes);
+  // Téléphone : la consigne de l'étape « Repérer » dans la barre collante, au-dessus de la feuille ; dans le rail, elle
+  // tombait sous la pièce, hors du premier écran (audit d'expérience, décembre 2026). Cachée sur ordinateur (style.css)
+  const consigneReperer = p.annonce ? T("Un piège se cache dans cette pièce. Touchez la zone qui trompe.")
+    : T("Touchez les zones qui trompent. Si rien ne cloche, déclarez « Rien à signaler » : la retenue rapporte autant que la détection.");
+  if (!e.resultat && e.etape === "reperer") {
+    const courte = el("p", "pdj-consigne-barre", consigneReperer);
+    courte.setAttribute("aria-hidden", "true");   // la même phrase est lue dans le rail : pas deux fois
+    barre.appendChild(courte);
+  }
   const corps = el("div", "pdj-corps");
   rail.appendChild(corps);
   const titre = texte => { const h = el("h2", "pdj-titre-etape", texte); h.tabIndex = -1; corps.appendChild(h); return h; };
@@ -257,16 +285,47 @@ function pieceRail(focus) {
     pieceRapport(corps);
   } else if (e.etape === "reperer") {
     h = titre("Repérer");
-    corps.appendChild(el("p", null, p.annonce ? T("Un piège se cache dans cette pièce. Touchez la zone qui trompe.")
-      : T("Touchez les zones qui trompent. Si rien ne cloche, déclarez « Rien à signaler » : la retenue rapporte autant que la détection.")));
-    const compteur = el("p", "pdj-compteur", e.rien ? T("Rien à signaler") : pieceCompte(e.ordre.length));
+    corps.appendChild(el("p", null, consigneReperer));
+    const compteur = el("p", "pdj-compteur", e.rien ? T("Rien à signaler") : pieceReleve(e));
     compteur.setAttribute("aria-live", "polite");
     corps.appendChild(compteur);
+    // « Il manque quelque chose » (niveaux 4 et 5) : la liste des mentions que le format exige, à cocher
+    const mentions = pieceMentionsOffertes(p);
+    if (mentions.length) {
+      const ouvrir = bouton("Il manque quelque chose", () => {
+        e.ouvrirManques = !e.ouvrirManques;
+        pieceRail();
+        document.querySelector("#vue-piece .pdj-ouvrir-manques").focus();
+      }, "secondaire pdj-ouvrir-manques");
+      ouvrir.setAttribute("aria-expanded", String(e.ouvrirManques || e.manques.length > 0));
+      ouvrir.setAttribute("aria-controls", "pdj-manques");
+      corps.appendChild(ouvrir);
+      if (e.ouvrirManques || e.manques.length) {
+        const groupe = el("fieldset", "pdj-nommer pdj-manques");
+        groupe.id = "pdj-manques";
+        groupe.appendChild(el("legend", null, "Quelle mention la pièce aurait-elle dû donner ?"));
+        mentions.forEach(id => {
+          const b = el("button", "choix", pieceNomMention(id));
+          b.type = "button";
+          b.dataset.mention = id;
+          b.setAttribute("aria-pressed", String(e.manques.includes(id)));
+          b.addEventListener("click", () => {
+            const i = e.manques.indexOf(id);
+            if (i >= 0) e.manques.splice(i, 1); else { e.manques.push(id); e.rien = false; }
+            e.ouvrirManques = true;
+            pieceRail();
+            document.querySelector('#vue-piece [data-mention="' + id + '"]').focus();
+          });
+          groupe.appendChild(b);
+        });
+        corps.appendChild(groupe);
+      }
+    }
     const actions = el("div", "pdj-actions");
     if (!p.annonce) {
       const rien = bouton("Rien à signaler", () => {
         e.rien = !e.rien;
-        if (e.rien) { e.ordre = []; e.noms = {}; }
+        if (e.rien) { e.ordre = []; e.noms = {}; e.manques = []; e.ouvrirManques = false; }
         document.querySelectorAll("#vue-piece .pdj-zone").forEach(pieceMarqueSur);
         pieceRail();
         document.querySelector("#vue-piece .pdj-rien").focus();
@@ -274,8 +333,8 @@ function pieceRail(focus) {
       rien.setAttribute("aria-pressed", String(e.rien));
       actions.appendChild(rien);
     }
-    const suite = bouton("Continuer", () => aller(e.rien ? "certitude" : "nommer"));
-    suite.disabled = !e.rien && !e.ordre.length;
+    const suite = bouton("Continuer", () => aller(e.ordre.length ? "nommer" : "certitude"));
+    suite.disabled = !e.rien && !e.ordre.length && !e.manques.length;
     actions.appendChild(suite);
     corps.appendChild(actions);
   } else if (e.etape === "nommer") {
@@ -305,7 +364,7 @@ function pieceRail(focus) {
     corps.appendChild(actions);
   } else if (e.etape === "certitude") {
     h = titre("Votre relevé est-il exact ?");
-    corps.appendChild(el("p", null, e.rien ? T("Votre relevé : rien à signaler.") : pieceCompte(e.ordre.length) + "."));
+    corps.appendChild(el("p", null, e.rien ? T("Votre relevé : rien à signaler.") : pieceReleve(e) + "."));
     const puces = el("div", "puces pdj-certitude certitude");
     puces.setAttribute("role", "group");
     puces.setAttribute("aria-label", T("Certitude"));
@@ -323,18 +382,20 @@ function pieceRail(focus) {
     const actions = el("div", "pdj-actions");
     const verrou = bouton("Verrouiller mon relevé", () => (haut ? aller("chiffrer") : pieceTerminer()));
     verrou.disabled = !e.certitude;
-    actions.append(bouton("Modifier mon relevé", () => aller(e.rien ? "reperer" : "nommer"), "secondaire"), verrou);
+    actions.append(bouton("Modifier mon relevé", () => aller(e.ordre.length ? "nommer" : "reperer"), "secondaire"), verrou);
     corps.appendChild(actions);
   } else if (e.etape === "chiffrer") {
-    h = titre("Chiffrer");
-    const q = p.chiffrer[0];
+    const rang = Math.min(e.chiffres.length, p.chiffrer.length - 1), q = p.chiffrer[rang];
+    h = titre(p.chiffrer.length > 1 ? T("Chiffrer ({0} sur {1})", rang + 1, p.chiffrer.length) : "Chiffrer");
     corps.appendChild(el("p", "pdj-question", pieceQuestion(p, q)));
+    // Après une réponse : la question suivante, ou « Conclure »
+    const repondre = v => { e.chiffres = [...e.chiffres.slice(0, rang), v]; aller(e.chiffres.length < p.chiffrer.length ? "chiffrer" : "conclure"); };
     if (q.options) {
       const groupe = el("div", "pdj-options");
       q.options.forEach(v => {
         const b = el("button", "choix", pieceSigne(v) + " %");
         b.type = "button";
-        b.addEventListener("click", () => { e.chiffres = [v]; aller("conclure"); });
+        b.addEventListener("click", () => repondre(v));
         groupe.appendChild(b);
       });
       corps.appendChild(groupe);
@@ -353,14 +414,13 @@ function pieceRail(focus) {
         ev.preventDefault();
         const v = lireNombre(champ.value.replace(/[%\s]/g, "").replace("−", "-"));
         if (!Number.isFinite(v)) { erreur.textContent = T("Écrivez un nombre, par exemple −12 ou 35."); champ.focus(); return; }
-        e.chiffres = [v];
-        aller("conclure");
+        repondre(v);
       });
       corps.appendChild(forme);
     }
   } else if (e.etape === "conclure") {
     h = titre("Conclure");
-    corps.appendChild(el("p", null, "La conclusion de la pièce est :"));
+    corps.appendChild(el("p", null, p.feuilles ? "La conclusion du dossier est :" : "La conclusion de la pièce est :"));
     const groupe = el("div", "pdj-options");
     PIECE_VERDICTS.forEach(([id, nom]) => {
       const b = el("button", "choix", nom);
@@ -381,6 +441,7 @@ function pieceExtrait(z) {
 const pieceSigne = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fr(Math.abs(v));
 // La question chiffrée, selon son type (calculée par le moteur sur la vérité)
 function pieceQuestion(p, q) {
+  if (p.feuilles) return T("Pièce {0} : {1}", q.feuille + 1, pieceQuestion({ ...p, feuilles: null }, q));
   const m = PIECE_MONDES.find(x => x.id === p.monde);
   if (q.type === "variation") return T("D'après la pièce, de combien {0} a-t-il varié entre {1} et {2}, en pourcentage ?", T(m.mesure), q.a1, q.a2);
   if (q.type === "variation-bilan") return T("D'après l'encadré chiffré, de combien le dernier relevé s'écarte-t-il de la moyenne des trois années précédentes, en pourcentage ?");
@@ -392,7 +453,7 @@ function pieceQuestion(p, q) {
 // ===================== Fin et contre-expertise =====================
 function pieceTerminer() {
   const e = pieceEnCours, p = e.piece;
-  e.resultat = noterPiece(p, { marques: Object.fromEntries(e.ordre.map(id => [id, e.noms[id] || null])), rien: e.rien, chiffres: e.chiffres, verdict: e.verdict, certitude: e.certitude });
+  e.resultat = noterPiece(p, { marques: Object.fromEntries(e.ordre.map(id => [id, e.noms[id] || null])), manques: e.manques, rien: e.rien, chiffres: e.chiffres, verdict: e.verdict, certitude: e.certitude });
   e.etape = "fin";
   document.querySelectorAll("#vue-piece .pdj-zone").forEach(b => b.setAttribute("aria-disabled", "true"));
   pieceAnnoter(true);
@@ -402,14 +463,15 @@ function pieceTerminer() {
 
 // ===================== Enregistrement, points, niveau =====================
 // La réponse, compacte : elle suffit à reconstruire la contre-expertise (marques dans l'ordre, noms, « rien à
-// signaler », certitude, chiffres, verdict)
-const pieceReponse = e => ({ o: e.ordre.slice(), n: { ...e.noms }, r: e.rien, c: e.certitude, x: e.chiffres.slice(), d: e.verdict });
+// signaler », mentions signalées manquantes, certitude, chiffres, verdict)
+const pieceReponse = e => ({ o: e.ordre.slice(), n: { ...e.noms }, m: e.manques.slice(), r: e.rien, c: e.certitude, x: e.chiffres.slice(), d: e.verdict });
 function pieceReprendre(e, r) {
   const ids = new Set(e.piece.zones.map(z => z.id));
   e.ordre = (r.o || []).filter(id => ids.has(id));
   e.noms = Object.fromEntries(Object.entries(r.n || {}).filter(([id, p]) => ids.has(id) && PIECE_PROCEDES[p]));
+  e.manques = (r.m || []).filter(id => pieceMentionsOffertes(e.piece).includes(id));
   Object.assign(e, { rien: !!r.r, certitude: r.c || "hasard", chiffres: r.x || [], verdict: r.d || null, etape: "fin" });
-  e.resultat = noterPiece(e.piece, { marques: Object.fromEntries(e.ordre.map(id => [id, e.noms[id] || null])), rien: e.rien, chiffres: e.chiffres, verdict: e.verdict });
+  e.resultat = noterPiece(e.piece, { marques: Object.fromEntries(e.ordre.map(id => [id, e.noms[id] || null])), manques: e.manques, rien: e.rien, chiffres: e.chiffres, verdict: e.verdict });
 }
 // Signes du relevé, triés (jamais dans l'ordre des zones) : ● trouvé, ○ manqué, × fausse alerte
 const pieceSignes = r => "●".repeat(r.F) + "○".repeat(r.P - r.F) + "×".repeat(r.A);
@@ -448,8 +510,8 @@ function pieceSuivreNiveau(niveau) {
 }
 
 // État d'une zone à la correction : trouvé, manqué, fausse alerte, leurre évité, toléré ; null si rien à dire
-function pieceEtatZone(p, z, marquee) {
-  if (z.etat === "piegee") return marquee ? "trouve" : "manque";
+function pieceEtatZone(p, z, marquee, ordre = []) {
+  if (z.etat === "piegee") return marquee || (z.aussi || []).some(id => ordre.includes(id)) ? "trouve" : "manque";
   if (z.toleres.length) return marquee ? "tolere" : null;
   if (z.etat === "leurre") return marquee ? "fausse" : "evite";
   return marquee ? "fausse" : null;
@@ -458,13 +520,13 @@ const PIECE_ETATS = { trouve: "Trouvé", manque: "Manqué", fausse: "Fausse aler
 
 // Annote la pièce comme une copie corrigée : pastille, état (glyphe, mot, couleur), procédé, preuve, version honnête
 function pieceAnnoter(animer_) {
-  const e = pieceEnCours, p = e.piece, feuille = document.querySelector("#vue-piece .pdj-feuille");
+  const e = pieceEnCours, p = e.piece, feuille = pieceFeuillesAffichees();
   if (!feuille || e.verso) return;
   const annotees = [];
   p.zones.forEach(z => {
     const b = feuille.querySelector('[data-zone="' + z.id + '"]');
     if (!b) return;
-    const marquee = e.ordre.includes(z.id), etat = pieceEtatZone(p, z, marquee);
+    const marquee = e.ordre.includes(z.id), etat = pieceEtatZone(p, z, marquee, e.ordre);
     b.classList.remove("pdj-etat-trouve", "pdj-etat-manque", "pdj-etat-fausse", "pdj-etat-evite", "pdj-etat-tolere");
     if (!etat) return;
     b.classList.add("pdj-etat-" + etat);
@@ -521,8 +583,12 @@ function pieceNote(p, z, etat) {
   } else if (z.etat === "leurre") {
     note.appendChild(el("p", null, PIECE_LEURRES[z.leurre].pourquoi));
     if (etat === "fausse") note.appendChild(el("p", "pdj-note-nom", T("Il ressemble à : {0}", T(PIECE_PROCEDES[PIECE_LEURRES[z.leurre].imite] ? PIECE_PROCEDES[PIECE_LEURRES[z.leurre].imite].nom : "")) ));
+  } else if (etat === "tolere" && p.zones.some(x => (x.aussi || []).includes(z.id))) {
+    note.appendChild(el("p", null, "Cette source renvoie à l'autre pièce, qui renvoie à celle-ci : la marquer vaut d'avoir trouvé la boucle, comptée une seule fois."));
   } else if (etat === "tolere") {
-    note.appendChild(el("p", null, "Cette conclusion n'est pas établie, à cause d'un piège ailleurs sur la pièce : la marquer ne compte ni juste ni faux. C'est le piège lui-même qu'il fallait trouver."));
+    note.appendChild(el("p", null, z.toleres.some(t => !t.startsWith("manque:"))
+      ? "Cette conclusion n'est pas établie, à cause d'un piège ailleurs sur la pièce : la marquer ne compte ni juste ni faux. C'est le piège lui-même qu'il fallait trouver."
+      : "Cette conclusion n'est pas établie, faute d'une mention que la pièce aurait dû donner : la marquer ne compte ni juste ni faux. C'est le manque qu'il fallait signaler."));
   } else {
     note.appendChild(el("p", null, "Rien ne cloche ici : ce que dit cette zone est exact, et elle n'en tire aucune conclusion."));
   }
@@ -541,6 +607,33 @@ function pieceLienFiche(ref) {
     if (f) p.appendChild(lienVers("#" + type + "/" + id, (type === "biais" ? "B " : "S ") + f.num + " · " + f.nom, "lien-texte"));
   }
   return p;
+}
+
+const pieceMinuscule = t => t.charAt(0).toLowerCase() + t.slice(1);
+// « Il manque quelque chose » corrigé : chaque mention omise (trouvée ou manquée, avec ce qu'elle aurait dit) et
+// chaque mention signalée à tort. Rien quand le niveau n'a pas de manques ou que tout est en ordre et rien signalé
+function pieceRapportManques(corps) {
+  const e = pieceEnCours, p = e.piece, omises = p.manques || [];
+  const signalees = e.rien ? [] : e.manques;
+  const aTort = signalees.filter(id => !omises.some(m => m.id === id));
+  if (!pieceMentionsOffertes(p).length || (!omises.length && !aTort.length)) return;
+  const bloc = el("div", "pdj-correction-etape");
+  bloc.appendChild(el("p", "pdj-intertitre", "Il manque quelque chose"));
+  omises.forEach(m => {
+    const M = PIECE_MENTIONS[m.mention || m.id], trouve = signalees.includes(m.id), nom = pieceMinuscule(pieceNomMention(m.id));
+    const l = el("p", null, (trouve ? T("Trouvé : il manquait {0}.", nom) : T("Manqué : il manquait {0}.", nom)) + " " + T(M.pourquoi));
+    bloc.appendChild(l);
+    const honnete = el("p", "pdj-honnete");
+    honnete.append(el("span", null, T("Une pièce honnête aurait dit : ")), el("ins", null, m.texte));
+    bloc.appendChild(honnete);
+  });
+  aTort.forEach(id => {
+    const l = el("p", null, T("Fausse alerte : "));
+    l.appendChild(el("del", null, pieceMinuscule(pieceNomMention(id))));
+    l.appendChild(texteNoeud(" " + T("figure bien sur la pièce.")));
+    bloc.appendChild(l);
+  });
+  corps.appendChild(bloc);
 }
 
 // Rapport d'expertise : note (la chute), détail par part, chiffre et verdict corrigés, étalonnage, partage, suites
@@ -566,16 +659,21 @@ function pieceRapport(corps) {
   const pieges = p.zones.filter(z => z.etat === "piegee").length;
   corps.appendChild(el("p", null, pieges === 0
     ? (e.rien ? T("Pièce saine, reconnue comme telle : rien à signaler, et vous l'avez vu.") : T("Pièce saine : il n'y avait rien à signaler."))
+    : pieceMentionsOffertes(p).length ? T("Pièges et mentions manquantes : {0} trouvé(s) sur {1} ; fausses alertes : {2}.", r.F, r.P, r.A)
     : T("Pièges : {0} trouvé(s) sur {1} ; fausses alertes : {2}.", r.F, r.P, r.A)));
+  pieceRapportManques(corps);
   // Étalonnage : la certitude annoncée face à l'exactitude du relevé
   const sur = { sur: "sûr", plutot: "plutôt sûr", hasard: "au hasard" }[e.certitude];
   corps.appendChild(el("p", "pdj-etalonnage", r.exact ? T("Vous étiez {0}, et votre relevé était exact.", T(sur)) : T("Vous étiez {0}, et votre relevé n'était pas exact.", T(sur))));
   if (haut) {
-    const q = p.chiffrer[0], x = e.chiffres[0], juste = typeof x === "number" && Math.abs(x - q.reponse) <= (q.options ? 0 : q.tolerance);
     const bloc = el("div", "pdj-correction-etape");
-    bloc.append(el("p", "pdj-intertitre", "Chiffrer"), el("p", null, pieceQuestion(p, q)));
-    if (!juste) { const l = el("p", null, T("Votre réponse : ")); l.appendChild(el("del", null, pieceSigne(x) + " %")); bloc.appendChild(l); }
-    bloc.appendChild(el("p", "pdj-attendu", T("Réponse attendue : {0} %", pieceSigne(q.reponse)) + (q.options ? "" : " " + T("(à {0} points près)", q.tolerance))));
+    bloc.appendChild(el("p", "pdj-intertitre", "Chiffrer"));
+    p.chiffrer.forEach((q, i) => {
+      const x = e.chiffres[i], juste = typeof x === "number" && Math.abs(x - q.reponse) <= (q.options ? 0 : q.tolerance);
+      bloc.appendChild(el("p", null, pieceQuestion(p, q)));
+      if (!juste) { const l = el("p", null, T("Votre réponse : ")); l.appendChild(el("del", null, typeof x === "number" ? pieceSigne(x) + " %" : "—")); bloc.appendChild(l); }
+      bloc.appendChild(el("p", "pdj-attendu", T("Réponse attendue : {0} %", pieceSigne(q.reponse)) + (q.options ? "" : " " + T("(à {0} points près)", q.tolerance))));
+    });
     corps.appendChild(bloc);
     const conc = el("div", "pdj-correction-etape");
     conc.append(el("p", "pdj-intertitre", "Conclure"));
@@ -609,10 +707,10 @@ function pieceRapport(corps) {
 function pieceRetourner() {
   const e = pieceEnCours;
   e.verso = !e.verso;
-  const ancienne = document.querySelector("#vue-piece .pdj-feuille");
+  const ancienne = pieceFeuillesAffichees();
   // Les annotations suivent la feuille d'origine : on les retire au verso, on les repose au recto
   document.querySelectorAll("#vue-piece .pdj-notes").forEach(n => n.remove());
-  const nouvelle = pieceFeuille(e.piece, e.verso);
+  const nouvelle = pieceFeuilles(e.piece, e.verso);
   ancienne.replaceWith(nouvelle);
   if (!e.verso) pieceAnnoter(false);
   animer(nouvelle, [{ opacity: 0.3, transform: "perspective(1400px) rotateY(-80deg)" }, { opacity: 1, transform: "none" }], { duration: 560 });
@@ -660,11 +758,13 @@ function piecePartagerImage(numero, niveau, note, signes, couleur) {
 // ===================== Carte de l'accueil =====================
 // Remplace « Défi du jour » quand le drapeau est levé (app.js). Ne génère pas la pièce : le choix du jour suffit
 // (format, monde) ; jouée, la carte lit la note et les signes enregistrés.
-const PIECE_DUREES = { 1: "1 min", 2: "2 min", 3: "3 min", 4: "4 min" };
+const PIECE_DUREES = { 1: "1 min", 2: "2 min", 3: "3 min", 4: "4 min", 5: "6 min" };
 function cartePieceDuJour() {
   const jour = aujourdHui(), memo = lire("pieceJour", null), faite = !!(memo && memo.jour === jour);
   const niveau = faite ? memo.niveau : pieceNiveauJoueur();
-  const choix = pieceChoixDuJour(jour, niveau);
+  const choix = niveau === 5 ? pieceChoixDossier(jour) : pieceChoixDuJour(jour, niveau);
+  // Dossier : la couleur et le nom viennent de la paire de formats et du premier monde de la rotation
+  if (niveau === 5) Object.assign(choix, { monde: choix.mondes.find(id => choix.paire.every(f => pieceMondeCompatible(PIECE_MONDES.find(m => m.id === id), f, []))) });
   const carte = el("article", "carte pdj-carte");
   carte.style.setProperty("--c", PIECE_MONDES.find(m => m.id === choix.monde).couleur);
   carte.append(el("p", "surtitre", "La pièce du jour"),
@@ -679,7 +779,7 @@ function cartePieceDuJour() {
     partager.addEventListener("click", () => piecePartager(pieceTexteReleve(numeroPiece(jour), memo.niveau, memo.note, memo.s || "")));
     actions.append(lienVers("#piece", "Revoir la contre-expertise", "bouton"), partager);
   } else {
-    carte.append(el("h2", null, T(PIECE_FORMATS[choix.format].nom) + " · " + PIECE_DUREES[niveau]),
+    carte.append(el("h2", null, (choix.paire ? T("Dossier : {0} et {1}", pieceMinuscule(T(PIECE_FORMATS[choix.paire[0]].nom)), pieceMinuscule(T(PIECE_FORMATS[choix.paire[1]].nom))) : T(PIECE_FORMATS[choix.format].nom)) + " · " + PIECE_DUREES[niveau]),
       el("p", "source", "Un document fictif, le même pour tout le monde à ce niveau. Repérez ce qui trompe, ou déclarez qu'il n'y a rien à signaler. Une seule tentative par jour."));
     actions.appendChild(lienVers("#piece", "Examiner la pièce", "bouton"));
   }
@@ -691,7 +791,7 @@ function cartePieceDuJour() {
 // Pièces libres au niveau choisi, records par niveau, archives des 30 derniers jours
 function atelierPiece(zone) {
   zone.replaceChildren();
-  zone.appendChild(el("p", "page-intro", "Des documents fictifs, peut-être truqués, à expertiser comme la pièce du jour : repérer, nommer, chiffrer, conclure. Les pièces libres se partagent par leur adresse."));
+  zone.appendChild(el("p", "surtitre", T("Documents fictifs · repérer, nommer, chiffrer, conclure · partage par l'adresse")));
   zone.appendChild(choixNiveau("piece", () => atelierPiece(zone)));
   const niveau = pieceNiveauJoueur();
   const lancer = el("button", "bouton", T("Une pièce libre, niveau {0}", niveau));
@@ -704,7 +804,8 @@ function atelierPiece(zone) {
   const r = (lire("resultatsAteliers", {}).piece || {}).niveaux || {};
   const records = el("dl", "pdj-records");
   for (let n = 1; n <= niveauMax("piece"); n++) records.append(el("dt", null, T("Niveau {0}, {1}", n, NOMS_NIVEAUX[n])), el("dd", null, r[n] ? T("record {0} / 10, {1} pièce(s)", r[n].record, r[n].n) : T("pas encore joué")));
-  zone.append(el("h2", "titre-bloc", "Vos records"), records);
+  zone.append(el("h2", "titre-bloc", "Vos records"), records,
+    el("p", null).appendChild(lienVers("#profil/procedes", "Le tableau des procédés : votre angle mort", "lien-texte")).parentNode);
   // Archives : les pièces du jour passées, au niveau du joueur, sans point
   const auj = aujourdHui(), liste = el("ul", "pdj-archives");
   for (let j = auj - 1; j >= Math.max(PIECE_JOUR_UN, auj - PIECE_ARCHIVES); j--) {
@@ -735,14 +836,82 @@ function pieceArticleGuide() {
   apres.after(art);
 }
 
+// ===================== Tableau des procédés (onglet « Procédés » du profil, lot P4) =====================
+const PIECE_FAMILLES = [["G", "Graphique"], ["C", "Chiffres"], ["M", "Méthode"], ["R", "Rhétorique"], ["S", "Source"]];
+// Point d'un procédé, dans la grammaire du codex : la forme dit l'état (pointillé : jamais rencontré ; cercle : rencontré,
+// jamais repéré ; disque : repéré au moins une fois) ; le texte à côté le dit aussi (pas d'information par la forme seule)
+function piecePointProcede(etat) {
+  const s = svg("svg", { viewBox: "0 0 12 12", class: "pdj-point pdj-etat-" + etat, "aria-hidden": "true" });
+  s.appendChild(svg("circle", { cx: 6, cy: 6, r: 4.5 }));
+  return s;
+}
+function pieceTableauProcedes(p) {
+  const bilan = lire("pieceBilan", {}) || {}, bp = bilan.p || {}, bl = bilan.l || {};
+  if (!Object.values(bp).some(c => c[0] > 0)) {
+    p.append(dessinVide(), el("h3", "titre-section", "Aucun procédé rencontré"),
+      el("p", null, "Chaque procédé rencontré dans une pièce viendra se placer ici, avec le nombre de fois où vous l'avez repéré."),
+      lienVers("#tests/piece", "Expertiser une pièce", "bouton"));
+    return;
+  }
+  // Votre angle mort : le procédé le moins repéré parmi ceux rencontrés trois fois au moins. Taux corrigés (tauxCorrige,
+  // niveaux.js), comme au débat truqué : H, part des pièges de ce procédé repérés ; F, part des leurres touchés
+  const [nl, tl] = Object.values(bl).reduce((s, c) => [s[0] + c[0], s[1] + c[1]], [0, 0]);
+  const candidats = Object.entries(bp).filter(([id, c]) => c[0] >= 3 && PIECE_PROCEDES[id]).sort((a, b) => a[1][1] / a[1][0] - b[1][1] / b[1][0]);
+  if (candidats.length) {
+    const [id, c] = candidats[0];
+    const bloc = el("div", "pdj-angle-mort");
+    bloc.append(el("p", "surtitre", "Votre angle mort"), el("h3", "titre-section", PIECE_PROCEDES[id].nom),
+      el("p", null, T("Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres.",
+        c[1], c[0], Math.round(100 * tauxCorrige(c[1], c[0])) + PC, Math.round(100 * tauxCorrige(tl, nl)) + PC)),
+      el("p", "source", T(PIECE_PROCEDES[id].trompe)));
+    p.appendChild(bloc);
+  } else p.appendChild(el("p", "source", "Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois."));
+  PIECE_FAMILLES.forEach(([f, nom]) => {
+    const ids = Object.keys(PIECE_PROCEDES).filter(id => PIECE_PROCEDES[id].famille === f);
+    if (!ids.length) return;
+    p.appendChild(el("h3", "titre-section", nom));
+    const liste = el("ul", "pdj-tableau");
+    ids.forEach(id => {
+      const [n, k] = bp[id] || [0, 0];
+      const li = el("li");
+      li.append(piecePointProcede(!n ? "jamais" : k ? "repere" : "rencontre"), el("span", "pdj-tableau-nom", PIECE_PROCEDES[id].nom),
+        el("span", "pdj-tableau-etat", !n ? T("jamais rencontré") : k ? T("repéré {0} fois sur {1}", k, n) : T("rencontré {0} fois, jamais repéré", n)));
+      liste.appendChild(li);
+    });
+    p.appendChild(liste);
+  });
+}
+
 // ===================== Inscription =====================
 // Seulement si le drapeau est levé (ou dans la copie d'essai du banc) : sinon aucun atelier, aucune route
 if (PIECE_VISIBLE) {
   EXPERIENCES.push({
-    id: "piece", section: "debattre", picto: "livre", couleur: "#8a3f8f", duree: "1 à 4 min", titre: "Pièces à expertiser",
+    id: "piece", section: "debattre", picto: "livre", couleur: "#8a3f8f", duree: "1 à 6 min", titre: "Pièces à expertiser",
     resume: "Des documents fictifs, peut-être truqués : repérer ce qui trompe, nommer le procédé, puis lire la contre-expertise.",
     lancer(zone) { atelierPiece(zone); }
   });
   // Part de hasard : le pire de deux joueurs simulés (au hasard ; « Rien à signaler » toujours), banc piece-moteur
   MAITRISE_JEUX.piece = ["debattre", "note", 0.28];
+  // Quatre distinctions (brief, § 5.3), calculées sur la clé « pieces » (les 120 derniers résultats, du plus ancien au
+  // plus récent) : e, relevé exact ; p, procédés posés ; t, procédés trouvés
+  DISTINCTIONS.push(
+    ["contre-expert", "Contre-expert", d => (d.pieces || []).filter(x => x.e && x.n >= 3).length >= 10, "Dix relevés exacts au niveau 3 ou plus.", "#tests/piece"],
+    ["sang-froid", "Sang-froid", d => (d.pieces || []).filter(x => x.e && !(x.p || []).length).length >= 5, "Cinq pièces saines reconnues sans fausse alerte.", "#tests/piece"],
+    ["angle-mort-comble", "Angle mort comblé", d => pieceAngleMortComble(d.pieces || []), "Un procédé manqué trois fois, puis trouvé trois fois de suite.", "#profil/procedes"],
+    ["tour-du-cabinet", "Tour du cabinet", d => PIECE_FAMILLES.every(([f]) => (d.pieces || []).reduce((s, x) => s + (x.t || []).filter(id => (PIECE_PROCEDES[id] || {}).famille === f).length, 0) >= 3),
+      "Chaque famille de procédés repérée trois fois : graphique, chiffres, méthode, rhétorique, source.", "#profil/procedes"]
+  );
+}
+// Un procédé manqué trois fois (au total), puis trouvé trois fois de suite ensuite
+function pieceAngleMortComble(pieces) {
+  const ids = new Set(pieces.flatMap(x => x.p || []));
+  return [...ids].some(id => {
+    let manques = 0, suite = 0;
+    for (const x of pieces) {
+      if (!(x.p || []).includes(id)) continue;
+      if ((x.t || []).includes(id)) { if (manques >= 3 && ++suite >= 3) return true; }
+      else { manques++; suite = 0; }
+    }
+    return false;
+  });
 }

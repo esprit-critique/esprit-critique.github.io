@@ -145,6 +145,12 @@ h1, h2, h3, h4 { font-weight: 600; }
   background: var(--carte); color: var(--texte); border: 2px solid var(--accent); border-radius: var(--rayon-bouton); font-weight: 600; }
 .lien-evitement:focus { top: calc(env(safe-area-inset-top) + 8px); }
 main:focus { outline: none; }
+/* Message de chargement (index.html) : retenu une demi-seconde, pour ne pas clignoter quand les scripts arrivent vite ;
+   hors du flux (fixe) et hors de main, pour que rien ne bouge quand l'en-tête se complète au démarrage (CLS) */
+.chargement { position: fixed; left: 0; right: 0; top: 40%; margin: 0; text-align: center; color: var(--discret); font-size: 15px; animation: chargement-retenu 0.5s steps(1, end); }
+@keyframes chargement-retenu { from { opacity: 0; } }
+/* Texte qui reçoit le focus après une action (app.js, focusSur) : il est lu, pas entouré */
+.focus-texte:focus { outline: none; }
 
 /* Échelle de texte : pas deux tailles à moins de 1 px l'une de l'autre (13 px au plus petit, « small » compris) */
 small { font-size: 13px; }
@@ -294,6 +300,15 @@ small { font-size: 13px; }
 }
 /* Fenêtre basse (téléphone en paysage) : l'en-tête défile avec la page, pour laisser la place au contenu */
 @media (min-width: 760px) and (max-height: 499px) { .entete { position: relative; } }
+/* Un contrôle qui reçoit le focus ne doit jamais finir caché sous une barre fixe (WCAG 2.4.11, technique C43). Le
+   navigateur garde ces marges quand il fait défiler vers un élément (tabulation, ancre, scrollIntoView). Téléphone :
+   barre d'onglets en bas, plus la barre de la fiche ; ordinateur : en-tête collant, dont app.js mesure la hauteur
+   (--haut-entete, 0 quand il ne colle pas). */
+html { scroll-padding-bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom) + 8px); }
+html:has(#vue-fiches:not([hidden]) .barre-fiche) { scroll-padding-bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom) + 76px); }
+@media (min-width: 760px) {
+  html, html:has(#vue-fiches:not([hidden]) .barre-fiche) { scroll-padding-bottom: 0; scroll-padding-top: var(--haut-entete, 0px); }
+}
 
 /* Recherche dans tout le site (en-tête). Téléphone : sous la marque ; ordinateur : à droite de la marque, à gauche du bouton de langue */
 .recherche-globale { position: relative; order: 2; margin: 16px 0 0; }
@@ -404,9 +419,10 @@ h3.titre-bloc {
 a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .bouton { min-height: 44px; transition: background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.1s; }
 .bouton:active { opacity: 0.85; transform: scale(0.985); }
-.bouton-danger { color: var(--rouge); border-color: var(--rouge); margin-top: 12px; }
 .bouton:disabled { opacity: 0.4; cursor: default; }
 .bouton.secondaire { background: transparent; color: var(--accent); border-color: var(--accent); }
+/* Après .bouton.secondaire, à spécificité égale : sinon le bouton d'effacement était bleu comme les autres */
+.bouton.bouton-danger { color: var(--rouge); border-color: var(--rouge); margin-top: 12px; }
 .bouton.large { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 8px 12px; font-size: 16px; }   /* 48 px sur une ligne */
 
 .lien {
@@ -433,9 +449,9 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 /* Rangée qui défile (téléphone) : un fondu au bord droit signale la suite ; la marge laisse sortir la dernière puce
    du fondu en fin de défilement. Dès 760 px, les puces passent à la ligne : tout est visible. */
 .puces { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
-.carte-bienvenue .puces, .puces-personnage { flex-wrap: wrap; overflow: visible; }
+.carte-bienvenue .puces, .puces-personnage, .autres-modes .puces { flex-wrap: wrap; overflow: visible; }
 .puces-personnage .puce { white-space: normal; text-align: left; }
-:is(#filtres-quiz, .puces-theme, .choix-niveau .puces-niveau, .controles-tisane .puces, .carnet-formulaire .modeles, .carte-bienvenue .puces, .puces-personnage) { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
+:is(#filtres-quiz, .autres-modes .puces, .puces-theme, .choix-niveau .puces-niveau, .controles-tisane .puces, .carnet-formulaire .modeles, .carte-bienvenue .puces, .puces-personnage) { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
 @media (min-width: 760px) { .puces { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; } }
 
 .puce {
@@ -932,6 +948,16 @@ label[for] { display: block; margin: 0 0 8px; }
 .atelier .atelier-corps { min-width: 0; }
 .atelier h2 { font-size: 19px; }
 .atelier p { font-size: 14px; }
+/* Espaces que donnait la phrase grise retirée sous les titres (décembre 2026) : sommaire des ateliers, premier bloc de
+   l'accueil après la salutation, bouton d'une mesure à faire du portrait */
+#vue-ateliers > .sommaire-ateliers { margin-top: 16px; }
+.accueil-tete > .salut-accueil + * { margin-top: 20px; }
+.a-mesurer h2 + .bouton { margin-top: 12px; }
+/* Cartes d'atelier et de parcours : le titre ouvre le paragraphe (titre courant, comme une entrée de dictionnaire), au lieu
+   d'un titre suivi d'une phrase grise qui l'explique, motif des interfaces générées (décembre 2026). Le résumé reste,
+   pour choisir ; il prend la couleur du texte. */
+.atelier:not(.gt-vedette) .atelier-corps > h2, .carte-parcours > h2 { display: inline; margin: 0 6px 0 0; font-size: 19px; }
+.atelier:not(.gt-vedette) .atelier-corps > h2 + p, .carte-parcours > h2 + p { display: inline; margin: 0; color: var(--texte); font-size: 15px; line-height: 1.5; }
 
 .picto-cadre {
   width: 52px; height: 52px;
@@ -975,6 +1001,9 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (hover: none) { .certitude-boutons kbd { display: none; } }
 /* Cinq modes : la rangée passe à la ligne plutôt que de cacher le dernier */
 #filtres-quiz { flex-wrap: wrap; overflow: visible; }
+.autres-modes { margin: -4px 0 8px; }
+.autres-modes > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+.autres-modes > .puces { margin-top: 4px; }
 .option-certitude { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--discret); margin: 0 0 12px; }
 .option-certitude input { width: 16px; height: 16px; accent-color: var(--accent); }
 .source.bloc { display: block; margin-top: 4px; }
@@ -1007,7 +1036,6 @@ label[for] { display: block; margin: 0 0 8px; }
 .puces-theme .puce.active { background: var(--c-fort, var(--texte)); border-color: var(--c-fort, var(--texte)); color: var(--sur-c, var(--fond)); }
 .valeur-forte { font-weight: 600; }
 .section-ateliers { scroll-margin-top: 12px; }
-@media (min-width: 760px) { .section-ateliers { scroll-margin-top: 90px; } }
 .valeur-curseur { font-family: var(--titre); font-size: 19px; font-weight: 600; margin: 4px 0 0; min-height: 1.5em; }
 .reperes-curseur { display: flex; justify-content: space-between; font-size: 13px; color: var(--discret); margin: 0 48px 12px; }
 
@@ -1084,6 +1112,12 @@ label[for] { display: block; margin: 0 0 8px; }
 .illusion-entourage { fill: var(--discret); opacity: 0.55; }
 .illusion-guide { stroke: var(--vert); stroke-width: 2; stroke-dasharray: 5 4; animation: apparition 0.5s ease-out; }
 .illusion-guide-cercle { fill: none; stroke: var(--vert); stroke-width: 2; stroke-dasharray: 4 3; }
+/* Figures ajoutées à « L'illusion qui résiste » (décembre 2026) : anneau de Delbœuf, contour de référence de Jastrow,
+   carré réglable du contraste simultané (gris posé par --gris, perception.js), pont de gris révélé */
+.illusion-anneau { fill: none; stroke: var(--discret); stroke-width: 2; }
+.illusion-guide-forme { fill: none; stroke: var(--vert); stroke-width: 2; stroke-dasharray: 5 4; }
+.illusion-gris-regle { fill: var(--gris, #8a8378); }
+.illusion-pont { stroke: var(--vert); stroke-width: 1.5; }
 
 /* Deux nuages ou deux suites côte à côte */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
@@ -1243,8 +1277,8 @@ label[for] { display: block; margin: 0 0 8px; }
 #vue-guide article.carte:nth-of-type(7n+5) { --c: #a77a12; }
 #vue-guide article.carte:nth-of-type(7n+6) { --c: #c2412d; }
 #vue-guide article.carte:nth-of-type(7n+7) { --c: #c0601b; }
-#vue-guide article { scroll-margin-top: 16px; }
-@media (min-width: 760px) { #vue-guide article { scroll-margin-top: 110px; } }
+#vue-guide article { scroll-margin-top: 16px; }   /* sous l'en-tête collant : scroll-padding-top de html */
+.retour-sommaire { margin: -8px 0 20px; text-align: right; font-size: 14px; }
 
 .sommaire { columns: 2; column-gap: 20px; padding: 0; margin: 0; list-style: none; font-size: 15px; }
 .sommaire li { margin-bottom: 8px; break-inside: avoid; }
@@ -1410,6 +1444,10 @@ label[for] { display: block; margin: 0 0 8px; }
     --sur-c: #ffffff;
   }
   .entete, .navigation, .pied, .nav-atelier, .tete-atelier .picto-cadre, .actions, .calcul-detail, .annonce { display: none !important; }
+  /* Fiche imprimée pour la classe : le contenu seul, sans contrôles ni navigation, et son adresse au bas */
+  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .spectre, .chargement { display: none !important; }
+  .carte-fiche[data-adresse]::after { content: attr(data-adresse); display: block; margin-top: 16px; font-size: 11px; color: #444; }
+  .carte-fiche figure, .carte-fiche .exemple { break-inside: avoid; }
   body { background: #fff; color: #000; }
   .carte { border: 0; box-shadow: none; }
   .bingo-case { min-height: 90px; border: 1px solid #000; color: #000; background: #fff; }
@@ -1679,11 +1717,12 @@ label[for] { display: block; margin: 0 0 8px; }
 .barre-fiche { position: sticky; bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom) + 8px); z-index: 5; display: flex; gap: 8px;
   margin: 12px -4px 0; padding: 8px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); box-shadow: var(--ombre-2); }
 .barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile ; la notification
-   (« +2 points ») passe au-dessus de la barre au lieu de la recouvrir (--au-dessus, posée par annoncer()) */
+/* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile */
 .barre-fiche { box-shadow: var(--ombre-2), 0 12px 0 4px var(--fond); }
 @media (max-width: 359px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
-@media (max-width: 759px) { .annonce { bottom: max(calc(var(--hauteur-nav) + 14px + env(safe-area-inset-bottom)), var(--au-dessus, 0px)); } }
+/* Téléphone : la notification en haut de l'écran ; en bas, elle couvrait l'explication d'une correction (amenée là
+   par montrer()) et la barre de la fiche (audit d'expérience, décembre 2026) */
+@media (max-width: 759px) { .annonce { top: calc(env(safe-area-inset-top) + 12px); bottom: auto; transform: translate(-50%, -10px); } }
 @media (min-width: 760px) { .barre-fiche { display: none; } }
 @media (min-width: 1040px) {
   .fiche-mise-en-page { display: grid; grid-template-columns: minmax(0, var(--largeur-lecture)) 260px; gap: 40px; justify-content: center; align-items: start; }
@@ -2058,7 +2097,7 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Accueil du nouveau visiteur (profil.js) */
 /* Tant que la carte d'accueil est là, elle porte seule « Commencer : Premiers pas » (pas de doublon dessous) */
-.accueil-tete:has(.carte-bienvenue) .appel-action { display: none; }
+/* Nouveau venu : l'appel à l'action reste visible au-dessus de la présentation (audit d'expérience, décembre 2026) */
 .carte-bienvenue h2:focus { outline: none; }
 .bienvenue-nav { margin-top: 16px; align-items: center; }
 .bienvenue-nav .lien { font-size: 14px; }
@@ -2112,6 +2151,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-barre { position: sticky; top: 0; z-index: 4; background: var(--fond); padding: 8px 0; margin: -8px 0; }
 .pdj-etapes { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--discret); }
 .pdj-etapes li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--trait); border-radius: var(--rayon); }
+.pdj-consigne-barre { margin: 8px 0 0; font-size: 14px; color: var(--discret); }
 .pdj-etape-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--encadre); font-weight: 600; font-size: 13px; }
 .pdj-etapes [aria-current="step"] { color: var(--texte); border-color: var(--c-texte); font-weight: 600; }
 .pdj-etapes [aria-current="step"] .pdj-etape-num { background: var(--c-fort); color: var(--sur-c); }
@@ -2125,6 +2165,9 @@ label[for] { display: block; margin: 0 0 8px; }
   background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); box-shadow: var(--ombre-2);
   padding: 20px 20px 20px; max-width: var(--largeur-lecture); transform-origin: center;
 }
+/* Dossier (niveau 5) : deux feuilles l'une sous l'autre, dans la colonne de la feuille */
+.pdj-dossier { display: grid; gap: 20px; min-width: 0; }
+.pdj-dossier > .pdj-feuille { grid-area: auto; }
 .pdj-etiquette { font-family: var(--titre); font-size: 14px; font-weight: 600; color: var(--c-texte); margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--trait); }
 .pdj-rubrique, .pdj-intertitre { font-family: var(--titre); font-size: 14px; font-weight: 600; color: var(--discret); margin: 0 0 8px; }
 .pdj-signature { font-style: italic; color: var(--discret); font-size: 14px; margin: 12px 0 0; }
@@ -2199,6 +2242,17 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-colonnes .pdj-zone { border-top: 3px solid var(--c-clair); border-radius: 0; margin: 0; }
 @media (max-width: 420px) { .pdj-colonnes { grid-template-columns: 1fr; } }
 
+/* Tableau des procédés (onglet « Procédés » du profil) : un point par procédé, la forme dit l'état, le texte aussi */
+.pdj-tableau { list-style: none; margin: 0 0 20px; padding: 0; }
+.pdj-tableau li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--trait-doux); }
+.pdj-tableau-etat { font-size: 14px; color: var(--discret); text-align: right; }
+.pdj-point { width: 12px; height: 12px; align-self: center; }
+.pdj-point circle { fill: none; stroke: var(--texte); stroke-width: 1.5; }
+.pdj-point.pdj-etat-jamais circle { stroke: var(--discret); stroke-dasharray: 2 2; }
+.pdj-point.pdj-etat-repere circle { fill: var(--texte); }
+.pdj-angle-mort { margin: 0 0 24px; }
+@media (max-width: 480px) { .pdj-tableau li { grid-template-columns: 16px minmax(0, 1fr); } .pdj-tableau-etat { grid-column: 2; text-align: left; } }
+
 /* Rail d'expertise */
 .pdj-rail { max-width: var(--largeur-lecture); }
 .pdj-titre-etape { font-family: var(--titre); font-size: 24px; margin: 0 0 8px; }
@@ -2208,6 +2262,9 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-actions .bouton { flex: 1 1 160px; }
 .pdj-nommer { border: 0; padding: 0; margin: 0 0 16px; }
 .pdj-nommer legend { font-weight: 600; margin-bottom: 12px; padding: 0; }
+/* « Il manque quelque chose » (niveaux 4 et 5) : le bouton, puis la liste des mentions, détachée de lui */
+.pdj-ouvrir-manques { margin-bottom: 16px; }
+.pdj-manques { margin-top: 4px; }
 .pdj-nommer .choix[aria-pressed="true"], .pdj-options .choix[aria-pressed="true"] { border-color: var(--c-texte); background: var(--c-clair); font-weight: 600; }
 .pdj-question { font-family: var(--titre); font-size: 19px; line-height: 1.4; }
 .pdj-saisie { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -2251,8 +2308,10 @@ label[for] { display: block; margin: 0 0 8px; }
 
 @media (min-width: 1040px) {
   .pdj-mise { grid-template-columns: minmax(0, 680px) minmax(0, 1fr); grid-template-areas: "feuille barre" "feuille rail"; grid-template-rows: auto 1fr; gap: 16px 40px; align-items: start; }
-  .pdj-feuille { grid-area: feuille; padding: 28px 32px 28px; }
+  .pdj-feuille, .pdj-dossier { grid-area: feuille; }
+  .pdj-feuille { padding: 28px 32px 28px; }
   .pdj-barre { grid-area: barre; position: static; margin: 0; padding: 0; }
+  .pdj-consigne-barre { display: none; }   /* le rail est à côté de la feuille */
   .pdj-rail { grid-area: rail; position: sticky; top: 16px; }
   .pdj-r-titre { font-size: 28px; }
 }

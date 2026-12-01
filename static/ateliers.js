@@ -209,6 +209,8 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
   let i = 0;
   const resultats = [];
   if (suivi) cloreAbandon();
+  // Focus perdu (le bouton actionné vient d'être retiré ou désactivé) : il retombait sur BODY, le clavier perdait sa place
+  const focusPerdu = () => { const a = document.activeElement; return !a || a === document.body || a.disabled || !a.isConnected; };
   function etape() {
     zone.replaceChildren();
     if (i >= elements.length) {
@@ -216,6 +218,7 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
       return bilan(resultats);
     }
     entete(zone, i + 1, elements.length, libelle);
+    if (i > 0 && focusPerdu()) focusSur(zone.querySelector(".quiz-entete span"));   // « Question 3 / 10 », puis Tab : la question
     if (i === 0 && suivi) zone.appendChild(el("p", "source", "Une partie commencée compte, même quittée avant la fin : les questions restantes comptent alors comme manquées."));
     afficher(elements[i], zone, (resultat, conteneur) => {
       resultats.push(resultat);
@@ -226,6 +229,7 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
       }
       (conteneur || zone).appendChild(boutonSuivant(i === elements.length - 1 ? "Voir le bilan" : "Suivant", () => { i++; etape(); }));
       montrer(conteneur);
+      if (focusPerdu()) focusSur((conteneur || zone).querySelector(".verdict") || (conteneur || zone).querySelector("[data-suivant]"));
     });
   }
   etape();
@@ -548,8 +552,8 @@ function afficherAteliers() {
   const zone = $("vue-ateliers");
   zone.replaceChildren();
   zone.classList.add("large");   // ordinateur large : les cartes d'atelier sur deux colonnes (style.css)
-  zone.append(el("h1", "page-titre", "Ateliers"),
-    el("p", "page-intro", T("{0} : estimer le monde réel, mesurer sa confiance, éprouver sa perception et refaire les expériences classiques. Répondez spontanément : c'est la première réaction qui est intéressante.", pluriel(tousLesAteliers().length, "atelier"))));
+  // Pas de phrase grise sous le titre (motif des interfaces générées, décembre 2026) : les faits au-dessus, en étiquette
+  zone.append(el("p", "surtitre", T("{0} · {1} sections", pluriel(tousLesAteliers().length, "atelier"), SECTIONS_ATELIERS.length)), el("h1", "page-titre", "Ateliers"));
 
   // Bilan personnel
   const resultats = lire("resultatsAteliers", {});
@@ -627,7 +631,7 @@ function afficherAteliers() {
     // Corps de la section : masqué tant que la section est pliée
     const corps = el("div", "corps-section");
     corps.id = "corps-" + section.id;
-    corps.appendChild(el("p", "intro-section", section.intro));
+    // Pas de paragraphe d'introduction sous le titre de section : le bouton dit déjà le nom et « 2 / 6 essayés »
     const grille = el("div", "cartes-grille");
     ateliers.forEach(a => grille.appendChild(carteAtelier(a)));
     corps.appendChild(grille);
@@ -681,6 +685,21 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   const zone = el("div", "zone-jeu");
   carte.appendChild(zone);
   conteneur.appendChild(carte);
+  // Atelier dont les données se chargent à la demande (chargerDiffere, app.js) : un message le temps du chargement,
+  // une nouvelle tentative si le réseau manque
+  if (atelier.differe) {
+    const attente = el("p", "source", "Chargement…");
+    attente.setAttribute("role", "status");
+    zone.appendChild(attente);
+    chargerDiffere(atelier.differe).then(() => { zone.replaceChildren(); atelier.lancer(zone); }, () => {
+      zone.replaceChildren(el("p", null, "Les données de cet atelier n'ont pas pu être chargées. Vérifiez votre connexion à Internet."));
+      const b = el("button", "bouton", "Réessayer");
+      b.type = "button";
+      b.addEventListener("click", () => ouvrirAtelier(conteneur, atelier, adresseCourante));
+      zone.appendChild(b);
+    });
+    return;
+  }
   atelier.lancer(zone);
 }
 
@@ -774,8 +793,7 @@ function afficherPortrait() {
   const zone = $("vue-portrait");
   zone.replaceChildren();
   zone.appendChild(lienVers("#ateliers", "← Ateliers", "lien retour"));
-  zone.append(el("h1", "page-titre", "Votre portrait"),
-    el("p", "page-intro", "Ce que vos réponses aux ateliers révèlent de votre façon de juger. Chaque mesure s'affine à mesure que vous jouez ; tout reste dans votre navigateur."));
+  zone.append(el("h1", "page-titre", "Votre portrait"));
   // Vue d'ensemble : trois à cinq phrases tirées des mesures ci-dessous, et une suggestion
   const analyse = analysePortrait(donneesPortrait());
   const resume = el("p", "analyse-portrait", analyse.phrases.join(" ") + " ");
@@ -982,7 +1000,10 @@ function afficherPortrait() {
   [...mesures, ...blocs.filter(b => !b.contenu)].forEach(b => {
     const carte = el("article", "carte" + (b.contenu ? "" : " a-mesurer"));
     carte.style.setProperty("--c", b.couleur);
-    carte.appendChild(el("h2", null, b.titre));
+    // À mesurer : la question est le titre, le nom de la mesure passe en étiquette au-dessus (plus d'intertitre suivi
+    // d'une question qui le paraphrase)
+    if (b.contenu) carte.appendChild(el("h2", null, b.titre));
+    else carte.append(el("p", "surtitre", b.titre), el("h2", null, b.aMesurer));
     if (b.contenu) {
       carte.appendChild(b.contenu);
       const lien = lienVers(b.adresse, "Rejouer pour affiner", "lien-texte");
@@ -990,7 +1011,6 @@ function afficherPortrait() {
       lien.style.marginTop = "8px";
       carte.appendChild(lien);
     } else {
-      carte.appendChild(el("p", "source", b.aMesurer));
       carte.appendChild(lienVers(b.adresse, "Mesurer", "bouton secondaire"));
     }
     zone.appendChild(carte);

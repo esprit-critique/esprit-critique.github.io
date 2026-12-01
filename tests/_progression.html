@@ -361,7 +361,7 @@ f.onload = async () => {
     if (certQ) certQ.click();
     await pause(150);
     ok("séance : aucune récompense pendant la tâche (pastille, moment, grade, série)", !d3.querySelector(".pastille-points, .moment, .bandeau-grade, .serie-jours"));
-    ok("mode sobre : pas de « Chrono » dans les filtres du quiz", ![...d3.querySelectorAll("#filtres-quiz .puce")].some(b => /Chrono|Timed/.test(b.textContent)));
+    ok("mode sobre : pas de « Chrono » dans les filtres du quiz", ![...d3.querySelectorAll("#filtres-quiz .puce, .autres-modes .puce")].some(b => /Chrono|Timed/.test(b.textContent)));
     vq.querySelector(".arret-seance").click();
     await pause(150);
     const bilanS = vq.querySelector(".bilan-seance");

@@ -13,18 +13,18 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Esprit critique">
-  <meta name="description" content="Cognitive biases and fallacies: 90 sourced entries, a spaced-repetition quiz and 51 workshops built on real data and classic experiments.">
+  <meta name="description" content="Cognitive biases and fallacies: 90 sourced entries, a spaced-repetition quiz and 52 workshops built on real data and classic experiments.">
   <!-- Preview when the page is shared -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Esprit critique">
   <meta property="og:title" content="Esprit critique · Cognitive biases and fallacies">
-  <meta property="og:description" content="Cognitive biases and fallacies: 90 sourced entries, a spaced-repetition quiz and 51 workshops.">
+  <meta property="og:description" content="Cognitive biases and fallacies: 90 sourced entries, a spaced-repetition quiz and 52 workshops.">
   <meta property="og:url" content="https://esprit-critique.github.io/en/">
   <meta property="og:image" content="https://esprit-critique.github.io/apercu-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Esprit critique: cognitive biases and fallacies. 90 sourced entries, a quiz, 51 workshops.">
+  <meta property="og:image:alt" content="Esprit critique: cognitive biases and fallacies. 90 sourced entries, a quiz, 52 workshops.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://esprit-critique.github.io/en/">
   <link rel="alternate" hreflang="fr" href="https://esprit-critique.github.io/">
@@ -102,6 +102,9 @@
     <div id="annonce" class="annonce" role="status" aria-live="polite" hidden></div>
 
     <!-- The views: only one is visible at a time, depending on the address (#accueil, #biais, #quiz…) -->
+    <!-- Visible pendant l'arrivée des scripts (réseau lent : la page restait vide sous l'en-tête) ; app.js le retire.
+         Hors de main et fixe : main vide ne bouge pas quand l'en-tête se complète (aucun décalage de mise en page) -->
+    <p id="chargement" class="chargement" role="status">Loading…</p>
     <main id="contenu" tabindex="-1">
       <section id="vue-accueil" class="vue" hidden></section>
       <section id="vue-profil" class="vue" hidden></section>
@@ -125,10 +128,13 @@
       </section>
 
       <section id="vue-quiz" class="vue" hidden>
+        <!-- Faits en étiquette au-dessus du titre, pas de phrase grise dessous (DESIGN.md, « Titres ») -->
+        <p class="surtitre">Ten situations per set</p>
         <h1 class="page-titre">Quiz</h1>
-        <p class="page-intro">Ten situations: your job is to identify the bias or the fallacy. The ones you miss come back under “To review”, at growing intervals.</p>
         <div id="filtres-quiz" class="puces"></div>
-        <div id="zone-quiz" aria-live="polite"></div>
+        <!-- Pas de région vivante : le focus va au verdict puis à la question suivante (app.js, focusSur), qui sont lus ;
+             la zone entière annoncée en plus faisait tout relire -->
+        <div id="zone-quiz"></div>
       </section>
 
       <section id="vue-ateliers" class="vue" hidden></section>
@@ -140,11 +146,12 @@
       <!-- Guide: fixed text -->
       <section id="vue-guide" class="vue guide" hidden>
         <h1 class="page-titre">Guide</h1>
-        <p class="page-intro">The basic notions, a method for examining a claim, and a few tools for debating.</p>
-        <p><a class="lien-texte" href="#accueil/presentation">See the site introduction again</a></p>
+        <!-- Ce que contient le site (phrase venue de l'accueil, chiffres posés par app.js), puis la présentation -->
+        <p id="guide-site"><a class="lien-texte" href="#accueil/presentation">See the site introduction again</a></p>
 
         <nav class="carte" aria-label="Guide contents">
           <ul class="sommaire">
+            <li><a href="#guide/mode-emploi">The quiz and the workshops</a></li>
             <li><a href="#guide/difference">Bias or fallacy?</a></li>
             <li><a href="#guide/passerelles">Bridges between biases and fallacies</a></li>
             <li><a href="#guide/systemes">Two modes of thinking</a></li>
@@ -160,6 +167,13 @@
             <li><a href="#guide/donnees">Your data</a></li>
           </ul>
         </nav>
+
+        <!-- How to use: these two sentences used to sit under the quiz and workshop headings (removed: DESIGN.md, "Titles") -->
+        <article class="carte" id="g-mode-emploi">
+          <h2>The quiz and the workshops</h2>
+          <p><strong>The quiz.</strong> Ten situations per round: it is up to you to identify the bias or the fallacy. The ideas you miss come back in "To review", at increasing intervals.</p>
+          <p><strong>The workshops.</strong> Estimate the real world, measure your confidence, put your perception to the test and redo the classic experiments. Answer spontaneously: it is your first reaction that is interesting.</p>
+        </article>
 
         <article class="carte" id="g-difference">
           <h2>Bias or fallacy?</h2>
@@ -481,7 +495,6 @@
   <script src="../donnees.js"></script>
   <script src="../schemas.js"></script>
   <script src="../pays.js"></script>
-  <script src="../pays-formes.js"></script>
   <script src="pays.js"></script>
   <script src="../jeux-donnees.js"></script>
   <script src="../ateliers.js"></script>
@@ -495,8 +508,6 @@
   <script src="../melange.js"></script>
   <script src="../enligne.js"></script>
   <script src="../indices.js"></script>
-  <script src="../grand-test-donnees.js"></script>
-  <script src="grand-test-donnees.js"></script>
   <script src="../grand-test.js"></script>
   <script src="grand-test.js"></script>
   <script src="../grand-test-interface.js"></script>

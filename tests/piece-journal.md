@@ -11,8 +11,8 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
 | P1 — Moteur (niveaux 1 à 4) | `piece/p1` | #43 | moteur, données, banc `piece-moteur` (91/91), français et anglais ; rien de visible (`PIECE_VISIBLE = false`) |
 | P2 — Jeu et contre-expertise | `piece/p2` | #44 | interface, six habillages, contre-expertise, banc `piece` (46/46, quatre configurations) ; route sur la copie d'essai seulement |
 | P3 — Intégration | `piece/p3` | voir la branche | accueil, programme du jour, points, maîtrise, niveau automatique, trois clés (schémas, fusion), atelier, archives, pièce libre, raccourci P, article du guide ; banc `piece` 61/61 |
-| P4 — Profondeur (niveau 5, manques, tableau, distinctions) | `piece/p4` | — | à faire |
-| P5 — Finitions | `piece/p5` | — | à faire |
+| P4 — Profondeur (niveau 5, manques, tableau, distinctions) | `claude/audit-experience-esprit-critique-q06lz7` | #148 | fait (simpson écarté) |
+| P5 — Finitions | `claude/audit-experience-esprit-critique-q06lz7` | #148 | fait |
 
 ## Écarts entre le brief et le code (lecture au commit `f6a618c`, 14 novembre 2026)
 
@@ -135,6 +135,54 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   tableau des procédés (P4) s'en servira pour H et F.
 - **Part de hasard `c`** : calculée en P3, par simulation sur le moteur (joueur au hasard ; joueur qui répond toujours
   « Rien à signaler »).
+- **P4, partie bornée (1er décembre 2026).** Onglet « Procédés » du profil (`pieceTableauProcedes`) : un point par
+  procédé en service, la forme dit l'état (pointillé, cercle, disque), le texte aussi ; « Votre angle mort » parmi les
+  procédés rencontrés trois fois au moins, avec H (procédé) et F (leurres touchés), corrigés par `tauxCorrige`. F n'est
+  pas tenu par procédé : une fausse alerte porte sur une zone saine, pas sur un procédé, et `pieceBilan` ne garde que les
+  leurres. Quatre distinctions du brief, calculées sur `pieces` ; glyphes dans `GLYPHES_DISTINCTIONS`. Étape
+  `a:piece` avant le quiz ciblé d'« Info ou intox » et des « Chiffres qui trompent » : elle décale l'indice du quiz
+  ciblé, ce qui peut recréditer une fois ses points d'étape (`etape-parcours`, clé par rang) ; écart accepté. Tout est
+  inscrit seulement si `PIECE_VISIBLE`.
+- **P4, manques (1er décembre 2026).** `PIECE_MENTIONS` (`piece-donnees.js`) : quatre mentions exigées en service
+  (source, financeur, effectif, dates), chacune liée à une zone par format et dotée d'un effet sur le verdict, celui du
+  procédé voisin ; écarts au tableau du § 4.4 notés dans `tests/piece-a-relire.md` (« période », « base du chiffre »,
+  « comparaison », « question exacte » ne sont pas en service). Au niveau 4 (`manques: [0, 1]`), une pièce piégée peut
+  omettre une mention : tirée avant les leurres (sinon le leurre « source datée » prenait presque toujours la source),
+  jamais sur une zone de piège, de preuve, clé ou de conclusion ; une mention omise compte dans le nombre de zones. Toutes
+  les autres mentions du format sont gardées. Interface : « Il manque quelque chose » ouvre la liste de toutes les
+  mentions du format (jamais seulement les absentes) ; notation : un manque compte dans P, signalé il est trouvé et
+  nommé, signalé à tort c'est une fausse alerte ; la contre-expertise dit ce que la mention aurait porté.
+  `pieceJour.reponse.m` (schéma étendu, clé facultative : les réponses déjà enregistrées restent valides). Pièces du
+  jour du niveau 4 avec un manque : 31 sur 365 (la publication de réseau n'a pas de mention exigée, et la source du
+  bulletin sert presque toujours de leurre). Bancs `piece-moteur` (96 vérifications) et `piece` étendus.
+- **P4, niveau 5 : le dossier (1er décembre 2026).** `pieceDossier()` (`piece.js`) : deux feuilles de formats
+  différents sur la même vérité (même monde ; la seconde reçoit la vérité de la première, ses pièges ne peuvent pas en
+  exiger un autre profil), chacune fabriquée par `essaiPiece()` avec les règles par feuille de `PIECE_NIVEAUX[5]`
+  (6 à 8 zones, 0 ou 1 piège ordinaire, 1 ou 2 leurres, 0 ou 1 manque). Un procédé « dossier » sur toute pièce piégée,
+  posé sur la première feuille et prouvé par la seconde, dont la zone est réservée (ni piège, ni leurre, ni manque) :
+  `circulaire` (les deux sources se citent ; marquer l'une ou l'autre moitié trouve le piège, une seule fois : `z.aussi`)
+  et `citation-tronquee` (citation coupée ; la phrase entière dans l'autre pièce). `simpson` écarté (aucun tableau par
+  groupe dans les formats). Paires de formats : celles que le procédé accepte et dont les questions « Chiffrer »
+  diffèrent (brève et publication poseraient la même). Choix du jour : `pieceChoixDossier()`, procédé « dossier » en
+  rotation, principal ordinaire par attente comme aux niveaux 1 à 4, paire et monde en rotation sans répéter la veille.
+  « Nommer » propose toute la famille ; « Chiffrer », une question par feuille (choix, puis saisie libre) ; « Conclure »
+  porte sur le dossier. Interface : les deux feuilles l'une sous l'autre (`pdj-dossier`), étiquetées « Pièce 1 sur 2 :
+  brève… » ; retournement des deux. `NIVEAUX_MAX.piece` passe à 5. Notation réécrite sans changer les niveaux 1 à 4 :
+  fausses alertes, puis pièges trouvés avec le meilleur nom donné (la boucle a deux moitiés).
+  Écart au § 4.7 : leurres 2 à 4 en tout (3 à 4 demandés), pièges ordinaires 0 à 2 plus le procédé « dossier »
+  (1 à 3 sur une pièce piégée ; 0 à 4 demandés). Bancs : `piece-moteur` (120 vérifications, 3 000 dossiers libres et
+  365 du jour : non-ambiguïté, un procédé « dossier » prouvé par la seconde feuille, rotation, oracle des deux
+  questions, part de hasard 0,17 au pire), `piece` (dossier joué en marquant la seconde moitié de la boucle).
+  Temps : premier dossier du jour ≈ 50 ms dans le conteneur de la session (Node 22 ; rotation simulée depuis
+  `PIECE_DEBUT_ROTATION`, paires acceptées gardées en mémoire), les suivants ≈ 2 ms, un dossier libre ≈ 0,5 ms.
+  Tailles : `piece.js` 73 Ko (22 Ko compressé), `piece-donnees.js` 29 Ko, `piece-interface.js` 59 Ko.
+- **P5, finitions (1er décembre 2026).** Anglais relu sur les 527 paires des trois dictionnaires (aucun texte resté
+  en français ; noms des formats harmonisés dans les sources circulaires ; « Goal … over » corrigé en « on ») et sur un
+  dossier rendu en anglais. `tests/piece-a-relire.md` complété : tous les textes et gabarits, français et anglais, tirés
+  des dictionnaires. Contrôle visuel : dossier à 390 px clair et 1 280 px sombre, manques à 390 px clair et sombre,
+  regardés ; deux défauts corrigés (« de un spécialiste », deux réponses du même compte). `CLAUDE.md` à jour. Textes
+  nouveaux des lots P4 et P5 (mentions, procédés « dossier ») : relus par le propriétaire le 1er décembre, après leur
+  ajout (`tests/piece-a-relire.md`, sections « Mentions manquantes » et « Procédés réservés au niveau 5 »).
 
 ## Mesures
 

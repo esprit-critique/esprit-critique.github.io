@@ -49,7 +49,9 @@ const MARQUEUR = "marqueur-prive-7f3a";
     }));
     ok("hors ligne : les " + FICHIERS.length + " fichiers se chargent depuis le cache", resultats.every(x => x === null), resultats.filter(Boolean).join(", "));
     const page = await (await fetch("index.html")).text();
-    ok("hors ligne : la page charge les scripts du Grand test", ["grand-test-donnees", "grand-test", "grand-test-interface"].every(n => page.includes('src="' + n + '.js"')));
+    // Données du Grand test : chargées à la demande (SCRIPTS_DIFFERES), servies par le cache comme les autres fichiers
+    ok("hors ligne : la page charge les scripts du Grand test, ses données restent en cache", ["grand-test", "grand-test-interface"].every(n => page.includes('src="' + n + '.js"'))
+      && FICHIERS.includes("grand-test-donnees.js") && resultats.every(x => x === null));
     // Aucune donnée de l'utilisateur dans le cache : ni le marqueur, ni une adresse étrangère ou de banc
     const requetes = await cache.keys();
     const fuites = [];

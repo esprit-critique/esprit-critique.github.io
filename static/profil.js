@@ -77,7 +77,8 @@ function gagner(source, valeur, cle) {
   if (!modeSobre()) {
     const objectif = lire("objectif", 60);
     const avant = (etat.jours[jour] || 0) - points;
-    montrerPastille("+" + points);
+    // Pourquoi ces points : « +5 » après une réponse fausse surprenait (le barème paie aussi la participation)
+    montrerPastille("+" + points, valeur === true ? T("réponse juste") : valeur === false ? T("pour avoir répondu") : "");
     if (avant < objectif && etat.jours[jour] >= objectif) montrerMoment(T("Objectif du jour atteint"), T("{0} points de lucidité aujourd'hui.", etat.jours[jour]));
   }
   majBoutonProfil();
@@ -161,7 +162,7 @@ function lignePoints(points, bloque, limite) {
   return null;
 }
 
-function montrerPastille(texte) {
+function montrerPastille(texte, raison) {
   const cible = document.querySelector(".bouton-profil") || document.body;
   const p = el("span", "pastille-points", texte);
   p.setAttribute("aria-hidden", "true");
@@ -171,7 +172,7 @@ function montrerPastille(texte) {
   p.style.setProperty("--y", Math.round(r.bottom + 6) + "px");
   const a = animer(p, [{ transform: "translate(-50%, 10px)", opacity: 0 }, { transform: "translate(-50%, 0)", opacity: 1, offset: 0.3 }, { transform: "translate(-50%, -6px)", opacity: 0 }], { duration: 1400 });
   if (a) a.onfinish = () => p.remove(); else setTimeout(() => p.remove(), 1200);
-  annoncer(T("{0} points de lucidité", texte));
+  annoncer(raison ? T("{0} points de lucidité : {1}", texte, raison) : T("{0} points de lucidité", texte));
 }
 
 function montrerMoment(titre, texte) {
@@ -854,7 +855,8 @@ function majBoutonProfil(m, etat) {
 }
 
 // ===================== Page Profil =====================
-const ONGLETS_PROFIL = [["ensemble", "Vue d'ensemble"], ["jeux", "Jeux"], ["notions", "Notions"], ["distinctions", "Distinctions"], ["parcours", "Parcours"], ["reglages", "Réglages"]];
+const ONGLETS_PROFIL = [["ensemble", "Vue d'ensemble"], ["jeux", "Jeux"], ["notions", "Notions"], ["distinctions", "Distinctions"], ["parcours", "Parcours"],
+  ...(PIECE_VISIBLE ? [["procedes", "Procédés"]] : []), ["reglages", "Réglages"]];   // « Procédés » : tableau de la pièce du jour (piece-interface.js)
 let ongletProfil = "ensemble";
 let ongletProfilAFocaliser = false;
 
@@ -943,6 +945,7 @@ function afficherPageProfil(onglet) {
     case "distinctions": ongletDistinctions(panneau, m, etat); break;
     case "reglages": ongletReglages(panneau, m, etat); break;
     case "parcours": ongletParcours(panneau); break;
+    case "procedes": pieceTableauProcedes(panneau); break;
     default: ongletEnsemble(panneau, m, etat);
   }
 }
@@ -1019,6 +1022,17 @@ function ongletEnsemble(p, m, etat) {
       el("p", null, "Une partie d'un atelier ou du quiz suffit : votre courbe de maîtrise, vos six domaines et votre calendrier d'entraînement apparaîtront ici."),
       lienVers("#ateliers", "Choisir un atelier", "bouton"));
     return;
+  }
+  // Que réviser ? La même réponse que l'accueil et le quiz, avant les graphiques : les notions dues, ou la date de la
+  // prochaine révision (le conseil de domaine, plus bas, porte sur les ateliers)
+  const dues = clesAReviser().length, prochaine = prochaineRevision();
+  if (dues) {
+    const revoir = el("button", "bouton", T("Réviser ({0})", dues));
+    revoir.type = "button";
+    revoir.addEventListener("click", () => lancerQuiz("reviser"));
+    p.append(el("p", null, T("{0} à revoir aujourd'hui", pluriel(dues, "notion")) + "."), revoir);
+  } else if (prochaine !== null) {
+    p.appendChild(el("p", "source", prochaine - aujourdHui() <= 1 ? T("Prochaine révision demain.") : T("Prochaine révision dans {0} jours.", prochaine - aujourdHui())));
   }
   // Échelle jusqu'au deuxième grade au-dessus de la meilleure maîtrise : une courbe lisible, sans grade qui se chevauche
   const plusHaut = GRADES.find(([s]) => s > (etat.meilleure || 0) * 1.15 + 40) || GRADES[GRADES.length - 1];
@@ -1461,6 +1475,12 @@ const GLYPHES_DISTINCTIONS = {
   "naturaliste": "M-5.4 5.4Q-5.4-3.2 5.4-5.4Q3.6 4-5.4 5.4ZM-5.4 5.4L2.4-2.4M-2 2Q-2.2 0-1 -1M0 0Q1.6.6 2.4 0",
   "decision-eclairee": "M0 6.2V.4M0 .4L-4.6-4.2M0 .4L4.6-4.2M-4.6-4.2H-2M-4.6-4.2V-1.6M4.6-4.2H2M4.6-4.2V-1.6",
   "explorateur": "M-6.2 1.8H6.2L3.8 5.4H-3.8ZM-.4 1.8V-6.2M0-5.6L4.8.4H0M-.8-5Q-4.8-1.6-4.2.4H-.8",
+  // Pièce du jour (lot P4) : la loupe du contre-expert, le niveau à bulle du sang-froid, l'œil de l'angle mort comblé,
+  // les cinq familles autour du cabinet
+  "contre-expert": cerclePiece(-1.4, -1.4, 4) + "M1.6 1.6L5.8 5.8",
+  "sang-froid": "M-6.2 0H6.2M-6.2-2.6V2.6M6.2-2.6V2.6" + cerclePiece(0, 0, 1.6),
+  "angle-mort-comble": "M-6.4 0Q0-6.2 6.4 0Q0 6.2-6.4 0Z" + cerclePiece(0, 0, 2.1),
+  "tour-du-cabinet": cerclePiece(0, 0, 6.3) + pointsPiece(5, 3.6, -90, 0.9),
   "tour-complet": "M4.6-2.8A5.6 5.6 0 1 0 5.4 1.6M4.6-2.8L5.2-5.8M4.6-2.8L1.6-2.4",
   "grand-test": "M-6 2.8A6 6 0 0 1 6 2.8M0 2.8L3.4-1.8M-6 2.8H-4.4M6 2.8H4.4M0-3.2V-1.8M-4.2-1.4L-3.2-.4M4.2-1.4L3.2-.4" + cerclePiece(0, 2.8, 0.9),
   "specialiste": cerclePiece(0, 0, 5.8) + cerclePiece(0, 0, 3.2) + cerclePiece(0, 0, 0.9),

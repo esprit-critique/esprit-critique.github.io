@@ -30,8 +30,8 @@ function espionner() {
   w.WebSocket = function (u) { requetes.push("WebSocket " + u); throw new Error("interdit"); };
 }
 const brancher = () => { w = f.contentWindow; d = f.contentDocument; w.addEventListener("error", e => erreursJS.push(e.message)); espionner(); };
-const charger = async adresse => { const fin = new Promise(res => { f.onload = res; }); f.src = adresse; await fin; await pause(200); brancher(); };
-const recharger = async () => { const fin = new Promise(res => { f.onload = res; }); w.location.reload(); await fin; await pause(200); brancher(); };
+const charger = async adresse => { const fin = new Promise(res => { f.onload = res; }); f.src = adresse; await fin; await pause(200); brancher(); await w.chargerDiffere("grand-test"); };
+const recharger = async () => { const fin = new Promise(res => { f.onload = res; }); w.location.reload(); await fin; await pause(200); brancher(); await w.chargerDiffere("grand-test"); };
 const aller = async h => { w.location.hash = h; await pause(150); };
 const vue = () => d.querySelector("main > section:not([hidden])");
 const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -50,7 +50,7 @@ f.onload = async () => {
     ok("publié : grand-test.js déclare les drapeaux (true, true, essai false)",
       /^const GRAND_TEST_VISIBLE = true;$/m.test(source) && /^const PERSONNAGES_VISIBLES = true;$/m.test(source) && /^const GRAND_TEST_ESSAI = false;$/m.test(source));
     ok("publié : relecture enregistrée, contenus publiables", w.eval("RELECTURE_GT.relu === true && FAMILLES_GT.every(f => f.aRelire === false) && aRelireGT(VF_GT[0]) === false && aRelireGT(CARTES_GT[0]) === false"));
-    ok("publié : 51 ateliers (45 + Grand test + « Faux souvenirs » + « Douter juste » + mélange + deux ateliers « en ligne »)", w.eval("tousLesAteliers().length") === 51);
+    ok("publié : 52 ateliers (45 + Grand test + « Faux souvenirs » + « Douter juste » + mélange + deux ateliers « en ligne » + « Pièces à expertiser »)", w.eval("tousLesAteliers().length") === 52);
     const tirePublie = w.eval("tirerPassation(etatGrandTestVide(), 'complet', 9)");
     ok("publié : un test complet tire tous ses items, sans déficit", tirePublie.instances.length === 105 && !tirePublie.issues.some(x => /publiables/.test(x)), tirePublie.instances.length + " " + tirePublie.issues.join(" | "));
     await aller("ateliers");
@@ -71,9 +71,11 @@ f.onload = async () => {
     ok("service worker : les " + scripts.length + " scripts de la page sont dans FICHIERS", scripts.every(s => fichiersSW.includes(s)), scripts.filter(s => !fichiersSW.includes(s)).join(", "));
     ok("service worker : les trois fichiers du Grand test en cache, version v10 ou plus",
       ["grand-test-donnees.js", "grand-test.js", "grand-test-interface.js"].every(f => fichiersSW.includes(f)) && Number((sw.match(/esprit-critique-v(\d+)/) || [])[1]) >= 10);
-    ok("index.html : données, moteur puis interface du Grand test, avant app.js",
-      scripts.indexOf("grand-test-donnees.js") > -1 && scripts.indexOf("grand-test-donnees.js") < scripts.indexOf("grand-test.js")
-      && scripts.indexOf("grand-test.js") < scripts.indexOf("grand-test-interface.js") && scripts.indexOf("grand-test-interface.js") < scripts.indexOf("app.js"));
+    // Les données sont chargées à l'ouverture d'un atelier (SCRIPTS_DIFFERES, app.js), pas par index.html
+    ok("index.html : moteur puis interface du Grand test, avant app.js ; données différées",
+      scripts.indexOf("grand-test-donnees.js") === -1 && scripts.indexOf("grand-test.js") > -1
+      && scripts.indexOf("grand-test.js") < scripts.indexOf("grand-test-interface.js") && scripts.indexOf("grand-test-interface.js") < scripts.indexOf("app.js")
+      && w.eval("SCRIPTS_DIFFERES")["grand-test"].includes("grand-test-donnees.js"));
 
     // =============== 2. La copie d'essai ===============
     await charger("/_site-grand.html#accueil");
@@ -326,7 +328,7 @@ f.onload = async () => {
     }
 
     // --- Ateliers conseillés et ateliers nouveaux (lot 8) ---
-    ok("essai : 51 ateliers (45 + Grand test + deux ateliers nouveaux + mélange + deux ateliers « en ligne »)", w.eval("tousLesAteliers().length") === 51);
+    ok("essai : 52 ateliers (45 + Grand test + deux ateliers nouveaux + mélange + deux ateliers « en ligne » + « Pièces à expertiser »)", w.eval("tousLesAteliers().length") === 52);
     const conseils = w.eval("ateliersConseilles(passationsTerminees(GT.etat).slice(-1)[0])");
     ok("trois ateliers conseillés au plus, adresses réelles, raison donnée", conseils.length <= 3 && conseils.length > 0 && conseils.every(c => w.eval("tousLesAteliers()").some(a => a.adresse === c.atelier.adresse) && /^Pourquoi celui-ci/.test(c.raison)));
     for (const [route, motif] of [["tests/faux-souvenirs", /Ce que montre cet atelier/], ["tests/douter-juste", /Douter juste/]]) {

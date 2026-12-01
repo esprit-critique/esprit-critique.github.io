@@ -712,3 +712,102 @@ Propositions dans `tests/propositions-etymologies.md`, contre-vérifiées par `v
   reductio ad Hitlerum.
 Vérifications : `en/controle`, `securite`, `noms_globaux` OK ; captures 390 px clair et 1 280 px sombre, application et
 pages statiques, français et anglais, sans erreur JavaScript. CACHE v71.
+
+## Audit d'expérience et ses suites (1er décembre 2026, branche `claude/audit-experience-esprit-critique-q06lz7`)
+
+Demande du propriétaire : juger l'agrément, la facilité d'usage et l'aspect pour quatre profils (grand public sur
+téléphone, révision, enseignant, clavier et lecteur d'écran), proposer, puis appliquer ce qui est retenu (tout).
+Audit : `tests/audit-experience.md` (19 tâches rejouées par Playwright dans les 4 configurations, en mode sobre, en
+anglais et avec la Pièce du jour ; 13 vues mesurées ; heuristiques de Nielsen, WCAG 2.2). Appliqué (S1 à S21) :
+- Accessibilité : `scroll-padding` sous les barres fixes (5 contrôles sur 45 recevaient le focus cachés sous la barre
+  du bas : 0 après, WCAG 2.4.11) ; focus au h1 à chaque changement de vue ; focus au verdict après une réponse (quiz,
+  cartes du jour, `derouler()` des ateliers), puis à la situation suivante (il tombait sur `BODY`) ; région vivante
+  retirée de `#zone-quiz` (le focus fait lire).
+- Accueil : position retrouvée au retour d'une fiche (`history.state`, 2 360 px n'étaient plus perdus) ; nouveau venu :
+  titre-promesse, appel à l'action au-dessus de la présentation, situation avant le programme, ni maîtrise ni tuiles à
+  zéro tant qu'il n'a aucune progression, phrase d'introduction retirée (la présentation la redit) ; Grand test après les trois cartes du jour. Première
+  question à 1,4 écran sur téléphone (2,0 avant), 1,0 sur ordinateur (1,6).
+- Quiz : modes secondaires sous « Autres façons de jouer » (premier choix dans le premier écran) ; bilan : liste à revoir
+  avant le graphique « face au hasard » ; « Reprendre le quiz : question n sur 10 » seulement si une série est en cours.
+- Retours : annonces en haut de l'écran sur téléphone (elles couvraient l'explication) ; raison des points (« réponse
+  juste », « pour avoir répondu ») ; profil : notions dues et bouton « Réviser ».
+- Divers : « Chargement… » statique hors de `main`, fixe (dans `main`, il faisait monter le CLS à 0,028) ; impression
+  d'une fiche en 2 pages, sans contrôle, avec son adresse ; bouton « Effacer ma progression » enfin rouge
+  (spécificité) ; « Repéré ? » dans la barre de la fiche ; recherche « biais de halo » ; « Revenir au sommaire » sous
+  chaque article du guide ; mode sobre : lien vers le défi et le vrai ou faux du jour ; Pièce du jour (drapeau) : consigne
+  dans la barre d'étapes sur téléphone.
+- Bancs adaptés aux changements voulus : `_test.html` (quatre puces + trois repliées ; appel à l'action avant la
+  présentation ; visiteur vierge sans tuiles), `_progression.html` (Chrono absent des deux rangées en mode sobre). `CACHE` v72 (v71 pris aussi par la branche des étymologies). `DESIGN.md` :
+  règle du titre de l'accueil, nouvelle section « Focus, clavier et annonces ».
+Non fait, à vérifier : lecture réelle avec NVDA et VoiceOver (focus au h1, verdict, région vivante retirée) ; la
+série de quiz reste perdue au rechargement (seul le libellé a changé) ; le poids des scripts (environ 780 Kio
+compressés) demanderait une étape de construction.
+
+### Suite : indices de réponse et nouvelles illusions (1er décembre 2026, même branche)
+
+Demande du propriétaire : des réponses « trop absurdes » se devinaient (exemple : 4 %, 15 %, 30 %, réponse 4 %) ;
+chercher les autres indices qui aident à deviner et les corriger ; ajouter des illusions à « L'illusion qui résiste ».
+- Mesure sur toutes les banques à choix (Playwright, données du site chargées) : le seul indice systématique est dans
+  « Le monde en chiffres » : quand une seule option est un nombre précis parmi des valeurs rondes, c'est la bonne
+  réponse 31 fois sur 37. Pas d'indice ailleurs : valeur extrême juste 54 % (le hasard donnerait 67 %), valeur isolée
+  juste 8 fois sur 49, option la plus longue juste 18 % (hasard : 33 %), « plus de… » juste 3 fois sur 8, vrai ou faux
+  équilibré (66 vrais sur 137). Indice faible, non corrigé faute de contenu sourcé nouveau : les citations apocryphes
+  sont plus longues en moyenne (77 caractères, contre 56 pour les authentiques).
+- Corrigé : les leurres de 37 questions prennent la précision de la bonne réponse (« 41 %, 63 %, 88 % ») ; aucun leurre
+  ne reprend un chiffre de l'explication ; bonnes réponses, explications et questions de l'enquête Gapminder inchangées.
+  Après : 0 cas. Contrôle de non-régression dans `_test.html`.
+- Illusions : quatre figures réglables (Ponzo, Delbœuf, Jastrow, contraste simultané) ; chaque partie tire deux figures
+  parmi six entre les deux Müller-Lyer, la clé `illusions` garde sa forme. Sources : `tests/propositions-illusions-
+  reglables.md`, contre-vérifié par `verificateur-sources` (Delbœuf 1865 validé ; Ponzo n'a pas découvert l'illusion
+  qui porte son nom : « dite de Ponzo », sans date). Vérifié dans les 4 configurations et en anglais : égalité
+  atteignable au curseur, curseur au clavier, zéro défaut d'affichage, partie complète jusqu'au bilan.
+- Pièce du jour : non publiée par choix (`PIECE_VISIBLE = false`) ; lots P4 et P5 restants, bascule au propriétaire.
+
+### Suite : titres sans phrase d'explication, reprise du quiz (1er décembre 2026, même branche)
+
+Demande du propriétaire : retirer le motif « titre puis phrase qui l'explique » (il « fait IA »), sauf sur l'accueil ;
+mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
+- Inventaire scripté (14 vues) : 12 pages à phrase grise sous le titre, 67 cartes titre + résumé, 15 blocs du
+  portrait, 8 introductions de sections d'ateliers. Contenus des fiches et du guide laissés (intertitres de texte).
+- Pages : les faits passent au-dessus du titre, en étiquette (Quiz « Dix situations par série », Ateliers « 51
+  ateliers · 8 sections », Parcours « 16 parcours · de 20 à 55 min · rien n'est verrouillé », Cartes « Auto-évaluation ·
+  rien n'est enregistré », défis, quiz ciblé, Pièce du jour) ; Portrait sans phrase ; consigne du défi sur mesure dans
+  sa carte. Sections d'ateliers sans introduction. Cartes d'ateliers et de parcours : titre courant, en ligne, le résumé
+  garde l'aide au choix (le Grand test, carte de mise en avant, garde sa forme). Portrait : une mesure à faire a sa
+  question pour titre, son nom en étiquette.
+- Accueil : la phrase « 51 biais et 39 sophismes… » quitte l'accueil pour la tête du guide (`phraseDuSite()`, chiffres
+  à jour), avec « Revoir la présentation du site ».
+- Reprise du quiz (G5 de l'audit, resté ouvert) : nouvelle clé `quizEnCours` (CLES_SAUVEGARDE, FORMES_SAUVEGARDE,
+  SCHEMAS_SAUVEGARDE, CLES_APPAREIL : jamais synchronisée), sauvée à chaque réponse et effacée au bilan, à l'arrêt d'une
+  séance ou au choix d'un autre mode ; reprise le même jour, dans le même mode. Vérifié : tout, proches, libre (même
+  question, même situation, même score), libellé « Reprendre le quiz : question 4 sur 10 » sur l'accueil, rien le
+  lendemain. Contrôle ajouté à `_test.html`.
+- `DESIGN.md`, « Textes de l'interface » : règle des titres. `CACHE` v73.
+
+### Suite : citations, pièce du jour publiée, poids des scripts (1er décembre 2026, même branche)
+
+- **Citations (indice de longueur).** Mesure : « longue (75 caractères et plus) = apocryphe » réussissait 64 % des
+  citations, contre 53 % pour « toujours authentique ». Lot 3 de propositions (`tests/propositions-3-citations.md`) :
+  10 citations, contre-vérifiées par `verificateur-sources` ; 2 retenues après correction (Clifford 1877, Hume 1748,
+  authentiques longues, `depuis: 20790`), 8 écartées faute d'avoir pu lire les sources (réseau de la session limité à
+  quelques sites). Après : 63 % contre 54 %. L'indice reste ; les écartées sont à resoumettre avec un réseau plus ouvert.
+- **Pièce du jour, lot P4 en partie** (tableau des procédés, quatre distinctions, étapes de parcours ; journal de la
+  pièce) **et mise en ligne** à la demande du propriétaire : `PIECE_VISIBLE = true`, 52 ateliers (métadonnées, 404,
+  README, images d'aperçu régénérées), bancs `piece` et `grand` adaptés. Niveau 5 et manques non faits (niveaux 1 à 4
+  publiés). Relecture des textes déclarée par le propriétaire (`RELECTURE_PIECE.relu = true`).
+- **Poids des scripts (décision au propriétaire).** 33 scripts, environ 790 Kio compressés, tous chargés avant le
+  premier affichage. Les ateliers et le Grand test en font environ 450 Kio (Grand test 128, débat 49, expériences 44,
+  formes des pays 39, chiffres 33, pratiques 30, pièce 39…). Les charger à la demande exigerait de créer des balises
+  `script` par programme, donc une adresse de script acceptée par Trusted Types : la règle `esprit-critique` n'accepte
+  aujourd'hui que l'adresse du service worker (CLAUDE.md, SECURITE.md). Proposition : l'étendre à une liste fermée de
+  fichiers du site (mêmes origine et noms, rien de calculé), et séparer la description des ateliers (titre, résumé,
+  section : nécessaires à la liste et à la recherche) de leur code. Non fait sans accord : c'est un changement de modèle
+  de sécurité et une réorganisation de neuf fichiers.
+- **Chargement différé (accord du propriétaire, 1er décembre 2026).** La règle Trusted Types `esprit-critique` accepte
+  désormais, outre le service worker, la liste fermée `SCRIPTS_DIFFERES` (`app.js`) : données du Grand test
+  (`grand-test-donnees.js`, et sa version anglaise) et contours des pays (`pays-formes.js`). Ils ne sont plus dans les
+  `index.html` ; `chargerDiffere()` les charge une fois, à l'ouverture d'un atelier marqué `differe`, avec un message
+  « Chargement… » et « Réessayer » en cas d'échec (hors ligne : le service worker les a en cache). Gain au premier
+  affichage : environ 165 Kio compressés. `tests/securite.py` vérifie qu'il n'y a qu'une règle, que chaque fichier de
+  la liste existe, figure dans `sw.js` et n'est chargé par aucun `index.html`. Le reste (séparer description et code
+  des autres ateliers) n'est pas fait : gain moindre pour une réorganisation de neuf fichiers.

@@ -37,8 +37,10 @@ compromission de GitHub lui-même, une personne ayant un accès physique au navi
   dessins fixes écrits en SVG sont recréés par `dessinerSvg()` (`ateliers.js`). Un texte venu de l'extérieur ne peut
   donc jamais devenir du code.
 - **Trusted Types** (`require-trusted-types-for 'script'`) : le navigateur refuse toute affectation de HTML ou d'adresse
-  de script qui ne passe pas par une règle déclarée. La seule règle permise, `esprit-critique`, n'accepte qu'une
-  adresse : celle du service worker. Navigateurs : Chrome et Edge 83, Firefox 148, Safari 26 ; les autres ignorent la
+  de script qui ne passe pas par une règle déclarée. La seule règle permise, `esprit-critique`, n'accepte que
+  l'adresse du service worker et une liste fermée de scripts du site, écrite en dur dans `app.js` (`SCRIPTS_DIFFERES` :
+  données du Grand test, contours des pays), chargés à l'ouverture de l'atelier qui s'en sert. Aucune adresse n'est
+  calculée à partir de la page ou d'une saisie. Navigateurs : Chrome et Edge 83, Firefox 148, Safari 26 ; les autres ignorent la
   directive, et la première mesure reste vraie pour eux.
 - **Politique de sécurité du contenu** (CSP, en balise `meta` car GitHub Pages ne permet pas les en-têtes) : seuls les
   fichiers du site se chargent ; aucun script en ligne sauf celui du thème, autorisé par son empreinte ; ni style ni

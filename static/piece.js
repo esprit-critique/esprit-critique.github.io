@@ -6,7 +6,7 @@
 // generateur, melanger (app.js), fr (ateliers.js) et T (langue.js) ne sont appelés que dans des fonctions.
 
 // Drapeau : rien de la pièce n'est exposé tant qu'il vaut false (la copie d'essai des bancs le passe à true)
-const PIECE_VISIBLE = false;
+const PIECE_VISIBLE = true;
 // Toute modification qui change une pièce existante incrémente la version (gardée avec chaque résultat)
 const PIECE_VERSION = 1;
 // Premier jour de la pièce du jour (17 novembre 2026) : la pièce n° 1
@@ -32,7 +32,7 @@ const piecePct = (a, b) => Math.round(100 * (b - a) / a);
 // Un format n'entre que s'il a assez de zones pour le niveau (au niveau 4, ni la publicité ni le sondage : 7 zones)
 const pieceFormatsNiveau = n => Object.keys(PIECE_FORMATS).filter(f => PIECE_FORMATS[f].niveau <= n && PIECE_FORMATS[f].zones.length >= PIECE_NIVEAUX[n].zones[0]);
 const pieceProcedesNiveau = n => Object.keys(PIECE_PROCEDES).filter(p => PIECE_PROCEDES[p].niveau <= n && PIECE_NIVEAUX[n].familles.includes(PIECE_PROCEDES[p].famille)
-  && Object.keys(PIECE_PROCEDES[p].formats).some(f => pieceFormatsNiveau(n).includes(f)));
+  && (Object.keys(PIECE_PROCEDES[p].formats).some(f => pieceFormatsNiveau(n).includes(f)) || (PIECE_PROCEDES[p].dossier && PIECE_NIVEAUX[n].dossier)));
 const pieceMondeCompatible = (m, format, procedes) => (!PIECE_FORMATS[format].requiert || m[PIECE_FORMATS[format].requiert])
   && procedes.every(p => !PIECE_PROCEDES[p].requiert || m[PIECE_PROCEDES[p].requiert]);
 const pieceProcedeCompatible = (p, format) => !!PIECE_PROCEDES[p].formats[format];
@@ -416,7 +416,10 @@ const PIECE_REGLES = {
     },
     detecte: (piece, z) => !!(z.d.source === "datee" && z.d.actuel && z.d.age >= 5),
     parametre: z => z.d.source === "datee" ? z.d.age : null, seuils: [5, 1, "min"]
-  }
+  },
+  // Procédés « dossier » : posés par pieceDossier(), sur deux feuilles à la fois
+  "circulaire": { poser() {}, detecte: (piece, z) => z.d.source === "circulaire" },
+  "citation-tronquee": { poser() {}, detecte: (piece, z) => !!z.d.tronquee }
 };
 
 // ===================== Leurres =====================
@@ -436,6 +439,7 @@ const PIECE_LEURRES_POSER = {
 // ===================== Génération =====================
 // Pièce du jour : la même pour tout le monde, ce jour-là et à ce niveau
 function pieceDuJour(jour, niveau) {
+  if (PIECE_NIVEAUX[niveau].dossier) return pieceDossier(jour, grainePiece(jour, niveau), pieceChoixDossier(jour), false);
   return construirePiece(niveau, jour, grainePiece(jour, niveau), pieceChoixDuJour(jour, niveau));
 }
 // Le monde laisse-t-il assez de leurres possibles avec ce format et ce piège principal ? (sinon tous les essais échouent)
@@ -452,6 +456,10 @@ function pieceMondePossible(m, format, niveau, principal) {
 // Pièce libre : graine partageable, choix tirés de la graine plutôt que de la rotation
 function pieceLibre(niveau, graine) {
   const alea = pieceAlea("libre", niveau, graine);
+  if (PIECE_NIVEAUX[niveau].dossier) {
+    const saine = alea() * 20 < PIECE_NIVEAUX[niveau].saines, croise = saine ? null : pieceChoix(alea, pieceCroises());
+    return pieceDossier(PIECE_JOUR_UN + 30, graine, { saine, croise, paire: pieceChoix(alea, piecePairesDossier(croise)), mondes: melanger(PIECE_MONDES.map(m => m.id), alea) }, true);
+  }
   const saine = alea() * 20 < PIECE_NIVEAUX[niveau].saines;
   const principal = saine ? null : pieceChoix(alea, pieceProcedesNiveau(niveau).filter(p => pieceFormatsNiveau(niveau).some(f => pieceProcedeCompatible(p, f) && PIECE_MONDES.some(m => pieceMondePossible(m, f, niveau, p)))));
   const format = pieceChoix(alea, pieceFormatsNiveau(niveau).filter(f => (!principal || pieceProcedeCompatible(principal, f)) && PIECE_MONDES.some(m => pieceMondePossible(m, f, niveau, principal))));
@@ -464,46 +472,77 @@ function construirePiece(niveau, jour, graine, choix, libre = false) {
   // Plusieurs essais, tous déterministes : on garde le premier qui respecte la composition du niveau
   for (let essai = 0; essai < 40; essai++) {
     const alea = pieceAlea("piece", graine, essai);
-    const pieges = choix.principal ? [choix.principal] : [];
-    if (!choix.saine) {
-      const voulu = pieceEntier(alea, N.pieges[0], N.pieges[1]);
-      const candidats = melanger(pieceProcedesNiveau(niveau).filter(p => pieceProcedeCompatible(p, format) && pieceMondeCompatible(monde, format, [p])), alea);
-      // Les procédés principaux des jours précédents passent en dernier
-      if (choix.recents) candidats.sort((a, b) => choix.recents.includes(a) - choix.recents.includes(b));
-      for (const p of candidats) {
-        if (pieges.length >= voulu) break;
-        if (pieges.includes(p) || pieges.some(q => PIECE_PROCEDES[q].incompatibles.includes(p) || PIECE_PROCEDES[p].incompatibles.includes(q))) continue;
-        const roles = q => PIECE_PROCEDES[q].formats[format];
-        // Deux pièges ne partagent ni zone ni preuve
-        if (pieges.some(q => roles(q).some(r => roles(p).includes(r)))) continue;
-        pieges.push(p);
-      }
-    }
+    const pieges = choix.saine ? [] : piecePiegesTires(niveau, format, monde, alea, choix.principal ? [choix.principal] : [], choix.recents);
     const piece = essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, choix.rang);
     if (piece) return piece;
   }
   throw new Error("pièce impossible : " + [niveau, jour, format, monde.id, choix.principal].join(" "));
 }
 
-function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, rang) {
+// Pièges d'une pièce : ceux imposés, puis d'autres jusqu'au nombre tiré pour le niveau. options (dossier) : reserve,
+// rôles laissés libres pour le procédé « dossier » ; profil, profil de la vérité imposée par l'autre feuille
+function piecePiegesTires(niveau, format, monde, alea, imposes, recents, options = {}) {
+  const N = PIECE_NIVEAUX[niveau], pieges = imposes.slice(), reserve = options.reserve || [];
+  const voulu = pieceEntier(alea, N.pieges[0], N.pieges[1]);
+  const roles = q => PIECE_PROCEDES[q].formats[format];
+  const candidats = melanger(pieceProcedesNiveau(niveau).filter(p => pieceProcedeCompatible(p, format) && pieceMondeCompatible(monde, format, [p])
+    && !roles(p).some(r => reserve.includes(r)) && (!options.profil || pieceProfil([p]) === "tendance" || pieceProfil([p]) === options.profil)), alea);
+  // Les procédés principaux des jours précédents passent en dernier
+  if (recents) candidats.sort((a, b) => recents.includes(a) - recents.includes(b));
+  for (const p of candidats) {
+    if (pieges.length >= voulu) break;
+    if (pieges.includes(p) || pieges.some(q => PIECE_PROCEDES[q].incompatibles.includes(p) || PIECE_PROCEDES[p].incompatibles.includes(q))) continue;
+    // Deux pièges ne partagent ni zone ni preuve
+    if (pieges.some(q => roles(q).some(r => roles(p).includes(r)))) continue;
+    // Avec une vérité imposée, un seul procédé peut en fixer le profil
+    if (options.profil && pieceProfil([...pieges, p]) !== "tendance" && pieceProfil([...pieges, p]) !== options.profil) continue;
+    pieges.push(p);
+  }
+  return pieges;
+}
+// Profil de la série qu'exigent les pièges (fenêtre, cumul, retour à la normale), sinon une tendance
+const pieceProfil = pieges => pieges.includes("fenetre") ? "fenetre" : pieges.includes("cumul") ? "cumul" : pieges.includes("regression") ? "pic" : "tendance";
+
+// options (dossier, niveau 5) : reserve, rôles gardés sains et affichés (le procédé « dossier » s'y posera) ;
+// verite, la vérité de l'autre feuille ; sansLeurreConclusion, la conclusion ne peut pas être un leurre
+function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, rang, options = {}) {
   const N = PIECE_NIVEAUX[niveau], I = N.intensite;
-  const profil = pieges.includes("fenetre") ? "fenetre" : pieges.includes("cumul") ? "cumul" : pieges.includes("regression") ? "pic" : "tendance";
+  const reserve = options.reserve || [], imposee = options.verite || null;
+  const profil = imposee ? imposee.profil : pieceProfil(pieges);
   // Leurres : tirés avant la vérité, car « hausse réelle » demande une série en forte hausse
   const nbLeurres = pieceEntier(alea, N.leurres[0], N.leurres[1]);
   const rolesPieges = pieges.flatMap(p => PIECE_PROCEDES[p].formats[format]);
+  const roleConclusion = PIECE_FORMATS[format].conclusion;
+  // Manques (niveaux 4 et 5, pièce piégée seulement) : une mention exigée que la pièce omet. Tirés avant les leurres,
+  // qui prendraient sinon presque toujours la source. Jamais une zone de piège ou de preuve, la conclusion ni une zone
+  // clé (« Chiffrer » la lit)
+  const manques = [];
+  if (N.manques && (pieges.length || options.piegee)) {
+    const voulu = pieceEntier(alea, N.manques[0], N.manques[1]);
+    for (const id of melanger(pieceMentionsFormat(format), alea)) {
+      if (manques.length >= voulu) break;
+      const role = PIECE_MENTIONS[id].formats[format];
+      if (rolesPieges.includes(role) || reserve.includes(role) || role === roleConclusion || PIECE_FORMATS[format].cle.includes(role)) continue;
+      manques.push({ id, role });
+    }
+  }
+  const omis = new Set(manques.map(m => m.role));
+  // Une conclusion tolérée (manque qui change le verdict) ne peut pas être un leurre
+  const conclusionToleree = manques.some(m => PIECE_MENTIONS[m.id].effet !== "aucun");
   const leurres = [];
   for (const l of melanger(Object.keys(PIECE_LEURRES), alea)) {
     if (leurres.length >= nbLeurres) break;
     const L = PIECE_LEURRES[l], role = L.formats[format];
-    if (!role || rolesPieges.includes(role) || leurres.some(x => PIECE_LEURRES[x].formats[format] === role) || (L.requiert && !monde[L.requiert])) continue;
+    if (!role || rolesPieges.includes(role) || omis.has(role) || reserve.includes(role) || ((conclusionToleree || options.sansLeurreConclusion) && role === roleConclusion) || leurres.some(x => PIECE_LEURRES[x].formats[format] === role) || (L.requiert && !monde[L.requiert])) continue;
     if (role === PIECE_FORMATS[format].conclusion && pieges.some(p => PIECE_PROCEDES[p].effet !== "aucun")) continue;
-    if (l === "hausse-reelle" && profil !== "tendance") continue;
+    if (l === "hausse-reelle" && (imposee ? imposee.profil !== "forte" : profil !== "tendance")) continue;
     leurres.push(l);
   }
   if (leurres.length < N.leurres[0]) return null;
-  const verite = veritePiece(monde, jour, leurres.includes("hausse-reelle") ? "forte" : profil, I, alea);
+  const verite = imposee || veritePiece(monde, jour, leurres.includes("hausse-reelle") ? "forte" : profil, I, alea);
+  if (!imposee) verite.profil = leurres.includes("hausse-reelle") ? "forte" : profil;
   // Pièce du jour : quand la même combinaison revient, le prix change (sinon deux publicités pourraient être identiques)
-  if (rang != null && verite.prix) {
+  if (rang != null && verite.prix && !imposee) {
     const [a, b] = monde.produit.prix, ecart = verite.prix.ancien / verite.prix.prix;
     verite.prix.prix = a + (pieceEntier(pieceAlea("prix", format, monde.id, niveau), 0, b - a) + rang) % (b - a + 1);
     verite.prix.ancien = Math.round(verite.prix.prix * ecart);
@@ -535,15 +574,26 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
     z.honnete = JSON.parse(JSON.stringify(z.d));
     Object.assign(z, { etat: "leurre", leurre: l });
   }
-  // Zones gardées : pièges, preuves, leurres, conclusion et, dès le niveau 3, la zone qui porte « Chiffrer » ; puis d'autres
-  const garder = new Set();
+  // Mentions omises : le texte honnête qu'elles auraient porté, et la conclusion tolérée si leur absence change le verdict
+  for (const m of manques) {
+    const z = pieceZoneDe(piece, m.role);
+    if (!z || z.etat !== "saine") return null;
+    m.d = z.d;
+    if (PIECE_MENTIONS[m.id].effet !== "aucun" && conclusion && conclusion.etat !== "piegee") conclusion.toleres.push("manque:" + m.id);
+  }
+  // Zones gardées : pièges, preuves, leurres, conclusion et, dès le niveau 3, la zone qui porte « Chiffrer » ; aux
+  // niveaux à manques, toutes les mentions exigées que la pièce n'omet pas (une pièce saine les porte toutes) ; puis d'autres
+  const garder = new Set(reserve.filter(r => pieceZoneDe(piece, r)));
+  if (reserve.some(r => { const z = pieceZoneDe(piece, r); return !z || z.etat !== "saine"; })) return null;
+  if (N.manques) pieceMentionsFormat(format).forEach(id => { const r = PIECE_MENTIONS[id].formats[format]; if (!omis.has(r) && pieceZoneDe(piece, r)) garder.add(r); });
   piece.zones.forEach(z => { if (z.etat !== "saine" || z.toleres.length) garder.add(z.role); });
   pieges.forEach(p => PIECE_PROCEDES[p].formats[format].forEach(r => garder.add(r)));
   if (conclusion) garder.add(conclusion.role);
   PIECE_FORMATS[format].cle.forEach(r => { if (pieceZoneDe(piece, r)) garder.add(r); });
-  const cible = pieceEntier(alea, N.zones[0], N.zones[1]);
-  for (const z of melanger(piece.zones, alea)) { if (garder.size >= cible) break; garder.add(z.role); }
-  if (garder.size < N.zones[0] || garder.size > N.zones[1]) return null;
+  // Une mention omise compte dans les zones à examiner : c'est une case de plus à vérifier, vide
+  const cible = pieceEntier(alea, N.zones[0], N.zones[1]) - omis.size;
+  for (const z of melanger(piece.zones, alea)) { if (garder.size >= cible) break; if (!omis.has(z.role)) garder.add(z.role); }
+  if (garder.size + omis.size < N.zones[0] || garder.size + omis.size > N.zones[1]) return null;
   // Parties de figure non retenues comme zones : dessinées sans être touchables (un axe sans tracé ne se lirait pas).
   // Elles sont saines par construction (toute zone piégée, tolérée ou leurre est gardée).
   const figure = ["figure-axe", "figure-trace", "figure-legende"];
@@ -554,25 +604,153 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   const libres = piece.zones.filter(z => z.etat !== "piegee" && !z.toleres.length).length;
   if (libres < 2 * pieges.length) return null;
   if (pieges.some(p => PIECE_PROCEDES[p].formats[format].slice(1).some(r => !garder.has(r)))) return null;
+  piece.manques = manques.map(m => ({ id: m.id, role: m.role, d: m.d }));
   piece.zones.forEach((z, i) => { z.id = "z" + (i + 1); });
   piece.zones.forEach(z => { if (z.preuves) z.preuves = z.preuves.map(r => pieceZoneDe(piece, r).id); });
   piece.annonce = N.annonce ? pieges.length : null;
   piece.verdict = verdictPiece(piece);
-  piece.chiffrer = chiffrerPiece(piece, alea);
+  piece.chiffrer = chiffrerPiece(piece, alea, N.chiffrer);
   delete piece.alea;
   rendrePiece(piece);
   return piece;
 }
 
+// ===================== Dossier (niveau 5, brief § 4.4 et 4.7) =====================
+// Deux feuilles de formats différents sur la même vérité (même monde, même série), fabriquées chacune comme une pièce
+// ordinaire avec les règles par feuille de PIECE_NIVEAUX[5]. Un procédé « dossier » se pose sur la première feuille et se
+// prouve par la seconde : il ne se décide qu'en recoupant les deux. Les zones gardent leur feuille et leur format ; les
+// identifiants se suivent d'une feuille à l'autre ; les mentions omises sont notées « 1:source », « 2:dates »…
+const pieceCroises = () => Object.keys(PIECE_PROCEDES).filter(p => PIECE_PROCEDES[p].dossier);
+// Type de la question « Chiffrer » de chaque format (chiffrerPiece) : deux feuilles qui poseraient la même question
+// (brève et publication : la même variation sur la même série) ne forment pas un dossier
+const PIECE_TYPE_CHIFFRE = { breve: "variation", reseau: "variation", bulletin: "variation-bilan", publicite: "remise", sondage: "ecart-sondage", etude: "abandon" };
+function piecePairesDossier(croise) {
+  const C = croise && PIECE_PROCEDES[croise], formats = Object.keys(PIECE_FORMATS);
+  const premiers = C ? Object.keys(C.dossier.a) : formats, seconds = C ? Object.keys(C.dossier.b) : formats;
+  return premiers.flatMap(a => seconds.filter(b => b !== a && PIECE_TYPE_CHIFFRE[a] !== PIECE_TYPE_CHIFFRE[b]
+    && PIECE_MONDES.some(m => pieceMondeCompatible(m, a, []) && pieceMondeCompatible(m, b, []))).map(b => [a, b]));
+}
+// Choix du jour : pièces saines comptées par bloc de 20 jours ; procédé « dossier » en rotation ; procédé principal
+// ordinaire, celui qui attend depuis le plus longtemps parmi ceux qui peuvent se poser sur une paire de formats (comme
+// pieceChoixDuJour : un même ensemble de procédés ne revient pas à quelques jours d'intervalle) ; paire en rotation
+// parmi celles qui l'acceptent ; monde en rotation, sans répéter la veille quand la paire est la même. Jours simulés
+// depuis PIECE_DEBUT_ROTATION, gardés en mémoire.
+const pieceAccepteMemoire = {};
+const pieceDossierMemoire = { jour: PIECE_DEBUT_ROTATION, dernier: {}, choix: {} };
+function pieceChoixDossier(jour) {
+  const M = pieceDossierMemoire;
+  if (jour < PIECE_DEBUT_ROTATION) return pieceChoixDossierJour(jour, {}, null);
+  while (M.jour <= jour) {
+    const c = pieceChoixDossierJour(M.jour, M.dernier, M.choix[M.jour - 1]);
+    // Principaux des six jours précédents : évités en pièges secondaires
+    c.recents = [1, 2, 3, 4, 5, 6].map(k => M.choix[M.jour - k] && M.choix[M.jour - k].principal).filter(Boolean);
+    if (c.principal) M.dernier[c.principal] = M.jour;
+    M.choix[M.jour++] = c;
+  }
+  return M.choix[jour];
+}
+function pieceChoixDossierJour(jour, dernier, veille) {
+  const saine = pieceSaine(jour, 5), croises = pieceCroises();
+  const rc = pieceRotation(croises, jour, "croise"), croise = saine ? null : rc.perm[rc.pos];
+  const C = croise && PIECE_PROCEDES[croise];
+  // Le principal se pose sur une feuille où il ne prend pas la zone du procédé « dossier » (sur la seconde, seulement
+  // s'il n'impose pas de profil à la série : la vérité vient de la première)
+  const place = (p, [a, b]) => [a, b].findIndex((f, k) => pieceProcedeCompatible(p, f) && !(C && PIECE_PROCEDES[p].formats[f].includes(C.dossier[k ? "b" : "a"][f]))
+    && (k === 0 || pieceProfil([p]) === "tendance"));
+  const mondesDe = (paire, p) => PIECE_MONDES.filter(m => paire.every(f => pieceMondeCompatible(m, f, [])) && (!p || pieceMondeCompatible(m, paire[place(p, paire)], [p])));
+  const toutes = pieceAccepteMemoire["paires " + croise] || (pieceAccepteMemoire["paires " + croise] = piecePairesDossier(croise));
+  // Paires où un principal peut se poser : ne dépend que du procédé « dossier » et du principal, gardé en mémoire
+  const accepte = p => pieceAccepteMemoire[croise + " " + p] || (pieceAccepteMemoire[croise + " " + p] = toutes.filter(x => place(p, x) >= 0 && mondesDe(x, p).length));
+  let principal = null, paires = toutes;
+  if (!saine) {
+    const ordre = pieceAccepteMemoire.ordre || (pieceAccepteMemoire.ordre = melanger(pieceProcedesNiveau(5).filter(p => !PIECE_PROCEDES[p].dossier), pieceAlea("attente", 5)));
+    const possibles = ordre.filter(p => accepte(p).length);
+    principal = possibles.reduce((a, p) => ((dernier[p] ?? -Infinity) < (dernier[a] ?? -Infinity) ? p : a), possibles[0]);
+    paires = accepte(principal);
+  }
+  const rp = pieceRotation(paires.map(x => x.join(" ")), jour, "paire", croise, principal), rm = pieceRotation(PIECE_MONDES.map(m => m.id), jour, "monde", 5);
+  // Première paire de la rotation qui laisse un monde différent de celui de la veille (même paire, même monde : non)
+  let paire, mondes;
+  for (let k = 0; k < paires.length; k++) {
+    paire = rp.perm[(rp.pos + k) % paires.length].split(" ");
+    const ids = mondesDe(paire, principal).map(m => m.id);
+    mondes = PIECE_MONDES.map((_, i) => rm.perm[(rm.pos + i) % PIECE_MONDES.length]).filter(id => ids.includes(id));
+    if (veille && veille.paire.join() === paire.join()) mondes = mondes.filter(id => id !== veille.mondes[0]);
+    if (mondes.length) break;
+  }
+  // Aucune paire ne l'évite (un seul monde possible pour le principal) : on change de principal plutôt que de répéter
+  if (!mondes.length && principal) {
+    const autre = pieceChoixDossierJour(jour, { ...dernier, [principal]: jour }, veille);
+    if (autre.mondes.length) return autre;
+  }
+  return { saine, croise, principal, feuillePrincipal: principal ? place(principal, paire) : null, paire, mondes };
+}
+function pieceDossier(jour, graine, choix, libre) {
+  const N = PIECE_NIVEAUX[5], [fA, fB] = choix.paire, C = choix.croise ? PIECE_PROCEDES[choix.croise] : null;
+  const ra = C ? C.dossier.a[fA] : null, rb = C ? C.dossier.b[fB] : null, effet = !!C && C.effet !== "aucun";
+  const mondes = choix.mondes.map(id => PIECE_MONDES.find(m => m.id === id)).filter(m => pieceMondeCompatible(m, fA, []) && pieceMondeCompatible(m, fB, []));
+  for (let essai = 0; essai < 60; essai++) {
+    // Le premier monde de la rotation d'abord ; les suivants seulement si aucun essai n'aboutit avec lui
+    const alea = pieceAlea("dossier", graine, essai), monde = mondes[Math.floor(essai / 20) % mondes.length];
+    const optA = { reserve: ra ? [ra] : [], piegee: !!C, sansLeurreConclusion: effet };
+    const imposes = k => choix.principal && choix.feuillePrincipal === k ? [choix.principal] : [];
+    const A = essaiPiece(5, jour, graine, monde, fA, choix.saine ? [] : piecePiegesTires(5, fA, monde, alea, imposes(0), choix.recents, optA), alea, libre, null, optA);
+    if (!A) continue;
+    const optB = { reserve: rb ? [rb] : [], piegee: !!C, sansLeurreConclusion: effet, verite: JSON.parse(JSON.stringify(A.verite)), profil: A.verite.profil };
+    const B = essaiPiece(5, jour, graine, monde, fB, choix.saine ? [] : piecePiegesTires(5, fB, monde, alea, imposes(1), choix.recents, optB), alea, libre, null, optB);
+    if (!B) continue;
+    // Le procédé « dossier » : la zone de la première feuille piégée, celle de la seconde en preuve
+    const za = C && pieceZoneDe(A, ra), zb = C && pieceZoneDe(B, rb);
+    if (C) {
+      za.honnete = JSON.parse(JSON.stringify(za.d));
+      if (choix.croise === "circulaire") {
+        za.d = { source: "circulaire", vers: fB, feuille: 2 };
+        zb.honnete = JSON.parse(JSON.stringify(zb.d));
+        zb.d = { source: "circulaire", vers: fA, feuille: 1 };
+        // L'autre moitié de la boucle : la marquer vaut d'avoir trouvé le piège (z.aussi), sans compter deux fois
+        zb.toleres = [choix.croise];
+      } else {
+        za.d = { expert: "dans", tronquee: true };
+        za.honnete = { expert: "dans", complete: true };
+        zb.d = zb.role === "reponse-2" ? { reponse: "citation" } : { expert: "dans", complete: true };
+        zb.honnete = JSON.parse(JSON.stringify(zb.d));
+      }
+      Object.assign(za, { etat: "piegee", procede: choix.croise, intensite: N.intensite, toleres: [] });
+      // Conclusions tolérées : le procédé rend la conclusion de chaque feuille non établie (ou contredite)
+      if (effet) [A, B].forEach(F => { const c = pieceZoneDe(F, PIECE_FORMATS[F.format].conclusion); if (c && c !== za && c.etat === "saine" && !c.toleres.includes(choix.croise)) c.toleres.push(choix.croise); });
+    }
+    // Fusion : identifiants qui se suivent, feuille et format sur chaque zone
+    const decalage = A.zones.length, renommer = id => "z" + (Number(id.slice(1)) + decalage);
+    A.zones.forEach(z => Object.assign(z, { feuille: 0, format: fA }));
+    B.zones.forEach(z => Object.assign(z, { id: renommer(z.id), preuves: z.preuves && z.preuves.map(renommer), feuille: 1, format: fB }));
+    if (C) { za.preuves = [zb.id]; if (choix.croise === "circulaire") za.aussi = [zb.id]; }
+    rendrePiece(A);
+    rendrePiece(B);
+    const zones = [...A.zones, ...B.zones];
+    // Garantie de composition, sur le dossier entier
+    if (zones.filter(z => z.etat !== "piegee" && !z.toleres.length).length < 2 * zones.filter(z => z.etat === "piegee").length) continue;
+    const piece = { version: PIECE_VERSION, graine, jour, niveau: 5, numero: numeroPiece(jour), libre, monde: monde.id, format: "dossier", couleur: monde.couleur,
+      feuilles: [{ format: fA, decor: A.decor }, { format: fB, decor: B.decor }], verite: A.verite, zones, annonce: null,
+      manques: [...A.manques.map(m => ({ ...m, mention: m.id, id: "1:" + m.id, feuille: 0 })), ...B.manques.map(m => ({ ...m, mention: m.id, id: "2:" + m.id, feuille: 1 }))] };
+    piece.verdict = verdictPiece(piece);
+    piece.chiffrer = [...chiffrerPiece(A, alea, "choix").map(q => ({ ...q, feuille: 0 })), ...chiffrerPiece(B, alea, "libre").map(q => ({ ...q, feuille: 1 }))];
+    return piece;
+  }
+  // Le principal imposé ne s'est posé dans aucun essai : le dossier se fait sans lui
+  if (choix.principal) return pieceDossier(jour, graine, { ...choix, principal: null }, libre);
+  throw new Error("dossier impossible : " + [jour, fA, fB, choix.croise].join(" "));
+}
+
 // ===================== Verdict et « Chiffrer » =====================
 const PIECE_FORCE = { aucun: 0, "non-etablie": 1, contredite: 2 };
 function verdictPiece(piece) {
-  const f = Math.max(0, ...piece.zones.filter(z => z.etat === "piegee").map(z => PIECE_FORCE[PIECE_PROCEDES[z.procede].effet]));
+  const f = Math.max(0, ...piece.zones.filter(z => z.etat === "piegee").map(z => PIECE_FORCE[PIECE_PROCEDES[z.procede].effet]),
+    ...(piece.manques || []).map(m => PIECE_FORCE[PIECE_MENTIONS[m.mention || m.id].effet]));
   return ["etablie", "non-etablie", "contredite"][f];
 }
-// Une question de lecture chiffrée, calculée sur la vérité ; quatre choix au niveau 3, saisie libre au niveau 4
-function chiffrerPiece(piece, alea) {
-  const mode = PIECE_NIVEAUX[piece.niveau].chiffrer;
+// Une question de lecture chiffrée, calculée sur la vérité ; quatre choix au niveau 3, saisie libre au niveau 4 (au
+// niveau 5, une question par feuille : choix sur la première, saisie libre sur la seconde)
+function chiffrerPiece(piece, alea, mode) {
   if (!mode) return [];
   const v = piece.verite, m = PIECE_MONDES.find(x => x.id === piece.monde);
   let q;
@@ -596,9 +774,11 @@ function chiffrerPiece(piece, alea) {
 // hasard sinon), ses voisins selon le niveau, puis d'autres procédés possibles pour ce rôle de zone, puis du niveau
 function pieceOptionsNommer(piece, zone) {
   const N = PIECE_NIVEAUX[piece.niveau], alea = pieceAlea("nommer", piece.graine, zone.id);
-  const permis = pieceProcedesNiveau(piece.niveau);
-  const pourRole = permis.filter(p => (PIECE_PROCEDES[p].formats[piece.format] || [])[0] === zone.role);
+  const permis = pieceProcedesNiveau(piece.niveau), format = zone.format || piece.format;
+  const pourRole = permis.filter(p => (PIECE_PROCEDES[p].formats[format] || [])[0] === zone.role);
   const impose = zone.etat === "piegee" ? zone.procede : pieceChoix(alea, pourRole.length ? pourRole : permis);
+  // Niveau 5 : toute la famille du procédé imposé
+  if (N.choix === "famille") return melanger(permis.filter(p => PIECE_PROCEDES[p].famille === PIECE_PROCEDES[impose].famille), alea);
   const choix = [impose];
   PIECE_PROCEDES[impose].voisins.filter(v => permis.includes(v)).slice(0, N.voisins).forEach(v => choix.push(v));
   for (const p of [...melanger(pourRole, alea), ...melanger(permis, alea)]) {
@@ -608,21 +788,36 @@ function pieceOptionsNommer(piece, zone) {
   return melanger(choix, alea);
 }
 
+// Mentions que le joueur peut signaler comme manquantes (toutes celles du format, aux niveaux qui ont des manques)
+const pieceMentionsDe = piece => !PIECE_NIVEAUX[piece.niveau].manques ? []
+  : piece.feuilles ? piece.feuilles.flatMap((f, k) => pieceMentionsFormat(f.format).map(id => (k + 1) + ":" + id)) : pieceMentionsFormat(piece.format);
+
 // ===================== Notation (brief, § 5.2) =====================
-// reponse : { marques: { idZone: procédé ou null }, rien: bool, chiffres: [nombre], verdict, certitude }
+// reponse : { marques: { idZone: procédé ou null }, manques: [mention], rien: bool, chiffres: [nombre], verdict, certitude }.
+// Un manque compte comme un piège (P) : signalé, il est trouvé et son nom est juste (il n'y a rien à nommer) ;
+// signalé à tort (la pièce porte la mention), c'est une fausse alerte
 function noterPiece(piece, reponse) {
   const haut = piece.niveau >= 3, R = haut ? 5 : 7, N = haut ? 2 : 3;
-  const pieges = piece.zones.filter(z => z.etat === "piegee"), P = pieges.length;
+  const pieges = piece.zones.filter(z => z.etat === "piegee"), omises = (piece.manques || []).map(m => m.id), P = pieges.length + omises.length;
   const marques = reponse.rien ? {} : (reponse.marques || {});
+  const offertes = pieceMentionsDe(piece);
+  const signales = reponse.rien ? [] : [...new Set(reponse.manques || [])].filter(id => offertes.includes(id));
   let F = 0, A = 0, exacts = 0, voisins = 0;
-  Object.entries(marques).forEach(([id, nom]) => {
+  signales.forEach(id => { if (omises.includes(id)) { F++; exacts++; } else A++; });
+  // Fausses alertes : marques sur une zone saine ou un leurre (une zone tolérée ne compte pas)
+  Object.keys(marques).forEach(id => {
     const z = piece.zones.find(x => x.id === id);
-    if (!z || z.toleres.length) return;
-    if (z.etat === "piegee") {
-      F++;
-      if (nom === z.procede) exacts++;
-      else if (nom && PIECE_PROCEDES[z.procede].voisins.includes(nom)) voisins++;
-    } else A++;
+    if (z && !z.toleres.length && z.etat !== "piegee") A++;
+  });
+  // Pièges trouvés. Un piège dont une autre zone montre la même faute (la boucle de sources d'un dossier : chaque pièce
+  // cite l'autre) est trouvé quand l'une ou l'autre est marquée, une seule fois ; le meilleur nom donné compte
+  const marquee = id => Object.prototype.hasOwnProperty.call(marques, id);
+  pieges.forEach(z => {
+    const noms = [z.id, ...(z.aussi || [])].filter(marquee).map(id => marques[id]);
+    if (!noms.length) return;
+    F++;
+    if (noms.includes(z.procede)) exacts++;
+    else if (noms.some(nom => nom && PIECE_PROCEDES[z.procede].voisins.includes(nom))) voisins++;
   });
   const reperage = P ? (reponse.rien ? 0 : R * Math.max(0, F / P - A / (2 * P))) : (reponse.rien ? R : R * Math.max(0, 1 - A / 2));
   const nom = P ? N * (exacts + 0.5 * voisins) / P : N * reperage / R;
@@ -647,8 +842,10 @@ function rendrePiece(piece) {
   const notes = piece.format === "publicite" ? pieceNotesPub(piece, m) : null;
   piece.zones.forEach(z => {
     z.texte = pieceTexteZone(z.role, z.d, piece, m, notes);
-    z.rectifie = z.etat === "piegee" ? pieceTexteZone(z.role, z.honnete, piece, m, notes) : z.texte;
+    z.rectifie = z.etat === "piegee" || JSON.stringify(z.honnete) !== JSON.stringify(z.d) ? pieceTexteZone(z.role, z.honnete, piece, m, notes) : z.texte;
   });
+  // Ce que la mention omise aurait dit (montré à la contre-expertise)
+  (piece.manques || []).forEach(x => { x.texte = pieceTexteZone(x.role, x.d, piece, m, notes); });
 }
 // Notes de bas de publicité : ce que disent les zones à astérisque gardées (preuves comprises)
 function pieceNotesPub(piece, m) {
@@ -704,10 +901,15 @@ function pieceTexteZone(role, d, piece, m, notes) {
       if (d.peur) return T("« Sans {0}, {1}. Il faut donc continuer », prévient {2}.", T(m.intervention), T(m.peur), T(m.acteur));
       if (d.dilemme) return T("« C'est {0} ou {1} », tranche {2}.", T(m.dilemme[0]), T(m.dilemme[1]), T(m.acteur));
       if (d.posthoc) return T("« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela marche », se félicite {3}.", T(m.intervention), sensTxt(d.sens), fr(d.pct), T(m.acteur));
+      // Dossier : la citation coupée, et la phrase entière (dans l'autre pièce, ou en version rectifiée)
+      if (d.tronquee) return T("« {0} a changé la donne », affirme {1}.", pieceCap(T(m.intervention)), expert);
+      if (d.complete) return T("« Dire que {0} a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise {1}.", T(m.intervention), expert);
       return d.fort ? T("« {0} a changé la donne, c'est net », affirme {1}.", pieceCap(T(m.intervention)), expert)
         : T("« Il faudra du temps pour mesurer l'effet de cette décision », estime {0}.", expert);
     }
     case "source": {
+      if (d.source === "circulaire") return T("Source : chiffres repris {0}.", T({ breve: "de la brève (pièce {0} du dossier)", bulletin: "du bulletin municipal (pièce {0} du dossier)",
+        sondage: "du sondage (pièce {0} du dossier)", etude: "du communiqué d'étude (pièce {0} du dossier)", publicite: "de la publicité (pièce {0} du dossier)" }[d.vers], d.feuille));
       if (d.source === "vague") return d.vague ? T("Source : une étude récente.") : T("Source : selon des experts.");
       if (d.actuel) return T("Source : relevés {0}, {1} (chiffres actuels).", T(m.acteurDe), d.annee);
       return d.precise ? T("Source : relevés {0}, publiés en {1}, consultables sur demande.", T(m.acteurDe), moisAnnee(-3)) : T("Source : relevés {0}, {1}.", T(m.acteurDe), d.annee);
@@ -752,9 +954,11 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "partages": return T("{0} partages", fr(d.partages));
     case "reponse": case "reponse-2": case "reponse-3": {
       if (d.expert) return T("@{0}, {1} : les chiffres tiennent, mais il faudra du recul pour juger.", PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 3) % PIECE_COMPTES.length], T(m.expert[0]));
-      const qui = "@" + PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 1 + (d.reponse === 1 ? 1 : d.reponse === 2 ? 2 : 0)) % PIECE_COMPTES.length];
+      // La phrase entière (dossier) vient d'un compte de plus que les autres réponses : jamais deux réponses du même compte
+      const qui = "@" + PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 1 + (d.reponse === 1 ? 1 : d.reponse === 2 ? 2 : d.reponse === "citation" ? 3 : 0)) % PIECE_COMPTES.length];
       if (d.reponse === "changement") return T("{0} : en {1}, il y a aussi eu {2}.", qui, d.annee, T(m.autreChangement));
       if (d.reponse === "option") return T("{0} : ou bien {1}, non ?", qui, T(m.dilemme[2]));
+      if (d.reponse === "citation") return T("{0} : la citation complète, par {1} : « Dire que {2} a changé la donne serait prématuré ».", qui, T(m.expert[0]), T(m.intervention));
       const texte = pieceZoneDe(piece, "texte"), image = pieceZoneDe(piece, "image-chiffre");
       if (role === "reponse" && texte && texte.d.distribution) return T("{0} : la médiane est de {1} {2} ; quelques valeurs extrêmes tirent la moyenne.", qui, fr(texte.d.distribution.mediane), T(m.distribution[1]));
       if (role === "reponse" && image && image.d.hausse && !image.d.hausse.baseVisible) return T("{0} : de {1} à {2} {3}, en réalité.", qui, fr(image.d.hausse.base), fr(image.d.hausse.apres), T(m.debutant[1]));

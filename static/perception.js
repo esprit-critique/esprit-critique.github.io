@@ -83,11 +83,12 @@ JEUX.push(
     titre: "L'illusion qui résiste",
     resume: "Réglez trois figures pour qu'elles paraissent égales, puis recommencez en connaissant le piège. Savoir suffit-il à ne plus se tromper ?",
     lancer(zone) {
+      // Müller-Lyer au début et à la fin (la clé « illusions » compare ces deux réglages) ; entre les deux, deux figures
+      // tirées parmi six, pour que chaque partie en montre d'autres (FIGURES_ILLUSION)
       const etapes = [
-        { figure: "muller", inverse: false, titre: "Les deux traits horizontaux" },
-        { figure: "ebbinghaus", titre: "Les deux cercles du centre" },
-        { figure: "verticale", titre: "Le trait vertical et le trait horizontal" },
-        { figure: "muller", inverse: Math.random() < 0.5, titre: "Les deux traits, en connaissant le piège", averti: true }
+        { figure: "muller", inverse: false },
+        ...melanger(Object.keys(FIGURES_ILLUSION).filter(f => f !== "muller")).slice(0, 2).map(figure => ({ figure })),
+        { figure: "muller", inverse: Math.random() < 0.5, averti: true }
       ];
       const ecarts = [];
       let i = 0;
@@ -111,7 +112,7 @@ JEUX.push(
         curseur.addEventListener("input", appliquer);
         appliquer();
         zone.appendChild(curseurAvecBoutons(curseur, 4));
-        const valider = el("button", "bouton large", "Ils me paraissent égaux");
+        const valider = el("button", "bouton large", e.figure === "contraste" ? "Ils me paraissent du même gris" : "Ils me paraissent égaux");
         valider.dataset.valider = "1";
         zone.appendChild(valider);
         valider.addEventListener("click", () => {
@@ -137,21 +138,23 @@ JEUX.push(
       function bilan() {
         noterPartie("illusion");
         const historique = lire("illusions", []);
-        historique.push({ j: aujourdHui(), avant: Math.round(ecarts[0] * 1000) / 1000, apres: Math.round(Math.abs(ecarts[3]) * 1000) / 1000 });
+        const dernier = ecarts[etapes.length - 1];
+        historique.push({ j: aujourdHui(), avant: Math.round(ecarts[0] * 1000) / 1000, apres: Math.round(Math.abs(dernier) * 1000) / 1000 });
         ecrire("illusions", historique.slice(-20));
         zone.appendChild(el("p", "consigne", "Bilan"));
         const tableau = el("table", "tableau");
         const tete = el("tr");
         tete.append(el("th", null, "Figure"), el("th", null, "Votre écart"));
         tableau.appendChild(tete);
-        [["Müller-Lyer (traits)", ecarts[0]], ["Ebbinghaus (cercles)", ecarts[1]], ["Verticale-horizontale", ecarts[2]], ["Müller-Lyer, averti", ecarts[3]]].forEach(([nom, ecart]) => {
+        etapes.forEach((e, k) => {
           const tr = el("tr");
-          tr.append(el("td", null, nom), el("td", null, pourcent(ecart)));
+          tr.append(el("td", null, e.averti ? "Müller-Lyer, averti" : FIGURES_ILLUSION[e.figure].nom), el("td", null, pourcent(ecarts[k])));
           tableau.appendChild(tr);
         });
         zone.appendChild(tableau);
+        const jouees = etapes.filter(e => !e.averti).map(e => T(FIGURES_ILLUSION[e.figure].origine));
         ajouterExplication(zone, "Ce que montrent ces figures", [
-          "Ces illusions sont parmi les plus étudiées de la psychologie : Müller-Lyer (1889), Ebbinghaus (fin du XIXe siècle), illusion verticale-horizontale (décrite par Fick en 1851). Elles ne disparaissent pas quand on sait que les éléments sont égaux : notre perception ne consulte pas nos connaissances.",
+          T("Ces illusions sont parmi les plus étudiées de la psychologie : {0}. Elles ne disparaissent pas quand on sait que les éléments sont égaux : notre perception ne consulte pas nos connaissances.", jouees.join(", ")),
           "C'est la meilleure image de ce qu'est un biais cognitif. Le connaître ne suffit pas à l'éviter : il faut une méthode extérieure, comme une règle pour mesurer les traits. Pour le jugement, ce sont les statistiques, les listes de vérification, l'avis d'autrui.",
           "La force de l'illusion de Müller-Lyer varie selon les populations : Segall, Campbell et Herskovits (1966) l'ont trouvée plus faible chez des chasseurs-cueilleurs San du Kalahari que dans des échantillons européens. Ils l'attribuaient à l'habitude des environnements faits d'angles droits ; cette explication reste débattue."
         ], [["#biais/angle-mort", "Biais de l'angle mort"], ["#guide/difference", "Biais ou sophisme ? (guide)"]]);
@@ -510,16 +513,43 @@ JEUX.push(
 
 // ===================== Illusions d'optique =====================
 
+// Figures réglables de « L'illusion qui résiste » : nom du bilan, origine (auteur et date, vérifiés : illusions.js pour
+// Müller-Lyer, Ebbinghaus, Fick, Jastrow et Chevreul ; tests/propositions-illusions-reglables.md pour Ponzo et Delbœuf),
+// consigne et explication. L'élément réglable est toujours à droite ou en bas.
+// Delbœuf, 1865 : vérifié via Nicolas (American Journal of Psychology, 1995, PMID 8585601) et Urale et Schwarzkopf
+// (Perception, 2023, PMC10291393), qui citent Delbœuf, Bulletins de l'Académie royale de Belgique, 19, 1865 (et non 1892).
+// Ponzo : ni date ni découvreur affichés. Ponzo n'a pas découvert l'illusion qui porte son nom (Bertamini et Wade,
+// Perception, 2023, PMID 37248612 ; Bertamini 2023, PMC10607661 : un seul auteur, d'où la prudence) ; « dite de Ponzo ».
+const FIGURES_ILLUSION = {
+  muller: { nom: "Müller-Lyer (traits)", origine: "Müller-Lyer (1889)",
+    consigne: "Déplacez le curseur jusqu'à ce que le trait du bas paraisse exactement aussi long que celui du haut." },
+  ebbinghaus: { nom: "Ebbinghaus (cercles)", origine: "Ebbinghaus (fin du XIXe siècle)",
+    consigne: "Réglez le cercle central de droite pour qu'il paraisse exactement de la même taille que celui de gauche.",
+    explication: "Entouré de grands cercles, un cercle paraît plus petit ; entouré de petits, il paraît plus grand. C'est l'illusion d'Ebbinghaus : notre perception des tailles est relative à l'entourage." },
+  verticale: { nom: "Verticale-horizontale", origine: "l'illusion verticale-horizontale (Fick, 1851)",
+    consigne: "Réglez la hauteur du trait vertical pour qu'il paraisse exactement aussi long que le trait horizontal.",
+    explication: "Un trait vertical paraît plus long qu'un trait horizontal de même longueur, surtout quand il coupe celui-ci en son milieu. C'est l'illusion verticale-horizontale." },
+  ponzo: { nom: "Ponzo (rails)", origine: "l'illusion dite de Ponzo",
+    consigne: "Réglez le trait du bas pour qu'il paraisse exactement aussi long que celui du haut.",
+    explication: "Deux traits de même longueur, placés entre deux lignes qui se rapprochent comme des rails vus au loin : celui qui est près du point de rencontre paraît plus long. C'est l'illusion dite de Ponzo." },
+  delboeuf: { nom: "Delbœuf (anneau)", origine: "Delbœuf (1865)",
+    consigne: "Réglez le disque de droite pour qu'il paraisse exactement de la même taille que celui de gauche, entouré d'un anneau.",
+    explication: "Un cercle entouré d'un anneau proche paraît plus grand qu'un cercle identique laissé seul. C'est l'illusion de Delbœuf, cousine de celle d'Ebbinghaus." },
+  jastrow: { nom: "Jastrow (arcs)", origine: "Jastrow (1892)",
+    consigne: "Réglez la forme du bas pour qu'elle paraisse exactement de la même taille que celle du haut.",
+    explication: "Les deux formes sont identiques : le bord court de celle du haut, posé contre le bord long de celle du bas, fait paraître celle-ci plus grande. C'est l'illusion de Jastrow." },
+  contraste: { nom: "Contraste simultané (gris)", origine: "le contraste simultané (Chevreul, 1839)",
+    consigne: "Réglez le carré de droite pour que son gris paraisse exactement le même que celui du carré de gauche.",
+    explication: "Sur un fond sombre, un gris paraît plus clair ; sur un fond clair, plus sombre. Pour égaler à l'œil le carré de gauche, on tend donc à trop éclaircir celui de droite. C'est le contraste simultané, décrit par Chevreul." }
+};
+
 function consigneIllusion(e) {
-  if (e.figure === "muller") return "Déplacez le curseur jusqu'à ce que le trait du bas paraisse exactement aussi long que celui du haut.";
-  if (e.figure === "ebbinghaus") return "Réglez le cercle central de droite pour qu'il paraisse exactement de la même taille que celui de gauche.";
-  return "Réglez la hauteur du trait vertical pour qu'il paraisse exactement aussi long que le trait horizontal.";
+  return FIGURES_ILLUSION[e.figure].consigne;
 }
 
 function explicationIllusion(e, ecart) {
   if (e.figure === "muller") return Math.abs(ecart) < 0.04 ? T("Les deux traits horizontaux sont de même longueur : les pointes tournées vers l'extérieur allongent le trait, celles tournées vers l'intérieur le raccourcissent. C'est l'illusion de Müller-Lyer (1889).") : T("Les deux traits horizontaux auraient dû être de même longueur : les pointes tournées vers l'extérieur allongent le trait, celles tournées vers l'intérieur le raccourcissent. C'est l'illusion de Müller-Lyer (1889).");
-  if (e.figure === "ebbinghaus") return "Entouré de grands cercles, un cercle paraît plus petit ; entouré de petits, il paraît plus grand. C'est l'illusion d'Ebbinghaus : notre perception des tailles est relative à l'entourage.";
-  return "Un trait vertical paraît plus long qu'un trait horizontal de même longueur, surtout quand il coupe celui-ci en son milieu. C'est l'illusion verticale-horizontale.";
+  return FIGURES_ILLUSION[e.figure].explication;
 }
 
 // Construit une figure réglable : regler(t) avec t entre 0 et 1, reveler() renvoie l'écart relatif
@@ -583,6 +613,81 @@ function figureIllusion(e) {
         s.classList.add("revelee");
         s.appendChild(svg("circle", { cx: 242, cy: 100, r: R, class: "illusion-guide-cercle" }));
         return (r - R) / R;
+      }
+    };
+  }
+  if (e.figure === "ponzo") {
+    // Deux rails qui se rejoignent vers le haut ; trait du haut fixe (près du point de rencontre), trait du bas réglable
+    const L = 50, yHaut = 55, yBas = 160;
+    s.append(svg("line", Object.assign({ x1: 70, y1: 190, x2: 148, y2: 10 }, encre, { class: "illusion-trait ailette" })),
+      svg("line", Object.assign({ x1: 250, y1: 190, x2: 172, y2: 10 }, encre, { class: "illusion-trait ailette" })),
+      svg("line", Object.assign({ x1: 160 - L / 2, y1: yHaut, x2: 160 + L / 2, y2: yHaut }, encre)));
+    const bas = svg("line", Object.assign({ y1: yBas, y2: yBas }, encre));
+    s.appendChild(bas);
+    let long = L;
+    return {
+      svg: s,
+      regler(t) { long = 25 + 75 * t; bas.setAttribute("x1", 160 - long / 2); bas.setAttribute("x2", 160 + long / 2); },
+      reveler() {
+        s.classList.add("revelee");
+        [160 - L / 2, 160 + L / 2].forEach(x => s.appendChild(svg("line", { x1: x, y1: yHaut - 12, x2: x, y2: yBas + 12, class: "illusion-guide" })));
+        return (long - L) / L;
+      }
+    };
+  }
+  if (e.figure === "delboeuf") {
+    // À gauche, un disque entouré d'un anneau proche ; à droite, un disque seul, réglable
+    const R = 22;
+    s.append(svg("circle", { cx: 90, cy: 100, r: R, class: "illusion-disque" }), svg("circle", { cx: 90, cy: 100, r: 31, class: "illusion-anneau ailette" }));
+    const seul = svg("circle", { cx: 230, cy: 100, r: R, class: "illusion-disque" });
+    s.appendChild(seul);
+    let r = R;
+    return {
+      svg: s,
+      regler(t) { r = 12 + 22 * t; seul.setAttribute("r", r); },
+      reveler() {
+        s.classList.add("revelee");
+        s.appendChild(svg("circle", { cx: 230, cy: 100, r: R, class: "illusion-guide-cercle" }));
+        return (r - R) / R;
+      }
+    };
+  }
+  if (e.figure === "jastrow") {
+    // Deux portions d'anneau (arc extérieur de rayon 130, intérieur de 80, à l'échelle k) : celle du haut fixe, celle
+    // du bas réglable, posée sous le bord court de la première. Même dessin que l'illusion du jour (illusions.js)
+    const forme = (y, k, classe) => svg("path", { class: classe, d: "M" + (160 - 65 * k) + " " + y + "A" + 130 * k + " " + 130 * k + " 0 0 1 " + (160 + 65 * k) + " " + y
+      + "L" + (160 + 40 * k) + " " + (y + 25 * k) + "A" + 80 * k + " " + 80 * k + " 0 0 0 " + (160 - 40 * k) + " " + (y + 25 * k) + "Z" });
+    const yBas = 112;
+    s.appendChild(forme(52, 1, "ill-forme"));
+    let k = 1, bas = forme(yBas, k, "ill-forme");
+    s.appendChild(bas);
+    return {
+      svg: s,
+      regler(t) { k = 0.7 + 0.6 * t; const neuf = forme(yBas, k, "ill-forme"); bas.replaceWith(neuf); bas = neuf; },
+      reveler() {
+        s.classList.add("revelee");
+        s.appendChild(forme(yBas, 1, "illusion-guide-forme"));
+        return k - 1;
+      }
+    };
+  }
+  if (e.figure === "contraste") {
+    // Deux fonds, sombre et clair (couleurs fixes, quel que soit le thème) ; carré de gauche au gris de référence,
+    // carré de droite réglable du plus sombre au plus clair (variable CSS --gris : pas de style en ligne)
+    const REF = [138, 131, 120];
+    s.append(svg("rect", { x: 20, y: 30, width: 140, height: 140, class: "ill-fond-sombre" }), svg("rect", { x: 160, y: 30, width: 140, height: 140, class: "ill-fond-clair" }),
+      svg("rect", { x: 65, y: 75, width: 50, height: 50, class: "ill-gris" }));
+    const regle = svg("rect", { x: 205, y: 75, width: 50, height: 50, class: "illusion-gris-regle" });
+    s.appendChild(regle);
+    let f = 1;
+    return {
+      svg: s,
+      regler(t) { f = 0.6 + 0.8 * t; regle.style.setProperty("--gris", "rgb(" + REF.map(c => Math.min(255, Math.round(c * f))).join(", ") + ")"); },
+      reveler() {
+        s.classList.add("revelee");
+        // Le gris de référence, prolongé jusque dans le carré réglé : la différence se voit sans les fonds
+        s.appendChild(svg("rect", { x: 115, y: 94, width: 115, height: 12, class: "ill-gris illusion-pont" }));
+        return f - 1;
       }
     };
   }

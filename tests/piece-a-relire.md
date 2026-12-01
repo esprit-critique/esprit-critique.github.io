@@ -99,6 +99,15 @@ Intensité de `prix-barre` (seul procédé R à paramètre) : ≥ 2 / ≥ 1,6 / 
 | `citation-tronquee` | S | citation complète dans la seconde pièce | contredite | `sophismes:hors-contexte` |
 | `circulaire` | S | chaque pièce cite l'autre comme source | non-etablie | — |
 
+En service depuis le 1er décembre 2026 : `circulaire` et `citation-tronquee` (zones par format dans
+`PIECE_PROCEDES[…].dossier`). `simpson` n'est pas en service : aucun format n'a de tableau par groupe que la seconde
+pièce puisse détailler sans inventer un format nouveau ; il reste réservé.
+
+| Id | Nom affiché | Ce qui trompe (texte affiché) | Première feuille | Seconde feuille (preuve) |
+|---|---|---|---|---|
+| `circulaire` | Deux sources qui se citent l'une l'autre | Chaque pièce donne l'autre pour source : aucune des deux ne dit d'où viennent les chiffres. | « Source : chiffres repris du bulletin municipal (pièce 2 du dossier). » | « Source : chiffres repris de la brève (pièce 1 du dossier). » (marquer cette moitié vaut aussi) |
+| `citation-tronquee` | Citation coupée de son contexte | La citation est coupée : la phrase complète, dans l'autre pièce, dit presque le contraire. | « Le nouveau menu a changé la donne », affirme une diététicienne. | « Dire que le nouveau menu a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise une diététicienne. (publication : « @compte : la citation complète, par … : « … » ») |
+
 ## 4. Procédé retiré
 
 | Id | Raison |
@@ -142,6 +151,21 @@ La boîte d'infusion contient cinquante sachets (6 à 16 €).
 | E | Communiqué d'étude | 3 | titre, résultat, Méthode (effectif, durée, comparaison, financeur), tableau, conclusion | effectif, comparaison, financeur |
 | M | Bulletin municipal ou tract | 3 | bandeau, bilan avant / après, citation, encadré chiffres, source | période, source |
 | D | Dossier | 5 | deux pièces de formats différents sur la même vérité | — |
+
+### Mentions manquantes en service (1er décembre 2026)
+
+Une pièce saine porte toutes les mentions de son format ; aux niveaux 4 et 5, une pièce piégée peut en omettre une.
+Écarts au tableau ci-dessus : « période » (brève, bulletin) n'est pas une zone séparable, la figure et les phrases
+donnent les années ; « base du chiffre » (publicité) et « effectif » (étude) sont lus par « Chiffrer » ; « comparaison »
+(étude) ferait dépendre le verdict de ce que le joueur suppose du protocole ; « question exacte » (sondage) : sans
+elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'effet suit celui du procédé voisin.
+
+| Id | Nom affiché | Formats (zone) | Effet | Pourquoi (texte affiché) |
+|---|---|---|---|---|
+| `source` | La source des chiffres | brève, bulletin, sondage, étude (source) | non-etablie | Sans source, rien ne permet de vérifier d'où viennent les chiffres. |
+| `financeur` | Le financeur de l'étude | étude (financeur) | aucun | Savoir qui paie une étude ne la rend ni juste ni fausse, mais dit qui pourrait avoir intérêt à son résultat. |
+| `effectif` | Le nombre de personnes interrogées | sondage (fiche, effectif) | non-etablie | Sans l'effectif, impossible de savoir si l'écart dépasse le hasard de l'échantillon. |
+| `dates` | La date de l'enquête | sondage (fiche, dates) | non-etablie | Sans date, rien ne dit que l'opinion mesurée est encore celle d'aujourd'hui. |
 
 ## 7. Leurres (13)
 
@@ -204,3 +228,564 @@ La boîte d'infusion contient cinquante sachets (6 à 16 €).
 - Prénoms des témoins (épicènes, sans nom de famille) : Camille, Sacha, Alix, Lou, Noa, Charlie, Dominique, Claude.
 - Rubriques de brève : « Vie locale », « Transports », « Éducation », « Consommation », « Sport ».
 - Signature : « La rédaction » ; organismes : « l'observatoire de la ligne », « le service des sports », sans nom propre.
+
+## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
+
+| Endroit | Français | Anglais |
+|---|---|---|
+| Onglet du profil | Procédés | Tricks |
+| Tableau, état vide | Aucun procédé rencontré · Chaque procédé rencontré dans une pièce viendra se placer ici, avec le nombre de fois où vous l'avez repéré. · Expertiser une pièce | No trick met yet · Each trick you meet in an item will appear here, with the number of times you spotted it. · Examine an item |
+| Angle mort | Votre angle mort · Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres. · Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois. | Your blind spot · Spotted {0} times out of {1}. Corrected rates: {2} detection for this trick, {3} false alarms on decoys. · Your blind spot will appear once a trick has been met three times. |
+| États d'un procédé | jamais rencontré · repéré {0} fois sur {1} · rencontré {0} fois, jamais repéré | never met · spotted {0} times out of {1} · met {0} times, never spotted |
+| Familles | Graphique, Chiffres, Méthode, Rhétorique, Source | Graph, Figures, Method, Rhetoric, Source |
+| Distinctions | Contre-expert (dix relevés exacts au niveau 3 ou plus) · Sang-froid (cinq pièces saines reconnues sans fausse alerte) · Angle mort comblé (un procédé manqué trois fois, puis trouvé trois fois de suite) · Tour du cabinet (chaque famille repérée trois fois) | Counter-expert · Cool head · Blind spot closed · Round of the cabinet |
+| Atelier | Le tableau des procédés : votre angle mort | The table of tricks: your blind spot |
+| Mode sobre | La pièce et le vrai ou faux du jour | The item and the true or false of the day |
+
+## Tous les textes et gabarits, français et anglais (lot P5, 1er décembre 2026)
+
+Relevé complet, tiré des dictionnaires `static/en/dico-piece*.js` (une ligne par texte ou gabarit ; `{0}`, `{1}`… sont
+les valeurs que le code insère). Pour le refaire après une modification : relire ce tableau contre les dictionnaires,
+qui font foi. Les barres verticales des textes sont remplacées par « / » pour ne pas couper le tableau.
+
+### `piece-donnees.js`
+
+| Français | Anglais |
+|---|---|
+| Transports | Transport |
+| la ligne 7 | line 7 |
+| la fréquentation de la ligne 7 | ridership on line 7 |
+| voyageurs par jour | passengers per day |
+| la gratuité | free fares |
+| la mairie | the town hall |
+| de la mairie | from the town hall |
+| les habitants | residents |
+| des bus toutes les dix minutes au lieu de vingt | buses every ten minutes instead of twenty |
+| la part des déplacements faits en bus | the share of trips made by bus |
+| les réservations du bus de nuit | night bus bookings |
+| réservations | bookings |
+| une spécialiste des transports urbains | an urban transport specialist |
+| un chef cuisinier | a chef |
+| un centre-ville asphyxié | a choked town centre |
+| un tarif réduit pour les jeunes | a reduced fare for young people |
+| le centre-ville finira paralysé | the town centre will grind to a halt |
+| Êtes-vous favorable à la gratuité de la ligne 7 ? | Are you in favour of free fares on line 7? |
+| Vie locale | Local life |
+| l'entrée du village | the village entrance |
+| le nombre de conducteurs en excès de vitesse à l'entrée du village | the number of drivers speeding at the village entrance |
+| conducteurs par jour | drivers per day |
+| le radar pédagogique | the speed display sign |
+| la commune | the council |
+| de la commune | from the council |
+| un nouveau ralentisseur | a new speed bump |
+| la part des conducteurs en excès de vitesse | the share of drivers who speed |
+| un spécialiste de la sécurité routière | a road safety specialist |
+| une championne de natation | a swimming champion |
+| le radar | the speed sign |
+| des accidents à répétition | accident after accident |
+| un ralentisseur | a speed bump |
+| un drame finira par arriver | a tragedy is bound to happen |
+| Le radar pédagogique vous paraît-il utile ? | Do you find the speed display sign useful? |
+| Éducation | Education |
+| l'application de révision | the revision app |
+| le nombre de lycéens inscrits sur l'application de révision | the number of secondary school students signed up to the revision app |
+| le nouveau mode quiz | the new quiz mode |
+| l'éditeur de l'application | the app's publisher |
+| de l'éditeur de l'application | from the app's publisher |
+| les lycéens | secondary school students |
+| une réforme du baccalauréat | a reform of the final exams |
+| la part des lycéens qui révisent en ligne | the share of students who revise online |
+| les inscriptions au mode hors ligne | offline mode sign-ups |
+| d'échouer à l'examen | of failing the exam |
+| les utilisateurs de l'application | app users |
+| lycéens | students |
+| réviser avec l'application chaque jour | revising with the app every day |
+| la note en mathématiques | the maths mark |
+| points sur 20 | points out of 20 |
+| l'abonnement annuel | the annual subscription |
+| une professeure de mathématiques | a maths teacher |
+| un footballeur | a footballer |
+| réviser avec l'application | revising with the app |
+| rater son année | failing your year |
+| travailler avec un camarade | working with a classmate |
+| vous risquez de tout perdre le jour de l'examen | you could lose everything on exam day |
+| L'application vous aide-t-elle à réviser ? | Does the app help you revise? |
+| Consommation | Consumer |
+| l'infusion du soir | the bedtime herbal tea |
+| les ventes de l'infusion du soir | sales of the bedtime herbal tea |
+| boîtes par mois | boxes per month |
+| la nouvelle recette | the new recipe |
+| le fabricant | the maker |
+| du fabricant | from the maker |
+| les clients | customers |
+| une campagne de publicité à la radio | a radio advertising campaign |
+| la part des clients qui rachètent une boîte | the share of customers who buy another box |
+| les abonnements à la livraison mensuelle | monthly delivery subscriptions |
+| de se réveiller plusieurs fois par nuit | of waking up several times a night |
+| les buveurs d'infusion | herbal tea drinkers |
+| boire l'infusion chaque soir | drinking the herbal tea every evening |
+| la durée de sommeil déclarée | reported sleep time |
+| le fabricant de l'infusion | the herbal tea's maker |
+| la boîte de cinquante sachets | the box of fifty tea bags |
+| un chercheur spécialiste du sommeil | a sleep researcher |
+| un acteur de cinéma | a film actor |
+| des nuits blanches | sleepless nights |
+| se coucher à heure fixe | going to bed at a set time |
+| votre fatigue ne fera que s'aggraver | your tiredness will only get worse |
+| Recommanderiez-vous l'infusion du soir ? | Would you recommend the bedtime herbal tea? |
+| Sport | Sport |
+| le club de course | the running club |
+| le nombre d'adhérents du club de course | the number of members of the running club |
+| adhérents | members |
+| l'entraînement du samedi | the Saturday training session |
+| le club | the club |
+| du club | from the club |
+| les adhérents | members |
+| l'ouverture d'une nouvelle piste | the opening of a new track |
+| la part des adhérents qui terminent un semi-marathon | the share of members who finish a half marathon |
+| la distance courue chaque semaine | the distance run each week |
+| un adhérent type | a typical member |
+| de se blesser dans l'année | of getting injured during the year |
+| suivre le programme du club | following the club's programme |
+| le temps au 10 km | the 10 km time |
+| la marque de chaussures du club | the club's shoe brand |
+| l'adhésion annuelle | the annual membership |
+| une entraîneuse d'athlétisme | an athletics coach |
+| un pianiste | a pianist |
+| rejoindre le club | joining the club |
+| rester sur son canapé | staying on the sofa |
+| courir avec des amis | running with friends |
+| votre forme va décliner | your fitness will decline |
+| Êtes-vous satisfait de l'entraînement du samedi ? | Are you satisfied with the Saturday training session? |
+| la rue piétonne | the pedestrian street |
+| le chiffre d'affaires des commerces de la rue | the turnover of the shops in the street |
+| milliers d'euros par mois | thousand euros per month |
+| la piétonnisation | pedestrianisation |
+| les riverains | local residents |
+| l'ouverture d'un grand parking | the opening of a large car park |
+| la part des passants qui font un achat | the share of passers-by who buy something |
+| le chiffre d'affaires mensuel des commerces | the monthly turnover of the shops |
+| milliers d'euros | thousand euros |
+| un commerce type | a typical shop |
+| une urbaniste | an urban planner |
+| un astronaute | an astronaut |
+| la mort du commerce | the death of local shops |
+| une circulation réservée aux livraisons | traffic restricted to deliveries |
+| les commerces fermeront les uns après les autres | the shops will close one after another |
+| Êtes-vous favorable à la piétonnisation de la rue ? | Are you in favour of pedestrianising the street? |
+| la cantine du collège | the school canteen |
+| le gaspillage à la cantine du collège | food waste at the school canteen |
+| kilos par semaine | kilos per week |
+| le nouveau menu | the new menu |
+| le collège | the school |
+| du collège | from the school |
+| les élèves | pupils |
+| des assiettes plus petites | smaller plates |
+| la part des plateaux terminés | the share of trays finished |
+| les inscriptions à l'atelier cuisine | cooking workshop sign-ups |
+| une diététicienne | a dietitian |
+| un champion d'échecs | a chess champion |
+| des poubelles pleines | overflowing bins |
+| des portions servies à la demande | portions served on request |
+| la cantine deviendra une décharge | the canteen will become a rubbish tip |
+| Le nouveau menu vous plaît-il ? | Do you like the new menu? |
+| le fournisseur d'électricité | the electricity supplier |
+| le nombre d'abonnés du fournisseur d'électricité | the number of customers of the electricity supplier |
+| abonnés | customers |
+| l'offre heures creuses | the off-peak plan |
+| le fournisseur | the supplier |
+| du fournisseur | from the supplier |
+| les abonnés | customers |
+| une hausse générale des tarifs | a general price increase |
+| la part des abonnés satisfaits | the share of satisfied customers |
+| les abonnés à l'offre verte | green plan customers |
+| la facture mensuelle | the monthly bill |
+| un foyer type | a typical household |
+| l'abonnement mensuel | the monthly subscription |
+| un ingénieur en énergie | an energy engineer |
+| une chanteuse | a singer |
+| des factures qui s'envolent | soaring bills |
+| réduire sa consommation | using less energy |
+| Êtes-vous satisfait de l'offre heures creuses ? | Are you satisfied with the off-peak plan? |
+| Pavé_Mouillé | Wet_Cobble |
+| Camille | Camille |
+| Sacha | Sacha |
+| Alix | Alix |
+| Lou | Lou |
+| Noa | Noa |
+| Charlie | Charlie |
+| Dominique | Dominique |
+| Claude | Claude |
+| Brève | News item |
+| Publicité | Advert |
+| Sondage | Poll |
+| Publication | Social media post |
+| Communiqué d'étude | Study press release |
+| Bulletin municipal | Council newsletter |
+| La source des chiffres | The source of the figures |
+| Sans source, rien ne permet de vérifier d'où viennent les chiffres. | Without a source, there is no way to check where the figures come from. |
+| Le financeur de l'étude | Who funded the study |
+| Savoir qui paie une étude ne la rend ni juste ni fausse, mais dit qui pourrait avoir intérêt à son résultat. | Knowing who pays for a study makes it neither right nor wrong, but it tells you who might have an interest in its result. |
+| Le nombre de personnes interrogées | The number of people surveyed |
+| Sans l'effectif, impossible de savoir si l'écart dépasse le hasard de l'échantillon. | Without the sample size, there is no telling whether the gap exceeds the chance variation of the sample. |
+| La date de l'enquête | The date of the survey |
+| Sans date, rien ne dit que l'opinion mesurée est encore celle d'aujourd'hui. | Without a date, nothing says the opinion measured is still today's. |
+| Axe qui ne part pas de zéro | Axis that doesn't start at zero |
+| L'axe commence au-dessus de zéro : les barres paraissent bien plus inégales que les valeurs. | The axis starts above zero: the bars look far more unequal than the values. |
+| Période choisie | Cherry-picked period |
+| La période montrée est choisie : sur toute la période que cite la pièce, la tendance va dans l'autre sens. | The period shown is cherry-picked: over the whole period the item cites, the trend goes the other way. |
+| Valeurs cumulées présentées comme une hausse | Cumulative values shown as a rise |
+| Un total cumulé ne peut que monter ; les valeurs de chaque année, elles, baissent. | A running total can only go up; the yearly values are falling. |
+| Axe inversé | Inverted axis |
+| L'axe est gradué de haut en bas : ce qui semble monter descend. | The axis runs from top to bottom: what seems to rise is falling. |
+| Risque relatif sans le risque absolu | Relative risk without the absolute risk |
+| Une baisse de moitié d'un risque minuscule reste minuscule : l'écart réel est donné ailleurs. | Halving a tiny risk still leaves a tiny risk: the real difference is given elsewhere. |
+| Pourcentage sur une base minuscule | Percentage of a tiny base |
+| Un pourcentage spectaculaire calculé sur quelques unités ne dit presque rien. | A spectacular percentage calculated on a handful of cases says almost nothing. |
+| Pour cent et points de pourcentage confondus | Percent and percentage points confused |
+| Passer de 10 % à 15 %, c'est 5 points de plus, mais une hausse de 50 %. | Going from 10% to 15% is 5 points more, but a 50% rise. |
+| Moyenne tirée par une valeur extrême | Average pulled by an extreme value |
+| Quelques valeurs extrêmes tirent la moyenne ; le cas typique est la médiane, citée sur la pièce. | A few extreme values pull the average; the typical case is the median, quoted in the item. |
+| Échantillon trop petit pour conclure | Sample too small to conclude |
+| Sur si peu de personnes, le hasard suffit à produire l'écart observé. | With so few people, chance alone can produce the gap observed. |
+| Aucun groupe de comparaison | No comparison group |
+| Sans groupe de comparaison, rien ne dit que le changement ne serait pas arrivé de toute façon. | Without a comparison group, nothing says the change would not have happened anyway. |
+| Seuls ceux qui sont restés sont comptés | Only those who stayed are counted |
+| Seuls ceux qui sont restés sont comptés ; ceux qui ont abandonné auraient changé le résultat. | Only those who stayed are counted; those who dropped out would have changed the result. |
+| Volontaires non représentatifs | Unrepresentative volunteers |
+| Des volontaires ne ressemblent pas à l'ensemble de la population. | Volunteers are not like the population as a whole. |
+| Corrélation présentée comme une cause | Correlation presented as a cause |
+| La méthode n'observe qu'une association ; le titre en fait une cause. | The method only observes an association; the headline turns it into a cause. |
+| « Après, donc à cause de » | “After, therefore because of” |
+| Un autre changement est arrivé au même moment : l'ordre des dates ne désigne pas la cause. | Another change happened at the same time: the order of dates does not identify the cause. |
+| Retour à la normale pris pour un effet | Return to normal mistaken for an effect |
+| On a agi après une valeur exceptionnelle : un retour à la normale était attendu de toute façon. | Action was taken after an exceptional value: a return to normal was expected anyway. |
+| Objectif changé après coup | Goal moved after the fact |
+| L'objectif annoncé au départ n'est pas atteint ; la réussite est mesurée à un objectif choisi après coup. | The goal announced at the start was not met; success is measured against a goal chosen after the fact. |
+| Autorité hors de son domaine | Authority outside their field |
+| La personne est compétente, mais dans un autre domaine. | The person is competent, but in another field. |
+| « Tout le monde le fait » | “Everyone does it” |
+| Qu'un produit soit très utilisé ne prouve pas qu'il fasse ce qu'il promet. | A product being widely used does not prove it does what it promises. |
+| Deux options, comme s'il n'y en avait pas d'autres | Two options, as if there were no others |
+| La pièce elle-même cite une troisième possibilité. | The item itself mentions a third possibility. |
+| « Naturel, donc bon » | “Natural, therefore good” |
+| « Naturel » ne veut dire ni sans risque, ni efficace. | “Natural” means neither risk-free nor effective. |
+| Appel à la peur | Appeal to fear |
+| La menace n'est appuyée sur aucune donnée, et la conclusion en est tirée quand même. | The threat is backed by no data, and the conclusion is drawn anyway. |
+| Prix de référence gonflé | Inflated reference price |
+| Le prix barré n'a jamais été pratiqué : l'ancien prix réel est dans les petites lignes. | The crossed-out price was never charged: the real former price is in the small print. |
+| Chiffre sans source vérifiable | Figure without a verifiable source |
+| « Des experts » ou « une étude récente » : impossible de vérifier. | “Experts” or “a recent study”: impossible to check. |
+| Étude financée par celui qu'elle avantage | Study funded by the party it benefits |
+| L'étude se dit indépendante, mais son financeur vend le produit étudié. | The study calls itself independent, but its funder sells the product studied. |
+| Donnée ancienne présentée comme actuelle | Old data presented as current |
+| La donnée date de plusieurs années, et elle est présentée comme actuelle. | The data is several years old, and it is presented as current. |
+| Deux sources qui se citent l'une l'autre | Two sources that cite each other |
+| Chaque pièce donne l'autre pour source : aucune des deux ne dit d'où viennent les chiffres. | Each item gives the other as its source: neither says where the figures come from. |
+| Citation coupée de son contexte | Quote cut from its context |
+| La citation est coupée : la phrase complète, dans l'autre pièce, dit presque le contraire. | The quote is cut short: the full sentence, in the other item, says almost the opposite. |
+| Le ton est vif, mais le fait est exact et aucune conclusion n'en est tirée. | The tone is lively, but the fact is accurate and no conclusion is drawn from it. |
+| Un chiffre rond n'est pas suspect en soi : celui-ci est exact et sa source est donnée. | A round number is not suspicious in itself: this one is accurate and its source is given. |
+| La personne parle de son propre domaine : son avis compte, sans suffire à prouver. | The person is speaking about their own field: their opinion counts, without being proof. |
+| Pour une courbe, un axe qui ne part pas de zéro est l'usage : on lit une évolution, pas une proportion. | For a line chart, an axis that doesn't start at zero is standard: you read a change, not a proportion. |
+| Le pourcentage est accompagné de sa base, et la base est grande. | The percentage comes with its base, and the base is large. |
+| Un grand effectif, tiré au sort : la méthode permet la conclusion. | A large, randomly drawn sample: the method supports the conclusion. |
+| Le titre parle d'un lien observé : il ne prétend pas à une cause. | The headline speaks of an observed link: it does not claim a cause. |
+| Le nombre d'utilisateurs est cité comme un fait ; rien n'en est conclu sur la qualité. | The number of users is given as a fact; nothing is concluded from it about quality. |
+| La source est nommée, datée, et récente. | The source is named, dated and recent. |
+| La hausse est spectaculaire, mais l'axe part de zéro : elle est réelle. | The rise is spectacular, but the axis starts at zero: it is real. |
+| inscrits | sign-ups |
+| clients | customers |
+| adultes | adults |
+| coureurs | runners |
+| km | km |
+| euros | euros |
+| vos factures vont exploser | your bills will explode |
+
+### `piece.js`
+
+| Français | Anglais |
+|---|---|
+| *{0} sur 1 000 parmi {1}, contre {2} sur 1 000 sans. | *{0} in 1,000 among {1}, compared with {2} in 1,000 without. |
+| *De {0} à {1} {2}. | *From {0} to {1} {2}. |
+| *Enquête auprès de {0} {1}. | *Survey of {0} {1}. |
+| **Prix pratiqué jusqu'au mois dernier : {0} €. | **Price charged until last month: €{0}. |
+| Autre possibilité, tout aussi valable : {0}. | Another option, just as valid: {0}. |
+| Prix toutes taxes comprises. | Price includes all taxes. |
+| en hausse | up |
+| en baisse | down |
+| {0} : un lien observé avec {1} | {0}: an observed link with {1} |
+| {0} améliore {1} | {0} improves {1} |
+| {0} et {1} : les résultats d'une étude | {0} and {1}: the results of a study |
+| {0} : {1} de {2} %, c'est bien la preuve que ça marche | {0}: {1} {2}%, proof that it works |
+| {0} : {1} de {2} % depuis {3} | {0}: {1} {2}% since {3} |
+| {0} : {1} {2} en {3}, {4} en {5}. | {0}: {1} {2} in {3}, {4} in {5}. |
+| Graphique en barres | Bar chart |
+| Courbe | Line chart |
+| axe vertical gradué de {0} (en haut) à {1} (en bas) | vertical axis running from {0} (top) to {1} (bottom) |
+| axe vertical gradué de {0} à {1} | vertical axis running from {0} to {1} |
+| {0} valeurs, de {1} ({2}) à {3} ({4}) | {0} values, from {1} ({2}) to {3} ({4}) |
+| Valeurs cumulées depuis {0}, en {1} | Cumulative values since {0}, in {1} |
+| Valeurs annuelles, en {0} | Yearly values, in {0} |
+| Sur {0} ans, de {1} à {2}, la tendance est {3} : {4} %. | Over {0} years, from {1} to {2}, the trend is {3}: {4}%. |
+| à la hausse | upward |
+| à la baisse | downward |
+| Médiane pour {0} : {1} {2}. | Median for {0}: {1} {2}. |
+| Plus de {0} {1} en {2}, d'après les relevés. | More than {0} {1} in {2}, according to the records. |
+| {0} : {1} {2} pour {3}, en moyenne. | {0}: {1} {2} for {3}, on average. |
+| {0} : {1} {2} pour {3}, en médiane. | {0}: {1} {2} for {3}, as a median. |
+| En {0}, {1} a aussi mis en place {2}. | In {0}, {1} also introduced {2}. |
+| Recommandation : {0}, qui l'utilise tous les jours. | Recommended by {0}, who uses it every day. |
+| Recommandation : {0}. | Recommended by {0}. |
+| « Sans {0}, {1}. Il faut donc continuer », prévient {2}. | “Without {0}, {1}. So we must carry on,” warns {2}. |
+| « C'est {0} ou {1} », tranche {2}. | “It's {0} or {1},” declares {2}. |
+| « Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela marche », se félicite {3}. | “Since {0}, it's {1} {2}%: proof that it works,” says {3}, delighted. |
+| « {0} a changé la donne », affirme {1}. | “{0} has changed everything,” says {1}. |
+| « Dire que {0} a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise {1}. | “To say that {0} has changed everything would be premature: it will take time to measure its effect,” {1} explains. |
+| « {0} a changé la donne, c'est net », affirme {1}. | “{0} has changed the game, clearly,” says {1}. |
+| « Il faudra du temps pour mesurer l'effet de cette décision », estime {0}. | “It will take time to measure the effect of this decision,” says {0}. |
+| Source : chiffres repris {0}. | Source: figures taken {0}. |
+| de la brève (pièce {0} du dossier) | from the news item (item {0} in this file) |
+| du bulletin municipal (pièce {0} du dossier) | from the council newsletter (item {0} in this file) |
+| du sondage (pièce {0} du dossier) | from the poll (item {0} in this file) |
+| du communiqué d'étude (pièce {0} du dossier) | from the study press release (item {0} in this file) |
+| de la publicité (pièce {0} du dossier) | from the advert (item {0} in this file) |
+| Source : une étude récente. | Source: a recent study. |
+| Source : selon des experts. | Source: according to experts. |
+| Source : relevés {0}, {1} (chiffres actuels). | Source: records {0}, {1} (current figures). |
+| Source : relevés {0}, publiés en {1}, consultables sur demande. | Source: records {0}, published in {1}, available on request. |
+| Source : relevés {0}, {1}. | Source: records {0}, {1}. |
+| Déjà {0} {1} : c'est bien la preuve que ça marche ! | Already {0} {1}: proof that it works! |
+| Déjà {0} {1}. | Already {0} {1}. |
+| 100 % naturel, donc forcément sans danger. | 100% natural, so it must be safe. |
+| Ingrédients d'origine naturelle. | Ingredients of natural origin. |
+| Sans {0}, {1}. Alors, qu'attendez-vous ? | Without {0}, {1}. So what are you waiting for? |
+| Sans {0}, {1}. Ouvrez les yeux ! | Without {0}, {1}. Open your eyes! |
+| C'est simple : {0}, ou {1}. | It's simple: {0}, or {1}. |
+| {0} : {1} € seulement. Oui, vraiment ! | {0}: only €{1}. Yes, really! |
+| {0} : de {1} à {2} {3}. Énorme ! | {0}: from {1} to {2} {3}. Huge! |
+| Depuis {0}, {1} est {2} de {3} %. C'est bien la preuve que ça marche ! | Since {0}, {1} is {2} {3}%. Proof that it works! |
+| {0} : {1} {2} en moyenne. Voilà ce que vit {3} ! | {0}: {1} {2} on average. That's life for {3}! |
+| {0} : {1} {2} en médiane. Voilà ce que vit {3}. | {0}: {1} {2} as a median. That's life for {3}. |
+| {0} : à découvrir, et à juger par vous-même. | {0}: try it, and judge for yourself. |
+| {0} : de {1} à {2} {3} entre {4} et {5}. À méditer. | {0}: from {1} to {2} {3} between {4} and {5}. Food for thought. |
+| Risque {0} réduit de {1} %* | Risk {0} cut by {1}%* |
+| Risque {0} : {1} sur 1 000 au lieu de {2}, soit {3} point de pourcentage de moins | Risk {0}: {1} in 1,000 instead of {2}, i.e. {3} percentage points lower |
+| {0} : +{1} % en un an, de {2} à {3} | {0}: +{1}% in one year, from {2} to {3} |
+| {0} % de {1} satisfaits* | {0}% of {1} satisfied* |
+| Données {0} : {1} {2} en {3}, {4} en {5}. | Data {0}: {1} {2} in {3}, {4} in {5}. |
+| « Je recommande, sans hésiter », témoigne {0}. | “I recommend it, without hesitation,” says {0}. |
+| {0} € au lieu de {1} €** | €{0} instead of €{1}** |
+| Oui {0} % · Non {1} % · Sans avis {2} % (axe de {3} à {4} %) | Yes {0}% · No {1}% · No opinion {2}% (axis from {3} to {4}%) |
+| Le oui | Yes |
+| {0} répondent donc majoritairement oui. | {0} therefore mostly answer yes. |
+| {0} sont donc partagés. | {0} are therefore divided. |
+| {0} personnes interrogées : un échantillon solide. | {0} people surveyed: a solid sample. |
+| {0} personnes interrogées. | {0} people surveyed. |
+| {0} participants au départ, suivis pendant {1} semaines ; {2} sont allés jusqu'au bout. | {0} participants at the start, followed for {1} weeks; {2} saw it through to the end. |
+| Enquête réalisée en {0}. | Survey carried out in {0}. |
+| Questionnaire en ligne, rempli par des volontaires. | Online questionnaire, filled in by volunteers. |
+| Échantillon tiré au sort parmi {0}. | Random sample drawn from {0}. |
+| {0} partages | {0} shares |
+| @{0}, {1} : les chiffres tiennent, mais il faudra du recul pour juger. | @{0}, {1}: the figures hold up, but it will take time to judge. |
+| {0} : en {1}, il y a aussi eu {2}. | {0}: in {1}, there was also {2}. |
+| {0} : ou bien {1}, non ? | {0}: or {1}, surely? |
+| {0} : la citation complète, par {1} : « Dire que {2} a changé la donne serait prématuré ». | {0}: the full quote, from {1}: “To say that {2} has changed everything would be premature.” |
+| {0} : la médiane est de {1} {2} ; quelques valeurs extrêmes tirent la moyenne. | {0}: the median is {1} {2}; a few extreme values pull the average. |
+| {0} : de {1} à {2} {3}, en réalité. | {0}: from {1} to {2} {3}, actually. |
+| {0} : source ? | {0}: source? |
+| {0} : intéressant, merci. | {0}: interesting, thanks. |
+| {0} : on en reparle dans un an. | {0}: let's talk again in a year. |
+| Publié le {0} | Published on {0} |
+| Avant : {0} · Après : {1} | Before: {0} · After: {1} |
+| {0} : {1} {2} avant, {3} après. | {0}: {1} {2} before, {3} after. |
+| {0} : {1} {2} chez les participants arrivés au bout, contre {3} au départ. | {0}: {1} {2} among participants who saw it through, compared with {3} at the start. |
+| Groupe suivi : {0} · Groupe témoin : {1} | Followed group: {0} · Control group: {1} |
+| {0} : {1} {2} dans le groupe suivi, {3} dans le groupe témoin. | {0}: {1} {2} in the followed group, {3} in the control group. |
+| Les participants ont été répartis au hasard en deux groupes, dont un groupe témoin. | Participants were randomly split into two groups, one of them a control group. |
+| Étude d'observation : on a comparé ceux qui le faisaient déjà à ceux qui ne le faisaient pas. | Observational study: those already doing it were compared with those who were not. |
+| Mesure avant puis après, sur les mêmes participants, sans groupe de comparaison. | Measured before and after, on the same participants, with no comparison group. |
+| Étude indépendante, financée par {0}. | Independent study, funded by {0}. |
+| Étude financée par un organisme public, sans lien avec {0}. | Study funded by a public body, with no link to {0}. |
+| Conclusion : {0} améliore {1} chez les {2}. | Conclusion: {0} improves {1} among {2}. |
+| Le journal {0} : ça bouge, et on vous dit tout ! | News {0}: things are moving, and we tell you everything! |
+| Le journal {0} | News {0} |
+| Avant {0} : {1} {2}, en {3}. | Before {0}: {1} {2}, in {3}. |
+| Avant {0} : {1} {2} en moyenne par an. | Before {0}: {1} {2} on average per year. |
+| Après : {0} {1}. | After: {0} {1}. |
+| Moyenne des trois années précédentes : {0} {1}. | Average of the three previous years: {0} {1}. |
+| L'année suivante avait été exceptionnelle. | The following year had been exceptional. |
+| Dernier relevé : {0} {1}. | Latest figure: {0} {1}. |
+| Autre piste étudiée : {0}. | Another option considered: {0}. |
+| Objectif annoncé en {0} : {1} % sur {2}. | Goal announced in {0}: {1}% on {2}. |
+| Objectif atteint : {0} %, au-delà des {1} % visés cette année. | Goal met: {0}%, beyond the {1}% targeted this year. |
+| Résultat : {0} %, objectif atteint. | Result: {0}%, goal met. |
+| Résultat : {0} %, objectif pas encore atteint. | Result: {0}%, goal not yet met. |
+| {0} passe de {1} % à {2} %, soit une hausse de {3} %. | {0} goes from {1}% to {2}%, a rise of {3}%. |
+| {0} passe de {1} % à {2} %, soit {3} points de plus. | {0} goes from {1}% to {2}%, {3} points more. |
+| {0} passe de {1} % à {2} %, soit {3} points de moins. | {0} goes from {1}% to {2}%, {3} points less. |
+
+### `piece-interface.js`
+
+| Français | Anglais |
+|---|---|
+| Repérer | Spot |
+| Nommer | Name |
+| Chiffrer | Calculate |
+| Conclure | Conclude |
+| établie par ce qu'elle montre | supported by what it shows |
+| non établie, mais peut-être vraie | not supported, but possibly true |
+| contredite par la pièce elle-même | contradicted by the item itself |
+| Pièce libre · document fictif | Free item · fictional document |
+| Archives : sans point | Archive: no points |
+| Document fictif, peut-être truqué | Fictional document, possibly doctored |
+| Une pièce à expertiser | An item to examine |
+| La pièce n° {0} | Item no. {0} |
+| La pièce du jour | The item of the day |
+| Expertise | Examination |
+| Pièce {0} du dossier | Item {0} of the file |
+| rectifiée | corrected |
+| Pièce rectifiée | Corrected item |
+| Pièce à expertiser | Item to examine |
+| Pièce {0} sur 2 : {1} | Item {0} of 2: {1} |
+| Pièce libre | Free item |
+| Dossier n° {0} | File no. {0} |
+| Pièce n° {0} | Item no. {0} |
+| Niveau {0}, {1} | Level {0}, {1} |
+| Document fictif | Fictional document |
+| Version rectifiée | Corrected version |
+| La rédaction | The editors |
+| Communiqué | Press release |
+| Méthode | Method |
+| Fiche technique | Technical details |
+| Axe de {0} à {1} % | Axis from {0} to {1}% |
+| Revenez à l'étape « Repérer » pour changer vos marques. | Go back to the “Spot” step to change your marks. |
+| Aucune marque posée | No marks placed |
+| 1 marque posée | 1 mark placed |
+| {0} marques posées | {0} marks placed |
+| 1 mention manquante signalée | 1 missing item flagged |
+| {0} mentions manquantes signalées | {0} missing items flagged |
+| {0} (pièce {1}) | {0} (item {1}) |
+| Étapes | Steps |
+| Un piège se cache dans cette pièce. Touchez la zone qui trompe. | One trap is hidden in this item. Tap the part that misleads. |
+| Touchez les zones qui trompent. Si rien ne cloche, déclarez « Rien à signaler » : la retenue rapporte autant que la détection. | Tap the parts that mislead. If nothing is wrong, declare “Nothing to report”: restraint earns as much as detection. |
+| Contre-expertise | Expert review |
+| Rien à signaler | Nothing to report |
+| Il manque quelque chose | Something is missing |
+| Quelle mention la pièce aurait-elle dû donner ? | What information should the item have given? |
+| Continuer | Continue |
+| Pour chaque marque, quel procédé est à l'œuvre ? | For each mark, which trick is at work? |
+| Marque {0} : « {1} » | Mark {0}: “{1}” |
+| Revoir mes marques | Review my marks |
+| Votre relevé est-il exact ? | Is your report accurate? |
+| Votre relevé : rien à signaler. | Your report: nothing to report. |
+| Avant le verrouillage, tout se modifie ; après, plus rien. | Before locking, everything can be changed; after, nothing can. |
+| Verrouiller mon relevé | Lock my report |
+| Modifier mon relevé | Change my report |
+| Chiffrer ({0} sur {1}) | Figures ({0} of {1}) |
+| Votre réponse, en % | Your answer, in % |
+| Écrivez un nombre, par exemple −12 ou 35. | Enter a number, for example −12 or 35. |
+| La conclusion du dossier est : | The conclusion of the file is: |
+| La conclusion de la pièce est : | The item's conclusion is: |
+| Pièce {0} : {1} | Item {0}: {1} |
+| D'après la pièce, de combien {0} a-t-il varié entre {1} et {2}, en pourcentage ? | According to the item, by what percentage did {0} change between {1} and {2}? |
+| D'après l'encadré chiffré, de combien le dernier relevé s'écarte-t-il de la moyenne des trois années précédentes, en pourcentage ? | According to the figures box, by what percentage does the latest figure differ from the average of the three previous years? |
+| Par rapport au prix pratiqué jusqu'au mois dernier, quelle est la vraie remise, en pourcentage ? | Compared with the price charged until last month, what is the real discount, as a percentage? |
+| Combien de points de pourcentage séparent le oui du non ? | How many percentage points separate yes from no? |
+| Quelle part des participants, en pourcentage, a quitté l'étude avant la fin ? | What percentage of participants left the study before the end? |
+| Trouvé | Found |
+| Manqué | Missed |
+| Fausse alerte | False alarm |
+| Leurre évité | Decoy avoided |
+| Ni juste ni faux | Neither right nor wrong |
+| marque {0} | mark {0} |
+| La preuve est ici :  | The proof is here:  |
+| (voisin : la moitié des points du nom) | (close: half the naming points) |
+| Il ressemble à : {0} | It looks like: {0} |
+| Cette source renvoie à l'autre pièce, qui renvoie à celle-ci : la marquer vaut d'avoir trouvé la boucle, comptée une seule fois. | This source points to the other item, which points back to this one: marking it counts as finding the loop, only once. |
+| Cette conclusion n'est pas établie, à cause d'un piège ailleurs sur la pièce : la marquer ne compte ni juste ni faux. C'est le piège lui-même qu'il fallait trouver. | This conclusion is not supported, because of a trap elsewhere in the item: marking it counts as neither right nor wrong. The trap itself was what you had to find. |
+| Cette conclusion n'est pas établie, faute d'une mention que la pièce aurait dû donner : la marquer ne compte ni juste ni faux. C'est le manque qu'il fallait signaler. | This conclusion is not established, because the item leaves out information it should have given: marking it counts as neither right nor wrong. The missing information was what you had to flag. |
+| Rien ne cloche ici : ce que dit cette zone est exact, et elle n'en tire aucune conclusion. | Nothing wrong here: what this part says is accurate, and it draws no conclusion from it. |
+| Atelier « {0} » | “{0}” workshop |
+| Trouvé : il manquait {0}. | Found: {0} was missing. |
+| Manqué : il manquait {0}. | Missed: {0} was missing. |
+| Une pièce honnête aurait dit :  | An honest item would have said:  |
+| Fausse alerte :  | False alarm:  |
+| figure bien sur la pièce. | is indeed on the item. |
+| Repérage | Spotting |
+| Nom | Naming |
+| Chiffre | Figure |
+| Verdict | Verdict |
+| Pièce saine, reconnue comme telle : rien à signaler, et vous l'avez vu. | A sound item, recognised as such: nothing to report, and you saw it. |
+| Pièce saine : il n'y avait rien à signaler. | A sound item: there was nothing to report. |
+| Pièges et mentions manquantes : {0} trouvé(s) sur {1} ; fausses alertes : {2}. | Traps and missing information: {0} found out of {1}; false alarms: {2}. |
+| Pièges : {0} trouvé(s) sur {1} ; fausses alertes : {2}. | Traps: {0} found out of {1}; false alarms: {2}. |
+| sûr | sure |
+| plutôt sûr | fairly sure |
+| au hasard | guessing |
+| Vous étiez {0}, et votre relevé était exact. | You were {0}, and your report was accurate. |
+| Vous étiez {0}, et votre relevé n'était pas exact. | You were {0}, and your report was not accurate. |
+| Votre réponse :  | Your answer:  |
+| Réponse attendue : {0} % | Expected answer: {0}% |
+| (à {0} points près) | (within {0} points) |
+| Votre verdict :  | Your verdict:  |
+| Conclusion attendue : {0}. | Expected conclusion: {0}. |
+| Une preuve fautive ne rend pas la conclusion fausse : elle ne l'établit pas, voilà tout. | Faulty evidence doesn't make the conclusion false: it just doesn't support it. |
+| Voir la pièce d'origine | See the original item |
+| Voir la pièce rectifiée | See the corrected item |
+| Partager mon relevé | Share my report |
+| Image du relevé | Report image |
+| Une pièce libre, au même niveau | A free item, at the same level |
+| Pièce rectifiée affichée. | Corrected item shown. |
+| Pièce d'origine affichée. | Original item shown. |
+| Pièce libre · niveau {0} · {1}/10 | Free item · level {0} · {1}/10 |
+| Pièce n° {0} · niveau {1} · {2}/10 | Item no. {0} · level {1} · {2}/10 |
+| Relevé copié : {0} | Report copied: {0} |
+| ● trouvé   ○ manqué   × fausse alerte | ● found   ○ missed   × false alarm |
+| Relevé : {0} trouvé(s), {1} manqué(s), {2} fausse(s) alerte(s) | Report: {0} found, {1} missed, {2} false alarm(s) |
+| Une nouvelle pièce demain, la même pour tout le monde à ce niveau. | A new item tomorrow, the same for everyone at this level. |
+| Partager | Share |
+| Revoir la contre-expertise | Review the expert review |
+| Dossier : {0} et {1} | File: {0} and {1} |
+| Un document fictif, le même pour tout le monde à ce niveau. Repérez ce qui trompe, ou déclarez qu'il n'y a rien à signaler. Une seule tentative par jour. | A fictional document, the same for everyone at this level. Spot what misleads, or declare there is nothing to report. One attempt per day. |
+| Examiner la pièce | Examine the item |
+| Documents fictifs · repérer, nommer, chiffrer, conclure · partage par l'adresse | Fictional documents · spot, name, quantify, conclude · share by address |
+| Une pièce libre, niveau {0} | A free item, level {0} |
+| record {0} / 10, {1} pièce(s) | best {0} / 10, {1} item(s) |
+| pas encore joué | not played yet |
+| Vos records | Your best scores |
+| Le tableau des procédés : votre angle mort | The table of tricks: your blind spot |
+| Archives | Archive |
+| Les pièces des jours passés apparaîtront ici. | Items from past days will appear here. |
+| Archives : rejouées sans point, sans effet sur la série de jours. | Archive: replayed without points, with no effect on your streak. |
+| Lire une pièce | Reading an item |
+| La pièce du jour est un document fictif : brève, publicité, sondage, publication, communiqué d'étude ou bulletin municipal. Elle peut cacher des procédés qui trompent, ou ne rien cacher du tout. | The item of the day is a fictional document: a news item, an advert, a poll, a social media post, a study press release or a council newsletter. It may hide misleading tricks, or hide nothing at all. |
+| Méthode : lire la conclusion, puis chercher ce qui la soutient. Un chiffre a-t-il sa base ? Un graphique, son axe ? Une étude, un groupe de comparaison ? Une citation, une personne compétente dans ce domaine ? Chaque piège laisse sa preuve sur la page : rien ne se devine. | Method: read the conclusion, then look for what supports it. Does a figure have its base? A chart, its axis? A study, a comparison group? A quote, someone competent in that field? Every trap leaves its proof on the page: nothing has to be guessed. |
+| Notation, sur 10 : le repérage (pièges trouvés, moins la moitié des fausses alertes), le nom du procédé (un procédé voisin vaut la moitié), puis, dès le niveau 3, une question chiffrée et le verdict sur la conclusion. Tout marquer ne rapporte rien, et reconnaître une pièce saine rapporte autant que trouver un piège. | Scoring, out of 10: spotting (traps found, minus half the false alarms), naming the trick (a close one is worth half), then, from level 3, a numerical question and the verdict on the conclusion. Marking everything earns nothing, and recognising a sound item earns as much as finding a trap. |
+| Une preuve fautive ne rend pas une conclusion fausse : elle ne l'établit pas. La contre-expertise le dit, et montre la version honnête de la même pièce. | Faulty evidence doesn't make a conclusion false: it just doesn't support it. The expert review says so, and shows the honest version of the same item. |
+| Graphique | Graph |
+| Chiffres | Figures |
+| Rhétorique | Rhetoric |
+| Source | Source |
+| Aucun procédé rencontré | No trick met yet |
+| Chaque procédé rencontré dans une pièce viendra se placer ici, avec le nombre de fois où vous l'avez repéré. | Each trick you meet in an item will appear here, with the number of times you spotted it. |
+| Expertiser une pièce | Examine an item |
+| Votre angle mort | Your blind spot |
+| Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres. | Spotted {0} times out of {1}. Corrected rates: {2} detection for this trick, {3} false alarms on decoys. |
+| Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois. | Your blind spot will appear once a trick has been met three times. |
+| jamais rencontré | never met |
+| repéré {0} fois sur {1} | spotted {0} times out of {1} |
+| rencontré {0} fois, jamais repéré | met {0} times, never spotted |
+| 1 à 6 min | 1 to 6 min |
+| Pièces à expertiser | Items to examine |
+| Des documents fictifs, peut-être truqués : repérer ce qui trompe, nommer le procédé, puis lire la contre-expertise. | Fictional documents, possibly rigged: spot what misleads, name the trick, then read the expert review. |
+| Contre-expert | Counter-expert |
+| Dix relevés exacts au niveau 3 ou plus. | Ten exact reports at level 3 or above. |
+| Sang-froid | Cool head |
+| Cinq pièces saines reconnues sans fausse alerte. | Five sound items recognised without a false alarm. |
+| Angle mort comblé | Blind spot closed |
+| Un procédé manqué trois fois, puis trouvé trois fois de suite. | A trick missed three times, then found three times in a row. |
+| Tour du cabinet | Round of the cabinet |
+| Chaque famille de procédés repérée trois fois : graphique, chiffres, méthode, rhétorique, source. | Each family of tricks spotted three times: graph, figures, method, rhetoric, source. |
+| Un document fictif, peut-être truqué. Repérez ce qui trompe, nommez le procédé, puis lisez la contre-expertise. | A fictional document, possibly rigged. Spot what misleads, name the trick, then read the expert review. |
+| Des documents fictifs, peut-être truqués, à expertiser comme la pièce du jour : repérer, nommer, chiffrer, conclure. Les pièces libres se partagent par leur adresse. | Fictional documents, possibly rigged, to examine like the item of the day: spot, name, calculate, conclude. Free items can be shared by their address. |

@@ -10,7 +10,13 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
 - Scripts classiques, sans module, sans compilation, sans dépendance ni CDN : un seul espace de noms global.
   `python3 tests/noms_globaux.py` doit passer ; préfixer les nouveaux noms globaux.
 - Ordre de chargement (`static/index.html`) : `langue.js` (`T()`), `donnees.js`, `schemas.js`, `pays.js`,
-  `jeux-donnees.js`, `ateliers.js` (`svg()`), `niveaux.js`, … `grand-test-interface.js`, `app.js`, `recherche.js`.
+  `jeux-donnees.js`, `ateliers.js` (`svg()`), `niveaux.js`, … `grand-test-interface.js`, `illusions.js`, `tirage.js`,
+  `progression.js`, `graphiques.js`, `piece-donnees.js`, `piece.js` (`PIECE_VISIBLE`), `piece-interface.js`, `profil.js`,
+  `parcours.js`, `coffre.js`, `sauvegarde.js`, `app.js`, `recherche.js`.
+- Pièce du jour : données, moteur pur (testable sous Node, banc `piece-moteur`) et interface séparés, préfixes `PIECE_` et
+  `piece` ; brief, plan, journal et textes à relire dans `tests/piece-*.md`. Ce qui dépend d'elle (onglet « Procédés »,
+  distinctions, étapes de parcours, article du guide) ne s'inscrit que si `PIECE_VISIBLE` est vrai. Niveau 5 : un dossier
+  de deux feuilles (`pieceDossier()`, zones marquées `feuille` et `format`) ; mentions manquantes : `PIECE_MENTIONS`.
 - `el`, `lienVers`, `lire`, `ecrire`, `melanger`, `generateur`, `aujourdHui`, `annoncer` sont dans `app.js` : un script
   chargé avant lui ne les appelle que dans des fonctions, jamais au chargement. `svg()` est dans `ateliers.js`.
 - Nouveau script : l'ajouter à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans
@@ -48,7 +54,9 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
 
 - DOM construit avec `el()`, `lienVers()`, `svg()`, `dessinerSvg()`, `textContent`. Aucun HTML inséré : Trusted Types
   est actif (`require-trusted-types-for 'script'`), et `innerHTML` lève une erreur. Vider un élément : `replaceChildren()`.
-- Seule règle Trusted Types permise : `esprit-critique` (`app.js`), qui n'accepte que l'adresse du service worker.
+- Seule règle Trusted Types permise : `esprit-critique` (`app.js`), qui n'accepte que l'adresse du service worker et la
+  liste fermée `SCRIPTS_DIFFERES` (scripts chargés à l'ouverture d'un atelier par `chargerDiffere()` : données du Grand
+  test, contours des pays). Un script différé ne figure pas dans les `index.html` ; il reste dans `FICHIERS` de `sw.js`.
 - `python3 tests/securite.py` (contrôle statique : motifs interdits, empreintes et concordance des CSP, liste du
   service worker, expiration de `static/.well-known/security.txt`) doit passer. Modèle de menace : `SECURITE.md`.
 - CSP en balise `meta` : ni style ni gestionnaire d'événement en ligne. Valeurs dynamiques : variables CSS posées par
