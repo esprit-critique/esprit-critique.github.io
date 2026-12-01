@@ -111,14 +111,33 @@ const PIECE_FORMATS = {
     zones: ["bandeau", "bilan-avant", "bilan-apres", "chiffres", "citation", "phrase-changement", "phrase-option", "objectif-initial", "objectif-verdict", "source"] }
 };
 
+// ===================== Mentions exigées (brief, § 4.4) =====================
+// Une pièce saine les porte toutes ; aux niveaux 4 et 5, une pièce piégée peut en omettre une (un « manque »), que le
+// joueur signale par « Il manque quelque chose ». role : la zone qui la porte, par format. effet : sur le verdict, le
+// même que celui du procédé voisin (source vague : source-absente ; financeur : conflit ; effectif trop petit :
+// petit-echantillon ; donnée sans date : perime). La comparaison d'une étude n'en est pas une : sans elle, le verdict
+// dépendrait de ce que le joueur suppose du protocole.
+const PIECE_MENTIONS = {
+  source: { nom: "La source des chiffres", effet: "non-etablie", formats: { breve: "source", bulletin: "source", sondage: "source", etude: "source" },
+    pourquoi: "Sans source, rien ne permet de vérifier d'où viennent les chiffres." },
+  financeur: { nom: "Le financeur de l'étude", effet: "aucun", formats: { etude: "methode-financeur" },
+    pourquoi: "Savoir qui paie une étude ne la rend ni juste ni fausse, mais dit qui pourrait avoir intérêt à son résultat." },
+  effectif: { nom: "Le nombre de personnes interrogées", effet: "non-etablie", formats: { sondage: "fiche-effectif" },
+    pourquoi: "Sans l'effectif, impossible de savoir si l'écart dépasse le hasard de l'échantillon." },
+  dates: { nom: "La date de l'enquête", effet: "non-etablie", formats: { sondage: "fiche-dates" },
+    pourquoi: "Sans date, rien ne dit que l'opinion mesurée est encore celle d'aujourd'hui." }
+};
+const pieceMentionsFormat = format => Object.keys(PIECE_MENTIONS).filter(id => PIECE_MENTIONS[id].formats[format]);
+
 // ===================== Niveaux (brief, § 4.7) =====================
 // zones [min, max] ; pieges [min, max] ; saines : part de pièces sans piège sur 20 jours ; leurres [min, max] ;
-// familles permises ; intensite ; choix : nombre de procédés proposés pour « Nommer », dont voisins ; chiffrer : mode
+// familles permises ; intensite ; choix : nombre de procédés proposés pour « Nommer », dont voisins ; chiffrer : mode ;
+// manques [min, max] : mentions exigées omises sur une pièce piégée
 const PIECE_NIVEAUX = {
   1: { zones: [4, 5], pieges: [1, 1], saines: 0, leurres: [0, 0], familles: ["G", "R"], intensite: "forte", choix: 3, voisins: 0, chiffrer: null, annonce: true },
   2: { zones: [5, 7], pieges: [1, 1], saines: 5, leurres: [1, 1], familles: ["G", "C", "R"], intensite: "forte", choix: 4, voisins: 0, chiffrer: null },
   3: { zones: [7, 9], pieges: [1, 2], saines: 4, leurres: [2, 2], familles: ["G", "C", "M", "R", "S"], intensite: "moyenne", choix: 5, voisins: 1, chiffrer: "choix" },
-  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre" }
+  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre", manques: [0, 1] }
 };
 
 // ===================== Procédés en service (lot P1) =====================

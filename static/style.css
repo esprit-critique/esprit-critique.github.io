@@ -2259,6 +2259,9 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-actions .bouton { flex: 1 1 160px; }
 .pdj-nommer { border: 0; padding: 0; margin: 0 0 16px; }
 .pdj-nommer legend { font-weight: 600; margin-bottom: 12px; padding: 0; }
+/* « Il manque quelque chose » (niveaux 4 et 5) : le bouton, puis la liste des mentions, détachée de lui */
+.pdj-ouvrir-manques { margin-bottom: 16px; }
+.pdj-manques { margin-top: 4px; }
 .pdj-nommer .choix[aria-pressed="true"], .pdj-options .choix[aria-pressed="true"] { border-color: var(--c-texte); background: var(--c-clair); font-weight: 600; }
 .pdj-question { font-family: var(--titre); font-size: 19px; line-height: 1.4; }
 .pdj-saisie { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

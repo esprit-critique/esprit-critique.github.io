@@ -37,9 +37,11 @@ const traces = () => qa(".pdj-zone").flatMap(b => {
 });
 
 // Joue la pièce affichée : marques sur les zones voulues, noms, certitude, chiffre, verdict
-async function jouer(marques, noms, rien, chiffre, verdict) {
+async function jouer(marques, noms, rien, chiffre, verdict, manques = []) {
   if (rien) { bouton(/Rien à signaler/).click(); await pause(30); }
   for (const id of marques) { q('[data-zone="' + id + '"]').click(); await pause(20); }
+  if (manques.length) { bouton(/Il manque quelque chose/).click(); await pause(30); }
+  for (const id of manques) { q('[data-mention="' + id + '"]').click(); await pause(20); }
   controler("repérer");
   bouton(/Continuer/).click(); await pause(40);
   if (!rien) {
@@ -165,6 +167,22 @@ f.onload = async () => {
       ok("une fiche ouverte depuis la pièce propose de revenir à la partie", /Revenir à la partie/.test(vue().textContent));
       await aller("piece/2-" + w.eval("pieceEnCours.piece.graine"));
       ok("retour : la contre-expertise est toujours là", !!q(".pdj-note-finale") && q(".pdj-note-finale").textContent === avant && lien !== undefined);
+    }
+
+    // Mention manquante (niveau 4) : signalée, elle compte comme un piège trouvé ; la contre-expertise dit ce qu'elle
+    // aurait porté
+    {
+      const g = w.eval(`(() => { for (let g = 0; g < 3000; g++) { const p = pieceLibre(4, g); if (p.manques.length) return g; } return null; })()`);
+      w.eval("pieceEnCours = null");
+      await aller("accueil"); await aller("piece/4-" + g);
+      const p = w.eval("pieceEnCours.piece"), pieges = p.zones.filter(z => z.etat === "piegee");
+      ok("niveau 4 : « Il manque quelque chose » proposé, liste repliée", !!bouton(/Il manque quelque chose/) && !q(".pdj-manques")
+        && bouton(/Il manque quelque chose/).getAttribute("aria-expanded") === "false");
+      await jouer(pieges.map(z => z.id), pieges.map(z => z.procede), false, (p.chiffrer[0] || {}).reponse, p.verdict, p.manques.map(m => m.id));
+      const r = w.eval("pieceEnCours.resultat");
+      ok("mention manquante signalée : 10 / 10, relevé exact", r.note === 10 && r.exact, JSON.stringify(r));
+      ok("contre-expertise : la mention manquante et ce qu'elle aurait dit", /Il manque quelque chose/.test(q(".pdj-rail").textContent) && q(".pdj-rail").textContent.replace(/\s/g, "").includes(p.manques[0].texte.replace(/\s/g, "")));
+      controler("manques");
     }
 
     // Animations réduites : l'état final est posé sans attendre

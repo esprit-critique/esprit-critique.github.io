@@ -491,11 +491,28 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   // Leurres : tirés avant la vérité, car « hausse réelle » demande une série en forte hausse
   const nbLeurres = pieceEntier(alea, N.leurres[0], N.leurres[1]);
   const rolesPieges = pieges.flatMap(p => PIECE_PROCEDES[p].formats[format]);
+  const roleConclusion = PIECE_FORMATS[format].conclusion;
+  // Manques (niveaux 4 et 5, pièce piégée seulement) : une mention exigée que la pièce omet. Tirés avant les leurres,
+  // qui prendraient sinon presque toujours la source. Jamais une zone de piège ou de preuve, la conclusion ni une zone
+  // clé (« Chiffrer » la lit)
+  const manques = [];
+  if (N.manques && pieges.length) {
+    const voulu = pieceEntier(alea, N.manques[0], N.manques[1]);
+    for (const id of melanger(pieceMentionsFormat(format), alea)) {
+      if (manques.length >= voulu) break;
+      const role = PIECE_MENTIONS[id].formats[format];
+      if (rolesPieges.includes(role) || role === roleConclusion || PIECE_FORMATS[format].cle.includes(role)) continue;
+      manques.push({ id, role });
+    }
+  }
+  const omis = new Set(manques.map(m => m.role));
+  // Une conclusion tolérée (manque qui change le verdict) ne peut pas être un leurre
+  const conclusionToleree = manques.some(m => PIECE_MENTIONS[m.id].effet !== "aucun");
   const leurres = [];
   for (const l of melanger(Object.keys(PIECE_LEURRES), alea)) {
     if (leurres.length >= nbLeurres) break;
     const L = PIECE_LEURRES[l], role = L.formats[format];
-    if (!role || rolesPieges.includes(role) || leurres.some(x => PIECE_LEURRES[x].formats[format] === role) || (L.requiert && !monde[L.requiert])) continue;
+    if (!role || rolesPieges.includes(role) || omis.has(role) || (conclusionToleree && role === roleConclusion) || leurres.some(x => PIECE_LEURRES[x].formats[format] === role) || (L.requiert && !monde[L.requiert])) continue;
     if (role === PIECE_FORMATS[format].conclusion && pieges.some(p => PIECE_PROCEDES[p].effet !== "aucun")) continue;
     if (l === "hausse-reelle" && profil !== "tendance") continue;
     leurres.push(l);
@@ -535,15 +552,25 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
     z.honnete = JSON.parse(JSON.stringify(z.d));
     Object.assign(z, { etat: "leurre", leurre: l });
   }
-  // Zones gardées : pièges, preuves, leurres, conclusion et, dès le niveau 3, la zone qui porte « Chiffrer » ; puis d'autres
+  // Mentions omises : le texte honnête qu'elles auraient porté, et la conclusion tolérée si leur absence change le verdict
+  for (const m of manques) {
+    const z = pieceZoneDe(piece, m.role);
+    if (!z || z.etat !== "saine") return null;
+    m.d = z.d;
+    if (PIECE_MENTIONS[m.id].effet !== "aucun" && conclusion && conclusion.etat !== "piegee") conclusion.toleres.push("manque:" + m.id);
+  }
+  // Zones gardées : pièges, preuves, leurres, conclusion et, dès le niveau 3, la zone qui porte « Chiffrer » ; aux
+  // niveaux à manques, toutes les mentions exigées que la pièce n'omet pas (une pièce saine les porte toutes) ; puis d'autres
   const garder = new Set();
+  if (N.manques) pieceMentionsFormat(format).forEach(id => { const r = PIECE_MENTIONS[id].formats[format]; if (!omis.has(r) && pieceZoneDe(piece, r)) garder.add(r); });
   piece.zones.forEach(z => { if (z.etat !== "saine" || z.toleres.length) garder.add(z.role); });
   pieges.forEach(p => PIECE_PROCEDES[p].formats[format].forEach(r => garder.add(r)));
   if (conclusion) garder.add(conclusion.role);
   PIECE_FORMATS[format].cle.forEach(r => { if (pieceZoneDe(piece, r)) garder.add(r); });
-  const cible = pieceEntier(alea, N.zones[0], N.zones[1]);
-  for (const z of melanger(piece.zones, alea)) { if (garder.size >= cible) break; garder.add(z.role); }
-  if (garder.size < N.zones[0] || garder.size > N.zones[1]) return null;
+  // Une mention omise compte dans les zones à examiner : c'est une case de plus à vérifier, vide
+  const cible = pieceEntier(alea, N.zones[0], N.zones[1]) - omis.size;
+  for (const z of melanger(piece.zones, alea)) { if (garder.size >= cible) break; if (!omis.has(z.role)) garder.add(z.role); }
+  if (garder.size + omis.size < N.zones[0] || garder.size + omis.size > N.zones[1]) return null;
   // Parties de figure non retenues comme zones : dessinées sans être touchables (un axe sans tracé ne se lirait pas).
   // Elles sont saines par construction (toute zone piégée, tolérée ou leurre est gardée).
   const figure = ["figure-axe", "figure-trace", "figure-legende"];
@@ -554,6 +581,7 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   const libres = piece.zones.filter(z => z.etat !== "piegee" && !z.toleres.length).length;
   if (libres < 2 * pieges.length) return null;
   if (pieges.some(p => PIECE_PROCEDES[p].formats[format].slice(1).some(r => !garder.has(r)))) return null;
+  piece.manques = manques.map(m => ({ id: m.id, role: m.role, d: m.d }));
   piece.zones.forEach((z, i) => { z.id = "z" + (i + 1); });
   piece.zones.forEach(z => { if (z.preuves) z.preuves = z.preuves.map(r => pieceZoneDe(piece, r).id); });
   piece.annonce = N.annonce ? pieges.length : null;
@@ -567,7 +595,8 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
 // ===================== Verdict et « Chiffrer » =====================
 const PIECE_FORCE = { aucun: 0, "non-etablie": 1, contredite: 2 };
 function verdictPiece(piece) {
-  const f = Math.max(0, ...piece.zones.filter(z => z.etat === "piegee").map(z => PIECE_FORCE[PIECE_PROCEDES[z.procede].effet]));
+  const f = Math.max(0, ...piece.zones.filter(z => z.etat === "piegee").map(z => PIECE_FORCE[PIECE_PROCEDES[z.procede].effet]),
+    ...(piece.manques || []).map(m => PIECE_FORCE[PIECE_MENTIONS[m.id].effet]));
   return ["etablie", "non-etablie", "contredite"][f];
 }
 // Une question de lecture chiffrée, calculée sur la vérité ; quatre choix au niveau 3, saisie libre au niveau 4
@@ -609,12 +638,16 @@ function pieceOptionsNommer(piece, zone) {
 }
 
 // ===================== Notation (brief, § 5.2) =====================
-// reponse : { marques: { idZone: procédé ou null }, rien: bool, chiffres: [nombre], verdict, certitude }
+// reponse : { marques: { idZone: procédé ou null }, manques: [mention], rien: bool, chiffres: [nombre], verdict, certitude }.
+// Un manque compte comme un piège (P) : signalé, il est trouvé et son nom est juste (il n'y a rien à nommer) ;
+// signalé à tort (la pièce porte la mention), c'est une fausse alerte
 function noterPiece(piece, reponse) {
   const haut = piece.niveau >= 3, R = haut ? 5 : 7, N = haut ? 2 : 3;
-  const pieges = piece.zones.filter(z => z.etat === "piegee"), P = pieges.length;
+  const pieges = piece.zones.filter(z => z.etat === "piegee"), omises = (piece.manques || []).map(m => m.id), P = pieges.length + omises.length;
   const marques = reponse.rien ? {} : (reponse.marques || {});
+  const signales = reponse.rien ? [] : [...new Set(reponse.manques || [])].filter(id => PIECE_MENTIONS[id] && PIECE_MENTIONS[id].formats[piece.format]);
   let F = 0, A = 0, exacts = 0, voisins = 0;
+  signales.forEach(id => { if (omises.includes(id)) { F++; exacts++; } else A++; });
   Object.entries(marques).forEach(([id, nom]) => {
     const z = piece.zones.find(x => x.id === id);
     if (!z || z.toleres.length) return;
@@ -649,6 +682,8 @@ function rendrePiece(piece) {
     z.texte = pieceTexteZone(z.role, z.d, piece, m, notes);
     z.rectifie = z.etat === "piegee" ? pieceTexteZone(z.role, z.honnete, piece, m, notes) : z.texte;
   });
+  // Ce que la mention omise aurait dit (montré à la contre-expertise)
+  (piece.manques || []).forEach(x => { x.texte = pieceTexteZone(x.role, x.d, piece, m, notes); });
 }
 // Notes de bas de publicité : ce que disent les zones à astérisque gardées (preuves comprises)
 function pieceNotesPub(piece, m) {

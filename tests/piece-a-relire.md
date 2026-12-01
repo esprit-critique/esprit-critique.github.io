@@ -143,6 +143,21 @@ La boîte d'infusion contient cinquante sachets (6 à 16 €).
 | M | Bulletin municipal ou tract | 3 | bandeau, bilan avant / après, citation, encadré chiffres, source | période, source |
 | D | Dossier | 5 | deux pièces de formats différents sur la même vérité | — |
 
+### Mentions manquantes en service (1er décembre 2026)
+
+Une pièce saine porte toutes les mentions de son format ; aux niveaux 4 et 5, une pièce piégée peut en omettre une.
+Écarts au tableau ci-dessus : « période » (brève, bulletin) n'est pas une zone séparable, la figure et les phrases
+donnent les années ; « base du chiffre » (publicité) et « effectif » (étude) sont lus par « Chiffrer » ; « comparaison »
+(étude) ferait dépendre le verdict de ce que le joueur suppose du protocole ; « question exacte » (sondage) : sans
+elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'effet suit celui du procédé voisin.
+
+| Id | Nom affiché | Formats (zone) | Effet | Pourquoi (texte affiché) |
+|---|---|---|---|---|
+| `source` | La source des chiffres | brève, bulletin, sondage, étude (source) | non-etablie | Sans source, rien ne permet de vérifier d'où viennent les chiffres. |
+| `financeur` | Le financeur de l'étude | étude (financeur) | aucun | Savoir qui paie une étude ne la rend ni juste ni fausse, mais dit qui pourrait avoir intérêt à son résultat. |
+| `effectif` | Le nombre de personnes interrogées | sondage (fiche, effectif) | non-etablie | Sans l'effectif, impossible de savoir si l'écart dépasse le hasard de l'échantillon. |
+| `dates` | La date de l'enquête | sondage (fiche, dates) | non-etablie | Sans date, rien ne dit que l'opinion mesurée est encore celle d'aujourd'hui. |
+
 ## 7. Leurres (13)
 
 | Id | Imite | Formats | Pourquoi ce n'est pas un piège |

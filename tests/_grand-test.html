@@ -71,9 +71,11 @@ f.onload = async () => {
     ok("service worker : les " + scripts.length + " scripts de la page sont dans FICHIERS", scripts.every(s => fichiersSW.includes(s)), scripts.filter(s => !fichiersSW.includes(s)).join(", "));
     ok("service worker : les trois fichiers du Grand test en cache, version v10 ou plus",
       ["grand-test-donnees.js", "grand-test.js", "grand-test-interface.js"].every(f => fichiersSW.includes(f)) && Number((sw.match(/esprit-critique-v(\d+)/) || [])[1]) >= 10);
-    ok("index.html : données, moteur puis interface du Grand test, avant app.js",
-      scripts.indexOf("grand-test-donnees.js") > -1 && scripts.indexOf("grand-test-donnees.js") < scripts.indexOf("grand-test.js")
-      && scripts.indexOf("grand-test.js") < scripts.indexOf("grand-test-interface.js") && scripts.indexOf("grand-test-interface.js") < scripts.indexOf("app.js"));
+    // Les données sont chargées à l'ouverture d'un atelier (SCRIPTS_DIFFERES, app.js), pas par index.html
+    ok("index.html : moteur puis interface du Grand test, avant app.js ; données différées",
+      scripts.indexOf("grand-test-donnees.js") === -1 && scripts.indexOf("grand-test.js") > -1
+      && scripts.indexOf("grand-test.js") < scripts.indexOf("grand-test-interface.js") && scripts.indexOf("grand-test-interface.js") < scripts.indexOf("app.js")
+      && w.eval("SCRIPTS_DIFFERES")["grand-test"].includes("grand-test-donnees.js"));
 
     // =============== 2. La copie d'essai ===============
     await charger("/_site-grand.html#accueil");

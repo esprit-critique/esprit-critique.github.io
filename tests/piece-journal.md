@@ -143,11 +143,20 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   `a:piece` avant le quiz ciblé d'« Info ou intox » et des « Chiffres qui trompent » : elle décale l'indice du quiz
   ciblé, ce qui peut recréditer une fois ses points d'étape (`etape-parcours`, clé par rang) ; écart accepté. Tout est
   inscrit seulement si `PIECE_VISIBLE`.
-- **P4, reste à faire : niveau 5 (dossier de deux pièces, `simpson`, `citation-tronquee`, `circulaire`) et manques
-  (niveaux 4 et 5).** Les deux demandent d'étendre le moteur (mentions exigées gardées par la génération, deuxième
-  pièce sur la même vérité), l'interface (« Il manque quelque chose », deux feuilles), la notation, `pieceJour.reponse`
-  et le banc `piece-moteur` (non-ambiguïté sur 3 000 graines au niveau 5). Lot à part ; jusque-là, `NIVEAUX_MAX.piece`
-  reste à 4 et le niveau 4 n'a pas de manques (écart au § 4.7).
+- **P4, manques (1er décembre 2026).** `PIECE_MENTIONS` (`piece-donnees.js`) : quatre mentions exigées en service
+  (source, financeur, effectif, dates), chacune liée à une zone par format et dotée d'un effet sur le verdict, celui du
+  procédé voisin ; écarts au tableau du § 4.4 notés dans `tests/piece-a-relire.md` (« période », « base du chiffre »,
+  « comparaison », « question exacte » ne sont pas en service). Au niveau 4 (`manques: [0, 1]`), une pièce piégée peut
+  omettre une mention : tirée avant les leurres (sinon le leurre « source datée » prenait presque toujours la source),
+  jamais sur une zone de piège, de preuve, clé ou de conclusion ; une mention omise compte dans le nombre de zones. Toutes
+  les autres mentions du format sont gardées. Interface : « Il manque quelque chose » ouvre la liste de toutes les
+  mentions du format (jamais seulement les absentes) ; notation : un manque compte dans P, signalé il est trouvé et
+  nommé, signalé à tort c'est une fausse alerte ; la contre-expertise dit ce que la mention aurait porté.
+  `pieceJour.reponse.m` (schéma étendu, clé facultative : les réponses déjà enregistrées restent valides). Pièces du
+  jour du niveau 4 avec un manque : 31 sur 365 (la publication de réseau n'a pas de mention exigée, et la source du
+  bulletin sert presque toujours de leurre). Bancs `piece-moteur` (96 vérifications) et `piece` étendus.
+- **P4, reste à faire : niveau 5** (dossier de deux pièces, `simpson`, `citation-tronquee`, `circulaire`).
+  `NIVEAUX_MAX.piece` reste à 4.
 
 ## Mesures
 
