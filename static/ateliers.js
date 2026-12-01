@@ -578,7 +578,7 @@ function afficherAteliers() {
   }
   if (parties) {
     const p = el("p", "conseil");
-    p.appendChild(lienVers("#portrait", "Voir votre portrait : ce que vos réponses révèlent →", "lien-texte"));
+    p.appendChild(lienVers("#portrait", "Voir votre portrait : ce que vos réponses révèlent", "lien-texte"));
     p.style.marginBottom = "6px";
     carte.appendChild(p);
   }
@@ -779,7 +779,7 @@ function afficherPortrait() {
   // Vue d'ensemble : trois à cinq phrases tirées des mesures ci-dessous, et une suggestion
   const analyse = analysePortrait(donneesPortrait());
   const resume = el("p", "analyse-portrait", analyse.phrases.join(" ") + " ");
-  resume.appendChild(lienVers(analyse.lien[0], analyse.lien[1] + " →", "lien-texte"));
+  resume.appendChild(lienVers(analyse.lien[0], analyse.lien[1], "lien-texte"));
   zone.appendChild(resume);
 
   const blocs = [];
@@ -985,13 +985,13 @@ function afficherPortrait() {
     carte.appendChild(el("h2", null, b.titre));
     if (b.contenu) {
       carte.appendChild(b.contenu);
-      const lien = lienVers(b.adresse, "Rejouer pour affiner →", "lien-texte");
+      const lien = lienVers(b.adresse, "Rejouer pour affiner", "lien-texte");
       lien.style.display = "inline-block";
       lien.style.marginTop = "8px";
       carte.appendChild(lien);
     } else {
       carte.appendChild(el("p", "source", b.aMesurer));
-      carte.appendChild(lienVers(b.adresse, "Mesurer →", "bouton secondaire"));
+      carte.appendChild(lienVers(b.adresse, "Mesurer", "bouton secondaire"));
     }
     zone.appendChild(carte);
   });

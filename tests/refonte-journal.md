@@ -679,3 +679,20 @@ Inspection par l'agent `verificateur` (Playwright, toutes les vues, français et
 - Transition de vue interrompue : rejet attendu intercepté. Puce « All » (anglais) : `min-width: 44px`.
 Non corrigé, à vérifier sur un vrai second appareil : après une fusion de synchronisation au chargement, `memoire`
 (lue une fois, app.js) et un `reglages.sobre` venu d'ailleurs ne seraient pris en compte qu'au rechargement suivant.
+
+## Passe contre les tics visuels des interfaces générées (1er décembre 2026, branche `claude/funny-cannon-bvul83`)
+
+Demande du propriétaire : retirer ce qui « fait IA » (barre de couleur au bord des cartes, coins trop arrondis),
+resserrer l'alignement et l'espacement, ajouter du caractère par la typographie, sans gros changement. Étude
+préalable : listes publiques de tics (avis de designers, pas d'études ; recoupées entre elles) et audit scripté
+(centrage du texte dans les contrôles, marges internes, interlignes) à 320, 390, 768 et 1 280 px.
+- Retirés : barres latérales de 3 à 4 px (cartes, liste des fiches, encadré, cas célèbre, tirage, citation, réplique,
+  exergue ; syllogisme, schéma et Grand test passent à un filet gris de 1 px), formes en gélule, soulèvement au
+  survol, ombre double floue, carré teinté derrière les pictogrammes, bordures en pointillés, flèche « → » décorative
+  (gardée sur les liens qui font avancer ; dictionnaires anglais suivis).
+- Rayons : cartes 6 px, boutons 4 px. Programme du jour : liste à cocher au lieu de trois cases identiques.
+- Espacement : boutons 10 / 20 px, cartes 20 px (24 px entre deux cartes sur ordinateur), tuiles 12 / 16 px, barre
+  de la fiche sur deux lignes sous 360 px (libellés tronqués à 320 px).
+- Typographie : lettrine sur la définition (`initial-letter`), indice tête-bêche au bas de la fiche, liens soulignés
+  façon imprimé, `text-wrap`, guillemet suspendu des citations, numéros de la liste à la couleur de catégorie.
+- Non changé : images à partager (barre de catégorie, autre support), filet du spectre (graphique).
