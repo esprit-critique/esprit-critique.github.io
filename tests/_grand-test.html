@@ -30,8 +30,8 @@ function espionner() {
   w.WebSocket = function (u) { requetes.push("WebSocket " + u); throw new Error("interdit"); };
 }
 const brancher = () => { w = f.contentWindow; d = f.contentDocument; w.addEventListener("error", e => erreursJS.push(e.message)); espionner(); };
-const charger = async adresse => { const fin = new Promise(res => { f.onload = res; }); f.src = adresse; await fin; await pause(200); brancher(); };
-const recharger = async () => { const fin = new Promise(res => { f.onload = res; }); w.location.reload(); await fin; await pause(200); brancher(); };
+const charger = async adresse => { const fin = new Promise(res => { f.onload = res; }); f.src = adresse; await fin; await pause(200); brancher(); await w.chargerDiffere("grand-test"); };
+const recharger = async () => { const fin = new Promise(res => { f.onload = res; }); w.location.reload(); await fin; await pause(200); brancher(); await w.chargerDiffere("grand-test"); };
 const aller = async h => { w.location.hash = h; await pause(150); };
 const vue = () => d.querySelector("main > section:not([hidden])");
 const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);

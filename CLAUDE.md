@@ -53,7 +53,9 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
 
 - DOM construit avec `el()`, `lienVers()`, `svg()`, `dessinerSvg()`, `textContent`. Aucun HTML inséré : Trusted Types
   est actif (`require-trusted-types-for 'script'`), et `innerHTML` lève une erreur. Vider un élément : `replaceChildren()`.
-- Seule règle Trusted Types permise : `esprit-critique` (`app.js`), qui n'accepte que l'adresse du service worker.
+- Seule règle Trusted Types permise : `esprit-critique` (`app.js`), qui n'accepte que l'adresse du service worker et la
+  liste fermée `SCRIPTS_DIFFERES` (scripts chargés à l'ouverture d'un atelier par `chargerDiffere()` : données du Grand
+  test, contours des pays). Un script différé ne figure pas dans les `index.html` ; il reste dans `FICHIERS` de `sw.js`.
 - `python3 tests/securite.py` (contrôle statique : motifs interdits, empreintes et concordance des CSP, liste du
   service worker, expiration de `static/.well-known/security.txt`) doit passer. Modèle de menace : `SECURITE.md`.
 - CSP en balise `meta` : ni style ni gestionnaire d'événement en ligne. Valeurs dynamiques : variables CSS posées par

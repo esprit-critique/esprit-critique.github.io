@@ -803,3 +803,11 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   fichiers du site (mêmes origine et noms, rien de calculé), et séparer la description des ateliers (titre, résumé,
   section : nécessaires à la liste et à la recherche) de leur code. Non fait sans accord : c'est un changement de modèle
   de sécurité et une réorganisation de neuf fichiers.
+- **Chargement différé (accord du propriétaire, 1er décembre 2026).** La règle Trusted Types `esprit-critique` accepte
+  désormais, outre le service worker, la liste fermée `SCRIPTS_DIFFERES` (`app.js`) : données du Grand test
+  (`grand-test-donnees.js`, et sa version anglaise) et contours des pays (`pays-formes.js`). Ils ne sont plus dans les
+  `index.html` ; `chargerDiffere()` les charge une fois, à l'ouverture d'un atelier marqué `differe`, avec un message
+  « Chargement… » et « Réessayer » en cas d'échec (hors ligne : le service worker les a en cache). Gain au premier
+  affichage : environ 165 Kio compressés. `tests/securite.py` vérifie qu'il n'y a qu'une règle, que chaque fichier de
+  la liste existe, figure dans `sw.js` et n'est chargé par aucun `index.html`. Le reste (séparer description et code
+  des autres ateliers) n'est pas fait : gain moindre pour une réorganisation de neuf fichiers.

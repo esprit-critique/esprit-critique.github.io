@@ -26,7 +26,7 @@
   // typeof dans une fonction protégée : une constante dont la déclaration a planté (fichier suivant d'un fichier
   // manquant) lève une erreur au lieu de rendre « undefined »
   const manquants = [
-    [() => typeof BIAIS, "donnees.js"], [() => typeof NS_SVG, "schemas.js"], [() => typeof PAYS, "pays.js"], [() => typeof FORMES_PAYS, "pays-formes.js"], [() => typeof MONDE, "jeux-donnees.js"],
+    [() => typeof BIAIS, "donnees.js"], [() => typeof NS_SVG, "schemas.js"], [() => typeof PAYS, "pays.js"], [() => typeof MONDE, "jeux-donnees.js"],
     [() => typeof PICTOS, "ateliers.js"], [() => typeof NOMS_NIVEAUX, "niveaux.js"], [() => typeof EXPERIENCES, "experiences.js"], [() => typeof JEUX, "chiffres.js"], [() => typeof gauss, "perception.js"], [() => typeof DEBATS, "debattre.js"], [() => typeof SYLLOGISMES, "raisonner.js"], [() => typeof testT, "pratiques.js"], [() => typeof INDICES, "indices.js"], [() => typeof SCHEMAS_SAUVEGARDE, "sauvegarde.js"], [() => typeof ILLUSIONS_DU_JOUR, "illusions.js"], [() => typeof TIRAGE, "tirage.js"], [() => typeof GRADES, "progression.js"], [() => typeof graphiqueBarres, "graphiques.js"], [() => typeof PIECE_MONDES, "piece-donnees.js"], [() => typeof pieceDuJour, "piece.js"], [() => typeof afficherPiece, "piece-interface.js"], [() => typeof gagner, "profil.js"], [() => typeof PARCOURS, "parcours.js"], [() => typeof SYNCHRO, "coffre.js"], [() => typeof MESSAGES_ENLIGNE, "enligne.js"]
   ].filter(([type]) => { try { return type() === "undefined"; } catch (e) { return true; } }).map(([, fichier]) => fichier);
   if (!manquants.length) return;
@@ -2632,16 +2632,42 @@ document.querySelectorAll("[data-langue]").forEach(a => a.addEventListener("clic
 window.addEventListener("hashchange", majLiensLangue);
 majLiensLangue();
 
+// ===================== Scripts chargés à la demande =====================
+// Les plus lourds, inutiles au premier affichage, ne se chargent qu'à l'ouverture de l'atelier qui s'en sert : les
+// données du Grand test (≈ 73 Kio compressés) et les contours des pays (≈ 39 Kio). Trusted Types (CSP « trusted-types
+// esprit-critique ») : l'adresse d'un script passe par la seule règle nommée, qui n'accepte que cette liste fermée,
+// écrite ici en dur, et l'adresse du service worker ; rien n'est calculé à partir de l'adresse de la page (SECURITE.md).
+const ADRESSE_SW = LANGUE === "en" ? "../sw.js" : "sw.js";
+const SCRIPTS_DIFFERES = {
+  "grand-test": LANGUE === "en" ? ["../grand-test-donnees.js", "grand-test-donnees.js"] : ["grand-test-donnees.js"],
+  "pays-formes": [LANGUE === "en" ? "../pays-formes.js" : "pays-formes.js"]
+};
+const POLITIQUE_TT = window.trustedTypes ? trustedTypes.createPolicy("esprit-critique", { createScriptURL: u => {
+  if (u !== ADRESSE_SW && !Object.values(SCRIPTS_DIFFERES).some(l => l.includes(u))) throw new TypeError("Adresse de script refusée : " + u);
+  return u;
+} }) : null;
+const adresseScript = u => POLITIQUE_TT ? POLITIQUE_TT.createScriptURL(u) : u;
+const chargementsDifferes = {};
+// Charge un groupe de scripts, dans l'ordre, une seule fois ; rend une promesse. Un échec (hors ligne sans copie) est
+// oublié, pour qu'une nouvelle tentative recommence
+function chargerDiffere(nom) {
+  if (!chargementsDifferes[nom]) {
+    chargementsDifferes[nom] = SCRIPTS_DIFFERES[nom].reduce((avant, src) => avant.then(() => new Promise((ok, echec) => {
+      const s = document.createElement("script");
+      s.src = adresseScript(src);
+      s.onload = ok;
+      s.onerror = () => echec(new Error(src));
+      document.body.appendChild(s);
+    })), Promise.resolve());
+    chargementsDifferes[nom].catch(() => { delete chargementsDifferes[nom]; });
+  }
+  return chargementsDifferes[nom];
+}
+
 // Mode hors ligne : le service worker garde une copie du site (sw.js). Seulement en HTTPS ou en local.
 // Seulement pour la page elle-même, pas dans un cadre (les bancs d'essai chargent le site dans un cadre)
 if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || location.hostname === "localhost")) {
-  // Trusted Types (CSP « trusted-types esprit-critique ») : l'adresse d'un script passe par une règle nommée, qui
-  // n'accepte que celle du service worker
-  const adresse = LANGUE === "en" ? "../sw.js" : "sw.js";
-  const adresseSure = window.trustedTypes
-    ? trustedTypes.createPolicy("esprit-critique", { createScriptURL: u => { if (u !== adresse) throw new TypeError("Adresse de script refusée : " + u); return u; } }).createScriptURL(adresse)
-    : adresse;
-  navigator.serviceWorker.register(adresseSure).catch(() => { /* hors ligne indisponible : le site fonctionne normalement */ });
+  navigator.serviceWorker.register(adresseScript(ADRESSE_SW)).catch(() => { /* hors ligne indisponible : le site fonctionne normalement */ });
 }
 
 // Verdicts longs (plus d'une ligne environ) : italique en 17 px au lieu de 19, moins fatigant à lire

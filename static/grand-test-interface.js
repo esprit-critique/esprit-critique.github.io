@@ -1380,14 +1380,17 @@ if (GRAND_TEST_VISIBLE) {
     duree: "15 ou 50 min",
     titre: "Le Grand test",
     resume: "Cinq façons de raisonner, mesurées séparément, avec leur marge d'incertitude : ni score global, ni classement. En version express (12 à 15 minutes) ou complète, en plusieurs fois.",
+    differe: "grand-test",   // données chargées à l'ouverture (app.js, chargerDiffere)
     lancer(zone) { afficherGrandTest(zone); }
   }, {
     id: "faux-souvenirs", section: "philosopher", picto: "pensee", couleur: "#8a3f8f", duree: "3 min", titre: "Faux souvenirs",
     resume: "Lisez une liste de mots, puis reconnaissez-les : la mémoire ajoute parfois un mot qui n'y était pas.",
+    differe: "grand-test",
     lancer(zone) { atelierFauxSouvenirs(zone); }
   }, {
     id: "douter-juste", section: "raisonner", picto: "balance", couleur: "#2f6db5", duree: "4 min", titre: "Douter juste",
     resume: "Quatre situations où la preuve permet de conclure, ou où une règle apprise ne s'applique plus : l'esprit critique n'est pas le contre-pied.",
+    differe: "grand-test",
     lancer(zone) { atelierDouterJuste(zone); }
   });
   // Déclarés ici, hors d'ateliers.js : leurs fiches doivent les proposer comme les autres ateliers

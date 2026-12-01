@@ -48,6 +48,8 @@ EN_AJOUTER([
   ["{0} / {1} essayés", "{0} / {1} tried"],
   ["← Ateliers", "← Workshops"],
   ["Parcours : {0}", "Path: {0}"],
+  ["Chargement…", "Loading…"],
+  ["Les données de cet atelier n'ont pas pu être chargées. Vérifiez votre connexion à Internet.", "This workshop's data could not be loaded. Check your Internet connection."],
   ["les fiches « {0} » au quiz", "the “{0}” entries in the quiz"],
   ["l'atelier « {0} »", "the “{0}” workshop"],
   ["les notions proches au quiz", "similar concepts in the quiz"],

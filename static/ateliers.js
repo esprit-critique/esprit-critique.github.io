@@ -685,6 +685,21 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   const zone = el("div", "zone-jeu");
   carte.appendChild(zone);
   conteneur.appendChild(carte);
+  // Atelier dont les données se chargent à la demande (chargerDiffere, app.js) : un message le temps du chargement,
+  // une nouvelle tentative si le réseau manque
+  if (atelier.differe) {
+    const attente = el("p", "source", "Chargement…");
+    attente.setAttribute("role", "status");
+    zone.appendChild(attente);
+    chargerDiffere(atelier.differe).then(() => { zone.replaceChildren(); atelier.lancer(zone); }, () => {
+      zone.replaceChildren(el("p", null, "Les données de cet atelier n'ont pas pu être chargées. Vérifiez votre connexion à Internet."));
+      const b = el("button", "bouton", "Réessayer");
+      b.type = "button";
+      b.addEventListener("click", () => ouvrirAtelier(conteneur, atelier, adresseCourante));
+      zone.appendChild(b);
+    });
+    return;
+  }
   atelier.lancer(zone);
 }
 

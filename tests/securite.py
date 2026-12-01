@@ -141,5 +141,24 @@ else:
 
 for p in problemes:
     print("ÉCHEC", p)
+# ---------- Trusted Types : une seule règle, et une liste fermée de scripts différés ----------
+# La règle « esprit-critique » (app.js) n'accepte que le service worker et SCRIPTS_DIFFERES : une seconde règle, ou un
+# script différé absent du site ou de la liste du service worker, rouvrirait ou casserait ce verrou.
+regles = [rel(c) for c in publies("*.js") for _ in re.finditer(r"createPolicy\(", open(c, encoding="utf-8").read())]
+if regles != ["app.js"]:
+    problemes.append(f"Trusted Types : une seule règle attendue, dans app.js (trouvées : {regles})")
+app = open(os.path.join(STATIC, "app.js"), encoding="utf-8").read()
+m = re.search(r"const SCRIPTS_DIFFERES = \{(.*?)\n\};", app, re.S)
+differes = sorted({os.path.basename(x) for x in re.findall(r'"([^"]+\.js)"', m.group(1))}) if m else []
+liste_sw = open(os.path.join(STATIC, "sw.js"), encoding="utf-8").read()
+for nom in differes:
+    if not os.path.exists(os.path.join(STATIC, nom)):
+        problemes.append(f"script différé introuvable : {nom}")
+    if f'"{nom}"' not in liste_sw and f"'{nom}'" not in liste_sw:
+        problemes.append(f"script différé absent de la liste du service worker : {nom}")
+    for page in ("index.html", "en/index.html"):
+        if re.search(r'<script src="(?:\.\./)?' + re.escape(nom) + '"', open(os.path.join(STATIC, page), encoding="utf-8").read()):
+            problemes.append(f"script différé chargé aussi par {page} : {nom}")
+
 print("sécurité :", f"{len(problemes)} problème(s)" if problemes else "OK")
 sys.exit(1 if problemes else 0)
