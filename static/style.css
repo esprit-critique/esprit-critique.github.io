@@ -948,6 +948,16 @@ label[for] { display: block; margin: 0 0 8px; }
 .atelier .atelier-corps { min-width: 0; }
 .atelier h2 { font-size: 19px; }
 .atelier p { font-size: 14px; }
+/* Espaces que donnait la phrase grise retirée sous les titres (décembre 2026) : sommaire des ateliers, premier bloc de
+   l'accueil après la salutation, bouton d'une mesure à faire du portrait */
+#vue-ateliers > .sommaire-ateliers { margin-top: 16px; }
+.accueil-tete > .salut-accueil + * { margin-top: 20px; }
+.a-mesurer h2 + .bouton { margin-top: 12px; }
+/* Cartes d'atelier et de parcours : le titre ouvre le paragraphe (titre courant, comme une entrée de dictionnaire), au lieu
+   d'un titre suivi d'une phrase grise qui l'explique, motif des interfaces générées (décembre 2026). Le résumé reste,
+   pour choisir ; il prend la couleur du texte. */
+.atelier:not(.gt-vedette) .atelier-corps > h2, .carte-parcours > h2 { display: inline; margin: 0 6px 0 0; font-size: 19px; }
+.atelier:not(.gt-vedette) .atelier-corps > h2 + p, .carte-parcours > h2 + p { display: inline; margin: 0; color: var(--texte); font-size: 15px; line-height: 1.5; }
 
 .picto-cadre {
   width: 52px; height: 52px;

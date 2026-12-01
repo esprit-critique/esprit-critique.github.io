@@ -214,7 +214,7 @@ const CLES_SAUVEGARDE = [
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
   "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
-  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours"
+  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours"
 ];
 
 // Forme attendue de chaque clé, pour vérifier une sauvegarde importée : une valeur d'une autre forme
@@ -223,7 +223,7 @@ const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit",
     "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
-    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "pieceJour", "pieceBilan", "partieEnCours"],
+    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours"],
   nombre: ["objectif", "jourMax"],
   texte: ["derniereFiche", "modeQuiz", "typeFiches", "themePays", "theme"],
   booleen: ["certitudeQuiz", "ceciteFaite"]
@@ -977,6 +977,8 @@ function ouverture() {
 // survit pas à un rechargement) ; sinon « Continuer » promettait une reprise et relançait une série neuve
 function libelleEntreeQuiz() {
   if (quiz.serie.length && quiz.index > 0 && quiz.index < quiz.serie.length) return T("Reprendre le quiz : question {0} sur {1}", quiz.index + 1, quiz.serie.length);
+  const gardee = !quiz.serie.length ? lire("quizEnCours", null) : null;   // série gardée avant un rechargement
+  if (gardee && gardee.j === aujourdHui() && Array.isArray(gardee.q) && gardee.index < gardee.q.length) return T("Reprendre le quiz : question {0} sur {1}", gardee.index + 1, gardee.q.length);
   return Object.keys(memoire).length ? T("Une nouvelle série de quiz") : T("Commencer le quiz : 10 situations");
 }
 
@@ -1018,9 +1020,8 @@ function afficherAccueil() {
   // #accueil/presentation (bouton ci-dessous, lien du guide) le rouvre à la demande
   const presentation = location.hash === "#accueil/presentation";
   const bienvenue = nouveau || presentation ? carteBienvenue(presentation) : null;
-  // Le sommaire chiffré du site ; la présentation, quand elle est ouverte, dit la même chose (« Où trouver quoi ») :
-  // une fois suffit, et la situation du jour remonte d'autant sur téléphone
-  if (!bienvenue) tete.appendChild(el("p", "page-intro", T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length)));
+  // Le sommaire chiffré du site est passé dans le guide (phraseDuSite) : sous la salutation, il faisait une seconde
+  // phrase d'explication sous un titre (demande du propriétaire, décembre 2026)
   const appel = el("div", "appel-action");
   // Nouveau venu : l'action principale tout de suite, au-dessus de la présentation (elle n'apparaissait qu'à son
   // 4e écran). Même effet que le bouton de la présentation : le parcours devient actif, la présentation est close
@@ -1699,8 +1700,52 @@ function serieDeDuels() {
     type: x.type, fiche: x.fiche, voisine: x.voisine,
     cas: melanger(x.situations)[0][0],
     options: melanger([x.fiche, x.voisine.fiche]),
-    consigne: "Laquelle de ces deux notions proches décrit la situation ?"
+    consigne: CONSIGNE_DUEL
   }));
+}
+const CONSIGNE_DUEL = "Laquelle de ces deux notions proches décrit la situation ?";
+
+// ===================== Série de quiz en cours =====================
+// Gardée sur cet appareil (clé quizEnCours ; jamais synchronisée : CLES_APPAREIL, coffre.js), pour qu'un rechargement
+// ou une fermeture ne la perde plus : on la retrouve le même jour, à la question où on l'avait laissée (audit
+// d'expérience, décembre 2026). Les fiches sont désignées par leur clé (INDEX), la situation par son rang parmi cas,
+// cas2 et casSup. Le chrono n'est pas gardé : une partie de 60 secondes ne se reprend pas.
+const situationsDe = f => [f.cas, f.cas2, ...(f.casSup || [])];
+let cleDeFiche = null;   // fiche → clé, construit à la première sauvegarde
+function sauverQuizEnCours() {
+  if (quiz.mode === "chrono" || !quiz.serie.length || quiz.index >= quiz.serie.length || !quiz.serie.some(q => q.reponse)) { effacer("quizEnCours"); return; }
+  if (!cleDeFiche) cleDeFiche = new Map([...INDEX.entries()].map(([cle, r]) => [r.fiche, cle]));
+  ecrire("quizEnCours", {
+    j: aujourdHui(), mode: quiz.mode, index: quiz.index, bonnes: quiz.bonnes, points: (quiz.points || []).map(x => x || 0),
+    q: quiz.serie.map(q => {
+      const e = { f: cleDeFiche.get(q.fiche), c: Math.max(0, situationsDe(q.fiche).indexOf(q.cas)), o: q.options.map(o => cleDeFiche.get(o)) };
+      if (q.voisine) e.v = cleDeFiche.get(q.voisine.fiche);
+      if (q.libre) e.l = true;
+      if (q.reponse) { if (cleDeFiche.has(q.reponse)) e.r = cleDeFiche.get(q.reponse); else e.rl = String(q.reponse.nom || ""); }
+      if (q.niveau) e.n = q.niveau;
+      return e;
+    })
+  });
+}
+// Rend vrai si une série du jour a été retrouvée ; une série illisible (fiche disparue…) est oubliée
+function reprendreQuizEnCours() {
+  const s = lire("quizEnCours", null);
+  if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono"))) { effacer("quizEnCours"); return false; }
+  // Seulement la série du mode affiché (une séance n'est jamais écrite dans modeQuiz : elle se reprend telle quelle)
+  if (s.mode !== quiz.mode && s.mode !== "seance") return false;
+  const serie = (s.q || []).map(e => {
+    const r = INDEX.get(e.f), options = (e.o || []).map(k => INDEX.get(k));
+    if (!r || !options.length || options.some(x => !x)) return null;
+    const q = { type: r.type, fiche: r.fiche, cas: situationsDe(r.fiche)[e.c] || r.fiche.cas, options: options.map(x => x.fiche) };
+    if (e.v) { const v = INDEX.get(e.v); if (!v) return null; q.voisine = v; q.consigne = CONSIGNE_DUEL; }
+    if (e.l) q.libre = true;
+    if (e.r && INDEX.get(e.r)) q.reponse = INDEX.get(e.r).fiche; else if (e.rl) q.reponse = { nom: e.rl };
+    if (e.n) q.niveau = e.n;
+    return q;
+  });
+  if (!serie.length || serie.some(q => !q) || !(s.index < serie.length)) { effacer("quizEnCours"); return false; }
+  Object.assign(quiz, { mode: s.mode, serie, index: s.index, bonnes: s.bonnes || 0, points: s.points || [], pointsDonnes: false });
+  return true;
 }
 
 function noterDuel(cle, juste) {
@@ -1777,6 +1822,7 @@ function nouvelleSerie() {
 }
 
 function lancerQuiz(mode) {
+  effacer("quizEnCours");   // nouvelle série demandée : l'ancienne, gardée, ne doit pas revenir au rechargement
   quiz.mode = mode;
   ecrire("modeQuiz", mode);
   nouvelleSerie();
@@ -1816,6 +1862,7 @@ function afficherFiltresQuiz() {
 }
 
 function afficherQuiz() {
+  sauverQuizEnCours();
   afficherFiltresQuiz();
   const zone = $("zone-quiz");
   zone.replaceChildren();
@@ -1874,7 +1921,7 @@ function afficherQuiz() {
     arret.type = "button";
     arret.addEventListener("click", () => {
       const faites = quiz.serie.filter(x => x.reponse).length;
-      if (!faites) { quiz.serie = []; quiz.mode = lire("modeQuiz", "tout"); location.hash = "accueil"; return; }
+      if (!faites) { quiz.serie = []; quiz.mode = lire("modeQuiz", "tout"); effacer("quizEnCours"); location.hash = "accueil"; return; }
       quiz.serie = quiz.serie.slice(0, faites);
       quiz.index = faites;
       afficherQuiz();
@@ -1899,6 +1946,7 @@ function afficherQuiz() {
     if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else enregistrerReponse(cle, juste, certitude);
     if (certitude) noterCertitude(cle, certitude, juste);
     compteur.textContent = pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses");
+    sauverQuizEnCours();
   }, actions => {
     actions.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, "Voir la fiche", "bouton secondaire"));
     const fin = quiz.index === quiz.serie.length - 1;
@@ -2013,7 +2061,7 @@ function bilanSeance(zone) {
   const terminer = el("button", "bouton", "Terminer");
   terminer.type = "button";
   terminer.dataset.suivant = "1";
-  terminer.addEventListener("click", () => { quiz.serie = []; quiz.mode = lire("modeQuiz", "tout"); location.hash = "accueil"; });
+  terminer.addEventListener("click", () => { quiz.serie = []; quiz.mode = lire("modeQuiz", "tout"); effacer("quizEnCours"); location.hash = "accueil"; });
   const moment = el("button", "bouton secondaire", "Choisir un moment pour la prochaine révision");
   moment.type = "button";
   moment.addEventListener("click", () => exporterRevisions());
@@ -2151,12 +2199,14 @@ function afficherPage() {
       quiz.mode = id;
       ecrire("modeQuiz", id);
       quiz.serie = [];
+      effacer("quizEnCours");   // un autre mode choisi : la série laissée en cours est abandonnée
     }
     // Une séance (mode sobre) ne se relance pas depuis l'onglet Quiz : finie, ou mode sobre quitté, on revient au mode
     // choisi par l'utilisateur (« seance » n'est jamais écrit dans modeQuiz)
     if (quiz.mode === "seance" && (quiz.index >= quiz.serie.length || !modeSobre())) { quiz.mode = lire("modeQuiz", "tout"); quiz.serie = []; }
     // Nouvelle série si aucune n'est en cours, ou si la précédente est terminée
-    if (quiz.serie.length === 0 || (precedent.vue !== "quiz" && quiz.index >= quiz.serie.length)) nouvelleSerie();
+    // Après un rechargement, la série du jour laissée en cours est reprise (reprendreQuizEnCours)
+    if ((quiz.serie.length === 0 && !reprendreQuizEnCours()) || (precedent.vue !== "quiz" && quiz.index >= quiz.serie.length)) nouvelleSerie();
     afficherQuiz();
   }
 
@@ -2524,6 +2574,11 @@ function transitionDeVue(majDom) {
 // Filet du spectre sous l'en-tête : un segment par catégorie, de largeur proportionnelle à son nombre de fiches
 // Article du guide « Lire une pièce » (piece-interface.js) : seulement quand la pièce du jour est publiée
 if (PIECE_VISIBLE) pieceArticleGuide();
+// Ce que contient le site, en tête du guide (la phrase était sous la salutation de l'accueil) ; chiffres à jour
+function phraseDuSite() {
+  return T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length);
+}
+if ($("guide-site")) $("guide-site").prepend(texteNoeud(phraseDuSite() + " "));
 // Guide (plus de 30 écrans sur téléphone) : sous chaque article, un lien qui remonte au sommaire. Hors de l'article,
 // pour que la recherche (recherche.js, texte de l'article) ne trouve pas « sommaire » partout
 document.querySelectorAll("#vue-guide article.carte[id^='g-']").forEach(article => {

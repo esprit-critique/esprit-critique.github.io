@@ -361,3 +361,8 @@ Captures avant et après dans le dossier de travail (`cap-avant/`, `cap/`, `apre
 Inchangé partout : zéro défaut de contraste, de nom, de cible ou de débordement ; aucune animation en mouvement
 réduit ; aucune erreur JavaScript. Reste ouvert : la série de quiz perdue au rechargement (G5, seul le libellé a
 changé), le poids des scripts (G9), la lecture réelle par un lecteur d'écran.
+
+**Suites (même jour).** G5 est corrigé : la série de quiz en cours est gardée sur l'appareil (clé `quizEnCours`) et
+reprise après un rechargement, le même jour, dans le même mode. Le motif « titre puis phrase qui l'explique » est
+retiré des pages, des cartes et du portrait (voir `DESIGN.md`, « Textes de l'interface ») ; la phrase qui résume le
+site est passée de l'accueil au guide. Restent ouverts : la lecture par un vrai lecteur d'écran et le poids des scripts.

@@ -552,8 +552,8 @@ function afficherAteliers() {
   const zone = $("vue-ateliers");
   zone.replaceChildren();
   zone.classList.add("large");   // ordinateur large : les cartes d'atelier sur deux colonnes (style.css)
-  zone.append(el("h1", "page-titre", "Ateliers"),
-    el("p", "page-intro", T("{0} : estimer le monde réel, mesurer sa confiance, éprouver sa perception et refaire les expériences classiques. Répondez spontanément : c'est la première réaction qui est intéressante.", pluriel(tousLesAteliers().length, "atelier"))));
+  // Pas de phrase grise sous le titre (motif des interfaces générées, décembre 2026) : les faits au-dessus, en étiquette
+  zone.append(el("p", "surtitre", T("{0} · {1} sections", pluriel(tousLesAteliers().length, "atelier"), SECTIONS_ATELIERS.length)), el("h1", "page-titre", "Ateliers"));
 
   // Bilan personnel
   const resultats = lire("resultatsAteliers", {});
@@ -631,7 +631,7 @@ function afficherAteliers() {
     // Corps de la section : masqué tant que la section est pliée
     const corps = el("div", "corps-section");
     corps.id = "corps-" + section.id;
-    corps.appendChild(el("p", "intro-section", section.intro));
+    // Pas de paragraphe d'introduction sous le titre de section : le bouton dit déjà le nom et « 2 / 6 essayés »
     const grille = el("div", "cartes-grille");
     ateliers.forEach(a => grille.appendChild(carteAtelier(a)));
     corps.appendChild(grille);
@@ -778,8 +778,7 @@ function afficherPortrait() {
   const zone = $("vue-portrait");
   zone.replaceChildren();
   zone.appendChild(lienVers("#ateliers", "← Ateliers", "lien retour"));
-  zone.append(el("h1", "page-titre", "Votre portrait"),
-    el("p", "page-intro", "Ce que vos réponses aux ateliers révèlent de votre façon de juger. Chaque mesure s'affine à mesure que vous jouez ; tout reste dans votre navigateur."));
+  zone.append(el("h1", "page-titre", "Votre portrait"));
   // Vue d'ensemble : trois à cinq phrases tirées des mesures ci-dessous, et une suggestion
   const analyse = analysePortrait(donneesPortrait());
   const resume = el("p", "analyse-portrait", analyse.phrases.join(" ") + " ");
@@ -986,7 +985,10 @@ function afficherPortrait() {
   [...mesures, ...blocs.filter(b => !b.contenu)].forEach(b => {
     const carte = el("article", "carte" + (b.contenu ? "" : " a-mesurer"));
     carte.style.setProperty("--c", b.couleur);
-    carte.appendChild(el("h2", null, b.titre));
+    // À mesurer : la question est le titre, le nom de la mesure passe en étiquette au-dessus (plus d'intertitre suivi
+    // d'une question qui le paraphrase)
+    if (b.contenu) carte.appendChild(el("h2", null, b.titre));
+    else carte.append(el("p", "surtitre", b.titre), el("h2", null, b.aMesurer));
     if (b.contenu) {
       carte.appendChild(b.contenu);
       const lien = lienVers(b.adresse, "Rejouer pour affiner", "lien-texte");
@@ -994,7 +996,6 @@ function afficherPortrait() {
       lien.style.marginTop = "8px";
       carte.appendChild(lien);
     } else {
-      carte.appendChild(el("p", "source", b.aMesurer));
       carte.appendChild(lienVers(b.adresse, "Mesurer", "bouton secondaire"));
     }
     zone.appendChild(carte);

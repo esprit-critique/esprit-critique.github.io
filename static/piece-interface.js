@@ -36,9 +36,9 @@ function afficherPiece(id) {
   const p = pieceEnCours.piece;
   const tete = el("div", "pdj-tete");
   const vueOrigine = pieceEnCours.origine;
-  tete.append(el("p", "surtitre", vueOrigine === "libre" ? "Pièce libre" : vueOrigine === "archive" ? "Archives : sans point" : "La pièce du jour"),
-    el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"),
-    el("p", "page-intro", "Un document fictif, peut-être truqué. Repérez ce qui trompe, nommez le procédé, puis lisez la contre-expertise."));
+  tete.append(el("p", "surtitre", vueOrigine === "libre" ? "Pièce libre · document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"),
+    el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"));
+  // Pas de phrase grise sous le titre : la barre d'étapes (Repérer, Nommer…) et sa consigne disent quoi faire
   const mise = el("div", "pdj-mise");
   mise.style.setProperty("--c", p.couleur);
   const rail = el("aside", "pdj-rail");
@@ -700,7 +700,7 @@ function cartePieceDuJour() {
 // Pièces libres au niveau choisi, records par niveau, archives des 30 derniers jours
 function atelierPiece(zone) {
   zone.replaceChildren();
-  zone.appendChild(el("p", "page-intro", "Des documents fictifs, peut-être truqués, à expertiser comme la pièce du jour : repérer, nommer, chiffrer, conclure. Les pièces libres se partagent par leur adresse."));
+  zone.appendChild(el("p", "surtitre", T("Documents fictifs · repérer, nommer, chiffrer, conclure · partage par l'adresse")));
   zone.appendChild(choixNiveau("piece", () => atelierPiece(zone)));
   const niveau = pieceNiveauJoueur();
   const lancer = el("button", "bouton", T("Une pièce libre, niveau {0}", niveau));

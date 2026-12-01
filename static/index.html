@@ -130,8 +130,9 @@
       </section>
 
       <section id="vue-quiz" class="vue" hidden>
+        <!-- Faits en étiquette au-dessus du titre, pas de phrase grise dessous (DESIGN.md, « Titres ») -->
+        <p class="surtitre">Dix situations par série</p>
         <h1 class="page-titre">Quiz</h1>
-        <p class="page-intro">Dix situations : à vous d'identifier le biais ou le sophisme. Les notions ratées reviennent dans « À réviser », à intervalles croissants.</p>
         <div id="filtres-quiz" class="puces"></div>
         <!-- Pas de région vivante : le focus va au verdict puis à la question suivante (app.js, focusSur), qui sont lus ;
              la zone entière annoncée en plus faisait tout relire -->
@@ -147,8 +148,8 @@
       <!-- Guide : texte fixe -->
       <section id="vue-guide" class="vue guide" hidden>
         <h1 class="page-titre">Guide</h1>
-        <p class="page-intro">Les notions de base, une méthode pour examiner une affirmation et quelques outils pour débattre.</p>
-        <p><a class="lien-texte" href="#accueil/presentation">Revoir la présentation du site</a></p>
+        <!-- Ce que contient le site (phrase venue de l'accueil, chiffres posés par app.js), puis la présentation -->
+        <p id="guide-site"><a class="lien-texte" href="#accueil/presentation">Revoir la présentation du site</a></p>
 
         <nav class="carte" aria-label="Sommaire du guide">
           <ul class="sommaire">

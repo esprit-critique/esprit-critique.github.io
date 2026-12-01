@@ -131,6 +131,17 @@ f.onload = async () => {
       return precis.filter(Boolean).length === 1 && precis[q.juste];
     }).map(q => q.id)`);
     ok("le monde en chiffres : la bonne réponse n'est jamais le seul nombre précis", seulPrecis.length === 0, seulPrecis.join(", "));
+    // Série en cours gardée sur l'appareil (quizEnCours) : sauvée puis reprise à l'identique, puis l'état du banc rétabli
+    const repriseQuiz = w.eval(`(() => {
+      const avant = { mode: quiz.mode, serie: quiz.serie, index: quiz.index, bonnes: quiz.bonnes, points: quiz.points };
+      quiz.mode = "tout"; nouvelleSerie(); quiz.serie[0].reponse = quiz.serie[0].options[0]; quiz.index = 1; quiz.bonnes = 0;
+      const attendu = quiz.serie.map(q => q.fiche.id + "|" + q.cas).join();
+      sauverQuizEnCours(); quiz.serie = [];
+      const repris = reprendreQuizEnCours() && quiz.index === 1 && quiz.serie.map(q => q.fiche.id + "|" + q.cas).join() === attendu && quiz.serie[0].reponse === quiz.serie[0].options[0];
+      effacer("quizEnCours"); Object.assign(quiz, avant);
+      return repris;
+    })()`);
+    ok("quiz : une série en cours est reprise à l'identique après un rechargement", repriseQuiz === true);
     ok("quiz : option « Indiquer ma certitude » cochée par défaut", vue().querySelector(".option-certitude input").checked);
     touche("2");
     ok("certitude : demandée avant la correction", !!vue().querySelector(".certitude") && !vue().querySelector(".retour-quiz"));
@@ -231,7 +242,7 @@ f.onload = async () => {
       ok("portrait, analyse du profil « " + nom + " » : texte attendu, 5 phrases au plus", texte === attendu && a.phrases.length + 1 <= 5, texte);
     });
     await aller("portrait");
-    ok("portrait : paragraphe d'analyse sous le titre", !!vue().querySelector("h1 + .page-intro + .analyse-portrait a"));
+    ok("portrait : paragraphe d'analyse sous le titre", !!vue().querySelector("h1 + .analyse-portrait a"));
     ok("portrait : une paire n'est signalée qu'à partir de 5 duels (la série ci-dessus n'en joue qu'un par paire)", !/Les paires que vous confondez/.test(vue().textContent));
     ok("portrait : notions proches et certitude", /Les notions proches/.test(vue().textContent) && /Certitude au quiz/.test(vue().textContent) && /Erreurs commises en étant sûr/.test(vue().textContent));
     await aller("quiz/tout");
@@ -333,7 +344,7 @@ f.onload = async () => {
     ok("défi sur mesure : codes piégés refusés", ["", "x", "AAAA.AAAA-12", "<b>.x-1", "QQ.QQ-1234567890", "QQ.QQ"].every(c => w.decoderDefiPerso(c) === null));
     // Défier un ami : le score à battre (entier de 0 à 10) est lu dans l'adresse ; tout autre texte en est retiré
     await aller("defi/123/7");
-    ok("défier un ami : #defi/123/7 annonce le score à battre", w.location.hash === "#defi/123/7" && /score à battre est de 7 \/ 10/.test(vue().textContent));
+    ok("défier un ami : #defi/123/7 annonce le score à battre", w.location.hash === "#defi/123/7" && /score à battre\s*:\s*7 \/ 10/.test(vue().textContent));
     const retenues = [];
     for (const piege of ["defi/123/11", "defi/123/07", "defi/123/abc", "defi/123/%3Cb%3E", "defi/12x/5"]) { await aller(piege); retenues.push(w.location.hash); }
     ok("défier un ami : score hors de 0 à 10, texte ou graine invalide retirés de l'adresse",

@@ -762,3 +762,24 @@ chercher les autres indices qui aident à deviner et les corriger ; ajouter des 
   qui porte son nom : « dite de Ponzo », sans date). Vérifié dans les 4 configurations et en anglais : égalité
   atteignable au curseur, curseur au clavier, zéro défaut d'affichage, partie complète jusqu'au bilan.
 - Pièce du jour : non publiée par choix (`PIECE_VISIBLE = false`) ; lots P4 et P5 restants, bascule au propriétaire.
+
+### Suite : titres sans phrase d'explication, reprise du quiz (1er décembre 2026, même branche)
+
+Demande du propriétaire : retirer le motif « titre puis phrase qui l'explique » (il « fait IA »), sauf sur l'accueil ;
+mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
+- Inventaire scripté (14 vues) : 12 pages à phrase grise sous le titre, 67 cartes titre + résumé, 15 blocs du
+  portrait, 8 introductions de sections d'ateliers. Contenus des fiches et du guide laissés (intertitres de texte).
+- Pages : les faits passent au-dessus du titre, en étiquette (Quiz « Dix situations par série », Ateliers « 51
+  ateliers · 8 sections », Parcours « 16 parcours · de 20 à 55 min · rien n'est verrouillé », Cartes « Auto-évaluation ·
+  rien n'est enregistré », défis, quiz ciblé, Pièce du jour) ; Portrait sans phrase ; consigne du défi sur mesure dans
+  sa carte. Sections d'ateliers sans introduction. Cartes d'ateliers et de parcours : titre courant, en ligne, le résumé
+  garde l'aide au choix (le Grand test, carte de mise en avant, garde sa forme). Portrait : une mesure à faire a sa
+  question pour titre, son nom en étiquette.
+- Accueil : la phrase « 51 biais et 39 sophismes… » quitte l'accueil pour la tête du guide (`phraseDuSite()`, chiffres
+  à jour), avec « Revoir la présentation du site ».
+- Reprise du quiz (G5 de l'audit, resté ouvert) : nouvelle clé `quizEnCours` (CLES_SAUVEGARDE, FORMES_SAUVEGARDE,
+  SCHEMAS_SAUVEGARDE, CLES_APPAREIL : jamais synchronisée), sauvée à chaque réponse et effacée au bilan, à l'arrêt d'une
+  séance ou au choix d'un autre mode ; reprise le même jour, dans le même mode. Vérifié : tout, proches, libre (même
+  question, même situation, même score), libellé « Reprendre le quiz : question 4 sur 10 » sur l'accueil, rien le
+  lendemain. Contrôle ajouté à `_test.html`.
+- `DESIGN.md`, « Textes de l'interface » : règle des titres. `CACHE` v73.

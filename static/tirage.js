@@ -169,8 +169,8 @@ function afficherCartes(type) {
   const fiches = fichesFiltrees(type).length ? fichesFiltrees(type) : TYPES[type].fiches;
   const sac = sacDeTirage(fiches);
   let fiche = sac.tirer(), verso = false;
-  zone.append(lienVers("#" + type, "← " + TYPES[type].pluriel, "lien retour"), el("h1", "page-titre", "Cartes"),
-    el("p", "page-intro", T("Une situation au recto : quel est le {0} ? Retournez la carte pour vérifier. Rien n'est enregistré : c'est une auto-évaluation.", TYPES[type].singulier)));
+  // Faits en étiquette au-dessus du titre, pas de phrase grise dessous (décembre 2026) ; le bouton « Retourner » dit le reste
+  zone.append(lienVers("#" + type, "← " + TYPES[type].pluriel, "lien retour"), el("p", "surtitre", T("Auto-évaluation · rien n'est enregistré")), el("h1", "page-titre", "Cartes"));
   const carte = el("article", "carte carte-recto-verso a-indice");
   carte.setAttribute("aria-live", "polite");
   const actions = el("div", "actions actions-cartes");
@@ -275,9 +275,9 @@ function afficherDefiLibre(texte, scoreAmi) {
   const zone = $("vue-accueil");
   zone.replaceChildren();
   zone.classList.remove("large");
-  zone.append(lienVers("#accueil", "← Accueil", "lien retour"), el("h1", "page-titre", "Défi libre"),
-    el("p", "page-intro", T("Défi n° {0} : dix questions, les mêmes pour tous ceux qui ouvrent cette adresse. Le score n'est pas enregistré, mais la partie compte pour vos points de lucidité et votre série de jours.", graine)));
-  if (ami !== null) zone.appendChild(el("p", "page-intro", T("On vous défie : le score à battre est de {0} / 10.", ami)));
+  zone.append(lienVers("#accueil", "← Accueil", "lien retour"),
+    el("p", "surtitre", T("Défi n° {0} · le même pour tous", graine) + (ami !== null ? " · " + T("score à battre : {0} / 10", ami) : "")),
+    el("h1", "page-titre", "Défi libre"));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);
@@ -403,8 +403,8 @@ function afficherDefiPerso(code, scoreAmi) {
   if (!defi) { location.replace("#defi/perso"); return; }
   if (scoreAmi !== undefined && ami === null) { location.replace("#defi/perso/" + code); return; }
   const adresse = location.origin + location.pathname + "#defi/perso/" + code;
-  zone.appendChild(el("p", "page-intro", T("{0} sur des fiches choisies : les mêmes situations, dans le même ordre, pour tous ceux qui ouvrent cette adresse. Le score n'est pas enregistré.", pluriel(n, "question"))));
-  if (ami !== null) zone.appendChild(el("p", "page-intro", T("On vous défie : le score à battre est de {0} / {1}.", ami, n)));
+  zone.querySelector("h1").before(el("p", "surtitre", T("{0} sur des fiches choisies · les mêmes pour tous", pluriel(n, "question"))
+    + (ami !== null ? " · " + T("score à battre : {0} / {1}", ami, n) : "")));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);
@@ -452,8 +452,9 @@ function afficherDefiPerso(code, scoreAmi) {
 
 // Choix des fiches : de une à toutes, par type et par catégorie ; raccourcis pour tout cocher ou tirer au hasard
 function choisirFichesDefiPerso(zone) {
-  zone.appendChild(el("p", "page-intro", "Choisissez les notions : le site fabrique un lien, et chacun répond aux mêmes situations. Une question par fiche cochée, de une à toutes."));
+  // La consigne dans la carte du formulaire, pas en phrase grise sous le titre de la page
   const carte = el("article", "carte");
+  carte.appendChild(el("p", "consigne", "Cochez les notions : une question par fiche, puis un lien à partager"));
   const cases = new Map();
   const compte = el("p", "source");
   compte.setAttribute("aria-live", "polite");

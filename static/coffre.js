@@ -157,7 +157,8 @@ async function ecrireEtatSynchro(etat) {
 const SYNCHRO = { actif: false, statut: "inactif", minuterie: null, derniere: 0, enCours: null };
 // Clés propres à cet appareil, jamais synchronisées : le plus grand jour vu suit l'horloge de l'appareil (une horloge
 // fausse ailleurs ne doit pas figer celui-ci), et une partie en cours sur un appareil serait comptée deux fois
-const CLES_APPAREIL = ["jourMax", "partieEnCours"];
+// … et la série de quiz en cours (quizEnCours) : propre à l'appareil, comme une partie d'atelier
+const CLES_APPAREIL = ["jourMax", "partieEnCours", "quizEnCours"];
 // Appelé par ecrire() : seulement quand un compte est actif sur cet appareil
 function noterModification(cle) {
   if (!SYNCHRO.actif || !CLES_SAUVEGARDE.includes(cle) || CLES_APPAREIL.includes(cle)) return;
