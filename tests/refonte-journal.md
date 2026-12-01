@@ -696,3 +696,19 @@ préalable : listes publiques de tics (avis de designers, pas d'études ; recoup
 - Typographie : lettrine sur la définition (`initial-letter`), indice tête-bêche au bas de la fiche, liens soulignés
   façon imprimé, `text-wrap`, guillemet suspendu des citations, numéros de la liste à la couleur de catégorie.
 - Non changé : images à partager (barre de catégorie, autre support), filet du spectre (graphique).
+
+## Étymologies grecques et latines (1er décembre 2026, branche `claude/etymologies-grecques-latines-ubuhlp`)
+
+Dernier point de la passe « registre grec » (PR #146). Sources : TLFi (CNRTL) lu directement, SEP en seconde source ;
+Britannica (défi Cloudflare), Merriam-Webster, Gaffiot, Lewis & Short injoignables ; IEP en erreur 500 ce jour.
+Propositions dans `tests/propositions-etymologies.md`, contre-vérifiées par `verificateur-sources` : 7 validées,
+3 corrigées (B1 « formé sur », B14 sans crochets, S1 sans la traduction « vers l'homme »), 5 rejetées.
+- Nouveau champ `etymologie` (donnees.js, en/fiches.js) sur 10 fiches : B1, B8, B14, B38, S1, S4, S19, S33, S36, S38.
+  Affiché sous les autres noms (`.etymologie`, app.js et pages statiques).
+- `tests/pages/fiches_donnees.js` échoue si une étymologie n'a pas de traduction anglaise.
+- Écartés : étymologies banales (ad populum, ad naturam, ad ignorantiam…) ou déjà données par la fiche (tu quoque,
+  ad baculum, post hoc, plurium interrogationum). Sans source suffisante, à reprendre si une source devient lisible :
+  dilemme (décomposition di- + lêmma), cum hoc (IEP seule), secundum quid, cryptomnésie, apophénie, paréidolie,
+  reductio ad Hitlerum.
+Vérifications : `en/controle`, `securite`, `noms_globaux` OK ; captures 390 px clair et 1 280 px sombre, application et
+pages statiques, français et anglais, sans erreur JavaScript. CACHE v71.

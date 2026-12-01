@@ -27,6 +27,7 @@
   "biais:disponibilite": {
     nom: "Availability heuristic",
     autresNoms: "Availability bias, Heuristique de disponibilité",
+    etymologie: "Heuristic: formed from Greek heuriskō, “I find”.",
     definition: "Estimating how frequent or probable an event is by how easily examples of it come to mind.",
     mecanisme: "Ease of recall is a convenient cue, often correlated with real frequency. But it also depends on factors unrelated to frequency: how spectacular an event is, how recent, how widely covered in the media, how emotionally charged.",
     exemple: "After a plane crash makes the news, many people overestimate the risk of flying, even though, per distance travelled, the risk of a fatal accident is far higher by car.",
@@ -132,6 +133,7 @@
   "biais:simpson": {
     nom: "Simpson’s paradox",
     autresNoms: "Yule-Simpson effect, Paradoxe de Simpson",
+    etymologie: "Paradox: from Greek paradoxos, “contrary to common opinion”, from para, “beside”, and doxa, “opinion”.",
     definition: "A trend that appears in each of several groups disappears or reverses when the data are combined.",
     mecanisme: "The groups are not the same size, and a hidden variable influences both group membership and the outcome. Intuition wrongly assumes that an overall average reflects the averages of each group.",
     exemple: "A treatment can be better for mild patients and for severe patients, yet look worse overall, if it is mostly given to severe patients.",
@@ -221,6 +223,7 @@
   "biais:statu-quo": {
     nom: "Status quo bias",
     autresNoms: "Default effect, Biais du statu quo",
+    etymologie: "Status quo: short for Latin in statu quo ante, “in the state in which things were before”.",
     definition: "Preferring the current situation or the default option, even when an alternative would be more advantageous.",
     mecanisme: "Change involves effort, uncertainty and the risk of regret. Because of loss aversion, the drawbacks of change weigh more than its advantages.",
     exemple: "Keeping the same electricity supplier for years without ever comparing offers.",
@@ -573,6 +576,7 @@
   "biais:halo": {
     nom: "Halo effect",
     autresNoms: "Effet de halo",
+    etymologie: "Halo: from Greek halōs, “threshing floor”, then a ring of light around the sun or moon.",
     definition: "One perceived characteristic of a person influences the judgement made about their other characteristics, with no logical link between them.",
     mecanisme: "We build a coherent overall impression, positive or negative, from a few salient cues (appearance, ease, degree), then extend it to qualities that have not been observed.",
     exemple: "A charismatic speaker is spontaneously judged more competent and more honest, with nothing to base that judgement on.",
@@ -782,6 +786,7 @@
   "sophismes:ad-hominem": {
     nom: "Personal attack",
     autresNoms: "Ad hominem, Argumentum ad hominem, Attaque personnelle",
+    etymologie: "Ad hominem: from Latin ad, marking direction, and hominem, “man”: aimed at the person one is arguing with.",
     definition: "Rejecting an argument by attacking the person who makes it (their character, interests or past) rather than the argument itself.",
     forme: ["A claims P.", "A has a flaw.", "So P is false."],
     mecanisme: "The validity of an argument does not depend on who puts it forward. A dishonest or incompetent person can be right on a particular point. The attack is relevant only when personal credibility is the very subject of the debate, for example with a witness’s testimony.",
@@ -827,6 +832,7 @@
   "sophismes:autorite": {
     nom: "Appeal to authority",
     autresNoms: "Argumentum ad verecundiam, Argument d'autorité",
+    etymologie: "Verecundia: Latin for “respectful fear, reserve, modesty”; the argument relies on the listener’s deference to authority.",
     definition: "Holding a claim to be true because a person presented as an authority supports it, outside their field of competence or with no other justification.",
     forme: ["X says P.", "X is an authority.", "So P is true."],
     mecanisme: "Relying on experts is often reasonable, provided we treat them as a source of probability, not of certainty. The reasoning becomes fallacious when the authority is not competent in the field, when it opposes the consensus of its peers, or when it is presented as proof that cannot be discussed.",
@@ -1058,6 +1064,7 @@
   "sophismes:fausse-analogie": {
     nom: "False analogy",
     autresNoms: "Faulty analogy, Fausse analogie",
+    etymologie: "Analogy: from Greek analogia, first “mathematical proportion”, then “correspondence”.",
     definition: "Concluding that one thing has a property because it resembles another that has it, when the resemblance does not concern what matters.",
     forme: ["A resembles B.", "B has property P.", "So A has property P."],
     mecanisme: "An analogy can illuminate, but it proves nothing: it is valid only if the two things resemble each other precisely in the respect that produces the property. Superficial resemblances often hide decisive differences.",
@@ -1273,6 +1280,7 @@
   "sophismes:petition-principe": {
     nom: "Begging the question",
     autresNoms: "Circular reasoning, Petitio principii, Pétition de principe",
+    etymologie: "From medieval Latin petitio principii, in which petitio means “request”.",
     definition: "Using as a premise, explicitly or in another form, the conclusion one is trying to prove.",
     forme: ["P, because Q.", "Q, because P."],
     mecanisme: "The argument is formally valid, but proves nothing: it convinces only those who already accept the conclusion. The circularity is often hidden by rewording.",
@@ -1319,6 +1327,7 @@
   "sophismes:equivoque": {
     nom: "Equivocation",
     autresNoms: "Équivoque",
+    etymologie: "From Late Latin aequivocus, “having two meanings”.",
     definition: "Using the same word in two different senses within an argument, which makes it invalid.",
     forme: ["Premise with M in sense 1.", "Premise with M in sense 2.", "Conclusion that assumes a single sense."],
     mecanisme: "The reasoning seems valid because the word is the same, but the premises are not talking about the same thing. Terms such as “theory”, “natural”, “free” or “normal” lend themselves to this particularly well.",
@@ -1350,6 +1359,7 @@
   "sophismes:continuum": {
     nom: "Continuum fallacy",
     autresNoms: "Beard fallacy, Sorites paradox, Sophisme du continuum",
+    etymologie: "Sorites: from Greek sōreitēs, from sōros, “heap”.",
     definition: "Concluding that a distinction does not exist, or does not matter, because one passes from one to the other by imperceptible steps, with no sharp boundary.",
     forme: ["Between A and B, there is no precise limit.", "So A and B do not really differ."],
     mecanisme: "That a boundary is blurred does not mean there is no difference: we do not know at how many hairs a beard begins, but a clean-shaven chin is not a beard. Thresholds (age of majority, speed limit) are useful conventions, even if they are arbitrary at the margin.",

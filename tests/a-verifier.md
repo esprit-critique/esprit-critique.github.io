@@ -164,3 +164,13 @@ récente, donc pas de question dans `MONDE` :
   mondiale de 2017, sur l'ancienne recommandation ; à reprendre sur le Global Health Observatory de l'OMS.
 - Morts sur la route après 2019 (SH.STA.TRAF.P5) : dernière valeur mondiale de 2019 ; la question `route` la compare
   aux homicides de la même année.
+
+## Étymologies sans source suffisante (1er décembre 2026, non affichées)
+
+Voir `tests/propositions-etymologies.md`. À reprendre quand une source sérieuse devient lisible depuis l'environnement
+(Merriam-Webster, Britannica et les dictionnaires latins y sont bloqués ; revérifié le même jour).
+- S17 dilemme : le TLFi donne « gr. διλημμα » sans décomposition ; di- « deux » + lêmma « prémisse » n'est lu que sur
+  des sources non retenues (Wiktionnaire) ou bloquées (Dictionary.com, Etymonline). Manque une source sérieuse.
+- S23 cum hoc ergo propter hoc, « avec ceci, donc à cause de ceci » : IEP (« Fallacies ») seulement, de nouveau lisible ;
+  la SEP n'en parle pas. Manque une seconde source.
+- Sans aucune source : secundum quid (S27), cryptomnésie (B27), apophénie et paréidolie (B33), reductio ad Hitlerum (S3).
