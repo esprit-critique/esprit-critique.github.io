@@ -855,7 +855,8 @@ function majBoutonProfil(m, etat) {
 }
 
 // ===================== Page Profil =====================
-const ONGLETS_PROFIL = [["ensemble", "Vue d'ensemble"], ["jeux", "Jeux"], ["notions", "Notions"], ["distinctions", "Distinctions"], ["parcours", "Parcours"], ["reglages", "Réglages"]];
+const ONGLETS_PROFIL = [["ensemble", "Vue d'ensemble"], ["jeux", "Jeux"], ["notions", "Notions"], ["distinctions", "Distinctions"], ["parcours", "Parcours"],
+  ...(PIECE_VISIBLE ? [["procedes", "Procédés"]] : []), ["reglages", "Réglages"]];   // « Procédés » : tableau de la pièce du jour (piece-interface.js)
 let ongletProfil = "ensemble";
 let ongletProfilAFocaliser = false;
 
@@ -944,6 +945,7 @@ function afficherPageProfil(onglet) {
     case "distinctions": ongletDistinctions(panneau, m, etat); break;
     case "reglages": ongletReglages(panneau, m, etat); break;
     case "parcours": ongletParcours(panneau); break;
+    case "procedes": pieceTableauProcedes(panneau); break;
     default: ongletEnsemble(panneau, m, etat);
   }
 }
@@ -1473,6 +1475,12 @@ const GLYPHES_DISTINCTIONS = {
   "naturaliste": "M-5.4 5.4Q-5.4-3.2 5.4-5.4Q3.6 4-5.4 5.4ZM-5.4 5.4L2.4-2.4M-2 2Q-2.2 0-1 -1M0 0Q1.6.6 2.4 0",
   "decision-eclairee": "M0 6.2V.4M0 .4L-4.6-4.2M0 .4L4.6-4.2M-4.6-4.2H-2M-4.6-4.2V-1.6M4.6-4.2H2M4.6-4.2V-1.6",
   "explorateur": "M-6.2 1.8H6.2L3.8 5.4H-3.8ZM-.4 1.8V-6.2M0-5.6L4.8.4H0M-.8-5Q-4.8-1.6-4.2.4H-.8",
+  // Pièce du jour (lot P4) : la loupe du contre-expert, le niveau à bulle du sang-froid, l'œil de l'angle mort comblé,
+  // les cinq familles autour du cabinet
+  "contre-expert": cerclePiece(-1.4, -1.4, 4) + "M1.6 1.6L5.8 5.8",
+  "sang-froid": "M-6.2 0H6.2M-6.2-2.6V2.6M6.2-2.6V2.6" + cerclePiece(0, 0, 1.6),
+  "angle-mort-comble": "M-6.4 0Q0-6.2 6.4 0Q0 6.2-6.4 0Z" + cerclePiece(0, 0, 2.1),
+  "tour-du-cabinet": cerclePiece(0, 0, 6.3) + pointsPiece(5, 3.6, -90, 0.9),
   "tour-complet": "M4.6-2.8A5.6 5.6 0 1 0 5.4 1.6M4.6-2.8L5.2-5.8M4.6-2.8L1.6-2.4",
   "grand-test": "M-6 2.8A6 6 0 0 1 6 2.8M0 2.8L3.4-1.8M-6 2.8H-4.4M6 2.8H4.4M0-3.2V-1.8M-4.2-1.4L-3.2-.4M4.2-1.4L3.2-.4" + cerclePiece(0, 2.8, 0.9),
   "specialiste": cerclePiece(0, 0, 5.8) + cerclePiece(0, 0, 3.2) + cerclePiece(0, 0, 0.9),

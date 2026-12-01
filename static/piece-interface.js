@@ -713,7 +713,8 @@ function atelierPiece(zone) {
   const r = (lire("resultatsAteliers", {}).piece || {}).niveaux || {};
   const records = el("dl", "pdj-records");
   for (let n = 1; n <= niveauMax("piece"); n++) records.append(el("dt", null, T("Niveau {0}, {1}", n, NOMS_NIVEAUX[n])), el("dd", null, r[n] ? T("record {0} / 10, {1} pièce(s)", r[n].record, r[n].n) : T("pas encore joué")));
-  zone.append(el("h2", "titre-bloc", "Vos records"), records);
+  zone.append(el("h2", "titre-bloc", "Vos records"), records,
+    el("p", null).appendChild(lienVers("#profil/procedes", "Le tableau des procédés : votre angle mort", "lien-texte")).parentNode);
   // Archives : les pièces du jour passées, au niveau du joueur, sans point
   const auj = aujourdHui(), liste = el("ul", "pdj-archives");
   for (let j = auj - 1; j >= Math.max(PIECE_JOUR_UN, auj - PIECE_ARCHIVES); j--) {
@@ -744,6 +745,52 @@ function pieceArticleGuide() {
   apres.after(art);
 }
 
+// ===================== Tableau des procédés (onglet « Procédés » du profil, lot P4) =====================
+const PIECE_FAMILLES = [["G", "Graphique"], ["C", "Chiffres"], ["M", "Méthode"], ["R", "Rhétorique"], ["S", "Source"]];
+// Point d'un procédé, dans la grammaire du codex : la forme dit l'état (pointillé : jamais rencontré ; cercle : rencontré,
+// jamais repéré ; disque : repéré au moins une fois) ; le texte à côté le dit aussi (pas d'information par la forme seule)
+function piecePointProcede(etat) {
+  const s = svg("svg", { viewBox: "0 0 12 12", class: "pdj-point pdj-etat-" + etat, "aria-hidden": "true" });
+  s.appendChild(svg("circle", { cx: 6, cy: 6, r: 4.5 }));
+  return s;
+}
+function pieceTableauProcedes(p) {
+  const bilan = lire("pieceBilan", {}) || {}, bp = bilan.p || {}, bl = bilan.l || {};
+  if (!Object.values(bp).some(c => c[0] > 0)) {
+    p.append(dessinVide(), el("h3", "titre-section", "Aucun procédé rencontré"),
+      el("p", null, "Chaque procédé rencontré dans une pièce viendra se placer ici, avec le nombre de fois où vous l'avez repéré."),
+      lienVers("#tests/piece", "Expertiser une pièce", "bouton"));
+    return;
+  }
+  // Votre angle mort : le procédé le moins repéré parmi ceux rencontrés trois fois au moins. Taux corrigés (tauxCorrige,
+  // niveaux.js), comme au débat truqué : H, part des pièges de ce procédé repérés ; F, part des leurres touchés
+  const [nl, tl] = Object.values(bl).reduce((s, c) => [s[0] + c[0], s[1] + c[1]], [0, 0]);
+  const candidats = Object.entries(bp).filter(([id, c]) => c[0] >= 3 && PIECE_PROCEDES[id]).sort((a, b) => a[1][1] / a[1][0] - b[1][1] / b[1][0]);
+  if (candidats.length) {
+    const [id, c] = candidats[0];
+    const bloc = el("div", "pdj-angle-mort");
+    bloc.append(el("p", "surtitre", "Votre angle mort"), el("h3", "titre-section", PIECE_PROCEDES[id].nom),
+      el("p", null, T("Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres.",
+        c[1], c[0], Math.round(100 * tauxCorrige(c[1], c[0])) + PC, Math.round(100 * tauxCorrige(tl, nl)) + PC)),
+      el("p", "source", T(PIECE_PROCEDES[id].trompe)));
+    p.appendChild(bloc);
+  } else p.appendChild(el("p", "source", "Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois."));
+  PIECE_FAMILLES.forEach(([f, nom]) => {
+    const ids = Object.keys(PIECE_PROCEDES).filter(id => PIECE_PROCEDES[id].famille === f);
+    if (!ids.length) return;
+    p.appendChild(el("h3", "titre-section", nom));
+    const liste = el("ul", "pdj-tableau");
+    ids.forEach(id => {
+      const [n, k] = bp[id] || [0, 0];
+      const li = el("li");
+      li.append(piecePointProcede(!n ? "jamais" : k ? "repere" : "rencontre"), el("span", "pdj-tableau-nom", PIECE_PROCEDES[id].nom),
+        el("span", "pdj-tableau-etat", !n ? T("jamais rencontré") : k ? T("repéré {0} fois sur {1}", k, n) : T("rencontré {0} fois, jamais repéré", n)));
+      liste.appendChild(li);
+    });
+    p.appendChild(liste);
+  });
+}
+
 // ===================== Inscription =====================
 // Seulement si le drapeau est levé (ou dans la copie d'essai du banc) : sinon aucun atelier, aucune route
 if (PIECE_VISIBLE) {
@@ -754,4 +801,26 @@ if (PIECE_VISIBLE) {
   });
   // Part de hasard : le pire de deux joueurs simulés (au hasard ; « Rien à signaler » toujours), banc piece-moteur
   MAITRISE_JEUX.piece = ["debattre", "note", 0.28];
+  // Quatre distinctions (brief, § 5.3), calculées sur la clé « pieces » (les 120 derniers résultats, du plus ancien au
+  // plus récent) : e, relevé exact ; p, procédés posés ; t, procédés trouvés
+  DISTINCTIONS.push(
+    ["contre-expert", "Contre-expert", d => (d.pieces || []).filter(x => x.e && x.n >= 3).length >= 10, "Dix relevés exacts au niveau 3 ou plus.", "#tests/piece"],
+    ["sang-froid", "Sang-froid", d => (d.pieces || []).filter(x => x.e && !(x.p || []).length).length >= 5, "Cinq pièces saines reconnues sans fausse alerte.", "#tests/piece"],
+    ["angle-mort-comble", "Angle mort comblé", d => pieceAngleMortComble(d.pieces || []), "Un procédé manqué trois fois, puis trouvé trois fois de suite.", "#profil/procedes"],
+    ["tour-du-cabinet", "Tour du cabinet", d => PIECE_FAMILLES.every(([f]) => (d.pieces || []).reduce((s, x) => s + (x.t || []).filter(id => (PIECE_PROCEDES[id] || {}).famille === f).length, 0) >= 3),
+      "Chaque famille de procédés repérée trois fois : graphique, chiffres, méthode, rhétorique, source.", "#profil/procedes"]
+  );
+}
+// Un procédé manqué trois fois (au total), puis trouvé trois fois de suite ensuite
+function pieceAngleMortComble(pieces) {
+  const ids = new Set(pieces.flatMap(x => x.p || []));
+  return [...ids].some(id => {
+    let manques = 0, suite = 0;
+    for (const x of pieces) {
+      if (!(x.p || []).includes(id)) continue;
+      if ((x.t || []).includes(id)) { if (manques >= 3 && ++suite >= 3) return true; }
+      else { manques++; suite = 0; }
+    }
+    return false;
+  });
 }

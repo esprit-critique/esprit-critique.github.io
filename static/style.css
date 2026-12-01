@@ -2239,6 +2239,17 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-colonnes .pdj-zone { border-top: 3px solid var(--c-clair); border-radius: 0; margin: 0; }
 @media (max-width: 420px) { .pdj-colonnes { grid-template-columns: 1fr; } }
 
+/* Tableau des procédés (onglet « Procédés » du profil) : un point par procédé, la forme dit l'état, le texte aussi */
+.pdj-tableau { list-style: none; margin: 0 0 20px; padding: 0; }
+.pdj-tableau li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--trait-doux); }
+.pdj-tableau-etat { font-size: 14px; color: var(--discret); text-align: right; }
+.pdj-point { width: 12px; height: 12px; align-self: center; }
+.pdj-point circle { fill: none; stroke: var(--texte); stroke-width: 1.5; }
+.pdj-point.pdj-etat-jamais circle { stroke: var(--discret); stroke-dasharray: 2 2; }
+.pdj-point.pdj-etat-repere circle { fill: var(--texte); }
+.pdj-angle-mort { margin: 0 0 24px; }
+@media (max-width: 480px) { .pdj-tableau li { grid-template-columns: 16px minmax(0, 1fr); } .pdj-tableau-etat { grid-column: 2; text-align: left; } }
+
 /* Rail d'expertise */
 .pdj-rail { max-width: var(--largeur-lecture); }
 .pdj-titre-etape { font-family: var(--titre); font-size: 24px; margin: 0 0 8px; }

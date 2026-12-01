@@ -162,6 +162,14 @@ function etapeApres(adresse) {
   return e ? { parcours: p, texte: e.texte, adresse: e.adresse } : null;
 }
 
+// Pièce du jour publiée : son atelier entre dans « Info ou intox » et « Les chiffres qui trompent », avant le quiz ciblé
+if (typeof PIECE_VISIBLE !== "undefined" && PIECE_VISIBLE) ["info", "chiffres"].forEach(id => {
+  const p = PARCOURS.find(x => x.id === id);
+  if (!p || p.etapes.includes("a:piece")) return;
+  const q = p.etapes.indexOf("q");
+  p.etapes.splice(q >= 0 ? q : p.etapes.length, 0, "a:piece");
+});
+
 // ===================== Pages =====================
 function afficherParcours(id, sous) {
   const zone = $("vue-parcours");

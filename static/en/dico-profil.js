@@ -170,6 +170,7 @@ EN_AJOUTER([
   ["Jeux", "Games"],
   ["Notions", "Concepts"],
   ["Distinctions", "Distinctions"],
+  ["Procédés", "Tricks"],
   ["Réglages", "Settings"],
   ["Votre profil", "Your profile"],
   ["Mode sobre : votre progression continue d'être comptée, mais elle n'est pas affichée.", "Plain mode: your progress is still counted, but it is not shown."],
