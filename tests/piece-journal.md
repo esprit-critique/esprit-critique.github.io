@@ -181,9 +181,8 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   dossier rendu en anglais. `tests/piece-a-relire.md` complété : tous les textes et gabarits, français et anglais, tirés
   des dictionnaires. Contrôle visuel : dossier à 390 px clair et 1 280 px sombre, manques à 390 px clair et sombre,
   regardés ; deux défauts corrigés (« de un spécialiste », deux réponses du même compte). `CLAUDE.md` à jour. Textes
-  nouveaux des lots P4 et P5 (mentions, procédés « dossier ») ajoutés après la relecture déclarée le 1er décembre : à
-  relire par le propriétaire (`tests/piece-a-relire.md`, sections « Mentions manquantes » et « Procédés réservés au
-  niveau 5 »).
+  nouveaux des lots P4 et P5 (mentions, procédés « dossier ») : relus par le propriétaire le 1er décembre, après leur
+  ajout (`tests/piece-a-relire.md`, sections « Mentions manquantes » et « Procédés réservés au niveau 5 »).
 
 ## Mesures
 
