@@ -160,6 +160,15 @@ libre de son type, et un numéro n'est jamais réattribué. La recherche accepte
 - Boutons : 10 px de marge en hauteur, 20 px en largeur ; cartes : 20 px de marge intérieure, 20 px entre deux cartes
   (24 px sur ordinateur).
 
+## Registre grec
+
+Savant et discret : l'Antiquité vue par une édition savante, pas un décor de vase. Les portraits en figures rouges
+sur fond noir en sont déjà l'esprit.
+- **Méandre** (la « grecque ») : frise de 12 px tracée en SVG dans un masque CSS (`--meandre`), couleur `--trait`,
+  au-dessus du pied de page ; un court cul-de-lampe de 112 px au pied de la fiche, à la place du filet. Réservé à ces
+  deux fins de page : le trait de Müller-Lyer reste le séparateur des sections.
+- Ni capitales gravées, ni colonnes, ni police « antique » : Newsreader suffit.
+
 ## Version anglaise
 
 La version anglaise (`/en/`) garde la mise en page, les polices et les couleurs ; seul le texte change (voir « Version anglaise » dans le README).

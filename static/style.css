@@ -2360,3 +2360,19 @@ html.sobre .spectre { display: none; }
 
 /* Pictogrammes d'atelier sans fond : l'icône garde sa place dans la grille */
 .picto-cadre { background: none; }
+
+/* ===================== Registre grec, savant et discret (DESIGN.md « Registre grec ») ===================== */
+
+/* Frise de méandre (la « grecque »), tracée en SVG dans un masque : la couleur vient du fond (--trait), donc du
+   thème. Image en data: (autorisée par img-src) : aucune ressource chargée d'ailleurs. Motif de 16 × 12 : une ligne
+   de base et une spirale carrée qui s'enroule vers l'intérieur. */
+:root { --meandre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M0 11.5H16M2.5 11.5V.5H14.5V8.5H6.5V3.5H11.5V6' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E"); }
+
+/* Pied de page : la frise court au-dessus, comme la bordure d'une page d'édition savante */
+.pied::before { content: ""; display: block; height: 12px; margin: 0 0 20px; background: var(--trait);
+  -webkit-mask: var(--meandre) center / 16px 12px repeat-x; mask: var(--meandre) center / 16px 12px repeat-x; }
+
+/* Pied de la fiche : le filet devient un court cul-de-lampe en méandre, centré (fin du texte, début des outils) */
+.carte-fiche .pied-fiche { border-top: 0; position: relative; padding-top: 28px; }
+.carte-fiche .pied-fiche::before { content: ""; position: absolute; top: 0; left: 50%; width: 112px; height: 12px; margin-left: -56px;
+  background: var(--discret); opacity: 0.55; -webkit-mask: var(--meandre) center / 16px 12px repeat-x; mask: var(--meandre) center / 16px 12px repeat-x; }
