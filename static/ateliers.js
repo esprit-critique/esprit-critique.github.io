@@ -209,6 +209,8 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
   let i = 0;
   const resultats = [];
   if (suivi) cloreAbandon();
+  // Focus perdu (le bouton actionné vient d'être retiré ou désactivé) : il retombait sur BODY, le clavier perdait sa place
+  const focusPerdu = () => { const a = document.activeElement; return !a || a === document.body || a.disabled || !a.isConnected; };
   function etape() {
     zone.replaceChildren();
     if (i >= elements.length) {
@@ -216,6 +218,7 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
       return bilan(resultats);
     }
     entete(zone, i + 1, elements.length, libelle);
+    if (i > 0 && focusPerdu()) focusSur(zone.querySelector(".quiz-entete span"));   // « Question 3 / 10 », puis Tab : la question
     if (i === 0 && suivi) zone.appendChild(el("p", "source", "Une partie commencée compte, même quittée avant la fin : les questions restantes comptent alors comme manquées."));
     afficher(elements[i], zone, (resultat, conteneur) => {
       resultats.push(resultat);
@@ -226,6 +229,7 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
       }
       (conteneur || zone).appendChild(boutonSuivant(i === elements.length - 1 ? "Voir le bilan" : "Suivant", () => { i++; etape(); }));
       montrer(conteneur);
+      if (focusPerdu()) focusSur((conteneur || zone).querySelector(".verdict") || (conteneur || zone).querySelector("[data-suivant]"));
     });
   }
   etape();

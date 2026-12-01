@@ -2,12 +2,15 @@
 // Les {0}, {1}… sont remplacés par les valeurs que passe le code : T("… {0} …", valeur).
 EN_AJOUTER([
   ["Distinction : {0}", "Distinction: {0}"],
+  ["réponse juste", "right answer"],
+  ["pour avoir répondu", "for answering"],
   ["Objectif du jour atteint", "Daily goal reached"],
   ["{0} points de lucidité aujourd'hui.", "{0} clarity points today."],
   ["Sésame : douter n'est pas tout rejeter, c'est vérifier avant de croire.", "Open sesame: doubting is not rejecting everything, it is checking before believing."],
   ["Esprit critique : vous regardez sous le capot, bonne habitude. Prenez l'initiale des fiches {0}, dans cet ordre, puis cherchez le mot obtenu dans la recherche du site.", "Esprit critique: you are looking under the hood, a good habit. Take the initial of cards {0}, in this order, then search for the word you get in the site’s search."],
   ["+{0} points de lucidité.", "+{0} clarity points."],
   ["Pas de points pour cette partie : {0} Ils reviennent demain.", "No points for this game: {0} They come back tomorrow."],
+  ["{0} points de lucidité : {1}", "{0} clarity points: {1}"],
   ["{0} points de lucidité", "{0} clarity points"],
   ["Fermer", "Close"],
   ["Nouveau grade : {0}", "New rank: {0}"],
@@ -254,7 +257,6 @@ EN_AJOUTER([
   ["Vers « {0} »", "Towards “{0}”"],
   ["Objectif du jour : {0} sur {1} points de lucidité", "Daily goal: {0} of {1} clarity points"],
   ["Votre progression passée vaut {0} points.", "Your past progress is worth {0} points."],
-  ["Votre profil", "Your profile"],
   ["La semaine écoulée", "The past week"],
   ["{0} points de lucidité ({1} la semaine d'avant).", "{0} clarity points ({1} the week before)."],
   ["Quand vous êtes sûr, vous avez raison {0} fois sur 100 (depuis le début).", "When you are sure, you are right {0} times in 100 (since the start)."],

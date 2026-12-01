@@ -65,6 +65,11 @@ function chercher(requete) {
   if (!q) return [];
   const numero = rechercheNumero(q);
   const mots = q.split(" ").filter(Boolean);
+  // « biais de halo », « sophisme de l'épouvantail », « halo bias » : le mot générique qui ne figure pas dans le nom de
+  // la fiche (« Effet de halo ») est retiré pour une seconde lecture, réservée aux fiches
+  const q2 = q.replace(/^(?:biais|effet|sophisme|erreur|bias|effect|fallacy)\s+(?:de la |de l'|du |des |de |d'|of the |of )?/, "")
+    .replace(/\s+(?:bias|effect|fallacy)$/, "").trim();
+  const mots2 = q2 && q2 !== q ? q2.split(" ").filter(Boolean) : null;
   const notes = [];
   indexRecherche().forEach((e, rang) => {
     let note = 0;
@@ -72,12 +77,14 @@ function chercher(requete) {
       if (e.type && e.type === numero.type && e.num === numero.num) note = 100;
     } else {
       const titre = comparable(e.titre);
-      if (!mots.every(m => e.texte.includes(m))) return;
+      const [r, m] = mots.every(x => e.texte.includes(x)) ? [q, mots]
+        : mots2 && e.type && mots2.every(x => e.texte.includes(x)) ? [q2, mots2] : [null, null];
+      if (!r) return;
       note = 1;
-      if (titre === q) note += 100;
-      else if (titre.startsWith(q)) note += 60;
-      else if (titre.includes(q)) note += 40;
-      mots.forEach(m => { if (titre.includes(m)) note += 10; });
+      if (titre === r) note += 100;
+      else if (titre.startsWith(r)) note += 60;
+      else if (titre.includes(r)) note += 40;
+      m.forEach(x => { if (titre.includes(x)) note += 10; });
     }
     if (note > 0) notes.push({ e, note, rang });
   });

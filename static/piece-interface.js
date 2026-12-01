@@ -245,7 +245,17 @@ function pieceRail(focus) {
     if (id === courante) li.setAttribute("aria-current", "step");
     etapes.appendChild(li);
   });
-  document.querySelector("#vue-piece .pdj-barre").replaceChildren(etapes);
+  const barre = document.querySelector("#vue-piece .pdj-barre");
+  barre.replaceChildren(etapes);
+  // Téléphone : la consigne de l'étape « Repérer » dans la barre collante, au-dessus de la feuille ; dans le rail, elle
+  // tombait sous la pièce, hors du premier écran (audit d'expérience, décembre 2026). Cachée sur ordinateur (style.css)
+  const consigneReperer = p.annonce ? T("Un piège se cache dans cette pièce. Touchez la zone qui trompe.")
+    : T("Touchez les zones qui trompent. Si rien ne cloche, déclarez « Rien à signaler » : la retenue rapporte autant que la détection.");
+  if (!e.resultat && e.etape === "reperer") {
+    const courte = el("p", "pdj-consigne-barre", consigneReperer);
+    courte.setAttribute("aria-hidden", "true");   // la même phrase est lue dans le rail : pas deux fois
+    barre.appendChild(courte);
+  }
   const corps = el("div", "pdj-corps");
   rail.appendChild(corps);
   const titre = texte => { const h = el("h2", "pdj-titre-etape", texte); h.tabIndex = -1; corps.appendChild(h); return h; };
@@ -257,8 +267,7 @@ function pieceRail(focus) {
     pieceRapport(corps);
   } else if (e.etape === "reperer") {
     h = titre("Repérer");
-    corps.appendChild(el("p", null, p.annonce ? T("Un piège se cache dans cette pièce. Touchez la zone qui trompe.")
-      : T("Touchez les zones qui trompent. Si rien ne cloche, déclarez « Rien à signaler » : la retenue rapporte autant que la détection.")));
+    corps.appendChild(el("p", null, consigneReperer));
     const compteur = el("p", "pdj-compteur", e.rien ? T("Rien à signaler") : pieceCompte(e.ordre.length));
     compteur.setAttribute("aria-live", "polite");
     corps.appendChild(compteur);

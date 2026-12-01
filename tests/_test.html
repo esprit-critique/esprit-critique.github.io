@@ -54,7 +54,9 @@ f.onload = async () => {
     ok("onglet Accueil actif", d.querySelector(".onglet.actif").dataset.onglet === "accueil");
     ok("situation du jour : 4 choix", [...vue().querySelectorAll("article.carte")].find(c => /Situation du jour/i.test(c.querySelector(".surtitre")?.textContent || "")).querySelectorAll(".choix").length === 4);
     ok("vrai ou faux du jour : 2 choix", vue().querySelectorAll(".vf-jour .choix").length === 2);
-    ok("3 tuiles de progression", vue().querySelectorAll(".tuile").length === 3);
+    // Visiteur vierge : ni tuiles ni maîtrise à zéro (audit d'expérience, décembre 2026) ; les 3 tuiles reviennent avec la
+    // première progression (contrôle « reprise » plus haut : une fiche acquise suffit)
+    ok("visiteur vierge : ni tuiles de progression ni maîtrise à zéro", vue().querySelectorAll(".tuile").length === 0 && !vue().querySelector(".carte-progression-v2"));
     ok("plus de bandeau de couleurs", !d.getElementById("bandeau"));
     ok("emblème dans l'en-tête", !!d.querySelector(".marque .embleme"));
     vue().querySelectorAll(".choix")[0].click();
@@ -116,7 +118,10 @@ f.onload = async () => {
 
     // ---------- Quiz ----------
     await aller("quiz");
-    ok("quiz : 7 modes", vue().querySelectorAll("#filtres-quiz .puce").length === 7);
+    ok("quiz : 7 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 7);
+    // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
+    ok("quiz : Notions proches, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
+      && vue().querySelectorAll("details.autres-modes .puce").length === 3 && !vue().querySelector("details.autres-modes").open);
     ok("quiz : option « Indiquer ma certitude » cochée par défaut", vue().querySelector(".option-certitude input").checked);
     touche("2");
     ok("certitude : demandée avant la correction", !!vue().querySelector(".certitude") && !vue().querySelector(".retour-quiz"));
@@ -436,8 +441,9 @@ f.onload = async () => {
     w.localStorage.removeItem("activite"); w.localStorage.removeItem("resultatsAteliers");
     await aller("quiz"); await aller("accueil");
     const boutonOuv = vue().querySelector(".ouverture-dessin");
-    // Nouveau visiteur : l'emblème est le premier écran de l'accueil en trois écrans (profil.js), avant l'appel à l'action
-    ok("ouverture : visible pour un nouveau visiteur, avant l'appel à l'action", !!boutonOuv && boutonOuv.closest(".carte-bienvenue").nextElementSibling.classList.contains("appel-action"));
+    // Nouveau visiteur : l'emblème est le premier écran de l'accueil en trois écrans (profil.js), juste après l'appel à
+    // l'action, qui passe au-dessus de la présentation (audit d'expérience, décembre 2026)
+    ok("ouverture : visible pour un nouveau visiteur, après l'appel à l'action", !!boutonOuv && boutonOuv.closest(".carte-bienvenue").previousElementSibling.classList.contains("appel-action"));
     boutonOuv.click();
     ok("ouverture : toucher révèle les repères (aria-pressed)", boutonOuv.getAttribute("aria-pressed") === "true" && boutonOuv.querySelector("svg").classList.contains("revele"));
     w.localStorage.setItem("activite", JSON.stringify([w.eval("aujourdHui()")]));

@@ -77,7 +77,8 @@ function gagner(source, valeur, cle) {
   if (!modeSobre()) {
     const objectif = lire("objectif", 60);
     const avant = (etat.jours[jour] || 0) - points;
-    montrerPastille("+" + points);
+    // Pourquoi ces points : « +5 » après une réponse fausse surprenait (le barème paie aussi la participation)
+    montrerPastille("+" + points, valeur === true ? T("réponse juste") : valeur === false ? T("pour avoir répondu") : "");
     if (avant < objectif && etat.jours[jour] >= objectif) montrerMoment(T("Objectif du jour atteint"), T("{0} points de lucidité aujourd'hui.", etat.jours[jour]));
   }
   majBoutonProfil();
@@ -161,7 +162,7 @@ function lignePoints(points, bloque, limite) {
   return null;
 }
 
-function montrerPastille(texte) {
+function montrerPastille(texte, raison) {
   const cible = document.querySelector(".bouton-profil") || document.body;
   const p = el("span", "pastille-points", texte);
   p.setAttribute("aria-hidden", "true");
@@ -171,7 +172,7 @@ function montrerPastille(texte) {
   p.style.setProperty("--y", Math.round(r.bottom + 6) + "px");
   const a = animer(p, [{ transform: "translate(-50%, 10px)", opacity: 0 }, { transform: "translate(-50%, 0)", opacity: 1, offset: 0.3 }, { transform: "translate(-50%, -6px)", opacity: 0 }], { duration: 1400 });
   if (a) a.onfinish = () => p.remove(); else setTimeout(() => p.remove(), 1200);
-  annoncer(T("{0} points de lucidité", texte));
+  annoncer(raison ? T("{0} points de lucidité : {1}", texte, raison) : T("{0} points de lucidité", texte));
 }
 
 function montrerMoment(titre, texte) {
@@ -1019,6 +1020,17 @@ function ongletEnsemble(p, m, etat) {
       el("p", null, "Une partie d'un atelier ou du quiz suffit : votre courbe de maîtrise, vos six domaines et votre calendrier d'entraînement apparaîtront ici."),
       lienVers("#ateliers", "Choisir un atelier", "bouton"));
     return;
+  }
+  // Que réviser ? La même réponse que l'accueil et le quiz, avant les graphiques : les notions dues, ou la date de la
+  // prochaine révision (le conseil de domaine, plus bas, porte sur les ateliers)
+  const dues = clesAReviser().length, prochaine = prochaineRevision();
+  if (dues) {
+    const revoir = el("button", "bouton", T("Réviser ({0})", dues));
+    revoir.type = "button";
+    revoir.addEventListener("click", () => lancerQuiz("reviser"));
+    p.append(el("p", null, T("{0} à revoir aujourd'hui", pluriel(dues, "notion")) + "."), revoir);
+  } else if (prochaine !== null) {
+    p.appendChild(el("p", "source", prochaine - aujourdHui() <= 1 ? T("Prochaine révision demain.") : T("Prochaine révision dans {0} jours.", prochaine - aujourdHui())));
   }
   // Échelle jusqu'au deuxième grade au-dessus de la meilleure maîtrise : une courbe lisible, sans grade qui se chevauche
   const plusHaut = GRADES.find(([s]) => s > (etat.meilleure || 0) * 1.15 + 40) || GRADES[GRADES.length - 1];

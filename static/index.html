@@ -104,6 +104,9 @@
     <div id="annonce" class="annonce" role="status" aria-live="polite" hidden></div>
 
     <!-- Les vues : une seule est visible à la fois, selon l'adresse (#accueil, #biais, #quiz…) -->
+    <!-- Visible pendant l'arrivée des scripts (réseau lent : la page restait vide sous l'en-tête) ; app.js le retire.
+         Hors de main et fixe : main vide ne bouge pas quand l'en-tête se complète (aucun décalage de mise en page) -->
+    <p id="chargement" class="chargement" role="status">Chargement…</p>
     <main id="contenu" tabindex="-1">
       <section id="vue-accueil" class="vue" hidden></section>
       <section id="vue-profil" class="vue" hidden></section>
@@ -130,7 +133,9 @@
         <h1 class="page-titre">Quiz</h1>
         <p class="page-intro">Dix situations : à vous d'identifier le biais ou le sophisme. Les notions ratées reviennent dans « À réviser », à intervalles croissants.</p>
         <div id="filtres-quiz" class="puces"></div>
-        <div id="zone-quiz" aria-live="polite"></div>
+        <!-- Pas de région vivante : le focus va au verdict puis à la question suivante (app.js, focusSur), qui sont lus ;
+             la zone entière annoncée en plus faisait tout relire -->
+        <div id="zone-quiz"></div>
       </section>
 
       <section id="vue-ateliers" class="vue" hidden></section>

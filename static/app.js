@@ -38,6 +38,8 @@
   carte.append(creer("h2", "", T("Chargement incomplet")),
     creer("p", "", T("Une partie de l'application n'a pas pu être chargée ({0}). Vérifiez votre connexion à Internet, puis rechargez la page.", manquants.join(", "))), bouton);
   section.appendChild(carte);
+  const attente = document.getElementById("chargement");   // message de chargement d'index.html : remplacé par celui-ci
+  if (attente) attente.remove();
   document.querySelector("main").replaceChildren(section);
   throw new Error("Fichiers manquants : " + manquants.join(", "));
 })();
@@ -326,10 +328,13 @@ function afficherAccueilSobre(zone) {
   const autres = el("details", "autres-activites");
   autres.appendChild(el("summary", "lien", "Autres activités"));
   const liste = el("ul", "liste-simple");
-  [["#biais", T("Les {0} fiches", BIAIS.length + SOPHISMES.length)], ["#quiz", "Le quiz"], ["#ateliers", "Les ateliers"], ["#parcours", "Les parcours"], ["#profil", "Profil et réglages"]]
+  [["#biais", T("Les {0} fiches", BIAIS.length + SOPHISMES.length)], ["#quiz", "Le quiz"], ["#defi", "Le défi et le vrai ou faux du jour"], ["#ateliers", "Les ateliers"], ["#parcours", "Les parcours"], ["#profil", "Profil et réglages"]]
     .forEach(([adresse, texte]) => { const li = el("li"); li.appendChild(lienVers(adresse, texte)); liste.appendChild(li); });
   autres.appendChild(liste);
   zone.append(carte, autres);
+  // Demandés (« #defi », lien ci-dessus) : le défi et le vrai ou faux du jour, absents sinon de l'accueil sobre, où
+  // rien ne permettait de les retrouver (audit d'expérience, décembre 2026)
+  if (location.hash === "#defi") { autres.open = true; zone.append(PIECE_VISIBLE ? cartePieceDuJour() : carteDefiDuJour(), carteVraiFauxDuJour()); }
 }
 
 // Séance bornée : révisions dues d'abord (se souvenir vaut mieux que relire : Roediger et Karpicke, 2006), puis des
@@ -439,6 +444,16 @@ function creerQuestion(type, fiche, alea = Math.random) {
   return { type, fiche, cas, options: choisirOptions(type, fiche, alea) };
 }
 
+// Focus porté sur un texte (verdict, consigne, titre) quand le contrôle actionné disparaît ou se désactive : sinon il
+// tombait sur BODY, le clavier perdait sa place et le lecteur d'écran ne lisait rien. Sans défilement (montrer() s'en
+// charge) ; pas d'anneau sur un texte (style.css, « .focus-texte »).
+function focusSur(e) {
+  if (!e) return;
+  e.tabIndex = -1;
+  e.classList.add("focus-texte");
+  e.focus({ preventScroll: true });
+}
+
 // Affiche une question dans « carte ». « surReponse(option) » est appelé au premier clic ;
 // « actions(zone) » ajoute les boutons de suite sous la correction.
 // Avec « q.certitude », la certitude est demandée entre le choix et la correction ;
@@ -485,6 +500,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     bloc.appendChild(rangee);
     carte.appendChild(bloc);
     montrer(bloc);
+    focusSur(bloc.querySelector(".consigne"));   // le choix vient d'être désactivé : Tab mène aux trois certitudes
   }
 
   function corriger(option) {
@@ -519,7 +535,8 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     actions(zoneActions);
     retour.appendChild(zoneActions);
     carte.appendChild(retour);
-    if (!reponseDejaDonnee) montrer(retour);   // le verdict à l'écran sans défiler ; pas au réaffichage d'une réponse
+    // Le verdict à l'écran sans défiler, et le focus dessus (Entrée passe ensuite à la suite) ; pas au réaffichage
+    if (!reponseDejaDonnee) { montrer(retour); focusSur(retour.querySelector(".verdict")); }
   }
 
   if (reponseDejaDonnee) corriger(reponseDejaDonnee);
@@ -956,6 +973,13 @@ function ouverture() {
   return bloc;
 }
 
+// Bouton du quiz sur l'accueil : « Reprendre » seulement si une série est vraiment en cours dans cette visite (elle ne
+// survit pas à un rechargement) ; sinon « Continuer » promettait une reprise et relançait une série neuve
+function libelleEntreeQuiz() {
+  if (quiz.serie.length && quiz.index > 0 && quiz.index < quiz.serie.length) return T("Reprendre le quiz : question {0} sur {1}", quiz.index + 1, quiz.serie.length);
+  return Object.keys(memoire).length ? T("Une nouvelle série de quiz") : T("Commencer le quiz : 10 situations");
+}
+
 function afficherAccueil() {
   const zone = $("vue-accueil");
   zone.replaceChildren();
@@ -979,34 +1003,50 @@ function afficherAccueil() {
   // Salutation du jour (profil.js) : l'avatar du joueur à gauche de la date, du titre et de la phrase ; le toucher mène
   // au choix du personnage
   const salut = salutation(nouveau);
+  // Nouveau venu : le titre dit ce qu'est le site (le plus lourd de l'écran ne disait que bonjour) ; la salutation
+  // rejoint la ligne de la date. Ensuite, le titre redevient la salutation du jour (DESIGN.md, « Accueil »)
+  if (nouveau) ligneDate.appendChild(texteNoeud(" · " + salut.titre));
   const avatar = lienVers("#profil/reglages", undefined, "lien-avatar");
   avatar.setAttribute("aria-label", T("Modifier votre personnage"));
   avatar.appendChild(personnageDuJoueur(88));
   const textesSalut = el("div", "salut-textes");
-  textesSalut.append(ligneDate, el("h1", "page-titre salut", salut.titre), el("p", "salut-phrase", salut.phrase));
+  textesSalut.append(ligneDate, el("h1", "page-titre salut", nouveau ? T("Repérer les biais et les sophismes") : salut.titre), el("p", "salut-phrase", salut.phrase));
   const ligneSalut = el("div", "salut-accueil");
   ligneSalut.append(avatar, textesSalut);
   tete.appendChild(ligneSalut);
-  tete.appendChild(el("p", "page-intro", T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length)));
   // Nouveau visiteur (aucune activité, aucun atelier) : l'accueil en trois écrans (profil.js), sinon l'emblème en grand.
   // #accueil/presentation (bouton ci-dessous, lien du guide) le rouvre à la demande
   const presentation = location.hash === "#accueil/presentation";
   const bienvenue = nouveau || presentation ? carteBienvenue(presentation) : null;
+  // Le sommaire chiffré du site ; la présentation, quand elle est ouverte, dit la même chose (« Où trouver quoi ») :
+  // une fois suffit, et la situation du jour remonte d'autant sur téléphone
+  if (!bienvenue) tete.appendChild(el("p", "page-intro", T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length)));
+  const appel = el("div", "appel-action");
+  // Nouveau venu : l'action principale tout de suite, au-dessus de la présentation (elle n'apparaissait qu'à son
+  // 4e écran). Même effet que le bouton de la présentation : le parcours devient actif, la présentation est close
+  if (nouveau) {
+    const commencer = lienVers("#parcours/premiers-pas", T("Commencer : {0}", T("Premiers pas")), "bouton");
+    commencer.addEventListener("click", () => {
+      ecrire("parcours", { ...lire("parcours", {}), actif: "premiers-pas" });
+      ecrire("profil", { ...(lire("profil", {}) || {}), accueilFait: true });
+    });
+    appel.append(commencer, lienVers("#quiz", "Plutôt le quiz", "bouton secondaire"));
+    tete.appendChild(appel);
+  }
   if (bienvenue) tete.appendChild(bienvenue);
   else if (nouveau) tete.appendChild(ouverture());
   // Les cinq premiers jours d'activité, un bouton pour revoir la présentation ; ensuite, elle reste dans le guide
   else if (lire("activite", []).length < 5) tete.appendChild(lienVers("#accueil/presentation", "Présenter le site", "bouton secondaire presenter-site"));
   const nbAReviser = clesAReviser().length;
-  const appel = el("div", "appel-action");
   const etape = prochaineEtape();
-  if (nouveau) appel.appendChild(lienVers("#parcours/premiers-pas", T("Commencer : {0}", T("Premiers pas")), "bouton"));
+  if (nouveau) { /* appel déjà posé, au-dessus de la présentation */ }
   else if (etape) appel.appendChild(lienVers(etape.adresse, T("Votre parcours, « {0} » : {1}", T(etape.parcours.titre), etape.texte), "bouton"));
   else appel.appendChild(nbAReviser
     ? lienVers("#quiz/reviser", T("Réviser les notions dues ({0})", nbAReviser), "bouton")
-    : lienVers("#quiz", Object.keys(memoire).length ? "Continuer le quiz" : "Commencer le quiz : 10 situations", "bouton"));
+    : lienVers("#quiz", libelleEntreeQuiz(), "bouton"));
   if (!nouveau) appel.appendChild(lienVers("#" + (lire("typeFiches", "biais") === "sophismes" ? "sophismes" : "biais"), T("Parcourir les {0} fiches", BIAIS.length + SOPHISMES.length), "bouton secondaire"));
   if (!nouveau && !etape) appel.appendChild(lienVers("#parcours", T("Suivre un parcours"), "bouton secondaire"));
-  tete.appendChild(appel);
+  if (!nouveau) tete.appendChild(appel);
   zone.appendChild(tete);
 
   // 2. Le programme du jour : les trois cartes quotidiennes, avec leur état ; puis deux colonnes sur ordinateur
@@ -1022,13 +1062,11 @@ function afficherAccueil() {
   const carteJour = el("article", "carte");
   const carteDefi = PIECE_VISIBLE ? cartePieceDuJour() : carteDefiDuJour(), carteVF = carteVraiFauxDuJour();
   const piece = PIECE_VISIBLE ? lire("pieceJour", null) : null;
-  principal.appendChild(programmeDuJour([
+  const programme = programmeDuJour([
     ["Situation du jour", !!dejaRepondu, carteJour],
     PIECE_VISIBLE ? ["La pièce du jour", !!(piece && piece.jour === aujourdHui()), carteDefi] : ["Défi du jour", !!(defi && defi.jour === aujourdHui()), carteDefi],
     ["Vrai ou faux du jour", !!(vf && vf.j === aujourdHui()), carteVF]
-  ]));
-  // Le Grand test, mis en avant (grand-test-interface.js), s'il est publié
-  if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
+  ]);
 
   // Situation du jour : la même pour tout le monde, une par jour
   carteJour.appendChild(el("p", "surtitre", "Situation du jour"));
@@ -1041,10 +1079,12 @@ function afficherAccueil() {
     actions.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, "Lire la fiche", "bouton secondaire"));
     actions.appendChild(lienVers("#quiz", "Continuer au quiz", "bouton"));
   });
-  principal.appendChild(carteJour);
-
+  // Nouveau venu : la situation d'abord (une question à moins de deux écrans, au lieu de deux), le programme ensuite.
+  // Le Grand test (45 à 60 minutes, grand-test-interface.js) passe après les trois cartes du jour, pour tout le monde
+  if (nouveau) principal.append(carteJour, programme); else principal.append(programme, carteJour);
   // Défi du jour, puis vrai ou faux du jour
   principal.append(carteDefi, carteVF);
+  if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
   zone.appendChild(colonnes);
 
   // Révisions
@@ -1080,7 +1120,10 @@ function afficherAccueil() {
     agenda.addEventListener("click", () => exporterRevisions());
     carteRevision.append(agenda, el("p", "source", "Le fichier reflète les révisions prévues aujourd'hui ; il ne se met pas à jour ensuite. Le refaire après quelques séries."));
   }
-  [carteProgressionAccueil(), carteBilanSemaine()].forEach(c => { if (c) laterale.appendChild(c); });
+  // Visiteur sans aucune progression : ni maîtrise à 0, ni tuiles à 0 (comme l'état vide unique du profil) ; elles
+  // viennent à la première activité. Une fiche marquée acquise ou une notion au quiz suffit à les montrer
+  const vierge = nouveau && !acquis.size && !Object.keys(memoire).length;
+  if (!vierge) [carteProgressionAccueil(), carteBilanSemaine()].forEach(c => { if (c) laterale.appendChild(c); });
   // « Au hasard » dans la colonne principale : les deux colonnes finissent à peu près ensemble sur ordinateur
   principal.appendChild(carteAuHasard());
   laterale.append(carteIllusionDuJour(), carteRevision);
@@ -1121,7 +1164,7 @@ function afficherAccueil() {
   } else {
     carteProgression.appendChild(el("p", "source", "Après quelques séries de quiz, vos catégories les plus fragiles apparaîtront ici."));
   }
-  laterale.appendChild(carteProgression);
+  if (!vierge) laterale.appendChild(carteProgression);
 
   // Suggestions
   const suggestions = [];
@@ -1190,7 +1233,7 @@ function carteVraiFauxDuJour() {
       ecrire("vfJour", { j: jour, id: a.id, r: valeur });
       gagner("vf-jour", valeur === a.vrai);
       gagnerTroisCartes();
-      corriger(valeur);
+      focusSur(corriger(valeur).querySelector(".verdict"));   // les deux boutons sont désactivés : le focus va au verdict
     });
     carte.appendChild(b);
     return b;
@@ -1207,6 +1250,7 @@ function carteVraiFauxDuJour() {
     actions.appendChild(lienVers("#chiffres/vrai-faux", "Douze autres, avec votre degré de certitude", "bouton secondaire"));
     retour.appendChild(actions);
     carte.appendChild(retour);
+    return retour;
   }
   if (memo && memo.j === jour && memo.id === a.id) corriger(memo.r);
   return carte;
@@ -1415,6 +1459,8 @@ function afficherFiche(type, fiche) {
   else zone.appendChild(lienVers("#" + type, "← " + conf.pluriel, "lien retour"));
 
   const carte = el("article", "carte carte-fiche a-indice");
+  // Adresse imprimée au bas de la fiche (style.css, @media print) : sur papier, on retrouve la page
+  carte.dataset.adresse = location.origin + location.pathname + "#" + type + "/" + fiche.id;
   carte.style.setProperty("--c", COULEURS[fiche.categorie]);
 
   const entete = el("div", "entete-carte");
@@ -1599,7 +1645,8 @@ function afficherFiche(type, fiche) {
   acquise.addEventListener("click", () => { bouton.click(); majAcquise(); });
   bouton.addEventListener("click", majAcquise);
   majAcquise();
-  const repere = el("button", "bouton secondaire", "Je l'ai repéré");
+  // Libellé distinct du bouton du bas, qui enregistre : celui-ci ne fait que descendre au champ « Où ? »
+  const repere = el("button", "bouton secondaire", "Repéré ?");
   repere.type = "button";
   repere.addEventListener("click", () => {
     reperage.scrollIntoView({ behavior: animationsReduites() ? "auto" : "smooth", block: "center" });
@@ -1623,6 +1670,8 @@ function tirerAuHasard() {
 
 const TAILLE_SERIE = 10;
 const MODES_QUIZ = [["tout", "Tout"], ["biais", "Biais"], ["sophismes", "Sophismes"], ["reviser", "À réviser"], ["proches", "Notions proches"], ["libre", "Réponse libre"], ["chrono", "Chrono 60 s"]];
+// Modes repliés sous « Autres façons de jouer » (afficherFiltresQuiz) : on y joue autrement, on n'y choisit pas quoi réviser
+const MODES_QUIZ_AUTRES = ["proches", "libre", "chrono"];
 const NIVEAUX_CERTITUDE = [["sur", "Sûr"], ["plutot", "Plutôt sûr"], ["hasard", "Au hasard"]];
 
 // Situations exclues du mode « Notions proches » : elles conviennent aussi à la notion voisine,
@@ -1735,14 +1784,25 @@ function lancerQuiz(mode) {
 function afficherFiltresQuiz() {
   const zone = $("filtres-quiz");
   zone.replaceChildren();
-  document.querySelectorAll(".option-certitude").forEach(o => o.remove());
+  document.querySelectorAll(".option-certitude, .autres-modes").forEach(o => o.remove());
+  // Une rangée pour ce que l'on révise (tout, biais, sophismes, notions dues) ; les autres façons de jouer repliées
+  // dessous : sept puces mêlées repoussaient la question sous le pli du téléphone (audit d'expérience, décembre 2026).
   // Mode sobre : pas de « Chrono » (choix de conception : le site entraîne la réflexion lente, pas la vitesse)
+  const autres = el("details", "autres-modes");
+  const sommaire = el("summary", "lien", "Autres façons de jouer");
+  const rangee = el("div", "puces");
+  autres.append(sommaire, rangee);
   MODES_QUIZ.filter(([mode]) => !(mode === "chrono" && modeSobre())).forEach(([mode, libelle]) => {
     const texte = mode === "reviser" ? T("{0} ({1})", T(libelle), clesAReviser().length) : libelle;
     const puce = el("button", "puce" + (quiz.mode === mode ? " active" : ""), texte);
+    puce.setAttribute("aria-pressed", String(quiz.mode === mode));
     puce.addEventListener("click", () => lancerQuiz(mode));
-    zone.appendChild(puce);
+    if (MODES_QUIZ_AUTRES.includes(mode)) rangee.appendChild(puce); else zone.appendChild(puce);
   });
+  // Un autre mode actif : la section reste ouverte, et le sommaire dit lequel
+  const actif = MODES_QUIZ.find(([mode]) => mode === quiz.mode && MODES_QUIZ_AUTRES.includes(mode));
+  if (actif) { autres.open = true; sommaire.textContent = typo(T("Autres façons de jouer : {0}", T(actif[1]))); }
+  zone.after(autres);
   // Option : indiquer sa certitude avant la correction
   const option = el("label", "option-certitude");
   const case_ = el("input");
@@ -1750,7 +1810,7 @@ function afficherFiltresQuiz() {
   case_.checked = lire("certitudeQuiz", true);
   case_.addEventListener("change", () => ecrire("certitudeQuiz", case_.checked));
   option.append(case_, document.createTextNode(" Indiquer ma certitude"));
-  if (quiz.mode !== "libre" && quiz.mode !== "chrono") zone.after(option);   // ces modes ne demandent pas de certitude
+  if (quiz.mode !== "libre" && quiz.mode !== "chrono") autres.after(option);   // ces modes ne demandent pas de certitude
 }
 
 function afficherQuiz() {
@@ -1854,6 +1914,7 @@ function afficherQuiz() {
       };
       aligner();
       requestAnimationFrame(aligner);
+      focusSur(document.querySelector("#zone-quiz .cas, #zone-quiz .grand-score, #zone-quiz h2"));   // la nouvelle situation, ou le bilan
     });
     actions.appendChild(suivante);
   });
@@ -1883,8 +1944,6 @@ function afficherBilan(zone) {
   carte.appendChild(el("p", "grand-score", quiz.bonnes + " / " + n));
   const lignePts = lignePoints(quiz.pointsGagnes, quiz.bloque, "100 points de quiz par jour au plus.");
   if (lignePts) carte.appendChild(lignePts);
-  // Votre score face au hasard (pas pour la réponse libre : rien à deviner)
-  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(quiz.bonnes, n, quiz.mode === "proches" ? 0.5 : 0.25));
 
   const ratio = quiz.bonnes / n;
   let message;
@@ -1910,6 +1969,9 @@ function afficherBilan(zone) {
     });
     carte.appendChild(ul);
   }
+  // Votre score face au hasard (pas pour la réponse libre : rien à deviner). Après la liste à revoir : ce qui sert
+  // à la prochaine séance d'abord, la lecture statistique du score ensuite
+  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(quiz.bonnes, n, quiz.mode === "proches" ? 0.5 : 0.25));
   if (quiz.serie.some(q => q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
     carte.appendChild(el("p", "source", "Les erreurs commises en étant sûr reviennent dès demain : on les corrige mieux que les autres (Butterfield et Metcalfe, 2001), mais elles réapparaissent si la correction est oubliée (Butler, Fazio et Marsh, 2011)."));
   }
@@ -1917,7 +1979,7 @@ function afficherBilan(zone) {
   const actions = el("div", "actions");
   const encore = el("button", "bouton", "Nouvelle série");
   encore.dataset.suivant = "1";
-  encore.addEventListener("click", () => { nouvelleSerie(); afficherQuiz(); });
+  encore.addEventListener("click", () => { nouvelleSerie(); afficherQuiz(); focusSur(document.querySelector("#zone-quiz .cas")); });
   actions.appendChild(encore);
   const dues = clesAReviser().length;
   if (dues > 0 && quiz.mode !== "reviser") {
@@ -1997,6 +2059,7 @@ function afficherPage() {
   // Sans identifiant, les jeux et les expériences renvoient à la liste des ateliers
   if ((vue === "chiffres" || vue === "tests") && !(vue === "chiffres" ? JEUX : EXPERIENCES).some(a => a.id === id)) vue = "ateliers";
 
+  const ancienneVue = precedent.vue;
   // Mémorise la position dans la liste avant de la quitter
   if ((precedent.vue === "biais" || precedent.vue === "sophismes") && !precedent.id) {
     etat.defilement[precedent.vue] = window.scrollY;
@@ -2036,6 +2099,9 @@ function afficherPage() {
     else { afficherDefiLibre(defiLibre, adresse.split("/")[2]); titre = T("Défi libre"); }
   } else if (vue === "accueil") {
     afficherAccueil();
+    // Retour sur l'accueil (bouton Retour, rechargement) : la position notée dans cette entrée d'historique
+    const memo = history.state && history.state.defilement;
+    if (!versDefi && !id && typeof memo === "number" && memo >= 0) defilement = memo;
     if (versDefi) setTimeout(() => { const c = document.querySelector(".defi-jour"); if (c) c.scrollIntoView({ block: "start" }); }, 0);
   }
 
@@ -2130,14 +2196,41 @@ function afficherPage() {
   rechercheEnFiches = dansFiches;
 
   document.title = (titre ? T(titre) + " · " : "") + "Esprit critique";
+  const autreVue = precedent.vue !== null && (precedent.vue !== vue || precedent.id !== id);
   precedent = { vue, id, titre };
   if (defilement !== null) window.scrollTo(0, defilement);
+  // Nouvelle vue : le focus va à son titre, que le lecteur d'écran lit (recommandation courante pour une application
+  // d'une page : BBC GEL, Lighthouse). Avant, il restait sur l'onglet actionné ou tombait sur BODY. Pas au premier
+  // affichage, ni d'un onglet du profil à l'autre, ni vers une ancre du guide ou le défi, ni pendant une saisie.
+  const actif = document.activeElement;
+  const saisie = actif && actif.matches && actif.matches("input, textarea, select");
+  if (autreVue && !saisie && !reprise && !versDefi && !(vue === "guide" && id) && !(vue === "profil" && ancienneVue === "profil")) {
+    focusSur([...section.querySelectorAll("h1")].find(h => h.offsetParent));
+  }
 }
 
 // ===================== Branchements =====================
 
 // Lien d'évitement : le focus passe au contenu, sans toucher à l'adresse (« #contenu » n'est pas une page)
 document.querySelector(".lien-evitement").addEventListener("click", e => { e.preventDefault(); $("contenu").focus(); });
+
+// Position sur l'accueil, gardée dans son entrée d'historique : tout clic sur l'accueil (lien vers une fiche, bouton
+// qui change de page) la note avant de partir, et le bouton Retour la retrouve au lieu de remonter en haut. L'onglet
+// « Accueil » crée une entrée neuve, sans position : il ramène en haut, comme on l'attend d'un onglet.
+document.addEventListener("click", () => {
+  // Safari limite le nombre d'appels à replaceState (une centaine en 30 s) et lève alors une erreur : sans conséquence
+  if (precedent.vue === "accueil") try { history.replaceState({ ...(history.state || {}), defilement: Math.round(window.scrollY) }, ""); } catch (e) { /* position non notée */ }
+}, true);
+
+// En-tête collant (ordinateur) : sa hauteur, pour que le défilement vers un élément qui reçoit le focus (ou une ancre)
+// s'arrête dessous (scroll-padding-top, style.css). 0 quand il défile avec la page (téléphone, fenêtre basse).
+function majHautEntete() {
+  const entete = document.querySelector(".entete");
+  const collant = entete && getComputedStyle(entete).position === "sticky";
+  document.documentElement.style.setProperty("--haut-entete", (collant ? Math.ceil(entete.getBoundingClientRect().height) + 8 : 0) + "px");
+}
+majHautEntete();
+if (typeof ResizeObserver === "function") new ResizeObserver(majHautEntete).observe(document.querySelector(".entete"));
 
 // Transition de vue entre deux pages quand le navigateur la connaît (amélioration progressive, DESIGN.md « Mouvement »)
 window.addEventListener("hashchange", () => transitionDeVue(afficherPage));
@@ -2312,26 +2405,18 @@ $("fichier-import").addEventListener("change", e => {
   e.target.value = "";
 });
 
-// Petit message temporaire en bas de l'écran
+// Petit message temporaire : en haut de l'écran sur téléphone (en bas, il couvrait l'explication que montrer() venait
+// d'amener là, et la barre de la fiche), en bas sur ordinateur (style.css, .annonce)
 let minuterieAnnonce;
-// Sur une fiche, la notification se tient au-dessus de la barre d'actions, qu'elle soit collée ou non : position
-// relue au défilement tant que la notification est affichée
-function placerAnnonce() {
-  const barre = document.querySelector("#vue-fiches:not([hidden]) .barre-fiche");
-  const haut = barre && barre.getClientRects().length ? barre.getBoundingClientRect().top : Infinity;
-  $("annonce").style.setProperty("--au-dessus", haut < innerHeight ? (innerHeight - haut + 8) + "px" : "0px");
-}
 function annoncer(texte) {
   const a = $("annonce");
   a.textContent = typo(texte);
-  placerAnnonce();
-  window.addEventListener("scroll", placerAnnonce, { passive: true });
   a.hidden = false;
   a.classList.remove("visible");
   void a.offsetWidth;
   a.classList.add("visible");
   clearTimeout(minuterieAnnonce);
-  minuterieAnnonce = setTimeout(() => { a.classList.remove("visible"); setTimeout(() => { a.hidden = true; window.removeEventListener("scroll", placerAnnonce); }, 300); }, 3200);
+  minuterieAnnonce = setTimeout(() => { a.classList.remove("visible"); setTimeout(() => { a.hidden = true; }, 300); }, 3200);
 }
 
 // Partager le site : menu de partage du téléphone, ou copie du lien
@@ -2437,6 +2522,13 @@ function transitionDeVue(majDom) {
 // Filet du spectre sous l'en-tête : un segment par catégorie, de largeur proportionnelle à son nombre de fiches
 // Article du guide « Lire une pièce » (piece-interface.js) : seulement quand la pièce du jour est publiée
 if (PIECE_VISIBLE) pieceArticleGuide();
+// Guide (plus de 30 écrans sur téléphone) : sous chaque article, un lien qui remonte au sommaire. Hors de l'article,
+// pour que la recherche (recherche.js, texte de l'article) ne trouve pas « sommaire » partout
+document.querySelectorAll("#vue-guide article.carte[id^='g-']").forEach(article => {
+  const p = el("p", "retour-sommaire");
+  p.appendChild(lienVers("#guide", "Revenir au sommaire", "lien-discret"));
+  article.after(p);
+});
 
 (function dessinerSpectre() {
   const entete = document.querySelector(".entete");
@@ -2658,5 +2750,8 @@ rattraperProgression();
 cloreAbandon();   // partie laissée inachevée à la visite précédente (niveaux.js)
 majMaitrise(false);
 afficherPage();
+// Le message statique « Chargement… » (index.html), visible tant que les scripts arrivaient, n'a plus lieu d'être
+const messageChargement = document.getElementById("chargement");
+if (messageChargement) messageChargement.remove();
 // Synchronisation chiffrée (coffre.js) : rien si SYNCHRO_URL est vide ou si aucun compte n'est actif sur cet appareil
 demarrerSynchro();
