@@ -1,5 +1,15 @@
 # Propositions : étymologies des notions
 
+> **Bilan de la contre-vérification (agent `verificateur-sources`, 1er décembre 2026)** : 15 éléments examinés
+> (10 étymologies proposées, 5 cas à sources incomplètes). **7 validés** (B8, B38, S4, S19, S33, S36, S38),
+> **3 à corriger** (B1 « formé sur » le grec, la dérivation étant irrégulière et passant par l'allemand ; B14 sans
+> crochets et « abréviation du latin » ; S1 sans la traduction « vers l'homme », absente du TLFi : lignes corrigées
+> dans les blocs), **5 rejetés** (S17, S23, S27, B27/B33, S3, déplacés dans « Écartés »). Toutes les pages TLFi et SEP
+> citées relues par `curl` ; l'IEP (« Fallacies ») renvoie une erreur 500 ce jour. Translittérations contrôlées contre
+> le grec du TLFi : heuriskô, paradoxos, halôs, analogia, sôreitês, sôros, dilêmma, lêmma toutes justes. Aucune
+> fiche n'a encore de champ `etymologie` : pas de doublon. Seconde source indépendante seulement pour S4, S33 et S38
+> (SEP) ; pour les autres, le TLFi, dictionnaire de référence lu directement, tient lieu de source primaire.
+
 Rédigé le 1er décembre 2026. Rien n'est modifié dans `static/` : ce fichier est une proposition, à faire
 contre-vérifier par l'agent `verificateur-sources` avant tout collage.
 
@@ -147,9 +157,18 @@ sorites. Le mot « sorite » n'est pas dans le nom de la fiche, mais éclaire so
 
 ---
 
-## Sources incomplètes (à compléter par le vérificateur, sinon non affichés)
+## Écartés (étymologie banale ou déjà donnée par la fiche)
 
-### S17 Faux dilemme
+- Banals (« ad » + le nom de ce qu'on invoque, que le nom français traduit déjà) : ad populum (S5), ad antiquitatem
+  (S6), ad naturam (S7), ad passiones (S8), ad consequentiam (S9), ad temperantiam (S18), ad ignorantiam (S34),
+  ad logicam (S35).
+- Déjà traduits par le nom ou les autres noms de la fiche : tu quoque (S2, « Toi aussi »), ad baculum (S11,
+  « argument du bâton »), post hoc ergo propter hoc (S22, « À la suite de cela, donc à cause de cela »),
+  plurium interrogationum (S14 : la source de la fiche dit déjà « faire de plusieurs questions une seule »).
+
+### Rejetés à la contre-vérification (anciennement « Sources incomplètes »)
+
+#### S17 Faux dilemme
 
 - FR proposé : Dilemme : du grec dilêmma, où lêmma désigne une prémisse.
 - EN proposé : Dilemma: from Greek dilēmma, in which lēmma means a premise.
@@ -159,7 +178,14 @@ sorites. Le mot « sorite » n'est pas dans le nom de la fiche, mais éclaire so
 - Manque : une source qui rattache explicitement dilêmma à di- « deux fois » et lêmma. Sans elle, l'élément est
   rejeté (la décomposition serait une inférence de ma part).
 
-### S23 Corrélation prise pour causalité
+Contre-vérification : REJETÉ. TLFi « dilemme » et « lemme » relus : citations exactes, translittérations διλημμα →
+dilêmma et λη̃μμα → lêmma justes. Mais aucune source sérieuse joignable ne rattache dilêmma à λῆμμα : la page
+« définition » du CNRTL ne le fait pas non plus (« deux prémisses contraires » n'y est que dans la définition).
+Pistes trouvées par recherche (Dictionary.com, Etymonline, Wiktionnaire) : la décomposition di- + lêmma y figure, mais
+aucune n'a pu être ouverte (hôtes bloqués), et le Wiktionnaire ne compte pas comme source sérieuse. Académie,
+Larousse, Littré : injoignables. À reprendre si Dictionary.com (Random House) ou un dictionnaire grec devient lisible.
+
+#### S23 Corrélation prise pour causalité
 
 - FR proposé : Cum hoc ergo propter hoc : en latin, « avec ceci, donc à cause de ceci ».
 - EN proposé : Cum hoc ergo propter hoc: Latin for “with this, therefore because of this”.
@@ -167,29 +193,32 @@ sorites. Le mot « sorite » n'est pas dans le nom de la fiche, mais éclaire so
   because of this.” »
 - Manque : une seconde source sérieuse (ou un dictionnaire latin).
 
-### S27 Généralisation hâtive
+Contre-vérification : REJETÉ. La page IEP renvoie une erreur 500 (« Database Error ») le 1er décembre 2026, par curl
+comme par WebFetch : citation non relue. Même relue, ce serait une seule source secondaire. Pistes trouvées par
+recherche (Fallacy Files, Wikipédia) : non sérieuses au sens de la règle, ou injoignables. La traduction est très
+probablement juste, mais la règle n'est pas remplie.
+
+#### S27 Généralisation hâtive
 
 - Secundum quid : aucune traduction littérale trouvée dans les sources joignables. La SEP (« Fallacies ») décrit le
   sophisme (« failing to appreciate the distinction between using words absolutely and using them with
   qualification ») sans traduire l'expression. Rien à proposer sans source.
 
-### B27 Cryptomnésie, B33 Apophénie et paréidolie
+Contre-vérification : REJETÉ (rien de proposé). Citation SEP relue (« using them with qualification ») ; la SEP ne
+traduit pas l'expression. TLFi : « secundum quid » introuvable. Aucune autre source sérieuse joignable.
+
+#### B27 Cryptomnésie, B33 Apophénie et paréidolie
 
 - Absents du TLFi (« Pas de contenu pour cette forme »), comme les éléments crypto-, -mnésie, para-, -phanie.
   Absents de la SEP et de l'IEP. Merriam-Webster injoignable. Une étymologie reconstituée par composition serait de
   mémoire : rien à proposer sans source.
 
-### S3 Déshonneur par association
+Contre-vérification : REJETÉ (rien de proposé). TLFi relu : « cryptomnésie » (« Pas de contenu pour cette forme »),
+« apophénie », « paréidolie » et « pareidolie » (« Ce mot est introuvable ») absents ; aucune autre source sérieuse
+joignable.
+
+#### S3 Déshonneur par association
 
 - Reductio ad Hitlerum : jeu sur reductio ad absurdum ; aucune source joignable ne l'explique. Rien à proposer.
 
----
-
-## Écartés (étymologie banale ou déjà donnée par la fiche)
-
-- Banals (« ad » + le nom de ce qu'on invoque, que le nom français traduit déjà) : ad populum (S5), ad antiquitatem
-  (S6), ad naturam (S7), ad passiones (S8), ad consequentiam (S9), ad temperantiam (S18), ad ignorantiam (S34),
-  ad logicam (S35).
-- Déjà traduits par le nom ou les autres noms de la fiche : tu quoque (S2, « Toi aussi »), ad baculum (S11,
-  « argument du bâton »), post hoc ergo propter hoc (S22, « À la suite de cela, donc à cause de cela »),
-  plurium interrogationum (S14 : la source de la fiche dit déjà « faire de plusieurs questions une seule »).
+Contre-vérification : REJETÉ (rien de proposé). Aucune source sérieuse joignable sur l'expression.
