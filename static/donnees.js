@@ -7,6 +7,8 @@
 //               fiche est supprimée ou déplacée. Les numéros initiaux suivent l'ordre d'affichage d'octobre 2026.
 //   nom         nom usuel en français
 //   autresNoms  autres appellations (latin, anglais), facultatif
+//   etymologie  (facultatif) une ligne : origine grecque ou latine du nom, quand elle éclaire la notion ; sourcée
+//               dans tests/propositions-etymologies.md (contre-vérifiée)
 //   categorie   doit correspondre au nom d'une catégorie de CATEGORIES_BIAIS ou CATEGORIES_SOPHISMES
 //   definition  une phrase, précise
 //   forme       (sophismes) schéma de l'argument, en tableau de lignes : les prémisses, puis la conclusion, qui

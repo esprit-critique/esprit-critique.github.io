@@ -32,4 +32,8 @@ for (const type of ["biais", "sophismes"]) {
   const a = fr.fiches[type].map(f => f.id).join(), b = en.fiches[type].map(f => f.id).join();
   if (a !== b) { console.error("Fiches différentes entre français et anglais : " + type); process.exit(1); }
 }
+// Une étymologie sans traduction resterait en français sur la page anglaise
+for (const type of ["biais", "sophismes"]) en.fiches[type].forEach((f, i) => {
+  if (f.etymologie && f.etymologie === fr.fiches[type][i].etymologie) { console.error("Étymologie non traduite : " + type + ":" + f.id); process.exit(1); }
+});
 process.stdout.write(JSON.stringify({ fr, en }));
