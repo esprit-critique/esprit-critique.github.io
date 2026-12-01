@@ -137,7 +137,10 @@ const PIECE_NIVEAUX = {
   1: { zones: [4, 5], pieges: [1, 1], saines: 0, leurres: [0, 0], familles: ["G", "R"], intensite: "forte", choix: 3, voisins: 0, chiffrer: null, annonce: true },
   2: { zones: [5, 7], pieges: [1, 1], saines: 5, leurres: [1, 1], familles: ["G", "C", "R"], intensite: "forte", choix: 4, voisins: 0, chiffrer: null },
   3: { zones: [7, 9], pieges: [1, 2], saines: 4, leurres: [2, 2], familles: ["G", "C", "M", "R", "S"], intensite: "moyenne", choix: 5, voisins: 1, chiffrer: "choix" },
-  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre", manques: [0, 1] }
+  4: { zones: [9, 12], pieges: [1, 3], saines: 3, leurres: [2, 3], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: 6, voisins: 2, chiffrer: "libre", manques: [0, 1] },
+  // Niveau 5 : un dossier de deux feuilles ; règles par feuille (zones 12 à 16, pièges ordinaires 0 à 2 plus un procédé
+  // « dossier », leurres 2 à 4, manques 0 à 2 en tout). choix « famille » : « Nommer » propose toute la famille
+  5: { zones: [6, 8], pieges: [0, 1], saines: 2, leurres: [1, 2], familles: ["G", "C", "M", "R", "S"], intensite: "faible", choix: "famille", voisins: 2, chiffrer: "libre", manques: [0, 1], dossier: true }
 };
 
 // ===================== Procédés en service (lot P1) =====================
@@ -231,7 +234,17 @@ const PIECE_PROCEDES = {
   "perime": { nom: "Donnée ancienne présentée comme actuelle", famille: "S", niveau: 3, effet: "non-etablie", fiche: null,
     formats: { breve: ["source"], publicite: ["source"], bulletin: ["source"] }, voisins: ["source-absente", "fenetre"], incompatibles: ["source-absente"],
     intensites: { forte: 10, moyenne: 7, faible: 5 },
-    trompe: "La donnée date de plusieurs années, et elle est présentée comme actuelle." }
+    trompe: "La donnée date de plusieurs années, et elle est présentée comme actuelle." },
+  // Procédés « dossier » (niveau 5) : posés sur la première feuille, prouvés par la seconde ; ils ne se décident qu'en
+  // recoupant les deux. formats vide : jamais tirés pour une pièce seule. dossier.a / dossier.b : zone par format
+  "circulaire": { nom: "Deux sources qui se citent l'une l'autre", famille: "S", niveau: 5, effet: "non-etablie", fiche: null, formats: {},
+    dossier: { a: { breve: "source", bulletin: "source", sondage: "source", etude: "source", publicite: "source" }, b: { breve: "source", bulletin: "source", sondage: "source", etude: "source", publicite: "source" } },
+    voisins: ["source-absente", "perime"], incompatibles: [],
+    trompe: "Chaque pièce donne l'autre pour source : aucune des deux ne dit d'où viennent les chiffres." },
+  "citation-tronquee": { nom: "Citation coupée de son contexte", famille: "S", niveau: 5, effet: "contredite", fiche: "sophismes:hors-contexte", formats: {},
+    dossier: { a: { breve: "phrase-citation", bulletin: "citation" }, b: { breve: "phrase-citation", bulletin: "citation", reseau: "reponse-2" } },
+    voisins: ["autorite", "source-absente"], incompatibles: [],
+    trompe: "La citation est coupée : la phrase complète, dans l'autre pièce, dit presque le contraire." }
 };
 
 // ===================== Leurres =====================

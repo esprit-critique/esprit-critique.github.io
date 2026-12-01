@@ -99,6 +99,15 @@ Intensité de `prix-barre` (seul procédé R à paramètre) : ≥ 2 / ≥ 1,6 / 
 | `citation-tronquee` | S | citation complète dans la seconde pièce | contredite | `sophismes:hors-contexte` |
 | `circulaire` | S | chaque pièce cite l'autre comme source | non-etablie | — |
 
+En service depuis le 1er décembre 2026 : `circulaire` et `citation-tronquee` (zones par format dans
+`PIECE_PROCEDES[…].dossier`). `simpson` n'est pas en service : aucun format n'a de tableau par groupe que la seconde
+pièce puisse détailler sans inventer un format nouveau ; il reste réservé.
+
+| Id | Nom affiché | Ce qui trompe (texte affiché) | Première feuille | Seconde feuille (preuve) |
+|---|---|---|---|---|
+| `circulaire` | Deux sources qui se citent l'une l'autre | Chaque pièce donne l'autre pour source : aucune des deux ne dit d'où viennent les chiffres. | « Source : chiffres repris du bulletin municipal (pièce 2 du dossier). » | « Source : chiffres repris de la brève (pièce 1 du dossier). » (marquer cette moitié vaut aussi) |
+| `citation-tronquee` | Citation coupée de son contexte | La citation est coupée : la phrase complète, dans l'autre pièce, dit presque le contraire. | « Le nouveau menu a changé la donne », affirme une diététicienne. | « Dire que le nouveau menu a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise une diététicienne. (publication : « @compte : la citation complète, par … : « … » ») |
+
 ## 4. Procédé retiré
 
 | Id | Raison |

@@ -54,10 +54,13 @@ async function jouer(marques, noms, rien, chiffre, verdict, manques = []) {
   qa(".pdj-certitude .puce")[0].click(); await pause(20);
   bouton(/Verrouiller/).click(); await pause(40);
   if (q(".pdj-question")) {
-    controler("chiffrer");
-    if (q(".pdj-saisie")) { q("#pdj-champ").value = String(chiffre); q(".pdj-saisie .bouton").click(); }
-    else qa(".pdj-options .choix").find(c => c.textContent.replace(/[^\d−-]/g, "").replace("−", "-") === String(chiffre)).click();
-    await pause(40);
+    // Une réponse par question (deux au niveau 5, une par feuille)
+    for (const c of Array.isArray(chiffre) ? chiffre : [chiffre]) {
+      controler("chiffrer");
+      if (q(".pdj-saisie")) { q("#pdj-champ").value = String(c); q(".pdj-saisie .bouton").click(); }
+      else qa(".pdj-options .choix").find(x => x.textContent.replace(/[^\d−-]/g, "").replace("−", "-") === String(c)).click();
+      await pause(40);
+    }
     controler("conclure");
     const nomVerdict = { etablie: /établie par/, "non-etablie": /non établie/, contredite: /contredite/ }[verdict];
     qa(".pdj-options .choix").find(c => nomVerdict.test(c.textContent)).click();
@@ -183,6 +186,27 @@ f.onload = async () => {
       ok("mention manquante signalée : 10 / 10, relevé exact", r.note === 10 && r.exact, JSON.stringify(r));
       ok("contre-expertise : la mention manquante et ce qu'elle aurait dit", /Il manque quelque chose/.test(q(".pdj-rail").textContent) && q(".pdj-rail").textContent.replace(/\s/g, "").includes(p.manques[0].texte.replace(/\s/g, "")));
       controler("manques");
+    }
+
+    // Dossier (niveau 5) : deux feuilles ; la boucle de sources se trouve en marquant l'une ou l'autre de ses moitiés ;
+    // deux questions « Chiffrer », une par feuille ; retournement des deux feuilles
+    {
+      const g = w.eval(`(() => { for (let g = 0; g < 3000; g++) { const p = pieceLibre(5, g); if (p.zones.some(z => z.aussi)) return g; } return null; })()`);
+      w.eval("pieceEnCours = null");
+      await aller("accueil"); await aller("piece/5-" + g);
+      const p = w.eval("pieceEnCours.piece"), pieges = p.zones.filter(z => z.etat === "piegee");
+      ok("dossier : deux feuilles, étiquetées « Pièce 1 sur 2 » et « Pièce 2 sur 2 »", qa(".pdj-dossier > .pdj-feuille").length === 2
+        && /Pièce 1 sur 2/.test(qa(".pdj-etiquette")[0].textContent) && /Pièce 2 sur 2/.test(qa(".pdj-etiquette")[1].textContent));
+      // La boucle : on marque la moitié de la seconde feuille (z.aussi), pas celle de la première
+      const marques = pieges.map(z => z.aussi ? z.aussi[0] : z.id);
+      await jouer(marques, pieges.map(z => z.procede), false, p.chiffrer.map(x => x.reponse), p.verdict, p.manques.map(m => m.id));
+      const r = w.eval("pieceEnCours.resultat");
+      ok("dossier : relevé parfait = 10 / 10, la boucle trouvée par sa seconde moitié", r && r.note === 10 && r.exact, JSON.stringify(r));
+      ok("dossier : la boucle annotée « Trouvé », sa seconde moitié expliquée", qa(".pdj-etat-trouve").length === pieges.length && /renvoie à l'autre pièce/.test(vue().textContent));
+      controler("dossier");
+      q(".pdj-bascule").click(); await pause(700);
+      ok("dossier : retournement des deux feuilles", qa(".pdj-dossier > .pdj-feuille").length === 2 && qa(".pdj-etiquette").every(e => /Version rectifiée/.test(e.textContent)));
+      q(".pdj-bascule").click(); await pause(700);
     }
 
     // Animations réduites : l'état final est posé sans attendre

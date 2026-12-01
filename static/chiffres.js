@@ -271,8 +271,8 @@ const JEUX = [
   // ---------------------------------------------------------------
   {
     id: "pays",
-    differe: "pays-formes",   // contours des pays (duel des surfaces) chargés à l'ouverture
     section: "monde",
+    differe: "pays-formes",   // contours des pays (duel des surfaces) chargés à l'ouverture
     picto: "pays",
     couleur: "#0e7c86",
     duree: "3 min",

@@ -2165,6 +2165,9 @@ label[for] { display: block; margin: 0 0 8px; }
   background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); box-shadow: var(--ombre-2);
   padding: 20px 20px 20px; max-width: var(--largeur-lecture); transform-origin: center;
 }
+/* Dossier (niveau 5) : deux feuilles l'une sous l'autre, dans la colonne de la feuille */
+.pdj-dossier { display: grid; gap: 20px; min-width: 0; }
+.pdj-dossier > .pdj-feuille { grid-area: auto; }
 .pdj-etiquette { font-family: var(--titre); font-size: 14px; font-weight: 600; color: var(--c-texte); margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--trait); }
 .pdj-rubrique, .pdj-intertitre { font-family: var(--titre); font-size: 14px; font-weight: 600; color: var(--discret); margin: 0 0 8px; }
 .pdj-signature { font-style: italic; color: var(--discret); font-size: 14px; margin: 12px 0 0; }
@@ -2305,7 +2308,8 @@ label[for] { display: block; margin: 0 0 8px; }
 
 @media (min-width: 1040px) {
   .pdj-mise { grid-template-columns: minmax(0, 680px) minmax(0, 1fr); grid-template-areas: "feuille barre" "feuille rail"; grid-template-rows: auto 1fr; gap: 16px 40px; align-items: start; }
-  .pdj-feuille { grid-area: feuille; padding: 28px 32px 28px; }
+  .pdj-feuille, .pdj-dossier { grid-area: feuille; }
+  .pdj-feuille { padding: 28px 32px 28px; }
   .pdj-barre { grid-area: barre; position: static; margin: 0; padding: 0; }
   .pdj-consigne-barre { display: none; }   /* le rail est à côté de la feuille */
   .pdj-rail { grid-area: rail; position: sticky; top: 16px; }

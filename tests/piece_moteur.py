@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, math
 ICI = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ICI, "..", "static")
 lire = lambda nom: open(os.path.join(STATIC, nom), encoding="utf-8").read()
-NIVEAUX = [1, 2, 3, 4]
+NIVEAUX = [1, 2, 3, 4, 5]
 JOUR_UN = 20774
 
 
@@ -43,7 +43,7 @@ def node(pilote, langue="fr"):
 
 PILOTE = r"""
 (() => {
-  const res = { manques: [], niveaux: {}, ambigu: [], marge: [], incompat: [], composition: [], preuves: [], vides: [], echecs: [], options: [], notation: [], proprietes: [], hasard: {}, oracle: [], fiches: [] };
+  const res = { dossier: [], manques: [], niveaux: {}, ambigu: [], marge: [], incompat: [], composition: [], preuves: [], vides: [], echecs: [], options: [], notation: [], proprietes: [], hasard: {}, oracle: [], fiches: [] };
   const structure = p => JSON.stringify(p.zones.map(z => [z.id, z.role, z.etat, z.procede || z.leurre || null, z.d, z.toleres, z.preuves || null])) + JSON.stringify([p.verdict, p.chiffrer.map(q => [q.type, q.reponse, q.options])]);
   res.determinisme = [1, 2, 3, 4].every(n => [20774, 20800, 20999].every(j => structure(pieceDuJour(j, n)) === structure(pieceDuJour(j, n))));
   res.structures = [1, 2, 3, 4].flatMap(n => [20774, 20811, 20900].map(j => structure(pieceDuJour(j, n))));
@@ -71,51 +71,67 @@ PILOTE = r"""
     // mention omise n'est ni un piège ni une preuve ; son texte honnête existe
     const N = PIECE_NIVEAUX[n], omises = p.manques || [];
     if (!N.manques && omises.length) res.manques.push(["niveau sans manques", n, p.format]);
-    if (N.manques && omises.length > N.manques[1]) res.manques.push(["trop", n, omises.length]);
+    if (N.manques && omises.length > N.manques[1] * (p.feuilles ? 2 : 1)) res.manques.push(["trop", n, omises.length]);
     if (!pieges.length && omises.length) res.manques.push(["pièce saine", n, p.format]);
-    if (N.manques) pieceMentionsFormat(p.format).forEach(id => {
-      const r = PIECE_MENTIONS[id].formats[p.format], affichee = p.zones.some(z => z.role === r), omise = omises.some(m => m.id === id);
-      if (affichee === omise) res.manques.push([affichee ? "affichée et omise" : "ni affichée ni omise", n, p.format, id]);
-    });
-    omises.forEach(m => { if (!m.texte) res.manques.push(["texte vide", n, m.id]); if (pieges.some(z => PIECE_PROCEDES[z.procede].formats[p.format].includes(m.role))) res.manques.push(["zone de piège", n, m.id]); });
-    pieges.forEach(x => pieges.forEach(y => { if (x !== y && PIECE_PROCEDES[x.procede].incompatibles.includes(y.procede)) res.incompat.push([x.procede, y.procede]); }));
+    // Feuilles : la pièce, ou les deux feuilles d'un dossier (zones et manques de chacune)
+    const feuilles = p.feuilles ? p.feuilles.map((f, k) => ({ format: f.format, zones: p.zones.filter(z => z.feuille === k), omises: omises.filter(m => m.feuille === k), prefixe: (k + 1) + ":" }))
+      : [{ format: p.format, zones: p.zones, omises, prefixe: "" }];
+    if (N.manques) feuilles.forEach(F => pieceMentionsFormat(F.format).forEach(id => {
+      const r = PIECE_MENTIONS[id].formats[F.format], affichee = F.zones.some(z => z.role === r), omise = F.omises.some(m => m.id === F.prefixe + id);
+      if (affichee === omise) res.manques.push([affichee ? "affichée et omise" : "ni affichée ni omise", n, F.format, id]);
+    }));
+    feuilles.forEach(F => F.omises.forEach(m => { if (!m.texte) res.manques.push(["texte vide", n, m.id]); if (F.zones.some(z => z.etat === "piegee" && (PIECE_PROCEDES[z.procede].formats[F.format] || []).includes(m.role))) res.manques.push(["zone de piège", n, m.id]); }));
+    // Dossier : un procédé « dossier » sur la première feuille, sa preuve sur la seconde, sur toute pièce piégée
+    if (p.feuilles) {
+      const croises = pieges.filter(z => PIECE_PROCEDES[z.procede].dossier);
+      if (pieges.length && croises.length !== 1) res.dossier.push(["procédés dossier", croises.length]);
+      croises.forEach(z => { if (z.feuille !== 0 || (z.preuves || []).some(id => p.zones.find(x => x.id === id).feuille !== 1) || !(z.preuves || []).length) res.dossier.push(["preuve hors de la seconde feuille", z.procede]); });
+      if (p.chiffrer.length !== 2 || p.chiffrer[0].feuille !== 0 || p.chiffrer[1].feuille !== 1) res.dossier.push(["chiffrer", p.chiffrer.length]);
+    }
+    // (dans un dossier, l'incompatibilité vaut sur une même feuille : deux procédés qui se disputeraient une zone)
+    pieges.forEach(x => pieges.forEach(y => { if (x !== y && x.feuille === y.feuille && PIECE_PROCEDES[x.procede].incompatibles.includes(y.procede)) res.incompat.push([x.procede, y.procede]); }));
     if (p.zones.filter(z => z.etat !== "piegee" && !z.toleres.length).length < 2 * pieges.length) res.composition.push([n, p.format]);
     // Nommer : nombre de choix, vrai procédé présent, voisins
     p.zones.forEach(z => {
       const o = pieceOptionsNommer(p, z), N = PIECE_NIVEAUX[n];
+      if (N.choix === "famille") {
+        if (new Set(o.map(x => PIECE_PROCEDES[x].famille)).size !== 1 || new Set(o).size !== o.length || o.length !== pieceProcedesNiveau(n).filter(x => PIECE_PROCEDES[x].famille === PIECE_PROCEDES[o[0]].famille).length) res.options.push(["famille", n, o.join(",")]);
+        if (z.etat === "piegee" && !o.includes(z.procede)) res.options.push(["absent", n, z.procede]);
+        return;
+      }
       if (o.length !== N.choix || new Set(o).size !== o.length) res.options.push(["taille", n, o.length]);
       if (z.etat === "piegee" && !o.includes(z.procede)) res.options.push(["absent", n, z.procede]);
       if (z.etat === "piegee" && PIECE_PROCEDES[z.procede].voisins.filter(v => pieceProcedesNiveau(n).includes(v)).slice(0, N.voisins).some(v => !o.includes(v))) res.options.push(["voisin", n, z.procede]);
     });
   };
   // Non-ambiguïté : pièces libres, 3 000 graines par niveau
-  for (const n of [1, 2, 3, 4]) for (let g = 0; g < 3000; g++) {
+  for (const n of [1, 2, 3, 4, 5]) for (let g = 0; g < 3000; g++) {
     let p;
     try { p = pieceLibre(n, g); } catch (e) { res.echecs.push([n, g, e.message]); continue; }
     verifier(p, n);
   }
   // Niveaux, variété, calculs : 365 pièces du jour par niveau
-  for (const n of [1, 2, 3, 4]) {
+  for (const n of [1, 2, 3, 4, 5]) {
     const jours = [];
     for (let j = 20774; j < 20774 + 365; j++) {
       let p;
       try { p = pieceDuJour(j, n); } catch (e) { res.echecs.push([n, j, e.message]); continue; }
       verifier(p, n);
       const pieges = p.zones.filter(z => z.etat === "piegee");
-      jours.push({ j, format: p.format, monde: p.monde, procedes: pieges.map(z => z.procede).sort(), zones: p.zones.length + p.manques.length, manques: p.manques.length,
+      jours.push({ j, format: p.feuilles ? p.feuilles.map(f => f.format).join("+") : p.format, monde: p.monde, procedes: pieges.map(z => z.procede).sort(), zones: p.zones.length + p.manques.length, manques: p.manques.length,
         leurres: p.zones.filter(z => z.etat === "leurre").length, intensites: pieges.map(z => z.intensite), familles: pieges.map(z => PIECE_PROCEDES[z.procede].famille),
         chiffrer: p.chiffrer.map(q => q.options ? "choix" : "libre"), annonce: p.annonce, empreinte: p.zones.map(z => z.texte).join("|") });
       if (j % 3 === 0) res.oracle.push({ n, format: p.format, verite: { serie: p.verite.serie, annees: p.verite.annees, k: p.verite.k, prix: p.verite.prix, sondage: p.verite.sondage },
-        effectif: (p.zones.find(z => z.role === "methode-effectif") || {}).d || null, procedes: pieges.map(z => z.procede), manques: p.manques.map(m => m.id), verdict: p.verdict,
+        effectif: (p.zones.find(z => z.role === "methode-effectif") || {}).d || null, barres: (p.zones.find(z => z.role === "barres") || {}).d || null, procedes: pieges.map(z => z.procede), manques: p.manques.map(m => m.id), verdict: p.verdict,
         chiffrer: p.chiffrer.map(q => ({ type: q.type, reponse: q.reponse, options: q.options })) });
     }
-    res.niveaux[n] = { jours, permis: pieceProcedesNiveau(n), formats: pieceFormatsNiveau(n) };
+    res.niveaux[n] = { jours, permis: pieceProcedesNiveau(n).filter(p => n < 5 || PIECE_PROCEDES[p].dossier), formats: n < 5 ? pieceFormatsNiveau(n) : [] };
   }
   // Notation : table de cas sur des pièces réelles, puis propriétés sur des réponses tirées au hasard
   const alea = generateur(7);
   const pieceAvec = (n, saine, manque) => { for (let g = 0; g < 2000; g++) { const p = pieceLibre(n, g); if ((p.zones.every(z => z.etat !== "piegee")) === saine && (!manque || p.manques.length)) return p; } throw new Error("aucune pièce " + (saine ? "saine" : "piégée") + " au niveau " + n); };
   // (niveau 1 : aucune pièce saine ; la pièce saine est donc prise au niveau 2 et au niveau 3)
-  for (const [n, saine, manque] of [[1, false], [2, true], [3, false], [3, true], [4, false, true]]) {
+  for (const [n, saine, manque] of [[1, false], [2, true], [3, false], [3, true], [4, false, true], [5, false], [5, true]]) {
     const p = pieceAvec(n, saine, manque), pieges = p.zones.filter(z => z.etat === "piegee");
     const juste = { marques: Object.fromEntries(pieges.map(z => [z.id, z.procede])), manques: p.manques.map(m => m.id), rien: saine, chiffres: p.chiffrer.map(q => q.reponse), verdict: p.verdict };
     const libres = p.zones.filter(z => z.etat !== "piegee" && !z.toleres.length);
@@ -134,10 +150,10 @@ PILOTE = r"""
       toutMarquer: noterPiece(p, { marques: Object.fromEntries(p.zones.map(z => [z.id, null])), rien: false, chiffres: [], verdict: null }) });
   }
   for (let i = 0; i < 400; i++) {
-    const n = 1 + Math.floor(alea() * 4), p = pieceLibre(n, 5000 + i);
+    const n = 1 + Math.floor(alea() * 5), p = pieceLibre(n, 5000 + i);
     const zones = p.zones.map(z => z.id), marques = {};
     zones.forEach(id => { if (alea() < 0.3) marques[id] = pieceChoix(alea, Object.keys(PIECE_PROCEDES)); });
-    const manques = pieceMentionsFormat(p.format).filter(() => alea() < 0.3);
+    const manques = pieceMentionsDe(p).filter(() => alea() < 0.3);
     const rep = { marques, manques, rien: false, chiffres: p.chiffrer.map(q => q.reponse + Math.round(alea() * 6 - 3)), verdict: pieceChoix(alea, ["etablie", "non-etablie", "contredite"]) };
     const base = noterPiece(p, rep);
     const libre = p.zones.find(z => !(z.id in marques) && z.etat !== "piegee" && !z.toleres.length);
@@ -147,12 +163,12 @@ PILOTE = r"""
       plusTrouve: piege ? noterPiece(p, { ...rep, marques: { ...marques, [piege.id]: null } }).note : null });
   }
   // Part de hasard : joueur qui marque au hasard, joueur qui répond toujours « Rien à signaler »
-  for (const n of [1, 2, 3, 4]) {
+  for (const n of [1, 2, 3, 4, 5]) {
     let hasard = 0, rien = 0, nb = 300;
     for (let g = 0; g < nb; g++) {
       const p = pieceLibre(n, 9000 + g), marques = {};
       p.zones.forEach(z => { if (alea() < 0.5) marques[z.id] = pieceChoix(alea, pieceOptionsNommer(p, z)); });
-      const manques = PIECE_NIVEAUX[n].manques ? pieceMentionsFormat(p.format).filter(() => alea() < 0.5) : [];
+      const manques = pieceMentionsDe(p).filter(() => alea() < 0.5);
       const q = p.chiffrer.map(x => x.options ? pieceChoix(alea, x.options) : Math.round(alea() * 100));
       const v = pieceChoix(alea, ["etablie", "non-etablie", "contredite"]);
       hasard += noterPiece(p, { marques, manques, rien: false, chiffres: q, verdict: v }).note;
@@ -186,13 +202,15 @@ def effets_catalogue():
         cellules = [c.strip() for c in ligne.strip().strip("|").split("|")]
         if "Effet" in cellules:
             colonne = cellules.index("Effet")
+        elif cellules and cellules[0] == "Id":
+            colonne = None   # tableau sans colonne « Effet »
         elif colonne is not None and cellules and re.fullmatch(r"`[a-z-]+`", cellules[0]) and len(cellules) > colonne:
             effets[cellules[0].strip("`")] = cellules[colonne]
     return effets
 
 
-def oracle_reponse(o):
-    v, t = o["verite"], o["chiffrer"][0]["type"]
+def oracle_reponse(o, q):
+    v, t = o["verite"], q["type"]
     s = v["serie"]
     if t == "variation":
         return pct(s[0], s[11])
@@ -222,7 +240,9 @@ def main(sortie):
     NIV = {1: dict(zones=(4, 5), pieges=(1, 1), saines=0, leurres=(0, 0), familles="GR", intensite="forte", chiffrer=[]),
            2: dict(zones=(5, 7), pieges=(0, 1), saines=25, leurres=(1, 1), familles="GCR", intensite="forte", chiffrer=[]),
            3: dict(zones=(7, 9), pieges=(0, 2), saines=20, leurres=(2, 2), familles="GCMRS", intensite="moyenne", chiffrer=["choix"]),
-           4: dict(zones=(9, 12), pieges=(0, 3), saines=15, leurres=(2, 3), familles="GCMRS", intensite="faible", chiffrer=["libre"])}
+           4: dict(zones=(9, 12), pieges=(0, 3), saines=15, leurres=(2, 3), familles="GCMRS", intensite="faible", chiffrer=["libre"]),
+           # Dossier : deux feuilles ; leurres 2 à 4 (le brief en voulait 3 à 4 : écart noté dans tests/piece-journal.md)
+           5: dict(zones=(12, 16), pieges=(0, 4), saines=10, leurres=(2, 4), familles="GCMRS", intensite="faible", chiffrer=["choix", "libre"])}
 
     # 1. Déterminisme, français et anglais
     ok("déterminisme : même jour et même niveau, même pièce", r["determinisme"])
@@ -232,6 +252,7 @@ def main(sortie):
     except Exception as e:
         ok("même structure en français et en anglais", False, e)
     ok("aucune génération en échec", not r["echecs"], r["echecs"][:5])
+    ok("dossiers : un seul procédé « dossier » sur la première feuille, prouvé par la seconde ; une question par feuille", not r["dossier"], r["dossier"][:5])
     ok("manques : seulement aux niveaux qui en ont, sur une pièce piégée, jamais sur une zone de piège ; chaque mention exigée affichée ou omise",
        not r["manques"], r["manques"][:5])
 
@@ -292,12 +313,11 @@ def main(sortie):
     ok("catalogue : l'effet de chaque mention manquante est celui du catalogue", not ecarts, ecarts)
     faux_v, faux_c = [], []
     for o in r["oracle"]:
-        attendu = ["etablie", "non-etablie", "contredite"][max([0] + [force[effets.get(p, "aucun")] for p in o["procedes"] + o["manques"]])]
+        attendu = ["etablie", "non-etablie", "contredite"][max([0] + [force[effets.get(p.split(":")[-1], "aucun")] for p in o["procedes"] + o["manques"]])]
         if attendu != o["verdict"]:
             faux_v.append((o["format"], o["procedes"], o["verdict"], attendu))
-        if o["chiffrer"]:
-            rep = oracle_reponse(o)
-            q = o["chiffrer"][0]
+        for q in o["chiffrer"]:
+            rep = oracle_reponse(o, q)
             if rep != q["reponse"] or (q["options"] and (rep not in q["options"] or len(set(q["options"])) != len(q["options"]) or len(q["options"]) < 3)):
                 faux_c.append((o["format"], q, rep))
     ok(f"verdicts recalculés par l'oracle ({len(r['oracle'])} pièces)", not faux_v, faux_v[:4])
