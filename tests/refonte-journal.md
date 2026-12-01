@@ -696,3 +696,33 @@ préalable : listes publiques de tics (avis de designers, pas d'études ; recoup
 - Typographie : lettrine sur la définition (`initial-letter`), indice tête-bêche au bas de la fiche, liens soulignés
   façon imprimé, `text-wrap`, guillemet suspendu des citations, numéros de la liste à la couleur de catégorie.
 - Non changé : images à partager (barre de catégorie, autre support), filet du spectre (graphique).
+
+## Audit d'expérience et ses suites (1er décembre 2026, branche `claude/audit-experience-esprit-critique-q06lz7`)
+
+Demande du propriétaire : juger l'agrément, la facilité d'usage et l'aspect pour quatre profils (grand public sur
+téléphone, révision, enseignant, clavier et lecteur d'écran), proposer, puis appliquer ce qui est retenu (tout).
+Audit : `tests/audit-experience.md` (19 tâches rejouées par Playwright dans les 4 configurations, en mode sobre, en
+anglais et avec la Pièce du jour ; 13 vues mesurées ; heuristiques de Nielsen, WCAG 2.2). Appliqué (S1 à S21) :
+- Accessibilité : `scroll-padding` sous les barres fixes (5 contrôles sur 45 recevaient le focus cachés sous la barre
+  du bas : 0 après, WCAG 2.4.11) ; focus au h1 à chaque changement de vue ; focus au verdict après une réponse (quiz,
+  cartes du jour, `derouler()` des ateliers), puis à la situation suivante (il tombait sur `BODY`) ; région vivante
+  retirée de `#zone-quiz` (le focus fait lire).
+- Accueil : position retrouvée au retour d'une fiche (`history.state`, 2 360 px n'étaient plus perdus) ; nouveau venu :
+  titre-promesse, appel à l'action au-dessus de la présentation, situation avant le programme, ni maîtrise ni tuiles à
+  zéro tant qu'il n'a aucune progression, phrase d'introduction retirée (la présentation la redit) ; Grand test après les trois cartes du jour. Première
+  question à 1,4 écran sur téléphone (2,0 avant), 1,0 sur ordinateur (1,6).
+- Quiz : modes secondaires sous « Autres façons de jouer » (premier choix dans le premier écran) ; bilan : liste à revoir
+  avant le graphique « face au hasard » ; « Reprendre le quiz : question n sur 10 » seulement si une série est en cours.
+- Retours : annonces en haut de l'écran sur téléphone (elles couvraient l'explication) ; raison des points (« réponse
+  juste », « pour avoir répondu ») ; profil : notions dues et bouton « Réviser ».
+- Divers : « Chargement… » statique hors de `main`, fixe (dans `main`, il faisait monter le CLS à 0,028) ; impression
+  d'une fiche en 2 pages, sans contrôle, avec son adresse ; bouton « Effacer ma progression » enfin rouge
+  (spécificité) ; « Repéré ? » dans la barre de la fiche ; recherche « biais de halo » ; « Revenir au sommaire » sous
+  chaque article du guide ; mode sobre : lien vers le défi et le vrai ou faux du jour ; Pièce du jour (drapeau) : consigne
+  dans la barre d'étapes sur téléphone.
+- Bancs adaptés aux changements voulus : `_test.html` (quatre puces + trois repliées ; appel à l'action avant la
+  présentation ; visiteur vierge sans tuiles), `_progression.html` (Chrono absent des deux rangées en mode sobre). `CACHE` v71. `DESIGN.md` :
+  règle du titre de l'accueil, nouvelle section « Focus, clavier et annonces ».
+Non fait, à vérifier : lecture réelle avec NVDA et VoiceOver (focus au h1, verdict, région vivante retirée) ; la
+série de quiz reste perdue au rechargement (seul le libellé a changé) ; le poids des scripts (environ 780 Kio
+compressés) demanderait une étape de construction.

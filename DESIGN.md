@@ -250,7 +250,11 @@ autre illusion ». Chaque illusion a une légende d'une ou deux phrases et une s
   Le même dessin (chemins SVG, rejoués par `Path2D`) figure sur l'image « Partager mon grade ». Puis l'insigne du grade (galons faits des
   ailettes de l'emblème), maîtrise en grand nombre, jauge vers le grade suivant et la phrase « La maîtrise mesure votre
   réussite dans les jeux de ce site, pas votre intelligence. » ; onglets. Graphiques selon « Graphiques ».
-- **Accueil** : le titre est une salutation, sans point final (formule selon l'heure et la date, pseudonyme s'il existe) ; l'avatar du
+- **Accueil** : le titre est une salutation, sans point final (formule selon l'heure et la date, pseudonyme s'il existe),
+  sauf pour un nouveau venu : son titre dit ce qu'est le site (« Repérer les biais et les sophismes ») et la salutation
+  rejoint la ligne de la date ; dessous, l'appel à l'action (« Commencer : Premiers pas », « Plutôt le quiz ») passe
+  au-dessus de la présentation. Pour lui, la situation du jour vient avant le programme du jour, et ni maîtrise ni
+  tuiles à zéro ne s'affichent avant la première activité. Le Grand test suit les trois cartes du jour. L'avatar du
   joueur (88 px, 52 px sur téléphone) à gauche de la date, du titre et de la phrase, mène au choix du personnage. L'avatar
   est le même partout, mode sobre compris ; dessous, une phrase en italique selon la situation (retour, révisions, série, parcours), sinon une
   idée du jour (jamais un fait chiffré). Le personnage revient, avec un mot selon la réussite, aux bilans des ateliers,
@@ -287,6 +291,20 @@ autre illusion ». Chaque illusion a une légende d'une ou deux phrases et une s
   grand nombre, parts en barres, phrase d'étalonnage en italique, chiffre et verdict corrigés comme au quiz.
 - **Mouvements** : la révélation (annotations l'une après l'autre), le retournement (pièce rectifiée, bouton à
   `aria-pressed`), la chute (la note) ; tous par `animer()`, état final posé d'abord.
+
+## Focus, clavier et annonces
+
+- **Changement de vue** : le focus va au titre (h1) de la nouvelle vue (`focusSur()`, `app.js`), sauf au premier
+  affichage, d'un onglet du profil à l'autre, vers une ancre du guide ou le défi, et jamais pendant une saisie.
+- **Après une réponse** (quiz, situation, vrai ou faux, défi et ateliers par `derouler()`) : le focus va au verdict ;
+  après « Question suivante », à la nouvelle situation. Un texte qui reçoit le focus ainsi n'a pas d'anneau
+  (`.focus-texte`). Le focus ne tombe jamais sur `BODY`.
+- **Barres fixes** : `scroll-padding` sur `html` (barre d'onglets et barre de la fiche sur téléphone, en-tête collant
+  mesuré par `majHautEntete()` sur ordinateur) : un contrôle qui reçoit le focus n'est jamais caché (WCAG 2.4.11).
+- **Annonces** (`annoncer()`) : en haut de l'écran sur téléphone, en bas sur ordinateur ; une pastille de points dit
+  pourquoi (« réponse juste », « pour avoir répondu »).
+- **Quiz** : une rangée pour ce que l'on révise (Tout, Biais, Sophismes, À réviser) ; les autres façons de jouer
+  (Notions proches, Réponse libre, Chrono) sous un `details` ouvert quand l'une d'elles est active.
 
 ## Proscrit
 

@@ -330,3 +330,34 @@ une étape de construction ou du chargement différé, hors de l'ampleur permise
 
 **Ce que je recommande en un seul lot** : S1 à S11 (accessibilité, retours, petites erreurs ; peu de risque), puis S12
 et S13, qui changent le plus l'expérience du téléphone. S15 seulement si vous acceptez de changer la règle du titre.
+
+## 8. Phase 3 : appliqué (choix du propriétaire : tout) et vérifié
+
+Tâches et mesures rejouées après coup, dans les mêmes conditions (4 configurations, sobre, anglais, Pièce du jour).
+Captures avant et après dans le dossier de travail (`cap-avant/`, `cap/`, `apres/`).
+
+| N° | Fait | Vérification (avant → après) |
+|---|---|---|
+| S1 | `scroll-padding` bas (onglets, barre de fiche) et haut (en-tête collant, `--haut-entete` mesuré par `majHautEntete()`) ; `scroll-margin` du guide et des ateliers ramenées à 16 et 12 px | P4.4 : 5 contrôles masqués sur 45 → 0 (390 px, FR et EN) ; ancre du guide à 1 280 px : article à 93 px, sous l'en-tête (69 px) |
+| S2 | `.bouton.bouton-danger` après `.bouton.secondaire` | Couleur mesurée : rouge (`rgb(238, 149, 130)` en sombre) |
+| S3 | Bilan : liste « Reviendront demain » avant le graphique | Capture du bilan |
+| S4 | Position de l'accueil notée dans `history.state` à chaque clic, rendue au retour | P1.4 : retour à 0 px → retour à 2 360 px (390) et 1 753 px (1 280), la position quittée |
+| S5 | `focusSur()` : verdict après une réponse, consigne de certitude, situation suivante ; vrai ou faux du jour ; `derouler()` des ateliers (seulement si le focus était perdu) | P1.3 : `BODY` → verdict ; P4.2 : Entrée passe enfin à la question 2 (avant : l'onglet gardait le focus et Entrée relançait le quiz) |
+| S6 | Focus au h1 de la nouvelle vue (sauf premier affichage, onglets du profil, ancres du guide, défi, saisie) | P4.3, P4.5 : `BODY` → h1 de la fiche |
+| S7, S13, S15 | Nouveau venu : titre « Repérer les biais et les sophismes », salutation dans la ligne de date, « Commencer : Premiers pas » et « Plutôt le quiz » au-dessus de la présentation, situation avant le programme, ni maîtrise ni tuiles à zéro tant qu'aucune progression n'existe, introduction chiffrée retirée (la présentation la donne) ; Grand test après les trois cartes du jour, pour tous | Premier écran à 390 px : un bouton plein (aucun avant) ; première question 1 713 → 1 195 px (2,0 → 1,4 écran), 1 279 → 808 px sur ordinateur ; accueil 6,1 → 5,4 écrans ; hiérarchie : 1. le titre-promesse, 2. « Commencer : Premiers pas » |
+| S8 | « Chargement… » statique, fixe, hors de `main`, retenu 0,5 s ; retiré par `app.js` (et par `verifierChargement()`) | Réseau lent simulé : message visible à 3 s ; CLS inchangé (0 à 0,014) — dans `main`, il montait à 0,028 |
+| S9 | Impression : barre, pied, repérage, navigation, rail, spectre masqués ; adresse imprimée (`data-adresse`) | PDF A4 de `#biais/halo` : 3 → 2 pages, aucun contrôle, adresse au bas |
+| S10 | « Reprendre le quiz : question n sur 10 » si une série est en cours, sinon « Une nouvelle série de quiz » | P2.3 : le libellé ne promet plus une reprise impossible |
+| S11 | Profil, vue d'ensemble : « N notions à revoir aujourd'hui » et « Réviser (N) », ou la date de la prochaine révision | Lendemain d'une série : « 11 notions à revoir aujourd'hui. » |
+| S12 | « Autres façons de jouer » (`details`) pour Notions proches, Réponse libre, Chrono ; ouvert si l'un est actif | Premier choix du quiz : 1,03 → 0,88 écran à 390 px (dans le premier écran) |
+| S14 | Annonces en haut sur téléphone ; raison des points | Capture : « +5 points de lucidité : pour avoir répondu », en haut, l'explication découverte |
+| S16 | Barre de la fiche : « Repéré ? » (descend au champ) | Libellés distincts |
+| S17 | Recherche : seconde lecture sans « biais de », « effet de », « sophisme de », « … bias » (fiches seulement) | « biais de halo », « halo bias » → la fiche en tête |
+| S18 | « Revenir au sommaire » sous chaque article du guide (17), hors de l'article (pas dans la recherche) | Compte des liens |
+| S19 | Pièce du jour : consigne de « Repérer » dans la barre d'étapes, cachée sur ordinateur | Capture 390 px : consigne au-dessus de la feuille. « Continuer » reste sous la feuille (pas de bouton collant ajouté : il aurait doublé celui du rail) |
+| S20 | Mode sobre : « Le défi et le vrai ou faux du jour » dans « Autres activités » (`#defi`) | Les deux cartes s'affichent, la page s'y place |
+| S21 | `aria-live` retiré de `#zone-quiz` | **À vérifier avec NVDA et VoiceOver** : le verdict et la question suivante reçoivent le focus et devraient être lus |
+
+Inchangé partout : zéro défaut de contraste, de nom, de cible ou de débordement ; aucune animation en mouvement
+réduit ; aucune erreur JavaScript. Reste ouvert : la série de quiz perdue au rechargement (G5, seul le libellé a
+changé), le poids des scripts (G9), la lecture réelle par un lecteur d'écran.
