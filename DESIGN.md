@@ -168,6 +168,8 @@ sur fond noir en sont déjà l'esprit.
   au-dessus du pied de page ; un court cul-de-lampe de 112 px au pied de la fiche, à la place du filet. Réservé à ces
   deux fins de page : le trait de Müller-Lyer reste le séparateur des sections.
 - Ni capitales gravées, ni colonnes, ni police « antique » : Newsreader suffit.
+- **Étymologie** (champ `etymologie`, 10 fiches) : une ligne sous les autres noms, en italique de Newsreader, 15 px,
+  couleur `--discret` (`.etymologie`) ; seulement quand l'origine grecque ou latine éclaire la notion, jamais pour décorer.
 
 ## Version anglaise
 

@@ -7,6 +7,8 @@
 //               fiche est supprimée ou déplacée. Les numéros initiaux suivent l'ordre d'affichage d'octobre 2026.
 //   nom         nom usuel en français
 //   autresNoms  autres appellations (latin, anglais), facultatif
+//   etymologie  (facultatif) une ligne : origine grecque ou latine du nom, quand elle éclaire la notion ; sourcée
+//               dans tests/propositions-etymologies.md (contre-vérifiée)
 //   categorie   doit correspondre au nom d'une catégorie de CATEGORIES_BIAIS ou CATEGORIES_SOPHISMES
 //   definition  une phrase, précise
 //   forme       (sophismes) schéma de l'argument, en tableau de lignes : les prémisses, puis la conclusion, qui
@@ -55,6 +57,7 @@ const BIAIS = [
     num: 1,
     nom: "Heuristique de disponibilité",
     autresNoms: "Availability heuristic",
+    etymologie: "Heuristique : formé sur le grec heuriskô, « je trouve ».",
     categorie: "Probabilités",
     definition: "Estimer la fréquence ou la probabilité d'un événement d'après la facilité avec laquelle des exemples en reviennent à l'esprit.",
     mecanisme: "La facilité de rappel est un indice commode, souvent corrélé à la fréquence réelle. Mais elle dépend aussi de facteurs sans rapport avec la fréquence : caractère spectaculaire, récence, couverture médiatique, charge émotionnelle.",
@@ -188,6 +191,7 @@ const BIAIS = [
     num: 8,
     nom: "Paradoxe de Simpson",
     autresNoms: "Simpson's paradox, effet Yule-Simpson",
+    etymologie: "Paradoxe : du grec paradoxos, « contraire à l'opinion commune », de para, « à côté de », et doxa, « opinion ».",
     categorie: "Probabilités",
     definition: "Une tendance présente dans chacun de plusieurs groupes disparaît ou s'inverse lorsqu'on regroupe les données.",
     mecanisme: "Les groupes n'ont pas la même taille, et une variable cachée influence à la fois l'appartenance à un groupe et le résultat. L'intuition suppose à tort qu'une moyenne globale reflète les moyennes de chaque groupe.",
@@ -303,6 +307,7 @@ const BIAIS = [
     num: 14,
     nom: "Biais du statu quo",
     autresNoms: "Status quo bias, effet de l'option par défaut",
+    etymologie: "Statu quo : abréviation du latin in statu quo ante, « dans l'état où les choses étaient auparavant ».",
     categorie: "Décision",
     definition: "Préférer la situation actuelle ou l'option par défaut, même lorsqu'une alternative serait plus avantageuse.",
     mecanisme: "Changer implique un effort, une incertitude et un risque de regret. En raison de l'aversion à la perte, les inconvénients du changement pèsent plus que ses avantages.",
@@ -757,6 +762,7 @@ const BIAIS = [
     num: 38,
     nom: "Effet de halo",
     autresNoms: "Halo effect",
+    etymologie: "Halo : du grec halôs, « aire à battre le blé », puis cercle lumineux autour du soleil ou de la lune.",
     categorie: "Social",
     definition: "Une caractéristique perçue chez une personne influence le jugement porté sur ses autres caractéristiques, sans lien logique entre elles.",
     mecanisme: "On construit une impression globale cohérente, positive ou négative, à partir de quelques indices saillants (apparence, aisance, diplôme), puis on l'étend à des qualités qui n'ont pas été observées.",
@@ -1028,6 +1034,7 @@ const SOPHISMES = [
     num: 1,
     nom: "Attaque personnelle",
     autresNoms: "Argumentum ad hominem",
+    etymologie: "Ad hominem : du latin ad, qui marque la direction, et hominem, « l'homme » : dirigé contre l'interlocuteur.",
     categorie: "Attaque personnelle",
     definition: "Rejeter un argument en attaquant la personne qui le soutient (son caractère, ses intérêts, son passé) plutôt que l'argument lui-même.",
     forme: ["A affirme P.", "A a un défaut.", "Donc P est faux."],
@@ -1087,6 +1094,7 @@ const SOPHISMES = [
     num: 4,
     nom: "Argument d'autorité",
     autresNoms: "Argumentum ad verecundiam",
+    etymologie: "Verecundia : en latin, « crainte respectueuse, réserve, pudeur » ; l'argument compte sur la retenue de l'auditeur devant l'autorité.",
     categorie: "Appel illégitime",
     definition: "Tenir une affirmation pour vraie parce qu'une personne présentée comme autorité la soutient, hors de son domaine de compétence ou sans autre justification.",
     forme: ["X dit P.", "X est une autorité.", "Donc P est vrai."],
@@ -1382,6 +1390,7 @@ const SOPHISMES = [
     num: 19,
     nom: "Fausse analogie",
     autresNoms: "Analogie boiteuse",
+    etymologie: "Analogie : du grec analogia, d'abord « proportion mathématique », puis « correspondance ».",
     categorie: "Fausse comparaison",
     definition: "Conclure qu'une chose a une propriété parce qu'elle ressemble à une autre qui l'a, alors que la ressemblance ne porte pas sur ce qui compte.",
     forme: ["A ressemble à B.", "B a la propriété P.", "Donc A a la propriété P."],
@@ -1659,6 +1668,7 @@ const SOPHISMES = [
     num: 33,
     nom: "Pétition de principe",
     autresNoms: "Raisonnement circulaire, petitio principii",
+    etymologie: "Du latin médiéval petitio principii, où petitio signifie « demande ».",
     categorie: "Logique et preuve",
     definition: "Utiliser comme prémisse, explicitement ou sous une autre forme, la conclusion que l'on cherche à démontrer.",
     forme: ["P, car Q.", "Q, car P."],
@@ -1719,6 +1729,7 @@ const SOPHISMES = [
     num: 36,
     nom: "Équivoque",
     autresNoms: "Équivocation",
+    etymologie: "Du bas latin aequivocus, « à double sens ».",
     categorie: "Langage",
     definition: "Utiliser un même mot dans deux sens différents au cours d'un raisonnement, ce qui le rend invalide.",
     forme: ["Prémisse avec M au sens 1.", "Prémisse avec M au sens 2.", "Conclusion qui suppose un seul sens."],
@@ -1758,6 +1769,7 @@ const SOPHISMES = [
     num: 38,
     nom: "Sophisme du continuum",
     autresNoms: "Sophisme de la barbe, paradoxe du tas",
+    etymologie: "Sorite : du grec sôreitês, de sôros, « tas ».",
     categorie: "Langage",
     definition: "Conclure qu'une distinction n'existe pas, ou ne compte pas, parce qu'on passe de l'un à l'autre par des étapes insensibles, sans frontière nette.",
     forme: ["Entre A et B, il n'y a pas de limite précise.", "Donc A et B ne diffèrent pas vraiment."],

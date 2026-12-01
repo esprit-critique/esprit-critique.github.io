@@ -581,6 +581,7 @@ def generer_fiches():
                          f'          <div class="entete-carte"><span class="etiquette-numero"><span class="etiquette">{singulier} · {txt(f["categorie"], langue)}</span></span></div>\n'
                          f'          <h1 class="fiche-titre">{txt(f["nom"], langue)}</h1>\n'
                          + (f'          <p class="autres-noms">{txt(f["autresNoms"], langue)}</p>\n' if f.get("autresNoms") else "")
+                         + (f'          <p class="etymologie">{txt(f["etymologie"], langue)}</p>\n' if f.get("etymologie") else "")
                          + f'          <p class="fiche-definition">{txt(f["definition"], langue)}</p>\n'
                          f'        </div>\n'
                          f'        <div class="tete-fiche">\n'

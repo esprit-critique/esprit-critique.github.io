@@ -1476,6 +1476,8 @@ function afficherFiche(type, fiche) {
   titreFiche.style.setProperty("view-transition-name", "titre-fiche");
   enteteFiche.append(entete, titreFiche);
   if (fiche.autresNoms) enteteFiche.appendChild(el("p", "autres-noms", fiche.autresNoms));
+  // Étymologie : une ligne discrète sous les autres noms, seulement si elle éclaire la notion (DESIGN.md)
+  if (fiche.etymologie) enteteFiche.appendChild(el("p", "etymologie", fiche.etymologie));
   enteteFiche.appendChild(el("p", "fiche-definition", fiche.definition));
   carte.appendChild(enteteFiche);
 

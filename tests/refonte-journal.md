@@ -697,6 +697,22 @@ préalable : listes publiques de tics (avis de designers, pas d'études ; recoup
   façon imprimé, `text-wrap`, guillemet suspendu des citations, numéros de la liste à la couleur de catégorie.
 - Non changé : images à partager (barre de catégorie, autre support), filet du spectre (graphique).
 
+## Étymologies grecques et latines (1er décembre 2026, branche `claude/etymologies-grecques-latines-ubuhlp`)
+
+Dernier point de la passe « registre grec » (PR #146). Sources : TLFi (CNRTL) lu directement, SEP en seconde source ;
+Britannica (défi Cloudflare), Merriam-Webster, Gaffiot, Lewis & Short injoignables ; IEP en erreur 500 ce jour.
+Propositions dans `tests/propositions-etymologies.md`, contre-vérifiées par `verificateur-sources` : 7 validées,
+3 corrigées (B1 « formé sur », B14 sans crochets, S1 sans la traduction « vers l'homme »), 5 rejetées.
+- Nouveau champ `etymologie` (donnees.js, en/fiches.js) sur 10 fiches : B1, B8, B14, B38, S1, S4, S19, S33, S36, S38.
+  Affiché sous les autres noms (`.etymologie`, app.js et pages statiques).
+- `tests/pages/fiches_donnees.js` échoue si une étymologie n'a pas de traduction anglaise.
+- Écartés : étymologies banales (ad populum, ad naturam, ad ignorantiam…) ou déjà données par la fiche (tu quoque,
+  ad baculum, post hoc, plurium interrogationum). Sans source suffisante, à reprendre si une source devient lisible :
+  dilemme (décomposition di- + lêmma), cum hoc (IEP seule), secundum quid, cryptomnésie, apophénie, paréidolie,
+  reductio ad Hitlerum.
+Vérifications : `en/controle`, `securite`, `noms_globaux` OK ; captures 390 px clair et 1 280 px sombre, application et
+pages statiques, français et anglais, sans erreur JavaScript. CACHE v71.
+
 ## Audit d'expérience et ses suites (1er décembre 2026, branche `claude/audit-experience-esprit-critique-q06lz7`)
 
 Demande du propriétaire : juger l'agrément, la facilité d'usage et l'aspect pour quatre profils (grand public sur
@@ -721,7 +737,7 @@ anglais et avec la Pièce du jour ; 13 vues mesurées ; heuristiques de Nielsen,
   chaque article du guide ; mode sobre : lien vers le défi et le vrai ou faux du jour ; Pièce du jour (drapeau) : consigne
   dans la barre d'étapes sur téléphone.
 - Bancs adaptés aux changements voulus : `_test.html` (quatre puces + trois repliées ; appel à l'action avant la
-  présentation ; visiteur vierge sans tuiles), `_progression.html` (Chrono absent des deux rangées en mode sobre). `CACHE` v71. `DESIGN.md` :
+  présentation ; visiteur vierge sans tuiles), `_progression.html` (Chrono absent des deux rangées en mode sobre). `CACHE` v72 (v71 pris aussi par la branche des étymologies). `DESIGN.md` :
   règle du titre de l'accueil, nouvelle section « Focus, clavier et annonces ».
 Non fait, à vérifier : lecture réelle avec NVDA et VoiceOver (focus au h1, verdict, région vivante retirée) ; la
 série de quiz reste perdue au rechargement (seul le libellé a changé) ; le poids des scripts (environ 780 Kio
