@@ -11,7 +11,7 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
 | P1 — Moteur (niveaux 1 à 4) | `piece/p1` | #43 | moteur, données, banc `piece-moteur` (91/91), français et anglais ; rien de visible (`PIECE_VISIBLE = false`) |
 | P2 — Jeu et contre-expertise | `piece/p2` | #44 | interface, six habillages, contre-expertise, banc `piece` (46/46, quatre configurations) ; route sur la copie d'essai seulement |
 | P3 — Intégration | `piece/p3` | voir la branche | accueil, programme du jour, points, maîtrise, niveau automatique, trois clés (schémas, fusion), atelier, archives, pièce libre, raccourci P, article du guide ; banc `piece` 61/61 |
-| P4 — Profondeur (niveau 5, manques, tableau, distinctions) | `piece/p4` | — | à faire |
+| P4 — Profondeur (niveau 5, manques, tableau, distinctions) | `claude/audit-experience-esprit-critique-q06lz7` | #148 | en partie : tableau des procédés, quatre distinctions, étapes de parcours ; niveau 5 et manques à faire |
 | P5 — Finitions | `piece/p5` | — | à faire |
 
 ## Écarts entre le brief et le code (lecture au commit `f6a618c`, 14 novembre 2026)
@@ -135,6 +135,19 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   tableau des procédés (P4) s'en servira pour H et F.
 - **Part de hasard `c`** : calculée en P3, par simulation sur le moteur (joueur au hasard ; joueur qui répond toujours
   « Rien à signaler »).
+- **P4, partie bornée (1er décembre 2026).** Onglet « Procédés » du profil (`pieceTableauProcedes`) : un point par
+  procédé en service, la forme dit l'état (pointillé, cercle, disque), le texte aussi ; « Votre angle mort » parmi les
+  procédés rencontrés trois fois au moins, avec H (procédé) et F (leurres touchés), corrigés par `tauxCorrige`. F n'est
+  pas tenu par procédé : une fausse alerte porte sur une zone saine, pas sur un procédé, et `pieceBilan` ne garde que les
+  leurres. Quatre distinctions du brief, calculées sur `pieces` ; glyphes dans `GLYPHES_DISTINCTIONS`. Étape
+  `a:piece` avant le quiz ciblé d'« Info ou intox » et des « Chiffres qui trompent » : elle décale l'indice du quiz
+  ciblé, ce qui peut recréditer une fois ses points d'étape (`etape-parcours`, clé par rang) ; écart accepté. Tout est
+  inscrit seulement si `PIECE_VISIBLE`.
+- **P4, reste à faire : niveau 5 (dossier de deux pièces, `simpson`, `citation-tronquee`, `circulaire`) et manques
+  (niveaux 4 et 5).** Les deux demandent d'étendre le moteur (mentions exigées gardées par la génération, deuxième
+  pièce sur la même vérité), l'interface (« Il manque quelque chose », deux feuilles), la notation, `pieceJour.reponse`
+  et le banc `piece-moteur` (non-ambiguïté sur 3 000 graines au niveau 5). Lot à part ; jusque-là, `NIVEAUX_MAX.piece`
+  reste à 4 et le niveau 4 n'a pas de manques (écart au § 4.7).
 
 ## Mesures
 
