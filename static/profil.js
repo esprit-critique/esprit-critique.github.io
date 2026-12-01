@@ -900,7 +900,7 @@ function afficherPageProfil(onglet) {
   if (grade.suivant) zone.appendChild(graphiqueJauge(T("Vers le grade « {0} »", T(grade.suivant[1])), etat.meilleure, grade.seuil, grade.suivant[0],
     T("Encore {0} points de maîtrise.", grade.suivant[0] - etat.meilleure) + " " + conseilApprentissage(m)));
   zone.appendChild(el("p", "source avertissement-maitrise", "La maîtrise mesure votre réussite dans les jeux de ce site, pas votre intelligence."));
-  zone.appendChild(lienVers("#portrait", "Votre portrait : ce que vos réponses révèlent de votre façon de juger →", "lien-discret"));
+  zone.appendChild(lienVers("#portrait", "Votre portrait : ce que vos réponses révèlent de votre façon de juger", "lien-discret"));
   const partage = el("button", "bouton secondaire bouton-partage", "Fiche à partager");
   partage.type = "button";
   partage.addEventListener("click", () => ouvrirFichePersonnage(partage));
@@ -1280,7 +1280,7 @@ function carteProgressionAccueil() {
     roue.appendChild(dessin);
     carte.appendChild(roue);
   }
-  carte.appendChild(lienVers("#profil", "Votre profil →", "lien-discret"));
+  carte.appendChild(lienVers("#profil", "Votre profil", "lien-discret"));
   return carte;
 }
 

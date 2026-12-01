@@ -1306,7 +1306,7 @@ function afficherListe(type) {
       : "Aucune fiche ne correspond."));
     if (ailleurs) {
       const p = el("p", "vide");
-      const lien = lienVers("#" + autre, T("{0} parmi les {1} →", pluriel(ailleurs, "résultat"), TYPES[autre].pluriel.toLowerCase()));
+      const lien = lienVers("#" + autre, T("{0} parmi les {1}", pluriel(ailleurs, "résultat"), TYPES[autre].pluriel.toLowerCase()));
       lien.addEventListener("click", () => { etat.garderRecherche = true; });
       p.appendChild(lien);
       zone.appendChild(p);
@@ -1513,6 +1513,11 @@ function afficherFiche(type, fiche) {
   carte.appendChild(pied);
   const reperage = journalReperage(cle);
   carte.appendChild(reperage);
+  // Indice repris tête-bêche au bas de la carte, comme sur une carte à jouer : décoratif, l'indice du haut suffit
+  // aux lecteurs d'écran
+  const indiceBas = el("span", "indice-bas", (type === "biais" ? "B" : "S") + " " + fiche.num);
+  indiceBas.setAttribute("aria-hidden", "true");
+  carte.appendChild(indiceBas);
 
   // Fiches précédente et suivante, dans l'ordre de la liste
   const ordre = ORDRE[type];

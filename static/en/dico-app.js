@@ -141,7 +141,7 @@ EN_AJOUTER([
   ["À revoir", "To review"],
   ["Toutes les fiches de cette section sont acquises.", "All the entries in this section are marked as learned."],
   ["Aucune fiche ne correspond.", "No entry matches."],
-  ["{0} parmi les {1} →", "{0} among the {1} →"],
+  ["{0} parmi les {1}", "{0} among the {1}"],
   ["résultat", "result"],
   ["L'essentiel", "The essentials"],
   ["← Revenir à la partie : {0}", "← Back to the game: {0}"],

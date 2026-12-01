@@ -36,11 +36,12 @@
   --orange: #c7782a;
   --rayon: 4px;
   /* Version 2 (DESIGN.md) : cartes à jouer, élévation, mouvement, largeurs */
-  --rayon-bouton: 10px;
-  --rayon-carte: 12px;
+  --rayon-bouton: 4px;
+  --rayon-carte: 6px;
   --carte-haute: #ffffff;
-  --ombre-1: 0 1px 1px rgba(48, 36, 18, 0.05), 0 2px 6px rgba(48, 36, 18, 0.05);
-  --ombre-2: 0 2px 4px rgba(48, 36, 18, 0.07), 0 10px 24px rgba(48, 36, 18, 0.10);
+  /* Une ombre courte et nette, comme une carte posée sur la table : pas de halo flou (DESIGN.md) */
+  --ombre-1: 0 1px 2px rgba(48, 36, 18, 0.07);
+  --ombre-2: 0 2px 6px rgba(48, 36, 18, 0.12);
   --duree-courte: 160ms;
   --duree: 280ms;
   --duree-longue: 560ms;
@@ -117,7 +118,15 @@ body {
    d'une zone de texte resterait noire sur fond sombre */
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-a { color: var(--accent); -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); -webkit-tap-highlight-color: transparent;
+  /* Soulignement d'édition imprimée : fin, décalé sous les jambages, plus pâle que le texte ; plein au survol */
+  text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) { a:hover { text-decoration-color: currentColor; } }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+/* Titres équilibrés (pas de mot seul sur la dernière ligne) ; paragraphes sans veuve */
+h1, h2, h3, .fiche-titre, .page-titre, .lf-nom, .bouton { text-wrap: balance; }
+p, li, .lf-def { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .conteneur {
@@ -377,7 +386,7 @@ h3.titre-bloc {
 
 .bouton {
   display: inline-block;
-  padding: 8px 16px;
+  padding: 10px 20px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
@@ -506,12 +515,12 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
   --sur-c: #ffffff;
   background: var(--carte);
   border: 1px solid var(--trait);
-  border-left: 4px solid var(--c, var(--trait));
   border-radius: var(--rayon-carte);
   box-shadow: var(--ombre-1);
-  padding: 20px 20px 16px;
-  margin-bottom: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
 }
+@media (min-width: 1040px) { .carte { margin-bottom: 24px; } }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .carte {
@@ -542,7 +551,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 .entete-carte { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .badge { font-size: 13px; font-weight: 600; color: var(--vert); white-space: nowrap; }
 
-.encadre { background: var(--encadre); padding: 12px 12px; border-left: 3px solid var(--trait); }
+.encadre { background: var(--encadre); padding: 12px 16px; border-radius: var(--rayon); }
 
 /* ===================== Liste des fiches, groupée par catégorie ===================== */
 
@@ -565,8 +574,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 .groupe-liste {
   background: var(--carte);
   border: 1px solid var(--trait);
-  border-left: 4px solid var(--c);
-  border-radius: var(--rayon);
+  border-radius: var(--rayon-carte);
   overflow: hidden;
 }
 
@@ -583,7 +591,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 @media (hover: hover) { .ligne-fiche:hover { background: var(--encadre); } }
 
 .lf-corps { flex: 1; min-width: 0; }
-.lf-nom { display: block; font-family: var(--titre); font-size: 18px; font-weight: 600; line-height: 1.25; }
+.lf-nom { display: block; font-family: var(--titre); font-size: 18px; font-weight: 600; line-height: 1.3; }
 .lf-def {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -615,9 +623,9 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 .section p { margin: 0; font-size: 16px; }
 .section p + p { margin-top: 8px; }
 
-.forme { font-family: var(--mono); font-size: 13px; background: var(--encadre); padding: 12px 12px; }
-.celebre { background: var(--c-clair, var(--accent-doux)); padding: 12px 12px; border-left: 3px solid var(--c-fort, var(--accent)); }
-.distinction { border: 1px dashed var(--trait); padding: 12px 12px; }
+.forme { font-family: var(--mono); font-size: 13px; background: var(--encadre); padding: 12px 16px; border-radius: var(--rayon); }
+.celebre { background: var(--c-clair, var(--accent-doux)); padding: 12px 16px; border-radius: var(--rayon); }
+.distinction { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 12px 16px; }
 .distinction a { font-weight: 600; color: var(--c-texte, var(--accent)); }
 .source { font-size: 14px; color: var(--discret); }
 
@@ -698,18 +706,18 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 .date-du-jour { font-size: 13px; color: var(--discret); margin: 0 0 2px; }
 
 .tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 16px; }
-.tuile { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 12px 12px 8px; background: var(--fond); }
+.tuile { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 12px 16px; background: var(--fond); }
 .tuile-nombre { display: block; font-family: var(--titre); font-size: 24px; white-space: nowrap; font-weight: 500; line-height: 1.1; }
-.tuile-libelle { display: block; font-size: 13px; color: var(--discret); line-height: 1.3; margin-top: 2px; }
+.tuile-libelle { display: block; font-size: 13px; color: var(--discret); line-height: 1.35; margin-top: 4px; }
 
 .cartes-grille { display: grid; gap: 12px; }
 @media (min-width: 560px) { .cartes-grille { grid-template-columns: 1fr 1fr; } .cartes-grille .carte { margin: 0; } }
 
 .entree { display: block; color: inherit; text-decoration: none;
   transition: border-color var(--duree-courte), box-shadow var(--duree-courte) var(--courbe), transform var(--duree-courte) var(--courbe), background-color var(--duree-courte); }
-.entree:active { transform: translateY(1px); box-shadow: var(--ombre-1); }
-/* Carte à jouer levée au survol : ombre plus marquée en clair, surface plus claire en sombre */
-@media (hover: hover) { .entree:hover { box-shadow: var(--ombre-2); transform: translateY(-2px); background: var(--carte-haute); } }
+.entree:active { background: var(--encadre); }
+/* Survol : surface un peu plus claire et filet de la couleur de catégorie, sans soulèvement */
+@media (hover: hover) { .entree:hover { box-shadow: var(--ombre-2); background: var(--carte-haute); } }
 .entree h2 { color: var(--texte); }
 .entree p { margin: 4px 0 0; color: var(--discret); font-size: 15px; }
 @media (hover: hover) { .entree:hover { border-color: var(--c-fort); } }
@@ -925,8 +933,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .picto-cadre {
   width: 52px; height: 52px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: var(--rayon);
-  background: var(--c-clair, var(--accent-doux));
+  /* Pas de carré teinté derrière l'icône : le trait suffit */
 }
 .picto { width: 40px; height: 40px; fill: none; stroke: var(--c-texte, var(--accent)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .picto .plein { fill: var(--c-fort, var(--accent)); stroke: none; }
@@ -1030,7 +1037,7 @@ label[for] { display: block; margin: 0 0 8px; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 16px; margin-bottom: 16px;
   background: var(--c-clair, var(--accent-doux));
-  border-left: 3px solid var(--c-fort, var(--accent));
+  border-radius: var(--rayon);
 }
 .tirage-libelle { font-size: 14px; font-weight: 600; color: var(--c-texte, var(--accent)); }
 .tirage-nombre { font-family: var(--titre); font-size: 28px; font-weight: 500; animation: score 0.45s var(--courbe) both; }
@@ -1188,7 +1195,8 @@ label[for] { display: block; margin: 0 0 8px; }
 .a-mesurer .bouton { margin-top: 2px; }
 
 /* Citations */
-.citation { font-family: var(--titre); font-size: 21px; line-height: 1.4; margin: 4px 0 8px; padding-left: 16px; border-left: 3px solid var(--c-fort, var(--accent)); }
+/* Le guillemet ouvrant sort dans la marge : le texte s'aligne sur la colonne, comme dans un livre */
+.citation { font-family: var(--titre); font-size: 21px; line-height: 1.4; margin: 4px 0 8px; padding-left: 0.75em; text-indent: -0.75em; }
 .auteur-citation { font-style: italic; color: var(--discret); margin: 0 0 16px; }
 
 /* Question du jour (accueil) */
@@ -1266,10 +1274,11 @@ label[for] { display: block; margin: 0 0 8px; }
 }
 
 /* ===================== Débattre ===================== */
-.replique { border-left: 3px solid var(--c-fort, var(--accent)); padding: 2px 0 2px 12px; margin: 12px 0 12px; }
+/* Répliques composées comme un texte de théâtre : le nom de l'orateur au-dessus, sans barre */
+.replique { padding: 2px 0; margin: 16px 0; }
 .replique-qui { display: block; font-size: 13px; font-weight: 600; color: var(--c-texte, var(--accent)); letter-spacing: 0.01em; }
 .replique .cas { margin: 2px 0 0; }
-.replique.precedente { border-left-color: var(--trait); margin: 8px 0; }
+.replique.precedente { margin: 8px 0; }
 .replique.precedente .replique-qui { color: var(--discret); }
 .replique.precedente p { font-size: 14px; color: var(--discret); margin: 1px 0 0; }
 .replique.replique-fiche p, .replique-fiche-texte { font-family: var(--titre); font-size: 18px; line-height: 1.45; margin: 4px 0 12px; }
@@ -1279,7 +1288,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .exercice + .exercice { border-top: 1px solid var(--trait-doux); padding-top: 16px; margin-top: 16px; }
 
 /* ===================== Raisonner (lot 4) ===================== */
-.syllogisme { border-left: 3px solid var(--c-fort, var(--accent)); padding: 2px 0 2px 12px; margin: 8px 0 8px; font-family: var(--titre); font-size: 18px; line-height: 1.45; }
+.syllogisme { border-left: 1px solid var(--trait); padding: 2px 0 2px 12px; margin: 8px 0 8px; font-family: var(--titre); font-size: 18px; line-height: 1.45; }
 .syllogisme p { margin: 2px 0; }
 .conclusion-syllogisme { font-weight: 600; border-top: 1px solid var(--trait); padding-top: 4px; margin-top: 8px !important; }
 .erreur-liste { color: var(--rouge); }
@@ -1349,7 +1358,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .chrono-verdict { min-height: 1.5em; margin: 4px 0; font-weight: 600; }
 
 /* Débat à deux : carte contrainte */
-.carte-contrainte { border: 1px dashed var(--c-fort, var(--accent)); border-radius: var(--rayon); padding: 8px 12px; margin: 8px 0; font-weight: 600; }
+.carte-contrainte { border: 1px solid var(--c-fort, var(--accent)); border-radius: var(--rayon); padding: 8px 12px; margin: 8px 0; font-weight: 600; }
 /* Bouton présenté comme un lien (mode chrono) */
 .lien-bouton { background: none; border: 0; padding: 4px 0; margin: 0 0 8px; color: var(--c-texte, var(--accent)); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -1501,14 +1510,14 @@ label[for] { display: block; margin: 0 0 8px; }
 .carte-fiche .section p.source { font-size: 14px; }
 /* Le pied de fiche (acquise, mémorisation, repérages) est du suivi personnel : un simple filet, sans trait */
 .carte-fiche .pied-fiche { border-top: 1px solid var(--trait); margin-top: 28px; padding-top: 16px; }
-/* Une seule boîte sur la fiche, réservée à l'exemple (un objet concret à lire) ; la couleur de catégorie reste à la
-   barre de la carte, à l'étiquette et aux liens : le cas célèbre et la distinction sont du texte simple */
+/* Une seule boîte sur la fiche, réservée à l'exemple (un objet concret à lire) ; la couleur de catégorie reste à
+   l'étiquette, à l'indice et aux liens : le cas célèbre et la distinction sont du texte simple */
 .carte-fiche .encadre { background: var(--encadre); border-left: 0; border-radius: var(--rayon); padding: 12px 16px; }
 .carte-fiche .celebre { background: none; border-left: 0; padding: 0; }
 .carte-fiche .distinction { border: 0; padding: 0; }
 .carte-fiche .distinction p.contre { font-family: var(--titre); font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0 0 2px; }
 /* Schéma de l'argument, composé comme en logique : prémisses, trait, conclusion ; variables en italique */
-.carte-fiche .forme { font-family: var(--titre); font-size: 18px; line-height: 1.45; background: none; padding: 0 0 0 12px; border-left: 2px solid var(--trait); }
+.carte-fiche .forme { font-family: var(--titre); font-size: 18px; line-height: 1.45; background: none; padding: 0 0 0 12px; border-left: 1px solid var(--trait); }
 .carte-fiche .forme p { margin: 0; font-size: inherit; line-height: inherit; }
 .carte-fiche .forme p.conclusion { border-top: 1.2px solid var(--texte); padding-top: 4px; margin-top: 4px; min-width: 60%; width: fit-content; }
 .carte-fiche .forme var { font-style: italic; }
@@ -1537,7 +1546,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .gt-tableau th, .gt-tableau td { border-bottom: 1px solid var(--trait); padding: 4px 8px; text-align: left; }
 .gt-entite { display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid var(--trait); padding-top: 12px; margin-top: 12px; }
 .gt-entite .picto { flex: none; width: 48px; height: 48px; }
-.gt-carte, .gt-rappel { border-left: 3px solid var(--c, var(--accent)); padding: 4px 0 4px 12px; margin: 16px 0; }
+.gt-carte, .gt-rappel { border-left: 1px solid var(--trait); padding: 4px 0 4px 12px; margin: 16px 0; }
 /* Le Grand test mis en avant : la carte d'atelier habituelle, en pleine largeur, avec un appel à l'action */
 .gt-vedette { margin: 16px 0; }
 .gt-vedette .bouton { display: inline-block; margin-top: 8px; }
@@ -1602,21 +1611,28 @@ label[for] { display: block; margin: 0 0 8px; }
 .page-titre.salut { overflow-wrap: anywhere; }
 .salut-phrase { font-family: var(--titre); font-style: italic; font-size: 19px; margin: 8px 0 12px; max-width: 62ch; }
 .reaction { font-family: var(--titre); font-style: italic; color: var(--discret); }
-.serie-jours { display: inline-block; margin-left: 12px; padding: 1px 8px; border: 1px solid var(--trait); border-radius: 999px;
+.serie-jours { display: inline-block; margin-left: 12px; padding: 1px 8px; border: 1px solid var(--trait); border-radius: var(--rayon);
   font-size: 13px; font-weight: 600; color: var(--texte); background: var(--carte); }
 .programme { margin: 0 0 24px; }
-.programme-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.programme-case { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 64px; padding: 12px 12px;
-  text-align: left; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-bouton);
-  box-shadow: var(--ombre-1); transition: box-shadow var(--duree-courte) var(--courbe), transform var(--duree-courte) var(--courbe); }
-.programme-titre { font-family: var(--titre); font-size: 15px; font-weight: 600; line-height: 1.2; }
-.programme-etat { font-size: 14px; font-weight: 600; color: var(--discret); }
-/* Fait : coche dessinée en plus du mot (la couleur ne porte jamais seule l'information) */
-.programme-case.fait { border-color: color-mix(in srgb, var(--vert) 45%, var(--trait)); }
+/* Programme du jour : une liste à cocher, comme dans un carnet, plutôt que trois cases identiques côte à côte */
+.programme-cases { display: flex; flex-direction: column; gap: 8px; }
+/* 8 px entre deux lignes : deux contrôles ne se touchent jamais (contrôle « controle-colle ») ; filet sous chacune */
+.programme-case { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 8px;
+  text-align: left; background: none; border: 0; border-bottom: 1px solid var(--trait); color: var(--texte);
+  transition: background-color var(--duree-courte); }
+/* Case dessinée : vide à faire, cochée une fois fait (le mot « Fait » reste : la couleur ne porte rien seule) */
+.programme-case::before { content: ""; flex: none; width: 16px; height: 16px; border: 1.5px solid var(--discret); border-radius: 2px; }
+.programme-titre { flex: 1; font-family: var(--titre); font-size: 18px; font-weight: 500; line-height: 1.3; }
+.programme-etat { font-size: 14px; font-weight: 600; color: var(--discret); white-space: nowrap; }
+.programme-case.fait .programme-titre { color: var(--discret); }
+.programme-case { position: relative; }
+.programme-case.fait::before { border-color: var(--vert); background: var(--vert); }
+/* Coche dessinée par deux bords d'un petit rectangle tourné, à la couleur du fond, sur la case pleine */
+.programme-case.fait::after { content: ""; position: absolute; left: 14px; top: 50%; width: 5px; height: 9px;
+  border: solid var(--fond); border-width: 0 2px 2px 0; transform: translateY(-65%) rotate(45deg); }
 .programme-case.fait .programme-etat { color: var(--vert); }
-.programme-case.fait .programme-etat::before { content: "✓ "; }
-@media (hover: hover) { .programme-case:hover { box-shadow: var(--ombre-2); transform: translateY(-1px); } }
-.programme-case:active { transform: translateY(1px); }
+@media (hover: hover) { .programme-case:hover { background: var(--encadre); } }
+.programme-case:active { background: var(--encadre); }
 @media (min-width: 1040px) {
   .accueil-tete .page-titre { font-size: 64px; }
   .colonne-principale > .carte:first-child { margin-top: 0; }
@@ -1663,13 +1679,14 @@ label[for] { display: block; margin: 0 0 8px; }
 /* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile ; la notification
    (« +2 points ») passe au-dessus de la barre au lieu de la recouvrir (--au-dessus, posée par annoncer()) */
 .barre-fiche { box-shadow: var(--ombre-2), 0 12px 0 4px var(--fond); }
+@media (max-width: 359px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
 @media (max-width: 759px) { .annonce { bottom: max(calc(var(--hauteur-nav) + 14px + env(safe-area-inset-bottom)), var(--au-dessus, 0px)); } }
 @media (min-width: 760px) { .barre-fiche { display: none; } }
 @media (min-width: 1040px) {
   .fiche-mise-en-page { display: grid; grid-template-columns: minmax(0, var(--largeur-lecture)) 260px; gap: 40px; justify-content: center; align-items: start; }
   .rail-fiche { display: block; position: sticky; top: 110px; }
   .rail-fiche .bouton { margin-top: 12px; font-size: 14px; }
-  .sommaire-fiche { list-style: none; margin: 0 0 16px; padding: 0 0 0 12px; border-left: 2px solid var(--trait); }
+  .sommaire-fiche { list-style: none; margin: 0 0 16px; padding: 0 0 0 12px; border-left: 1px solid var(--trait); }
   .sommaire-fiche li { margin: 0 0 8px; }
   .rail-fiche .surtitre { margin-bottom: 8px; }
   .sommaire-fiche .lien { font-size: 14px; text-align: left; }
@@ -1700,7 +1717,7 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (min-width: 1040px) { #vue-accueil > .cartes-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
 
 /* Relancer le hasard (tirage.js) */
-.bandeau-tirage { margin: 0 0 16px; padding: 12px 16px; border: 1px dashed var(--trait); border-radius: var(--rayon-carte); background: var(--encadre); }
+.bandeau-tirage { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); background: var(--encadre); }
 .bandeau-tirage-titre { margin: 0 0 8px; font-family: var(--titre); font-size: 16px; font-weight: 600; }
 .bandeau-tirage-reglages { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
 .champ-perimetre { flex: 1 1 240px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--carte); max-width: 100%; }
@@ -1728,7 +1745,7 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* ===================== Lot 4 : maîtrise, grades, points, graphiques (profil.js, graphiques.js) ===================== */
 .bouton-profil { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border: 1px solid var(--trait);
-  border-radius: 999px; background: var(--carte); color: var(--texte); text-decoration: none; position: relative; }
+  border-radius: var(--rayon); background: var(--carte); color: var(--texte); text-decoration: none; position: relative; }
 /* Portrait de 26 px centré dans l'anneau de 34 : (44 − 2 de bordure − 26) / 2 = 8 (à 9, il tombait d'un pixel) */
 .bouton-profil .blason { position: absolute; left: 12px; top: 8px; }
 .bouton-profil .anneau-profil { margin-right: 2px; }
@@ -1774,7 +1791,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .portrait-arc { stroke: var(--c); }
 
 .pastille-points { position: fixed; left: var(--x); top: var(--y); z-index: 60; transform: translateX(-50%); pointer-events: none;
-  padding: 2px 8px; border-radius: 999px; background: var(--vert); color: var(--fond); font-weight: 600; font-size: 13px; opacity: 0; }
+  padding: 2px 8px; border-radius: var(--rayon); background: var(--vert); color: var(--fond); font-weight: 600; font-size: 13px; opacity: 0; }
 :root[data-animations="reduites"] .pastille-points { display: none; }
 @media (prefers-reduced-motion: reduce) { .pastille-points { display: none; } }
 .moment { position: fixed; z-index: 55; left: 50%; bottom: calc(var(--hauteur-nav) + 24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -1869,7 +1886,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .codex-nombre { font-family: var(--titre); font-size: 40px; font-weight: 500; fill: var(--texte); }
 .codex-mini { display: block; width: 120px; margin: 8px auto; }
 .distinctions { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
-.distinction-carte { padding: 12px 12px; border: 1px dashed var(--trait); border-radius: var(--rayon-bouton); }
+.distinction-carte { padding: 12px 16px; border: 1px solid var(--trait); border-radius: var(--rayon-bouton); }
 .distinction-carte.obtenue { border-style: solid; border-color: var(--vert); background: var(--carte); }
 .distinction-carte.secrete { color: var(--discret); }
 .distinction-nom { margin: 0 0 4px; font-family: var(--titre); font-weight: 600; }
@@ -1925,7 +1942,7 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (min-width: 760px) { .etat-synchro { margin-right: calc(-10px - var(--ecart-entete, 12px)); position: relative; left: 1px; top: 16px; z-index: 1; } }
 .bloc-synchro, .hors-ligne { margin-top: 24px; }
 .actions-synchro { flex-wrap: wrap; }
-.code-synchro { margin-top: 16px; padding: 12px 16px; border: 1px dashed var(--trait); border-radius: var(--rayon-carte); }
+.code-synchro { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
 .code-synchro-valeur { font-family: var(--mono); font-size: 21px; letter-spacing: 0.08em; margin: 4px 0 8px; }
 /* Seulement quand le code est affiché : sans :has(), la règle masquait toute page imprimée (bingo : page blanche) */
 @media print { body:has(.code-synchro) * { visibility: hidden; } .code-synchro, .code-synchro * { visibility: visible; } .code-synchro { position: absolute; top: 0; left: 0; } }
@@ -1936,7 +1953,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .message-morceau { margin: 0 0 4px; overflow-wrap: anywhere; }
 .message-morceau.indice-revele { background: color-mix(in srgb, var(--orange) 22%, transparent); border-radius: var(--rayon); }
 .indices-message { display: grid; gap: 8px; margin: 8px 0 12px; }
-.segment-indice { text-align: left; min-height: 44px; padding: 8px 12px; border: 1px dashed var(--trait); border-radius: var(--rayon-bouton); background: var(--carte); overflow-wrap: anywhere; }
+.segment-indice { text-align: left; min-height: 44px; padding: 8px 12px; border: 1px solid var(--trait); border-radius: var(--rayon-bouton); background: var(--carte); overflow-wrap: anywhere; }
 .segment-indice.juste { border-style: solid; border-color: var(--vert); }
 .segment-indice.faux { border-style: solid; border-color: var(--rouge); text-decoration: line-through; text-decoration-color: var(--rouge); }
 .choix.mot-de-passe { font-family: var(--mono); overflow-wrap: anywhere; }
@@ -2037,7 +2054,6 @@ label[for] { display: block; margin: 0 0 8px; }
 :root[data-theme="dark"] .medaille-obtenue { stroke: var(--terre); stroke-width: 1; }
 
 /* Accueil du nouveau visiteur (profil.js) */
-.carte-bienvenue { border-left-color: var(--accent); }
 /* Tant que la carte d'accueil est là, elle porte seule « Commencer : Premiers pas » (pas de doublon dessous) */
 .accueil-tete:has(.carte-bienvenue) .appel-action { display: none; }
 .carte-bienvenue h2:focus { outline: none; }
@@ -2092,7 +2108,7 @@ label[for] { display: block; margin: 0 0 8px; }
 :root[data-theme="dark"] .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #16130f; }
 .pdj-barre { position: sticky; top: 0; z-index: 4; background: var(--fond); padding: 8px 0; margin: -8px 0; }
 .pdj-etapes { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--discret); }
-.pdj-etapes li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--trait); border-radius: 999px; }
+.pdj-etapes li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--trait); border-radius: var(--rayon); }
 .pdj-etape-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--encadre); font-weight: 600; font-size: 13px; }
 .pdj-etapes [aria-current="step"] { color: var(--texte); border-color: var(--c-texte); font-weight: 600; }
 .pdj-etapes [aria-current="step"] .pdj-etape-num { background: var(--c-fort); color: var(--sur-c); }
@@ -2156,7 +2172,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-methode { background: var(--encadre); border-radius: var(--rayon); padding: 12px 8px 8px; margin: 8px 0 12px; }
 .pdj-methode .pdj-intertitre { padding: 0 12px; }
 .pdj-methode .pdj-zone { font-size: 15px; }
-.pdj-exergue { border-left: 3px solid var(--c-fort); padding-left: 8px; margin: 8px 0 12px; }
+.pdj-exergue { border-left: 1px solid var(--trait); padding-left: 12px; font-family: var(--titre); font-style: italic; margin: 8px 0 12px; }
 .pdj-r-conclusion, .pdj-r-question { font-family: var(--titre); font-size: 21px; line-height: 1.3; }
 .pdj-r-tableau { font-variant-numeric: tabular-nums; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); border-radius: 0; }
 .pdj-r-barres { font-variant-numeric: tabular-nums; }
@@ -2170,7 +2186,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-image { border: 1px solid var(--trait); border-radius: var(--rayon-bouton); padding: 8px; margin: 4px 0 8px; }
 .pdj-r-image-chiffre { font-family: var(--titre); font-size: 28px; line-height: 1.2; text-align: center; font-variant-numeric: oldstyle-nums; color: var(--c-texte); background: var(--c-clair); }
 .pdj-r-image-legende { font-size: 14px; color: var(--discret); }
-.pdj-reponses { border-left: 2px solid var(--trait); margin: 8px 0 8px 12px; padding-left: 8px; }
+.pdj-reponses { border-left: 1px solid var(--trait); margin: 8px 0 8px 12px; padding-left: 8px; }
 .pdj-reponses .pdj-zone { font-size: 15px; }
 
 /* Bulletin municipal : bandeau et blason, deux colonnes avant / après */
@@ -2204,7 +2220,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-etat-fausse { border-color: var(--rouge); }
 .pdj-etat-evite { border-color: var(--trait); border-style: dotted; }
 .pdj-notes { margin: 0 0 12px; }
-.pdj-note { border-left: 3px solid var(--trait); padding: 4px 0 4px 12px; margin: 0 0 8px 8px; font-size: 15px; }
+.pdj-note { border-left: 1px solid var(--trait); padding: 4px 0 4px 12px; margin: 0 0 8px 8px; font-size: 15px; }
 .pdj-note p { margin: 0 0 4px; }
 .pdj-note-etat { display: flex; align-items: center; gap: 8px; font-family: var(--titre); font-size: 14px; font-weight: 600; }
 .pdj-glyphe { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -2320,3 +2336,27 @@ html.sobre .spectre { display: none; }
 /* Parcours en cours, au bas d'une fiche qui en est une étape (app.js) */
 .parcours-fiche:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait-doux); }
 .parcours-fiche .source { margin: 0 0 8px; }
+
+/* ===================== Finitions typographiques (décembre 2026, DESIGN.md « Finitions ») ===================== */
+
+/* Numéro de catalogue dans la liste : chiffres elzéviriens à la couleur de la catégorie, puisque la barre latérale
+   n'est plus là pour la porter */
+.groupe .lf-num { color: var(--c-texte); }
+
+/* Lettrine de deux lignes sur le chapô de la fiche, en Newsreader et à la couleur de la catégorie. initial-letter
+   aligne la lettre sur la ligne de base et la grille du texte ; sans prise en charge (Firefox), rien ne change. */
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .carte-fiche .fiche-definition::first-letter { -webkit-initial-letter: 2; initial-letter: 2; margin-right: 6px;
+    font-weight: 500; color: var(--c-texte); }
+}
+
+/* Indice répété tête-bêche au bas de la carte, comme sur une carte à jouer (décoratif, caché aux lecteurs d'écran) */
+.indice-bas { display: block; width: fit-content; margin: 16px 0 0 auto; transform: rotate(180deg);
+  font-family: var(--titre); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: oldstyle-nums;
+  color: var(--c-texte, var(--discret)); opacity: 0.7; }
+
+/* Téléphone : coupure des mots dans le texte courant des cartes, pour éviter les grands blancs entre les mots */
+@media (max-width: 479px) { .carte p, .carte li { hyphens: auto; -webkit-hyphens: auto; } }
+
+/* Pictogrammes d'atelier sans fond : l'icône garde sa place dans la grille */
+.picto-cadre { background: none; }

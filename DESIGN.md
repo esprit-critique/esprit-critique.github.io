@@ -10,7 +10,7 @@ et encre pour le fond ; la seule couleur vive vient des 14 couleurs de catégori
 conventions de la version anglaise, le contraste de 4,5:1, l'absence de mascotte, d'image de banque d'images et de
 ressource chargée depuis un autre site.
 
-**Ce qui change** : les cartes deviennent des cartes à jouer (coins arrondis, élévation, indice en coin) ; le filet du
+**Ce qui change** : les cartes deviennent des cartes à jouer (coins peu arrondis, élévation discrète, indice en coin) ; le filet du
 spectre sous l'en-tête ; une échelle typographique plus contrastée ; deux colonnes sur ordinateur ; trois mouvements
 signature ; l'illusion du jour ; quatorze glyphes de catégorie ; des états vides dessinés ; un vocabulaire de graphiques.
 
@@ -43,18 +43,18 @@ le contrôle d'affichage (`contraste-faible`).
   Elles ne se côtoient que dans le filet du spectre et dans le codex ; partout ailleurs, une seule couleur de
   catégorie par carte.
 - Le bleu `--accent` est **la seule couleur des boutons**, partout, y compris dans une carte de catégorie : une
-  seule couleur d'action par écran. La couleur de catégorie reste à la barre de la carte, à l'étiquette, aux liens et
-  aux puces de filtre actives.
+  seule couleur d'action par écran. La couleur de catégorie reste à l'étiquette, à l'indice, aux numéros de catalogue, aux liens
+  et aux puces de filtre actives.
 
 ## Jetons de forme, d'élévation, de mouvement et de mise en page
 
 | Jeton | Valeur | Usage |
 |---|---|---|
 | `--rayon` | 4 px | petites boîtes (encadré de l'exemple, pastilles, champs) |
-| `--rayon-bouton` | 10 px | boutons et choix du quiz |
-| `--rayon-carte` | 12 px | cartes (le bas de la fourchette du brief : rester sobre) |
-| `--ombre-1` | deux ombres très douces | carte au repos |
-| `--ombre-2` | ombre plus marquée | carte survolée ou appuyée ; en sombre, `--carte-haute` à la place |
+| `--rayon-bouton` | 4 px | boutons et choix du quiz |
+| `--rayon-carte` | 6 px | cartes, dialogues (une vraie carte à jouer est peu arrondie) |
+| `--ombre-1` | une ombre courte et nette | carte au repos |
+| `--ombre-2` | ombre un peu plus marquée | carte survolée ; en sombre, `--carte-haute` à la place |
 | `--duree-courte`, `--duree`, `--duree-longue` | 160, 280, 560 ms | micro-interactions, mouvements, révélation |
 | `--courbe` | `cubic-bezier(.2, .7, .2, 1)` | toutes les animations (départ franc, arrivée douce) |
 | `--largeur-lecture` | 680 px | colonne de lecture (68 caractères au plus) |
@@ -72,14 +72,18 @@ l'échelle.
 
 **Grille de 4 px** : marges, retraits et écarts sont des multiples de 4 (1 et 2 px permis pour les filets et les
 ajustements dans un petit contrôle ; un centrage calculé, comme les 59 px de l'échelle logarithmique, reste).
-Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte`, `50 %` pour un rond et une demi-hauteur pour une
-pastille.
+Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour un rond. Pas de forme en gélule
+(demi-hauteur) : elle fait partie des tics des interfaces générées (passe de décembre 2026).
 
 ## Cartes à jouer
 
-- Coins de `--rayon-carte`, élévation `--ombre-1`, plus marquée au survol (`--ombre-2`, et léger soulèvement de 2 px).
-- La barre de couleur de catégorie, à gauche, reste.
-- L'indice « B 10 » en coin, en haut à droite, comme sur une carte à jouer.
+- Coins de `--rayon-carte`, filet de 1 px sur les quatre côtés, élévation `--ombre-1`, `--ombre-2` au survol, sans
+  soulèvement.
+- **Pas de barre de couleur sur un bord** (ni carte, ni liste, ni citation) : c'est le premier tic cité des interfaces
+  générées. La couleur de catégorie passe à l'étiquette, à l'indice et aux numéros de la liste.
+- L'indice « B 10 » en coin, en haut à droite, repris tête-bêche au bas de la fiche, comme sur une carte à jouer
+  (`.indice-bas`, caché aux lecteurs d'écran).
+- Pas d'icône posée dans un carré teinté ; pas de bordure en pointillés (elle fait « zone à remplir »).
 
 ## Filet du spectre
 
@@ -134,7 +138,9 @@ libre de son type, et un numéro n'est jamais réattribué. La recherche accepte
   de fiche (acquise, mémorisation, repérages) est séparé par un filet, sans trait.
 - **Une seule boîte, réservée à l'exemple** (fond `--encadre`, coins de 4 px). Le cas célèbre et « Ne pas confondre »
   sont du texte simple ; la distinction s'ouvre par « ≠ » et le nom de la notion voisine.
-- **La couleur de catégorie est réservée** à la barre de la carte, à l'étiquette et aux liens.
+- **La couleur de catégorie est réservée** à l'étiquette, à l'indice, à la lettrine et aux liens.
+- **Lettrine** de deux lignes sur la définition (`initial-letter`, Newsreader, couleur de catégorie) ; sans prise en
+  charge, rien ne s'affiche de plus.
 - **Le schéma de l'argument est composé en lignes** (`forme`, tableau de lignes) : les prémisses, un trait, puis la
   conclusion (« Donc », « Alors ») ; les variables (A, P, P′…) en italique ; filet gris à gauche, sans fond.
 - **Une légende d'illustration décrit le dessin**, sans répéter la source (`tests/pages/legendes_sources.py`).
@@ -142,6 +148,17 @@ libre de son type, et un numéro n'est jamais réattribué. La recherche accepte
 ## Personnages du Grand test
 
 **Personnages pédagogiques du Grand test (option désactivée par défaut)** — Les personnages sont des repères éditoriaux sobres, jamais des mascottes ni des portraits psychologiques. Leur dessin au trait, façon plume, emploie uniquement des lignes et ailettes issues du vocabulaire de l'emblème Müller-Lyer et la couleur existante de la catégorie. Les figures sont des SVG paramétriques générés à partir d'un corps commun et de quelques attributs distinctifs; elles n'utilisent ni dégradé, ni ombre, ni animation, ni image externe. Chaque figure reçoit un nom accessible qui décrit son rôle pédagogique. L'ensemble du site doit rester pleinement utilisable avec `PERSONNAGES_VISIBLES = false`.
+
+## Finitions typographiques
+
+- Liens soulignés comme dans un livre : filet de 1 px, décalé sous les jambages, plus pâle que le texte, plein au survol.
+- `text-wrap: balance` sur les titres et les boutons, `pretty` sur les paragraphes ; coupure des mots dans les cartes
+  sous 480 px.
+- Citations : guillemet ouvrant suspendu dans la marge (retrait négatif), sans barre.
+- Programme du jour : liste à cocher, cases dessinées, pas trois cases identiques côte à côte.
+- Flèche « → » seulement sur un lien qui fait avancer (suivante, parcours, atelier suivant), jamais en ornement.
+- Boutons : 10 px de marge en hauteur, 20 px en largeur ; cartes : 20 px de marge intérieure, 20 px entre deux cartes
+  (24 px sur ordinateur).
 
 ## Version anglaise
 
