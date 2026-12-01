@@ -1099,6 +1099,12 @@ label[for] { display: block; margin: 0 0 8px; }
 .illusion-entourage { fill: var(--discret); opacity: 0.55; }
 .illusion-guide { stroke: var(--vert); stroke-width: 2; stroke-dasharray: 5 4; animation: apparition 0.5s ease-out; }
 .illusion-guide-cercle { fill: none; stroke: var(--vert); stroke-width: 2; stroke-dasharray: 4 3; }
+/* Figures ajoutées à « L'illusion qui résiste » (décembre 2026) : anneau de Delbœuf, contour de référence de Jastrow,
+   carré réglable du contraste simultané (gris posé par --gris, perception.js), pont de gris révélé */
+.illusion-anneau { fill: none; stroke: var(--discret); stroke-width: 2; }
+.illusion-guide-forme { fill: none; stroke: var(--vert); stroke-width: 2; stroke-dasharray: 5 4; }
+.illusion-gris-regle { fill: var(--gris, #8a8378); }
+.illusion-pont { stroke: var(--vert); stroke-width: 1.5; }
 
 /* Deux nuages ou deux suites côte à côte */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }

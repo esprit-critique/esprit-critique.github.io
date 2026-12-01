@@ -122,6 +122,15 @@ f.onload = async () => {
     // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
     ok("quiz : Notions proches, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
       && vue().querySelectorAll("details.autres-modes .puce").length === 3 && !vue().querySelector("details.autres-modes").open);
+    // Le monde en chiffres : un seul nombre précis parmi des valeurs rondes trahissait la bonne réponse (31 questions sur
+    // 37, audit de décembre 2026) ; les leurres ont désormais la même précision qu'elle
+    const seulPrecis = w.eval(`MONDE.filter(q => {
+      const v = q.options.map(o => { const m = String(o).replace(/[\\u202f\\u00a0]/g, " ").replace(/(\\d) (\\d{3})(?!\\d)/g, "$1$2").match(/-?\\d+(?:[.,]\\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : null; });
+      if (v.some(x => x === null)) return false;
+      const precis = v.map(x => x >= 10 ? x % 5 !== 0 : ![0.5, 1, 2, 5].includes(x));
+      return precis.filter(Boolean).length === 1 && precis[q.juste];
+    }).map(q => q.id)`);
+    ok("le monde en chiffres : la bonne réponse n'est jamais le seul nombre précis", seulPrecis.length === 0, seulPrecis.join(", "));
     ok("quiz : option « Indiquer ma certitude » cochée par défaut", vue().querySelector(".option-certitude input").checked);
     touche("2");
     ok("certitude : demandée avant la correction", !!vue().querySelector(".certitude") && !vue().querySelector(".retour-quiz"));

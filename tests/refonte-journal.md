@@ -726,3 +726,23 @@ anglais et avec la Pièce du jour ; 13 vues mesurées ; heuristiques de Nielsen,
 Non fait, à vérifier : lecture réelle avec NVDA et VoiceOver (focus au h1, verdict, région vivante retirée) ; la
 série de quiz reste perdue au rechargement (seul le libellé a changé) ; le poids des scripts (environ 780 Kio
 compressés) demanderait une étape de construction.
+
+### Suite : indices de réponse et nouvelles illusions (1er décembre 2026, même branche)
+
+Demande du propriétaire : des réponses « trop absurdes » se devinaient (exemple : 4 %, 15 %, 30 %, réponse 4 %) ;
+chercher les autres indices qui aident à deviner et les corriger ; ajouter des illusions à « L'illusion qui résiste ».
+- Mesure sur toutes les banques à choix (Playwright, données du site chargées) : le seul indice systématique est dans
+  « Le monde en chiffres » : quand une seule option est un nombre précis parmi des valeurs rondes, c'est la bonne
+  réponse 31 fois sur 37. Pas d'indice ailleurs : valeur extrême juste 54 % (le hasard donnerait 67 %), valeur isolée
+  juste 8 fois sur 49, option la plus longue juste 18 % (hasard : 33 %), « plus de… » juste 3 fois sur 8, vrai ou faux
+  équilibré (66 vrais sur 137). Indice faible, non corrigé faute de contenu sourcé nouveau : les citations apocryphes
+  sont plus longues en moyenne (77 caractères, contre 56 pour les authentiques).
+- Corrigé : les leurres de 37 questions prennent la précision de la bonne réponse (« 41 %, 63 %, 88 % ») ; aucun leurre
+  ne reprend un chiffre de l'explication ; bonnes réponses, explications et questions de l'enquête Gapminder inchangées.
+  Après : 0 cas. Contrôle de non-régression dans `_test.html`.
+- Illusions : quatre figures réglables (Ponzo, Delbœuf, Jastrow, contraste simultané) ; chaque partie tire deux figures
+  parmi six entre les deux Müller-Lyer, la clé `illusions` garde sa forme. Sources : `tests/propositions-illusions-
+  reglables.md`, contre-vérifié par `verificateur-sources` (Delbœuf 1865 validé ; Ponzo n'a pas découvert l'illusion
+  qui porte son nom : « dite de Ponzo », sans date). Vérifié dans les 4 configurations et en anglais : égalité
+  atteignable au curseur, curseur au clavier, zéro défaut d'affichage, partie complète jusqu'au bilan.
+- Pièce du jour : non publiée par choix (`PIECE_VISIBLE = false`) ; lots P4 et P5 restants, bascule au propriétaire.
