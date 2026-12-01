@@ -69,9 +69,8 @@ f.onload = async () => {
     // =============== 1. Le site publié ===============
     brancher();
     w.localStorage.clear();
-    // Pièce publiée le 1er décembre 2026 (demande du propriétaire) ; la relecture des textes (RELECTURE_PIECE) reste
-    // à déclarer par lui, après lecture de tests/piece-a-relire.md
-    ok("publié : drapeau à true", w.eval("PIECE_VISIBLE === true"));
+    // Pièce publiée le 1er décembre 2026, textes relus par le propriétaire (RELECTURE_PIECE)
+    ok("publié : drapeau à true, relecture déclarée", w.eval("PIECE_VISIBLE === true && RELECTURE_PIECE.relu === true"));
     const source = await (await fetch("/piece.js", { cache: "no-store" })).text();
     ok("publié : piece.js déclare PIECE_VISIBLE à true", /^const PIECE_VISIBLE = true;$/m.test(source));
     await aller("accueil");

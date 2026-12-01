@@ -794,7 +794,7 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - **Pièce du jour, lot P4 en partie** (tableau des procédés, quatre distinctions, étapes de parcours ; journal de la
   pièce) **et mise en ligne** à la demande du propriétaire : `PIECE_VISIBLE = true`, 52 ateliers (métadonnées, 404,
   README, images d'aperçu régénérées), bancs `piece` et `grand` adaptés. Niveau 5 et manques non faits (niveaux 1 à 4
-  publiés). `RELECTURE_PIECE.relu` reste à `false` : la relecture de `tests/piece-a-relire.md` appartient au propriétaire.
+  publiés). Relecture des textes déclarée par le propriétaire (`RELECTURE_PIECE.relu = true`).
 - **Poids des scripts (décision au propriétaire).** 33 scripts, environ 790 Kio compressés, tous chargés avant le
   premier affichage. Les ateliers et le Grand test en font environ 450 Kio (Grand test 128, débat 49, expériences 44,
   formes des pays 39, chiffres 33, pratiques 30, pièce 39…). Les charger à la demande exigerait de créer des balises
