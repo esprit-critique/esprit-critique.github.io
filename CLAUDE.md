@@ -15,7 +15,8 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
   `parcours.js`, `coffre.js`, `sauvegarde.js`, `app.js`, `recherche.js`.
 - Pièce du jour : données, moteur pur (testable sous Node, banc `piece-moteur`) et interface séparés, préfixes `PIECE_` et
   `piece` ; brief, plan, journal et textes à relire dans `tests/piece-*.md`. Ce qui dépend d'elle (onglet « Procédés »,
-  distinctions, étapes de parcours, article du guide) ne s'inscrit que si `PIECE_VISIBLE` est vrai.
+  distinctions, étapes de parcours, article du guide) ne s'inscrit que si `PIECE_VISIBLE` est vrai. Niveau 5 : un dossier
+  de deux feuilles (`pieceDossier()`, zones marquées `feuille` et `format`) ; mentions manquantes : `PIECE_MENTIONS`.
 - `el`, `lienVers`, `lire`, `ecrire`, `melanger`, `generateur`, `aujourdHui`, `annoncer` sont dans `app.js` : un script
   chargé avant lui ne les appelle que dans des fonctions, jamais au chargement. `svg()` est dans `ateliers.js`.
 - Nouveau script : l'ajouter à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans

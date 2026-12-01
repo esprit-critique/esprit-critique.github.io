@@ -12,7 +12,7 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
 | P2 — Jeu et contre-expertise | `piece/p2` | #44 | interface, six habillages, contre-expertise, banc `piece` (46/46, quatre configurations) ; route sur la copie d'essai seulement |
 | P3 — Intégration | `piece/p3` | voir la branche | accueil, programme du jour, points, maîtrise, niveau automatique, trois clés (schémas, fusion), atelier, archives, pièce libre, raccourci P, article du guide ; banc `piece` 61/61 |
 | P4 — Profondeur (niveau 5, manques, tableau, distinctions) | `claude/audit-experience-esprit-critique-q06lz7` | #148 | fait (simpson écarté) |
-| P5 — Finitions | `piece/p5` | — | à faire |
+| P5 — Finitions | `claude/audit-experience-esprit-critique-q06lz7` | #148 | fait |
 
 ## Écarts entre le brief et le code (lecture au commit `f6a618c`, 14 novembre 2026)
 
@@ -176,6 +176,14 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   Temps : premier dossier du jour ≈ 50 ms dans le conteneur de la session (Node 22 ; rotation simulée depuis
   `PIECE_DEBUT_ROTATION`, paires acceptées gardées en mémoire), les suivants ≈ 2 ms, un dossier libre ≈ 0,5 ms.
   Tailles : `piece.js` 73 Ko (22 Ko compressé), `piece-donnees.js` 29 Ko, `piece-interface.js` 59 Ko.
+- **P5, finitions (1er décembre 2026).** Anglais relu sur les 527 paires des trois dictionnaires (aucun texte resté
+  en français ; noms des formats harmonisés dans les sources circulaires ; « Goal … over » corrigé en « on ») et sur un
+  dossier rendu en anglais. `tests/piece-a-relire.md` complété : tous les textes et gabarits, français et anglais, tirés
+  des dictionnaires. Contrôle visuel : dossier à 390 px clair et 1 280 px sombre, manques à 390 px clair et sombre,
+  regardés ; deux défauts corrigés (« de un spécialiste », deux réponses du même compte). `CLAUDE.md` à jour. Textes
+  nouveaux des lots P4 et P5 (mentions, procédés « dossier ») ajoutés après la relecture déclarée le 1er décembre : à
+  relire par le propriétaire (`tests/piece-a-relire.md`, sections « Mentions manquantes » et « Procédés réservés au
+  niveau 5 »).
 
 ## Mesures
 
