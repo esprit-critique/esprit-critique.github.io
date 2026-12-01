@@ -6,7 +6,7 @@
 // generateur, melanger (app.js), fr (ateliers.js) et T (langue.js) ne sont appelés que dans des fonctions.
 
 // Drapeau : rien de la pièce n'est exposé tant qu'il vaut false (la copie d'essai des bancs le passe à true)
-const PIECE_VISIBLE = false;
+const PIECE_VISIBLE = true;
 // Toute modification qui change une pièce existante incrémente la version (gardée avec chaque résultat)
 const PIECE_VERSION = 1;
 // Premier jour de la pièce du jour (17 novembre 2026) : la pièce n° 1

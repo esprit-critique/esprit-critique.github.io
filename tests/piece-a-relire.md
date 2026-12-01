@@ -204,3 +204,16 @@ La boîte d'infusion contient cinquante sachets (6 à 16 €).
 - Prénoms des témoins (épicènes, sans nom de famille) : Camille, Sacha, Alix, Lou, Noa, Charlie, Dominique, Claude.
 - Rubriques de brève : « Vie locale », « Transports », « Éducation », « Consommation », « Sport ».
 - Signature : « La rédaction » ; organismes : « l'observatoire de la ligne », « le service des sports », sans nom propre.
+
+## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
+
+| Endroit | Français | Anglais |
+|---|---|---|
+| Onglet du profil | Procédés | Tricks |
+| Tableau, état vide | Aucun procédé rencontré · Chaque procédé rencontré dans une pièce viendra se placer ici, avec le nombre de fois où vous l'avez repéré. · Expertiser une pièce | No trick met yet · Each trick you meet in an item will appear here, with the number of times you spotted it. · Examine an item |
+| Angle mort | Votre angle mort · Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres. · Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois. | Your blind spot · Spotted {0} times out of {1}. Corrected rates: {2} detection for this trick, {3} false alarms on decoys. · Your blind spot will appear once a trick has been met three times. |
+| États d'un procédé | jamais rencontré · repéré {0} fois sur {1} · rencontré {0} fois, jamais repéré | never met · spotted {0} times out of {1} · met {0} times, never spotted |
+| Familles | Graphique, Chiffres, Méthode, Rhétorique, Source | Graph, Figures, Method, Rhetoric, Source |
+| Distinctions | Contre-expert (dix relevés exacts au niveau 3 ou plus) · Sang-froid (cinq pièces saines reconnues sans fausse alerte) · Angle mort comblé (un procédé manqué trois fois, puis trouvé trois fois de suite) · Tour du cabinet (chaque famille repérée trois fois) | Counter-expert · Cool head · Blind spot closed · Round of the cabinet |
+| Atelier | Le tableau des procédés : votre angle mort | The table of tricks: your blind spot |
+| Mode sobre | La pièce et le vrai ou faux du jour | The item and the true or false of the day |

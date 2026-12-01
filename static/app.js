@@ -328,7 +328,7 @@ function afficherAccueilSobre(zone) {
   const autres = el("details", "autres-activites");
   autres.appendChild(el("summary", "lien", "Autres activités"));
   const liste = el("ul", "liste-simple");
-  [["#biais", T("Les {0} fiches", BIAIS.length + SOPHISMES.length)], ["#quiz", "Le quiz"], ["#defi", "Le défi et le vrai ou faux du jour"], ["#ateliers", "Les ateliers"], ["#parcours", "Les parcours"], ["#profil", "Profil et réglages"]]
+  [["#biais", T("Les {0} fiches", BIAIS.length + SOPHISMES.length)], ["#quiz", "Le quiz"], ["#defi", PIECE_VISIBLE ? "La pièce et le vrai ou faux du jour" : "Le défi et le vrai ou faux du jour"], ["#ateliers", "Les ateliers"], ["#parcours", "Les parcours"], ["#profil", "Profil et réglages"]]
     .forEach(([adresse, texte]) => { const li = el("li"); li.appendChild(lienVers(adresse, texte)); liste.appendChild(li); });
   autres.appendChild(liste);
   zone.append(carte, autres);
@@ -2699,7 +2699,8 @@ document.addEventListener("keydown", e => {
     const portee = section.querySelector(".defi-jour .choix:not(:disabled)") ? section.querySelector(".defi-jour") : section;
     const choix = portee.querySelectorAll(".choix:not(:disabled)");
     if (choix[Number(e.key) - 1]) { e.preventDefault(); choix[Number(e.key) - 1].click(); }
-  } else if (PIECE_VISIBLE && (e.key === "p" || e.key === "P") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+  } else if (PIECE_VISIBLE && (e.key === "p" || e.key === "P") && !e.metaKey && !e.ctrlKey && !e.altKey
+    && section.id !== "vue-chiffres" && section.id !== "vue-tests") {   // dans un atelier, P peut être une réponse (« pile »)
     e.preventDefault();
     location.hash = "#piece";
   } else if (e.key === "r" || e.key === "R") {

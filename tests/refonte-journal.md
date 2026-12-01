@@ -783,3 +783,23 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   question, même situation, même score), libellé « Reprendre le quiz : question 4 sur 10 » sur l'accueil, rien le
   lendemain. Contrôle ajouté à `_test.html`.
 - `DESIGN.md`, « Textes de l'interface » : règle des titres. `CACHE` v73.
+
+### Suite : citations, pièce du jour publiée, poids des scripts (1er décembre 2026, même branche)
+
+- **Citations (indice de longueur).** Mesure : « longue (75 caractères et plus) = apocryphe » réussissait 64 % des
+  citations, contre 53 % pour « toujours authentique ». Lot 3 de propositions (`tests/propositions-3-citations.md`) :
+  10 citations, contre-vérifiées par `verificateur-sources` ; 2 retenues après correction (Clifford 1877, Hume 1748,
+  authentiques longues, `depuis: 20790`), 8 écartées faute d'avoir pu lire les sources (réseau de la session limité à
+  quelques sites). Après : 63 % contre 54 %. L'indice reste ; les écartées sont à resoumettre avec un réseau plus ouvert.
+- **Pièce du jour, lot P4 en partie** (tableau des procédés, quatre distinctions, étapes de parcours ; journal de la
+  pièce) **et mise en ligne** à la demande du propriétaire : `PIECE_VISIBLE = true`, 52 ateliers (métadonnées, 404,
+  README, images d'aperçu régénérées), bancs `piece` et `grand` adaptés. Niveau 5 et manques non faits (niveaux 1 à 4
+  publiés). `RELECTURE_PIECE.relu` reste à `false` : la relecture de `tests/piece-a-relire.md` appartient au propriétaire.
+- **Poids des scripts (décision au propriétaire).** 33 scripts, environ 790 Kio compressés, tous chargés avant le
+  premier affichage. Les ateliers et le Grand test en font environ 450 Kio (Grand test 128, débat 49, expériences 44,
+  formes des pays 39, chiffres 33, pratiques 30, pièce 39…). Les charger à la demande exigerait de créer des balises
+  `script` par programme, donc une adresse de script acceptée par Trusted Types : la règle `esprit-critique` n'accepte
+  aujourd'hui que l'adresse du service worker (CLAUDE.md, SECURITE.md). Proposition : l'étendre à une liste fermée de
+  fichiers du site (mêmes origine et noms, rien de calculé), et séparer la description des ateliers (titre, résumé,
+  section : nécessaires à la liste et à la recherche) de leur code. Non fait sans accord : c'est un changement de modèle
+  de sécurité et une réorganisation de neuf fichiers.
