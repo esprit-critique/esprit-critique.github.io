@@ -301,7 +301,7 @@ f.onload = async () => {
     ok("Fermi : au niveau 3, la deuxième question se décompose en facteurs", vue().querySelectorAll(".ligne-fermi").length >= 2);
     visibles("input.champ").forEach(c => remplir(c, "10"));
     visibles("[data-valider]")[0].click(); await pause(10);
-    ok("Fermi : produit, vraie valeur et facteurs sourcés", /Votre produit/.test(vue().textContent) && /Facteur par facteur/.test(vue().textContent) && textesSuspects().length === 0, textesSuspects().join());
+    ok("Fermi : résultat, vraie valeur et facteurs sourcés", /Votre résultat/.test(vue().textContent) && /Facteur par facteur/.test(vue().textContent) && textesSuspects().length === 0, textesSuspects().join());
     controler();
     w.localStorage.removeItem("niveaux");
 

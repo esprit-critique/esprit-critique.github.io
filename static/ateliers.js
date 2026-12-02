@@ -956,7 +956,7 @@ function afficherPortrait() {
   if (debats.length) {
     const tot = k => debats.reduce((t, x) => t + x[k], 0);
     const { d } = dPrime(tot("det"), tot("s"), tot("fa"), tot("r"));
-    ajouter("Repérer les sophismes", "#a8432e", "#tests/debat-truque", paragraphe(T("Sur {0}, vous avez repéré {1} sophismes sur {2}, avec {3} sur {4} répliques recevables. Sensibilité d′ cumulée : {5} (0 : hasard ; 2 ou plus : très bonne distinction).", pluriel(debats.length, "débat"), tot("det"), tot("s"), pluriel(tot("fa"), "fausse alerte", "fausses alertes"), tot("r"), fr(Number(d.toFixed(2))))));
+    ajouter("Repérer les sophismes", "#a8432e", "#tests/debat-truque", paragraphe(T("Sur {0}, vous avez repéré {1} sophismes sur {2}, avec {3} sur {4} répliques recevables. Capacité à distinguer sophismes et répliques recevables (indice d′, sur l'ensemble de ces débats) : {5} (0 : pas mieux que le hasard ; 2 ou plus : très bonne distinction).", pluriel(debats.length, "débat"), tot("det"), tot("s"), pluriel(tot("fa"), "fausse alerte", "fausses alertes"), tot("r"), fr(Number(d.toFixed(2))))));
   } else ajouter("Repérer les sophismes", "#a8432e", "#tests/debat-truque", null, "Repérez-vous les sophismes d'un débat sans crier au sophisme à tort ?");
 
   // 14. Repérages dans la vie courante (bouton « Je l'ai repéré » des fiches)

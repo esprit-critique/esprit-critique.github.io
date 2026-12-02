@@ -92,7 +92,7 @@ const PIECE_MONDES = [
     sujet: "l'application de covoiturage", mesure: "le nombre de téléchargements de l'application de covoiturage", unite: "téléchargements par mois", ordre: [4000, 9000],
     intervention: "la nouvelle version", acteur: "la jeune entreprise", acteurDe: "de la jeune entreprise", population: "les utilisateurs",
     autreChangement: "des trajets gratuits pour les étudiants", taux: "la part des trajets partagés",
-    debutant: ["les inscriptions au trajet domicile-travail", "inscriptions"],
+    debutant: ["les inscriptions au covoiturage domicile-travail", "inscriptions"],
     distribution: ["la distance parcourue chaque mois", "km", "un utilisateur type"],
     produit: { nom: "l'abonnement premium", prix: [3, 9], clients: "utilisateurs" },
     expert: ["une spécialiste de la mobilité", "un chef d'orchestre"],

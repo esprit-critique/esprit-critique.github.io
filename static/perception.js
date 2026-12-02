@@ -215,7 +215,7 @@ JEUX.push(
           if (m.type === "points") {
             [a, b].forEach((donnees, j) => quadriller(panneaux[j].querySelector("svg"), donnees));
             const sv = statsNuage(vrai), sf = statsNuage(faux);
-            retour.appendChild(paragraphe(T("Sur une grille de 16 cases, le vrai hasard laisse {0} et forme {1} de 5 points ou plus ; l'autre nuage : {2} et {3}. L'autre nuage a été fabriqué en interdisant aux points de trop se rapprocher, comme on le fait en imaginant le hasard.", pluriel(sv.vides, "case vide", "cases vides"), pluriel(sv.grappes, "grappe"), sf.vides, sf.grappes)));
+            retour.appendChild(paragraphe(T("Sur une grille de 16 cases, le vrai hasard laisse {0} et forme {1} de 5 points ou plus. Dans l'autre nuage, cases vides : {2} ; grappes : {3}. Il a été fabriqué en interdisant aux points de trop se rapprocher, comme on le fait en imaginant le hasard.", pluriel(sv.vides, "case vide", "cases vides"), pluriel(sv.grappes, "grappe"), sf.vides, sf.grappes)));
           } else {
             panneaux.forEach((p, j) => { p.replaceChild(casesSuite([a, b][j], 4), p.lastChild); });
             const sv = series(vrai), sf = series(faux);
@@ -1200,7 +1200,7 @@ const PIEGES_GRAPHIQUES = [
         trompeur: () => grapheBarres([{ libelle: "Sans", valeur: 1 }, { libelle: "Avec", valeur: 2, forte: true }], 0, 2, { pas: 0.5 }),
         honnete: () => grilleRisque(base, base * 2),
         legende: "Risque relatif (base 1 sans le médicament). Données fictives.",
-        question: T("Le risque passe de {0} à {1} cas pour 10 000 personnes traitées pendant un an. Sur 10 000 personnes traitées, combien de cas supplémentaires ?", base, base * 2),
+        question: T("Sans le médicament, {0} cas pour 10 000 personnes en un an ; avec le médicament, {1} cas. Sur 10 000 personnes traitées pendant un an, combien de cas supplémentaires ?", base, base * 2),
         options: [String(base), String(base * 100), "5 000"],
         juste: 0,
         piege: "« Doubler » un risque très faible le laisse très faible.",

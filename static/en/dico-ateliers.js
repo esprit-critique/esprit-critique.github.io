@@ -131,7 +131,7 @@ EN_AJOUTER([
   ["Certitude au quiz", "Certainty in the quiz"],
   ["Quand vous êtes sûr de votre réponse au quiz, avez-vous raison ?", "When you are sure of your quiz answer, are you right?"],
   ["Repérer les sophismes", "Spotting fallacies"],
-  ["Sur {0}, vous avez repéré {1} sophismes sur {2}, avec {3} sur {4} répliques recevables. Sensibilité d′ cumulée : {5} (0 : hasard ; 2 ou plus : très bonne distinction).", "Over {0}, you spotted {1} fallacies out of {2}, with {3} out of {4} acceptable replies. Cumulative sensitivity d′: {5} (0: chance; 2 or more: very good discrimination)."],
+  ["Sur {0}, vous avez repéré {1} sophismes sur {2}, avec {3} sur {4} répliques recevables. Capacité à distinguer sophismes et répliques recevables (indice d′, sur l'ensemble de ces débats) : {5} (0 : pas mieux que le hasard ; 2 ou plus : très bonne distinction).", "Over {0}, you spotted {1} fallacies out of {2}, with {3} out of {4} acceptable replies. Ability to tell fallacies from acceptable replies (d′ index, over all these debates): {5} (0: no better than chance; 2 or more: very good discrimination)."],
   ["débat", "debate"],
   ["Repérez-vous les sophismes d'un débat sans crier au sophisme à tort ?", "Do you spot the fallacies in a debate without crying fallacy wrongly?"],
   ["1 fois", "once"],

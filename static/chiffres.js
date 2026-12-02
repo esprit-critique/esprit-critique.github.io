@@ -728,7 +728,7 @@ const JEUX = [
       zone.appendChild(paragraphe(double
         ? "Pour chaque quantité, donnez deux fourchettes : une dont vous êtes sûr à 50 %, et une, plus large, dont vous êtes sûr à 90 %. La première doit tenir dans la seconde."
         : "Pour chaque quantité, indiquez une valeur basse et une valeur haute telles que vous soyez sûr à 90 % que la vraie valeur se trouve entre les deux. Si vous ne savez pas, élargissez la fourchette : le but n'est pas d'être précis, mais d'être juste sur votre degré de certitude."));
-      zone.appendChild(paragraphe(double ? "Bien étalonné, environ 5 fourchettes à 50 % et 9 fourchettes à 90 % sur 10 contiennent la bonne réponse." : "Bien étalonné, vous devriez avoir environ 9 bonnes fourchettes sur 10.", "source"));
+      zone.appendChild(paragraphe(double ? "Si vous êtes bien étalonné, environ 5 de vos fourchettes à 50 % sur 10, et 9 de vos fourchettes à 90 % sur 10, contiennent la bonne réponse." : "Bien étalonné, vous devriez avoir environ 9 bonnes fourchettes sur 10.", "source"));
 
       const champs = questions.map((q, k) => {
         const bloc = el("div", "question-test");
@@ -800,7 +800,7 @@ const JEUX = [
           ? "Votre étalonnage est bon : vos fourchettes reflètent correctement votre incertitude."
           : "Vos fourchettes étaient trop étroites : vous étiez plus sûr de vous que vos connaissances ne le justifiaient."));
         zone.appendChild(el("p", "verdict", T("Score de fourchette : {0} (plus il est bas, mieux c'est)", fr(Number(moyenneCout.toFixed(2))))));
-        zone.appendChild(paragraphe("Une fourchette étroite et juste vaut mieux qu'une fourchette large ; une fourchette fausse coûte cher. Une fourchette juste, d'un facteur 4 de large, coûte environ 0,6 ; manquer la vraie valeur d'un facteur 10 coûte 20 de plus.", "source"));
+        zone.appendChild(paragraphe("Une fourchette étroite et juste vaut mieux qu'une fourchette large ; une fourchette fausse coûte cher. Une fourchette juste dont la borne haute vaut 4 fois la borne basse coûte environ 0,6 ; manquer la vraie valeur d'un facteur 10 coûte 20 de plus.", "source"));
         if (double) zone.appendChild(paragraphe(T("Fourchettes à 50 % justes : {0} sur 10 (objectif : environ 5). Fourchettes à 90 % justes : {1} sur 10 (objectif : environ 9).", dedans50, dedans) + (dedans50 > 7 ? " " + T("Vos fourchettes à 50 % sont trop larges : vous pouvez les resserrer.") : dedans50 < 3 ? " " + T("Vos fourchettes à 50 % sont trop étroites.") : "")));
         const pire = couts.indexOf(Math.max(...couts));
         zone.appendChild(calculEnDetail([
@@ -1488,7 +1488,7 @@ function afficherFermi(f, zone, fini) {
     const ecart = Math.abs(Math.log10(produit) - Math.log10(q.v));
     const points = ecart <= Math.log10(2) ? 3 : ecart <= Math.log10(3) ? 2 : ecart <= 1 ? 1 : 0;
     const retour = el("div", "retour-quiz");
-    retour.appendChild(el("p", "verdict " + (points >= 2 ? "juste" : "faux"), T("Votre produit : environ {0} ; la réponse : environ {1}.", enClair(produit, 2), enClair(q.v, 3))));
+    retour.appendChild(el("p", "verdict " + (points >= 2 ? "juste" : "faux"), T("Votre résultat : environ {0} ; la réponse : environ {1}.", enClair(produit, 2), enClair(q.v, 3))));
     const liste = el("ul", "liste-simple");
     f.facteurs.forEach(([libelle, vrai, source], k) => liste.appendChild(el("li", null, T("{0} : vous, {1} ; en réalité, {2} ({3})", T(libelle), fr(Number(valeurs[k].toPrecision(3))), fr(vrai), T(source)))));
     retour.append(el("p", "consigne", "Facteur par facteur"), liste);
