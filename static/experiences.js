@@ -341,7 +341,7 @@ const PROBLEMES = [
   { id: "interets", niveau: 2, titre: "1 % par mois", type: "nombre",
     enonce: "Un placement rapporte 1 % par mois, et les intérêts sont réinvestis chaque mois. Combien rapporte-t-il en un an, en pourcentage ? (Une décimale.)",
     unite: "%", reponse: 12.7, tolerance: 0.15,
-    resultat: "Calcul : 1,01¹² ≈ 1,1268 : une hausse de 12,7 % par an.",
+    resultat: "Calcul : chaque mois, le capital est multiplié par 1,01 ; en douze mois, par 1,01¹² ≈ 1,1268, soit une hausse de 12,7 % par an.",
     explication: "La réponse intuitive, 12 %, oublie que les intérêts de chaque mois rapportent à leur tour : c'est l'effet des intérêts composés, qui croît vite avec la durée." },
   { id: "taxi-30", niveau: 3, titre: "Le taxi, autre ville", type: "nombre",
     enonce: "Dans une autre ville, 70 % des taxis sont verts et 30 % sont bleus. Un témoin affirme que le taxi d'un accident était bleu ; testé dans les mêmes conditions, il reconnaît la bonne couleur 80 fois sur 100. Quelle est la probabilité que le taxi ait vraiment été bleu ?",
@@ -396,13 +396,13 @@ const PROBLEMES = [
   { id: "depistage-rare", niveau: 4, titre: "Le test positif", type: "nombre",
     enonce: "Une maladie touche 1 % des personnes d'un âge donné. Le test de dépistage repère 90 % des malades, mais il est aussi positif chez 9 % des personnes en bonne santé. Votre test est positif : quelle est la probabilité que vous soyez malade ?",
     unite: "%", reponse: 9, tolerance: 1.5,
-    resultat: "Calcul : 9 / (9 + 89,1) ≈ 9 %.",
+    resultat: "Calcul : sur 1 000 personnes, 9 malades ont un test positif, ainsi que 9 % des 990 bien portants, soit 89,1 ; 9 / (9 + 89,1) ≈ 9 %.",
     explication: "Sur 1 000 personnes : 10 malades, dont 9 ont un test positif ; 990 personnes en bonne santé, dont environ 89 ont un test positif quand même. Sur 98 tests positifs, 9 seulement correspondent à un malade. La maladie est si rare que les faux positifs l'emportent.",
     liens: [["#biais/taux-de-base", "Négligence du taux de base"]] },
   { id: "deux-temoins", niveau: 5, titre: "Deux témoins", type: "nombre",
     enonce: "Dans une ville, 85 % des taxis sont verts et 15 % sont bleus. Deux témoins, qui ne se connaissent pas et reconnaissent chacun la bonne couleur 80 fois sur 100, affirment tous les deux que le taxi d'un accident était bleu. Quelle est la probabilité qu'il ait vraiment été bleu ?",
     unite: "%", reponse: 74, tolerance: 3,
-    resultat: "Calcul : 0,15 × 0,8 × 0,8 = 0,096 ; 0,85 × 0,2 × 0,2 = 0,034 ; 0,096 / (0,096 + 0,034) ≈ 74 %.",
+    resultat: "Calcul : un taxi bleu désigné bleu par les deux témoins, 0,15 × 0,8 × 0,8 = 0,096 ; un taxi vert désigné bleu par les deux, 0,85 × 0,2 × 0,2 = 0,034. Part des taxis bleus parmi ces cas : 0,096 / (0,096 + 0,034) ≈ 74 %.",
     explication: "Un seul témoin ne donnerait que 41 % : les taxis bleus sont rares. Deux témoins indépendants qui se trompent tous les deux, c'est beaucoup plus rare qu'un seul (4 fois sur 100 au lieu de 20) : leur accord fait passer la probabilité à environ 74 %. Mais seulement s'ils sont vraiment indépendants : s'ils en ont parlé entre eux, leur accord compte bien moins.",
     liens: [["#biais/taux-de-base", "Négligence du taux de base"]] },
   { id: "hopitaux", niveau: 5, titre: "Les deux hôpitaux", type: "choix",
@@ -746,7 +746,7 @@ const EXPERIENCES = [
       const essais = [];
 
       zone.appendChild(paragraphe(T("J'ai en tête une règle qui s'applique à des suites de trois nombres. La suite {0} la respecte.", listeNombres(graine)) + (budget < Infinity ? " " + T("Vous avez droit à {0} suites : choisissez-les bien.", budget) : "")));
-      zone.appendChild(paragraphe("Proposez autant de suites que vous voulez : je vous dirai si chacune respecte la règle. Quand vous pensez avoir trouvé, écrivez votre hypothèse, puis demandez la réponse.", "source"));
+      zone.appendChild(paragraphe("Écrivez trois nombres, puis touchez « Tester » : je vous dirai si cette suite respecte la règle. Quand vous pensez avoir trouvé, écrivez votre hypothèse, puis touchez « Révéler la règle ».", "source"));
 
       const ligne = el("div", "ligne");
       const champs = [0, 1, 2].map(k => {
