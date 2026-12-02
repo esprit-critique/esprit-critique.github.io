@@ -697,7 +697,9 @@ const EXPERIENCES = [
             if (ordre[i] === 0 || ordre[i] === 3) c.classList.add("attendue");
           });
           valider.remove();
-          bloc.appendChild(el("p", juste ? "verdict juste" : "verdict faux", juste ? "Juste." : "Ce n'est pas la bonne sélection. Les cartes à retourner sont encadrées en vert."));
+          bloc.appendChild(el("p", juste ? "verdict juste" : "verdict faux", juste ? "Juste." :
+            // Les cartes nommées, et pas seulement encadrées en vert : ni la couleur seule, ni rien pour un lecteur d'écran
+            T("Ce n'est pas la bonne sélection. Les cartes à retourner, encadrées en vert : « {0} » et « {1} ».", T(config.cartes[0]), T(config.cartes[3]))));
           bloc.appendChild(paragraphe(config.explication));
           suite();
         });

@@ -566,7 +566,7 @@ EN_AJOUTER([
   ["Version {0} sur 2", "Version {0} of 2"],
   ["Votre tâche : vérifier si la règle ci-dessous est respectée par ces quatre cartes. Vous ne voyez qu'une face de chacune. Touchez les cartes qu'il faudrait retourner pour en avoir le cœur net, et seulement celles-là, puis validez.", "Your task: check whether the rule below holds for these four cards. You only see one side of each. Tap the cards you would need to turn over to find out for sure, and only those, then confirm."],
   ["Valider", "Submit"],
-  ["Ce n'est pas la bonne sélection. Les cartes à retourner sont encadrées en vert.", "That is not the right selection. The cards to turn over are outlined in green."],
+  ["Ce n'est pas la bonne sélection. Les cartes à retourner, encadrées en vert : « {0} » et « {1} ».", "That is not the right selection. The cards to turn over, outlined in green: “{0}” and “{1}”."],
   ["Deuxième version", "Second version"],
   ["Ce que montre cette expérience", "What this experiment shows"],
   ["Vous avez réussi la version abstraite, ce qui est rare.", "You solved the abstract version, which is rare."],

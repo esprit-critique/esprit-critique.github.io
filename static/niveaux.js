@@ -161,6 +161,10 @@ function deroulerNiveaux(zone, options, afficher, bilan) {
       if (options.avant) options.avant(zone);
     }
     entete(zone, i + 1, n, libelle, niveau);
+    // Comme derouler() : le bouton touché a disparu avec la question précédente ; sans cela, le focus (et le lecteur
+    // d'écran) repartait au début de la page au lieu de « Question 3 / 8 »
+    const focusPerdu = () => { const a = document.activeElement; return !a || a === document.body || a.disabled || !a.isConnected; };
+    if (i > 0 && focusPerdu()) focusSur(zone.querySelector(".quiz-entete span"));
     const element = tirer(niveau, i);
     niveaux.push(niveau);
     afficher(element, zone, (resultat, conteneur) => {
@@ -170,6 +174,8 @@ function deroulerNiveaux(zone, options, afficher, bilan) {
       const suite = i === n - 1 ? (melange ? "Question suivante" : "Voir le bilan") : "Suivant";
       (conteneur || zone).appendChild(boutonSuivant(suite, () => { i++; etape(); }));
       montrer(conteneur);
+      // « Valider » retiré : la correction reçoit le focus, le lecteur d'écran la lit
+      if (focusPerdu()) focusSur((conteneur || zone).querySelector(".verdict") || (conteneur || zone).querySelector("[data-suivant]"));
     }, niveau);
   }
   etape();
