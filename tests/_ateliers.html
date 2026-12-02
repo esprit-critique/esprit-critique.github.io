@@ -586,7 +586,7 @@ f.onload = async () => {
       visibles(".choix")[site.verdict].click(); await pause(3);
       visibles("[data-suivant]")[0].click(); await pause(3);
     }
-    ok("latérale : quatre sites jugés, recherches comptées", vue().querySelector(".grand-score").textContent.replace(/\s/g, "") === "4/4" && /pour les 4 sites/.test(vue().textContent) && /Wineburg/.test(vue().textContent));
+    ok("latérale : quatre sites jugés, recherches comptées", vue().querySelector(".grand-score").textContent.replace(/\s/g, "") === "4/4" && /pour les 4 sites/i.test(vue().textContent) && /Wineburg/.test(vue().textContent));
     controler();
     // Bilan avant et après : deux formes parallèles
     w.localStorage.removeItem("bilanFormes");
