@@ -1269,7 +1269,7 @@ EXPERIENCES.push(
       derouler(zone, sites, (s, zone, fini) => {
         // Le caractère fictif et le sens des trois jugements sont dits une fois, au premier site
         if (s === sites[0]) {
-          const intro = el("div", "encadre-lecture");
+          const intro = el("div", "encadre-lecture intro-laterale");
           intro.appendChild(paragraphe("Tous les sites, organismes et résultats de recherche de ce jeu sont inventés. Pour chacun, vous pouvez examiner le site lui-même, ou chercher ce que d'autres en disent, avant de juger.", "source"));
           const legende = el("ul", "liste-simple source");
           [["Fiable pour cette information", "la source est sérieuse et ce qu'elle avance est confirmé."],

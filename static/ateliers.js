@@ -218,6 +218,13 @@ function derouler(zone, elements, afficher, bilan, libelle, suivi) {
       return bilan(resultats);
     }
     entete(zone, i + 1, elements.length, libelle);
+    if (i > 0) {
+      // La question précédente, avec sa correction, avait pu faire défiler la page : la nouvelle, plus courte, commençait
+      // alors au-dessus de l'écran. On remonte juste assez pour voir son en-tête (sous l'en-tête collant, sur ordinateur).
+      const tete = document.querySelector(".entete"), haut = tete && getComputedStyle(tete).position === "sticky" ? tete.getBoundingClientRect().bottom : 0;
+      const top = zone.getBoundingClientRect().top;
+      if (top < haut) window.scrollBy(0, top - haut - 8);
+    }
     if (i > 0 && focusPerdu()) focusSur(zone.querySelector(".quiz-entete span"));   // « Question 3 / 10 », puis Tab : la question
     if (i === 0 && suivi) zone.appendChild(el("p", "source", "Une partie commencée compte, même quittée avant la fin : les questions restantes comptent alors comme manquées."));
     afficher(elements[i], zone, (resultat, conteneur) => {

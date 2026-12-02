@@ -548,7 +548,11 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   if (rang != null && verite.prix && !imposee) {
     const [a, b] = monde.produit.prix, ecart = verite.prix.ancien / verite.prix.prix;
     verite.prix.prix = a + (pieceEntier(pieceAlea("prix", format, monde.id, niveau), 0, b - a) + rang) % (b - a + 1);
-    verite.prix.ancien = Math.round(verite.prix.prix * ecart);
+    // Après un tour complet des prix (tour ≥ 1), l'ancien prix passe au-dessus de tout ancien prix du premier tour (tiré
+    // entre 1,1 et 1,3 fois le prix), un euro de plus par tour : le même couple de prix ne peut plus revenir à l'identique
+    // (publicité de l'infusion, seul monde du procédé « naturel »). Premier tour inchangé : les pièces parues aussi.
+    const tour = Math.floor(rang / (b - a + 1));
+    verite.prix.ancien = tour ? Math.round(verite.prix.prix * 1.3) + tour : Math.round(verite.prix.prix * ecart);
   }
   const piece = { version: PIECE_VERSION, graine, jour, niveau, numero: numeroPiece(jour), libre, monde: monde.id, format,
     couleur: monde.couleur, verite, alea, zones: pieceZonesHonnetes(format, monde, verite, alea), manques: [] };
