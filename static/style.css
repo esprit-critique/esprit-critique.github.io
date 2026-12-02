@@ -540,6 +540,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .carte {
+    --part-fond: 42%;   /* fond des pictogrammes : plus marqué sur fond sombre */
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
@@ -548,6 +549,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
 :root[data-theme="dark"] .carte {
+    --part-fond: 42%;   /* fond des pictogrammes : plus marqué sur fond sombre */
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
@@ -970,7 +972,9 @@ label[for] { display: block; margin: 0 0 8px; }
 }
 .picto { width: 40px; height: 40px; fill: none; stroke: var(--c-texte, var(--accent)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .picto .plein { fill: var(--c-fort, var(--accent)); stroke: none; }
-.picto .fond { fill: var(--carte); stroke: none; }
+/* Fond teinté de la couleur de l'atelier : depuis le retrait du carré teinté derrière l'icône, un fond de la couleur de
+   la carte rendait ces formes invisibles (la barre courte de « Plus ou moins ? », les cases de la grille…) */
+.picto .fond { fill: color-mix(in srgb, var(--c-fort, var(--accent)) var(--part-fond, 22%), var(--carte)); stroke: none; }
 .picto .pointille { stroke-dasharray: 3 3; }
 .picto .ailette-picto { stroke: var(--c-fort, var(--accent)); }
 @media (hover: hover) {
