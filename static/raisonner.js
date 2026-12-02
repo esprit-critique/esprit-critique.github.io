@@ -366,8 +366,8 @@ EXPERIENCES.push(
 
         const liste = el("ul", "liste-simple");
         liste.append(
-          el("li", null, T("Indice de logique : {0} (de −4 à +4). Il mesure l'effet de la validité sur vos réponses : (valides acceptés − non valides acceptés) / 2.", signe(logique))),
-          el("li", null, T("Indice de croyance : {0} (de −4 à +4). Il mesure l'effet de la crédibilité de la conclusion : (crédibles acceptés − non crédibles acceptés) / 2.", signe(croyance)))
+          el("li", null, T("Indice de logique : {0} (de −4 à +4). Il mesure l'effet de la validité sur vos réponses : (syllogismes valides jugés valides − syllogismes non valides jugés valides) / 2.", signe(logique))),
+          el("li", null, T("Indice de croyance : {0} (de −4 à +4). Il mesure l'effet de la crédibilité de la conclusion : (syllogismes à conclusion crédible jugés valides − syllogismes à conclusion non crédible jugés valides) / 2.", signe(croyance)))
         );
         zone.appendChild(liste);
 
@@ -387,7 +387,7 @@ EXPERIENCES.push(
 
         ajouterExplication(zone, "Juger la forme, pas la conclusion", [
           "Un raisonnement est valide quand ses prémisses, si elles étaient vraies, garantiraient sa conclusion. La vérité de la conclusion n'y change rien. Pourtant, nous acceptons plus volontiers un raisonnement dont la conclusion nous paraît vraie : c'est le biais de croyance. Evans, Barston et Pollard (1983) l'ont trouvé surtout sur les syllogismes non valides.",
-          "Son interprétation est discutée : analysé par courbes ROC, il apparaîtrait surtout comme un biais de réponse, une tendance à dire « valide » quand la conclusion est crédible, plutôt que comme une moins bonne capacité à juger la logique (Dube, Rotello et Heit, 2010).",
+          "Son interprétation est discutée : analysé par une autre méthode (les courbes ROC, issues de la théorie de la détection du signal), il apparaîtrait surtout comme un biais de réponse, une tendance à dire « valide » quand la conclusion est crédible, plutôt que comme une moins bonne capacité à juger la logique (Dube, Rotello et Heit, 2010).",
           "Nous sommes meilleurs pour critiquer les raisonnements des autres que les nôtres. Trouche et ses collègues (2016) ont présenté à des participants leur propre raisonnement comme celui d'un autre : parmi ceux qui ne l'ont pas reconnu, 56 à 58 % l'ont rejeté, et plus souvent quand il était non valide."
         ], [["#biais/croyance-logique", "Biais de croyance"], ["#sophismes/affirmation-consequent", "Affirmation du conséquent"], ["#sophismes/negation-antecedent", "Négation de l'antécédent"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(e => e.id === "logique").lancer(zone));
@@ -734,7 +734,7 @@ EXPERIENCES.push(
           };
           const d1 = diversite(1), d2 = diversite(2);
           zone.appendChild(el("p", "consigne", "Bilan"));
-          zone.appendChild(paragraphe(T("Dispersion de vos estimations (écart-type des logarithmes) : {0} dans la manche 1, {1} dans la manche 2.", fr(Number(d1.toFixed(2))), fr(Number(d2.toFixed(2)))) + " " +
+          zone.appendChild(paragraphe(T("Dispersion de vos estimations : {0} dans la manche 1, {1} dans la manche 2 (0 si elles sont toutes identiques ; plus le nombre est grand, plus elles s'écartent les unes des autres, en proportion).", fr(Number(d1.toFixed(2))), fr(Number(d2.toFixed(2)))) + " " +
             T(d2 < d1 ? "Voir les réponses des autres a resserré vos estimations." : "Voir les réponses des autres n'a pas resserré vos estimations, cette fois.")));
           zone.appendChild(paragraphe("Les questions n'étant pas les mêmes d'une manche à l'autre, la comparaison reste indicative.", "source"));
           ajouterExplication(zone, "La sagesse des foules, et sa fragilité", [
@@ -874,7 +874,7 @@ JEUX.push({
       const glissement = glissements.length ? glissements.reduce((a, b) => a + b, 0) / glissements.length : 0;
       const liste = el("ul", "liste-simple");
       liste.append(
-        el("li", null, T("Score de Brier moyen sur {1} : {0} (0 : parfait ; 0,25 : toujours répondre 50 %).", fr(Number(brier.toFixed(3))), pluriel(resolues.length, "prévision"))),
+        el("li", null, T("Score de Brier moyen sur {1} : {0} (plus il est bas, mieux c'est : 0 est parfait, et répondre toujours 50 % donne 0,25).", fr(Number(brier.toFixed(3))), pluriel(resolues.length, "prévision"))),
         el("li", null, T("Mémoire : en moyenne, vous vous êtes souvenu d'une probabilité {0}.", Math.abs(glissement) < 2.5 ? T("à peu près exacte") : T(glissement > 0 ? "{0} points plus proche de ce qui s'est produit" : "{0} points plus éloignée de ce qui s'est produit", fr(Math.round(Math.abs(glissement))))))
       );
       zone.appendChild(liste);

@@ -324,7 +324,7 @@ EXPERIENCES.push(
         const mieux = lignes.filter(l => l.em < l.e1).length;
         const moy = k => lignes.reduce((s, l) => s + l[k], 0) / lignes.length;
         afficherScore(zone, "foule", mieux, lignes.length);
-        zone.appendChild(paragraphe(T("La moyenne de vos deux estimations a fait mieux que la première dans {0} cas sur {1}. Erreur moyenne, en ordres de grandeur : première estimation {2}, seconde {3}, moyenne des deux {4}.", mieux, lignes.length, fr(Number(moy("e1").toFixed(2))), fr(Number(moy("e2").toFixed(2))), fr(Number(moy("em").toFixed(2))))));
+        zone.appendChild(paragraphe(T("La moyenne de vos deux estimations a fait mieux que la première dans {0} cas sur {1}. Erreur moyenne, en ordres de grandeur (1 : un facteur 10 d'écart) : première estimation {2}, seconde {3}, moyenne des deux {4}.", mieux, lignes.length, fr(Number(moy("e1").toFixed(2))), fr(Number(moy("e2").toFixed(2))), fr(Number(moy("em").toFixed(2))))));
         const liste = el("ul", "liste-simple");
         lignes.forEach(l => liste.appendChild(el("li", null, T("{0} : {1} ; vous : {2} puis {3}, moyenne {4}", T(l.q.q), fr(l.q.v) + (l.q.unite ? " " + T(l.q.unite) : ""), fr(l.premiere), fr(l.seconde), fr(Number(l.moyenne.toPrecision(3)))))));
         zone.appendChild(liste);
@@ -1333,7 +1333,7 @@ EXPERIENCES.push(
         const justes = resultats.filter(r => r.juste).length;
         const cherches = resultats.filter(r => r.cherche).length;
         afficherScore(zone, "laterale", justes, resultats.length);
-        zone.appendChild(paragraphe(cherches === 0 ? T("Vous avez cherché ce que d'autres disaient du site avant de juger pour aucun des {0} sites.", resultats.length) : cherches === resultats.length ? T("Vous avez cherché ce que d'autres disaient du site avant de juger pour les {0} sites.", resultats.length) : T("Vous avez cherché ce que d'autres disaient du site avant de juger pour {0} sites sur {1}.", cherches, resultats.length)));
+        zone.appendChild(paragraphe(cherches === 0 ? T("Pour aucun des {0} sites, vous n'avez cherché ce que d'autres en disaient avant de juger.", resultats.length) : cherches === resultats.length ? T("Pour les {0} sites, vous avez cherché ce que d'autres en disaient avant de juger.", resultats.length) : T("Pour {0} sites sur {1}, vous avez cherché ce que d'autres en disaient avant de juger.", cherches, resultats.length)));
         ajouterExplication(zone, "Lire en largeur, pas en profondeur", [
           "Wineburg et McGrew (2019) ont observé 45 internautes expérimentés évaluer des sites réels : 10 historiens docteurs, 10 vérificateurs de faits professionnels et 25 étudiants de Stanford. Historiens et étudiants restaient sur le site et se laissaient souvent prendre à des signes faciles à imiter : logo officiel, nom de domaine, présentation soignée. Les vérificateurs, eux, quittaient le site après un coup d'œil et ouvraient d'autres onglets pour savoir qui était derrière : ils arrivaient à des conclusions mieux fondées, bien plus vite.",
           "La question utile n'est pas « ce site a-t-il l'air sérieux ? » mais « que disent de lui des sources indépendantes ? » : qui le finance, qui l'écrit, que vaut ce qu'il avance ailleurs."

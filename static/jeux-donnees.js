@@ -41,7 +41,7 @@ const MONDE = [
   { id: "scolarite", niveau: 2, question: "Dans le monde, les hommes de 30 ans ont passé en moyenne 10 ans à l'école. Et les femmes du même âge ?",
     options: ["9 ans", "6 ans", "3 ans"], juste: 0,
     explication: "Environ 9 ans : 9,1 ans pour les femmes de 25 à 34 ans, contre 10,2 pour les hommes (estimations de l'Institute for Health Metrics and Evaluation, reprises par Gapminder en 2017). L'écart entre hommes et femmes s'est fortement réduit.", public: 20 },
-  { id: "especes", niveau: 3, question: "En 1996, le tigre, le panda géant et le rhinocéros noir étaient classés parmi les espèces menacées. Combien de ces espèces sont aujourd'hui plus menacées ?",
+  { id: "especes", niveau: 3, question: "En 1996, le tigre, le panda géant et le rhinocéros noir étaient classés parmi les espèces menacées. Combien de ces espèces sont aujourd'hui davantage menacées qu'en 1996 ?",
     options: ["deux", "une", "aucune"], juste: 2,
     explication: "Aucune. Le panda géant est passé de « en danger » à « vulnérable » en 2016, et le tigre est toujours « en danger ». Le rhinocéros noir reste « en danger critique », même si sa population sauvage est passée de 2 410 en 1995 à environ 6 400 en 2022 (UICN, groupe de spécialistes des rhinocéros d'Afrique).", public: 9 },
   { id: "alphabetisation", niveau: 2, question: "Quelle part des adultes dans le monde sait lire et écrire ?",

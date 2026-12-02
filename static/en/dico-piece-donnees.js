@@ -166,7 +166,7 @@ EN_AJOUTER([
   ["les utilisateurs", "users"],
   ["des trajets gratuits pour les étudiants", "free rides for students"],
   ["la part des trajets partagés", "the share of shared rides"],
-  ["les inscriptions au trajet domicile-travail", "commuter ride sign-ups"],
+  ["les inscriptions au covoiturage domicile-travail", "commuter carpool sign-ups"],
   ["la distance parcourue chaque mois", "the distance travelled each month"],
   ["un utilisateur type", "a typical user"],
   ["l'abonnement premium", "the premium subscription"],
