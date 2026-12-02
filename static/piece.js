@@ -38,6 +38,9 @@ const pieceMondeCompatible = (m, format, procedes) => (!PIECE_FORMATS[format].re
 const pieceProcedeCompatible = (p, format) => !!PIECE_PROCEDES[p].formats[format];
 
 // ===================== Rotation (brief, § 4.8) =====================
+// Mondes en service un jour donné : un monde ajouté (depuis) n'entre dans la rotation qu'à partir de ce jour, pour que
+// les pièces déjà jouées (jour, archives) restent les mêmes. Les pièces libres puisent dans tous les mondes.
+const pieceMondesDu = jour => PIECE_MONDES.filter(m => !(m.depuis > jour));
 // Chaque liste tourne par cycles mélangés : un élément revient une fois par cycle, et jamais deux jours de suite
 // (au passage d'un cycle au suivant, le premier élément est échangé s'il répète le dernier du cycle précédent)
 function pieceRotation(liste, jour, ...sel) {
@@ -82,8 +85,8 @@ function pieceChoixDuJour(jour, niveau) {
 function pieceChoixRotation(jour, niveau, attente, dernier, veille) {
   const saine = pieceSaine(jour, niveau), formats = pieceFormatsNiveau(niveau);
   const rf = pieceRotation(formats, jour, "format", niveau), format = rf.perm[rf.pos];
-  const rm = pieceRotation(PIECE_MONDES.map(m => m.id), jour, "monde", niveau);
-  const mondes = PIECE_MONDES.map((_, k) => PIECE_MONDES.find(x => x.id === rm.perm[(rm.pos + k) % PIECE_MONDES.length]))
+  const liste = pieceMondesDu(jour), rm = pieceRotation(liste.map(m => m.id), jour, "monde", niveau);
+  const mondes = liste.map((_, k) => liste.find(x => x.id === rm.perm[(rm.pos + k) % liste.length]))
     .filter(x => !(veille && veille.format === format && veille.monde === x.id));
   let principal = null;
   if (!saine) {
@@ -624,11 +627,11 @@ const pieceCroises = () => Object.keys(PIECE_PROCEDES).filter(p => PIECE_PROCEDE
 // Type de la question « Chiffrer » de chaque format (chiffrerPiece) : deux feuilles qui poseraient la même question
 // (brève et publication : la même variation sur la même série) ne forment pas un dossier
 const PIECE_TYPE_CHIFFRE = { breve: "variation", reseau: "variation", bulletin: "variation-bilan", publicite: "remise", sondage: "ecart-sondage", etude: "abandon" };
-function piecePairesDossier(croise) {
+function piecePairesDossier(croise, liste = PIECE_MONDES) {
   const C = croise && PIECE_PROCEDES[croise], formats = Object.keys(PIECE_FORMATS);
   const premiers = C ? Object.keys(C.dossier.a) : formats, seconds = C ? Object.keys(C.dossier.b) : formats;
   return premiers.flatMap(a => seconds.filter(b => b !== a && PIECE_TYPE_CHIFFRE[a] !== PIECE_TYPE_CHIFFRE[b]
-    && PIECE_MONDES.some(m => pieceMondeCompatible(m, a, []) && pieceMondeCompatible(m, b, []))).map(b => [a, b]));
+    && liste.some(m => pieceMondeCompatible(m, a, []) && pieceMondeCompatible(m, b, []))).map(b => [a, b]));
 }
 // Choix du jour : pièces saines comptées par bloc de 20 jours ; procédé « dossier » en rotation ; procédé principal
 // ordinaire, celui qui attend depuis le plus longtemps parmi ceux qui peuvent se poser sur une paire de formats (comme
@@ -657,10 +660,12 @@ function pieceChoixDossierJour(jour, dernier, veille) {
   // s'il n'impose pas de profil à la série : la vérité vient de la première)
   const place = (p, [a, b]) => [a, b].findIndex((f, k) => pieceProcedeCompatible(p, f) && !(C && PIECE_PROCEDES[p].formats[f].includes(C.dossier[k ? "b" : "a"][f]))
     && (k === 0 || pieceProfil([p]) === "tendance"));
-  const mondesDe = (paire, p) => PIECE_MONDES.filter(m => paire.every(f => pieceMondeCompatible(m, f, [])) && (!p || pieceMondeCompatible(m, paire[place(p, paire)], [p])));
-  const toutes = pieceAccepteMemoire["paires " + croise] || (pieceAccepteMemoire["paires " + croise] = piecePairesDossier(croise));
+  const liste = pieceMondesDu(jour), n = liste.length;
+  const mondesDe = (paire, p) => liste.filter(m => paire.every(f => pieceMondeCompatible(m, f, [])) && (!p || pieceMondeCompatible(m, paire[place(p, paire)], [p])));
+  // Mémoires indexées par le nombre de mondes en service : elles changent le jour où un monde entre dans la rotation
+  const toutes = pieceAccepteMemoire["paires " + n + " " + croise] || (pieceAccepteMemoire["paires " + n + " " + croise] = piecePairesDossier(croise, liste));
   // Paires où un principal peut se poser : ne dépend que du procédé « dossier » et du principal, gardé en mémoire
-  const accepte = p => pieceAccepteMemoire[croise + " " + p] || (pieceAccepteMemoire[croise + " " + p] = toutes.filter(x => place(p, x) >= 0 && mondesDe(x, p).length));
+  const accepte = p => pieceAccepteMemoire[n + " " + croise + " " + p] || (pieceAccepteMemoire[n + " " + croise + " " + p] = toutes.filter(x => place(p, x) >= 0 && mondesDe(x, p).length));
   let principal = null, paires = toutes;
   if (!saine) {
     const ordre = pieceAccepteMemoire.ordre || (pieceAccepteMemoire.ordre = melanger(pieceProcedesNiveau(5).filter(p => !PIECE_PROCEDES[p].dossier), pieceAlea("attente", 5)));
@@ -668,13 +673,13 @@ function pieceChoixDossierJour(jour, dernier, veille) {
     principal = possibles.reduce((a, p) => ((dernier[p] ?? -Infinity) < (dernier[a] ?? -Infinity) ? p : a), possibles[0]);
     paires = accepte(principal);
   }
-  const rp = pieceRotation(paires.map(x => x.join(" ")), jour, "paire", croise, principal), rm = pieceRotation(PIECE_MONDES.map(m => m.id), jour, "monde", 5);
+  const rp = pieceRotation(paires.map(x => x.join(" ")), jour, "paire", croise, principal), rm = pieceRotation(liste.map(m => m.id), jour, "monde", 5);
   // Première paire de la rotation qui laisse un monde différent de celui de la veille (même paire, même monde : non)
   let paire, mondes;
   for (let k = 0; k < paires.length; k++) {
     paire = rp.perm[(rp.pos + k) % paires.length].split(" ");
     const ids = mondesDe(paire, principal).map(m => m.id);
-    mondes = PIECE_MONDES.map((_, i) => rm.perm[(rm.pos + i) % PIECE_MONDES.length]).filter(id => ids.includes(id));
+    mondes = liste.map((_, i) => rm.perm[(rm.pos + i) % n]).filter(id => ids.includes(id));
     if (veille && veille.paire.join() === paire.join()) mondes = mondes.filter(id => id !== veille.mondes[0]);
     if (mondes.length) break;
   }

@@ -650,6 +650,10 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 
 .voir-aussi { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
 .voir-aussi a, .carte .lien-texte { color: var(--c-texte, var(--accent)); text-decoration: none; border-bottom: 1px solid var(--c-clair, var(--accent-doux)); }
+/* Liens « Voir aussi » : hauts de 44 px pour le doigt, leur filet du bas tombait 20 px sous le texte (une ligne
+   parasite sous la rangée) ; un soulignement suit le texte, quelle que soit la hauteur de la zone */
+.voir-aussi a { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--c-clair, var(--accent-doux));
+  text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 .schema { margin: 0; }
 .schema svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 2px auto 8px; overflow: visible; }
@@ -1598,20 +1602,22 @@ label[for] { display: block; margin: 0 0 8px; }
    --frais (0 à 1) : 1 juste après une révision, 0 quand elle est due. Le trait pâlit ET s'amincit, pour que
    l'information ne tienne pas à la seule nuance. Le bouton fait 44 px de haut pour le doigt ; ses marges négatives
    ne laissent voir que le trait, à la place de l'ancien filet. */
-.fil-memoire { display: flex; align-items: center; width: 100%; height: 44px; margin: -20px 0 0; padding: 0;
+.fil-memoire { display: flex; align-items: center; width: 100%; height: 44px; margin: -10px 0 0; padding: 0;
   border: 0; background: none; }
-.fil-traits { display: flex; align-items: center; gap: 1px; width: 100%; height: 3px; }
-.fil-traits span { flex: 1 1 0; min-width: 0; height: calc(1px + 2px * var(--frais)); background: var(--texte);
+/* Le fil est tendu dans une réglette : un cadre fin sur le fond des cartes montre toute sa longueur (le catalogue
+   entier), l'encre bleue du site marque ce qui est appris. Ni dégradé ni lueur (DESIGN.md). */
+.fil-traits { display: flex; align-items: center; gap: 1px; width: 100%; height: 12px; padding: 0 2px;
+  border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--carte); }
+.fil-traits span { flex: 1 1 0; min-width: 0; height: calc(2px + 4px * var(--frais)); border-radius: 1px; background: var(--accent);
   opacity: calc(0.3 + 0.7 * var(--frais)); }
-.fil-traits .fil-reste { flex: var(--part) 1 0; height: 1px; background: var(--trait); opacity: 1; }
-.fil-memoire:hover .fil-reste { background: var(--discret); }
+.fil-traits .fil-reste { flex: var(--part) 1 0; height: 0; background: none; opacity: 1; }
+.fil-memoire:hover .fil-traits, .fil-memoire:focus-visible .fil-traits { border-color: var(--discret); }
 .fil-legende { margin: 0 0 20px; }
 .fil-legende p { margin: 0 0 8px; }
-/* Ordinateur : l'en-tête collant a son propre filet ; les traits s'inscrivent juste dessous, sans second filet
-   (piste transparente), et la zone de 44 px descend vers le contenu au lieu de passer sous l'en-tête. */
+/* Ordinateur : la réglette, à la largeur du contenu, se pose un peu sous le filet de l'en-tête collant (qui couvre
+   les 4 px du haut de la zone de 44 px). */
 @media (min-width: 760px) {
-  .fil-memoire { width: calc(100% + 32px); margin: -22px -16px 0; align-items: flex-start; }
-  .fil-traits .fil-reste, .fil-memoire:hover .fil-reste { background: transparent; }
+  .fil-memoire { margin-top: -28px; }
 }
 
 /* Indice de la carte en coin (« B 10 »), comme sur une carte à jouer */
@@ -1623,7 +1629,6 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (min-width: 1040px) {
   .conteneur { max-width: var(--largeur-page); padding-left: 32px; padding-right: 32px; }
   .entete { margin-left: -32px; margin-right: -32px; padding-left: 32px; padding-right: 32px; }
-  .fil-memoire { width: calc(100% + 64px); margin-left: -32px; margin-right: -32px; }
   .vue { max-width: var(--largeur-lecture); margin-left: auto; margin-right: auto; }
   .vue.large { max-width: none; }
   .deux-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 40px; align-items: start; }

@@ -1117,7 +1117,7 @@ const SITES_FICTIFS = [
     apropos: "Une mise en page datée, des publicités envahissantes, des photos de qualité inégale. La page « Qui sommes-nous » se limite à une adresse et un numéro de téléphone.",
     ailleurs: [
       "Une encyclopédie en ligne : quotidien régional fondé il y a plus de soixante-dix ans, avec une rédaction d'une trentaine de journalistes.",
-      "Le site de la préfecture fictive du département : l'arrêté de fermeture du pont, aux mêmes dates.",
+      "Le site de la préfecture du département : l'arrêté de fermeture du pont, aux mêmes dates.",
       "Plusieurs médias régionaux qui citent régulièrement ses informations locales."
     ],
     verdict: 0,
@@ -1140,7 +1140,7 @@ const SITES_FICTIFS = [
     affirmation: "« Le niveau moyen de la nappe phréatique de la région a baissé de deux mètres en trente ans. »",
     apropos: "Une page austère, une liste de chercheurs avec leurs publications, des jeux de données téléchargeables et la méthode de mesure décrite en détail.",
     ailleurs: [
-      "Une encyclopédie en ligne : l'université fictive de Valmont est un établissement public ; le laboratoire est rattaché à un organisme national de recherche.",
+      "Une encyclopédie en ligne : l'université de Valmont est un établissement public ; le laboratoire est rattaché à un organisme national de recherche.",
       "Une revue scientifique à comité de lecture, qui a publié l'étude sur la nappe phréatique.",
       "Un article de presse régionale qui cite l'étude et interroge un hydrologue d'un autre laboratoire, qui juge les mesures solides."
     ],
@@ -1171,6 +1171,86 @@ const SITES_FICTIFS = [
     verdict: 1,
     explication: "Le collectif défend une cause et ses capteurs sont imprécis, mais la question est légitime et la station officielle est loin. Ni à rejeter, ni à croire telle quelle : il faut croiser, et attendre des mesures fiables sur place.",
     voisin: "Pas « peu fiable » : la question est sérieuse, et l'organisme officiel lui-même juge utile de mesurer près de l'école. Pas « fiable » : ses capteurs bon marché peuvent se tromper, et la station officielle dit autre chose."
+  },
+  // Ajouts du 2 décembre 2026 : satire, statistique publique, communiqué d'un fabricant, faux journal local, blog d'une
+  // spécialiste, site d'avis truqués, association de patients. Tout est inventé (noms, lieux, chiffres).
+  { nom: "L'Écho farceur",
+    affirmation: "« Le gouvernement va interdire les chaussettes dépareillées dès l'an prochain. »",
+    apropos: "La mise en page d'un grand quotidien : rubriques, photos d'actualité, signatures de journalistes. Tout en bas de la page, en petits caractères : « Toute ressemblance avec la réalité serait fâcheuse ».",
+    ailleurs: [
+      "Une encyclopédie en ligne : site parodique qui publie de fausses nouvelles pour faire rire, et le revendique.",
+      "Un site de vérification des faits : l'article a été partagé des milliers de fois par des lecteurs qui l'ont pris au sérieux ; aucun projet de ce genre n'existe.",
+      "Le journal officiel des lois : aucun texte sur le sujet."
+    ],
+    verdict: 2,
+    explication: "C'est une satire : le site n'a pas pour but d'informer, et il le dit à qui cherche. Pris au premier degré, il est la source la moins fiable qui soit, même s'il ne trompe pas exprès.",
+    voisin: "Pas « engagé » : il ne défend aucune cause, il plaisante. Pour s'informer, il ne vaut rien." },
+  { nom: "Office régional de la statistique de Valmont",
+    affirmation: "« Le taux de chômage de la région s'établit à 7,4 % au dernier trimestre. »",
+    apropos: "Un site austère, des tableaux à rallonge, des notes de méthode, un calendrier de publication annoncé un an à l'avance.",
+    ailleurs: [
+      "Une encyclopédie en ligne : organisme public dont l'indépendance professionnelle est garantie par la loi ; ses méthodes sont publiées et vérifiées par un comité extérieur.",
+      "Plusieurs quotidiens nationaux de sensibilités différentes, qui reprennent le chiffre de 7,4 %.",
+      "Un organisme international de statistique, qui obtient pour la région un chiffre très proche avec sa propre méthode."
+    ],
+    verdict: 0,
+    explication: "Organisme public indépendant, méthode publiée, chiffre repris par des médias opposés et retrouvé par un organisme international : pour ce chiffre, la source est fiable.",
+    voisin: "Pas seulement « à croiser » : le croisement est fait. Les journaux de tous bords et un organisme international aboutissent au même chiffre." },
+  { nom: "Espace presse d'un fabricant de trottinettes électriques",
+    affirmation: "« Nos trottinettes sont les plus sûres du marché. »",
+    apropos: "Des vidéos soignées, un « laboratoire de sécurité » maison, des récompenses affichées en page d'accueil et des citations de clients enthousiastes.",
+    ailleurs: [
+      "Le registre des entreprises : c'est le site officiel du fabricant lui-même.",
+      "Une association de consommateurs : dans son essai comparatif de douze trottinettes, ce modèle se classe sixième pour la sécurité.",
+      "Un site spécialisé : les « récompenses » affichées sont décernées par un salon où les exposants paient pour concourir."
+    ],
+    verdict: 1,
+    explication: "Le fabricant parle de son propre produit : on sait d'où il parle, et c'est utile pour connaître ses caractéristiques. Mais « les plus sûres du marché » est un argument de vente, que l'essai indépendant ne confirme pas.",
+    voisin: "Pas « peu fiable » : le site ne cache pas qui il est, et ses fiches techniques peuvent être justes. Pas « fiable » pour cette phrase : l'essai indépendant le classe sixième sur douze." },
+  { nom: "Info Pays de Brume",
+    affirmation: "« Le maire sortant a doublé les impôts locaux pendant son mandat. »",
+    apropos: "Un site d'informations locales : météo, faits divers, résultats sportifs, plusieurs dizaines d'articles par jour. Aucun nom de journaliste.",
+    ailleurs: [
+      "Une enquête d'un quotidien régional : le site appartient à la même société qu'une quarantaine de sites identiques dans d'autres régions ; ses articles sont produits automatiquement.",
+      "Le même article : cette société est payée par l'équipe de campagne d'un candidat adverse.",
+      "Le budget de la commune, publié en ligne : les impôts locaux ont augmenté de 4 % en six ans."
+    ],
+    verdict: 2,
+    explication: "Le site imite un journal local, mais c'est un outil de campagne qui cache son financeur, et son affirmation est fausse d'après le budget publié.",
+    voisin: "Pas seulement « engagé » : un média engagé affiche son camp. Celui-ci se fait passer pour un journal neutre, cache qui le paie, et son chiffre est faux." },
+  { nom: "Le carnet d'une glaciologue",
+    affirmation: "« Le glacier du mont Valmont a perdu près d'un tiers de sa surface depuis 1990. »",
+    apropos: "Un blog personnel à la mise en page simple, des photos prises en montagne, des billets longs et peu fréquents. Pas de logo ni de comité.",
+    ailleurs: [
+      "Le site de l'université de Valmont : l'autrice y est chercheuse en glaciologie et dirige les relevés sur ce glacier.",
+      "Une revue scientifique à comité de lecture : son article sur l'évolution du glacier, avec les mesures année par année.",
+      "Le réseau public de surveillance des glaciers : ses relevés donnent la même évolution."
+    ],
+    verdict: 0,
+    explication: "Un blog n'est pas forcément moins fiable qu'un grand site : celui-ci est tenu par la spécialiste qui mesure ce glacier, et ses chiffres sont publiés et confirmés par le réseau public.",
+    voisin: "Rien à compenser : elle parle de son propre domaine, et le réseau public de surveillance confirme ses chiffres." },
+  { nom: "Les Avis du Coin",
+    affirmation: "« 98 % des patients recommandent la clinique dentaire des Tilleuls. »",
+    apropos: "Des centaines d'avis cinq étoiles, des photos souriantes, un badge « Meilleur praticien de l'année » et un bouton pour prendre rendez-vous.",
+    ailleurs: [
+      "Le site de l'autorité de protection des consommateurs : la plateforme a été condamnée à une amende pour faux avis.",
+      "Un article de presse : une agence vend des lots de cinquante avis positifs, publiés par les mêmes comptes sur plusieurs sites.",
+      "Les conditions d'utilisation de la plateforme : le badge et la première place sont réservés aux établissements qui paient un abonnement."
+    ],
+    verdict: 2,
+    explication: "Les avis peuvent être achetés, le badge est payant et la plateforme a déjà été condamnée : le pourcentage ne dit rien de la qualité de la clinique.",
+    voisin: "Pas seulement « à croiser » : rien ne garantit que ces avis viennent de vrais patients, et la plateforme a déjà été condamnée pour faux avis." },
+  { nom: "Association régionale des migraineux",
+    affirmation: "« Dans la région, obtenir un rendez-vous chez un neurologue prend souvent plus de six mois. »",
+    apropos: "Des témoignages de patients, un forum d'entraide, des appels aux dons et une rubrique « Nos combats » pour obtenir plus de consultations.",
+    ailleurs: [
+      "Une encyclopédie en ligne : association de patients reconnue, financée par les dons et, pour un quart, par un laboratoire qui vend un traitement de la migraine ; la liste de ses financeurs est publiée.",
+      "Un rapport de l'agence régionale de santé : le délai médian est de quatre mois, mais un patient sur cinq attend plus de six mois.",
+      "Un article de presse régionale qui interroge des neurologues : ils confirment que les délais sont longs."
+    ],
+    verdict: 1,
+    explication: "L'association défend les patients, ouvertement, et déclare ses financeurs. Son constat va dans le bon sens, mais « souvent plus de six mois » grossit le trait : le rapport officiel donne quatre mois en médiane.",
+    voisin: "Pas « peu fiable » : elle déclare ses financeurs, et les délais sont bel et bien longs. Pas « fiable » telle quelle : le rapport officiel donne quatre mois en médiane, pas six."
   }
 ];
 
@@ -1182,13 +1262,29 @@ EXPERIENCES.push(
     couleur: "#3d6b4f",
     duree: "5 min",
     titre: "Lecture latérale",
-    resume: "Quatre sites fictifs, une affirmation chacun. Rester sur le site pour l'examiner, ou chercher ce que d'autres en disent ? Puis jugez leur fiabilité.",
+    resume: "Quatre sites inventés, une affirmation chacun. Rester sur le site pour l'examiner, ou chercher ce que d'autres en disent ? Puis jugez leur fiabilité.",
     lancer(zone) {
-      const sites = tirerNouveaux("laterale", SITES_FICTIFS, 4);
+      // Les sites n'ont pas d'identifiant : le nom en tient lieu (sans lui, tous passaient pour déjà vus après une partie)
+      const sites = tirerNouveaux("laterale", SITES_FICTIFS, 4, s => s.nom);
       derouler(zone, sites, (s, zone, fini) => {
-        zone.appendChild(el("p", "consigne", T("Site fictif : « {0} »", T(s.nom))));
+        // Le caractère fictif et le sens des trois jugements sont dits une fois, au premier site
+        if (s === sites[0]) {
+          const intro = el("div", "encadre-lecture");
+          intro.appendChild(paragraphe("Tous les sites, organismes et résultats de recherche de ce jeu sont inventés. Pour chacun, vous pouvez examiner le site lui-même, ou chercher ce que d'autres en disent, avant de juger.", "source"));
+          const legende = el("ul", "liste-simple source");
+          [["Fiable pour cette information", "la source est sérieuse et ce qu'elle avance est confirmé."],
+            ["Engagé", "elle défend une position ou un intérêt, sans le cacher : utile, mais à croiser."],
+            ["Peu fiable", "elle cache qui elle est ou qui la paie, ou ce qu'elle avance est faux."]].forEach(([mot, sens]) => {
+            const li = el("li");
+            li.append(el("strong", null, mot), texteNoeud(" : " + T(sens)));
+            legende.appendChild(li);
+          });
+          intro.appendChild(legende);
+          zone.appendChild(intro);
+        }
+        zone.appendChild(el("p", "consigne", T("Site : « {0} »", T(s.nom))));
         zone.appendChild(el("p", "cas", s.affirmation));
-        let ailleursVu = false, verdictDonne = false;
+        let ailleursVu = false, verdictDonne = false, cherche = false;
         const actions = el("div", "ligne actions-lecture");
         const voirSite = el("button", "bouton secondaire", "Examiner le site");
         const voirAilleurs = el("button", "bouton secondaire", "Chercher ce que d'autres en disent");
@@ -1204,13 +1300,13 @@ EXPERIENCES.push(
           if (ailleursVu) return;
           ailleursVu = true;
           voirAilleurs.disabled = true;
-          blocAilleurs.appendChild(el("p", "consigne", "Ailleurs, en cherchant le nom du site (résultats fictifs)"));
+          blocAilleurs.appendChild(el("p", "consigne", "Ailleurs, en cherchant le nom du site"));
           const ul = el("ul", "liste-simple");
           s.ailleurs.forEach(t => ul.appendChild(el("li", null, t)));
           blocAilleurs.appendChild(ul);
           verdictTitre.before(blocAilleurs);
         };
-        voirAilleurs.addEventListener("click", () => { if (!verdictDonne) s.cherche = true; montrerAilleurs(); });
+        voirAilleurs.addEventListener("click", () => { if (!verdictDonne) cherche = true; montrerAilleurs(); });
         const verdictTitre = el("p", "consigne", "Votre jugement sur cette source");
         zone.appendChild(verdictTitre);
         const boutons = VERDICTS_SITE.map((t, k) => {
@@ -1225,8 +1321,10 @@ EXPERIENCES.push(
             retour.append(el("p", "verdict " + (k === s.verdict ? "juste" : "faux"), (k === s.verdict ? T("Juste : ") : T("Réponse : ")) + minuscule1(T(VERDICTS_SITE[s.verdict])) + "."), paragraphe(s.explication));
             // Ce qui sépare ce verdict du verdict voisin : le point qui fait basculer la décision
             if (s.voisin) retour.appendChild(paragraphe(s.voisin));
+            // Jugé sans chercher : les résultats viennent de s'afficher, on le signale pour qu'ils soient lus
+            if (!cherche) retour.appendChild(paragraphe("Vous avez jugé sans chercher ailleurs : les résultats de recherche viennent de s'afficher plus haut. Ce sont eux qui tranchent.", "source"));
             zone.appendChild(retour);
-            fini({ juste: k === s.verdict, cherche: !!s.cherche }, retour);
+            fini({ juste: k === s.verdict, cherche }, retour);
           });
           zone.appendChild(b);
           return b;
