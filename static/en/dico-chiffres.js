@@ -271,6 +271,7 @@ EN_AJOUTER([
   ["C'est sans doute l'une des raisons pour lesquelles les grands nombres (foules, budgets, victimes) sont si mal perçus sans point de comparaison.", "That is probably one reason why large numbers (crowds, budgets, victims) are so poorly perceived without a point of comparison."],
   ["Recommencer", "Start over"],
   ["Avec un repère", "With a reference"],
+  ["{0} : {1}", "{0}: {1}"],
   ["Classez ces {0} pays, en commençant par la réponse", "Rank these {0} countries, starting with the answer"],
   ["vers ", "c. "],
   ["Les chiffres proviennent de sources et d'années différentes (2021 à 2025) : ils donnent des ordres de grandeur. Les duels ne comparent que des causes séparées par un facteur 1,6 au moins.", "The figures come from different sources and years (2021 to 2025): they give orders of magnitude. The duels only compare causes separated by a factor of at least 1.6."],
