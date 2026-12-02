@@ -1513,7 +1513,9 @@ function simulationAnniversaires() {
   const sortie = paragraphe("");
   const bilan = paragraphe("", "source");
   let groupes = 0, coincidences = 0;
-  const majLibelle = () => { libelle.textContent = typo(T("{0} personnes (probabilité théorique : {1} %)", curseur.value, Math.round(100 * probaAnniversaire(Number(curseur.value))))); };
+  // Au-delà de 60 personnes, l'arrondi donnerait « 100 % » : une certitude que la probabilité n'atteint jamais
+  const pourcentAnniv = n => { const p = 100 * probaAnniversaire(n); return Math.round(p) < 100 ? Math.round(p) : "> " + fr(99.9); };
+  const majLibelle = () => { libelle.textContent = typo(T("{0} personnes (probabilité théorique : {1} %)", curseur.value, pourcentAnniv(Number(curseur.value)))); };
   curseur.addEventListener("input", () => { majLibelle(); groupes = 0; coincidences = 0; bilan.textContent = ""; });
   majLibelle();
   bouton.addEventListener("click", () => {

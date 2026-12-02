@@ -810,7 +810,7 @@ JEUX.push({
       noterPartie("carnet");
       JEUX.find(j => j.id === "carnet").lancer(zone);
     });
-    form.append(texte, modeles, affichage, curseurAvecBoutons(proba, 5), el("p", "consigne", "Échéance"), echeance, ajouter);
+    form.append(texte, modeles, affichage, curseurAvecBoutons(proba, 5, affichage), el("p", "consigne", "Échéance"), echeance, ajouter);
     zone.appendChild(form);
     zone.appendChild(paragraphe("Complétez les « … » d'un modèle. Pas d'actualité préenregistrée : elle serait vite périmée.", "source"));
 
@@ -843,7 +843,7 @@ JEUX.push({
             const ok = el("button", "bouton", "Révéler");
             ok.dataset.valider = "1";
             ok.addEventListener("click", () => resoudre(x, id, Number(souvenir.value)));
-            bloc.append(aff, curseurAvecBoutons(souvenir, 5), ok);
+            bloc.append(aff, curseurAvecBoutons(souvenir, 5, aff), ok);
           });
           return b;
         });

@@ -164,7 +164,14 @@ function montrer(retour) {
 }
 
 // Curseur accompagné de boutons − et + pour un réglage fin au doigt
-function curseurAvecBoutons(curseur, pas) {
+// affichage : le paragraphe qui écrit la valeur en clair ; recopié dans aria-valuetext pour que le lecteur d'écran
+// annonce « r = 0,35 » ou « environ 3 milliards », et non la valeur brute du curseur (35, 450)
+function curseurAvecBoutons(curseur, pas, affichage) {
+  if (affichage) {
+    const dire = () => curseur.setAttribute("aria-valuetext", affichage.textContent);
+    curseur.addEventListener("input", dire);
+    dire();
+  }
   const ligne = el("div", "curseur-ligne");
   const moins = el("button", "bouton-pas", "−"), plus = el("button", "bouton-pas", "+");
   moins.setAttribute("aria-label", "Diminuer");

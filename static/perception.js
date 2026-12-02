@@ -398,7 +398,7 @@ JEUX.push(
         ["−1", "0", "+1"].forEach(t => reperes.appendChild(el("span", null, t)));
         const valider = el("button", "bouton large", "Valider");
         valider.dataset.valider = "1";
-        zone.append(affichage, curseurAvecBoutons(curseur, 5), reperes, valider);
+        zone.append(affichage, curseurAvecBoutons(curseur, 5, affichage), reperes, valider);
         valider.addEventListener("click", () => {
           valider.remove();
           curseur.disabled = true;
