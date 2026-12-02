@@ -1300,6 +1300,8 @@ EXPERIENCES.push(
               if (t !== attendu) retour.appendChild(paragraphe(T("Votre choix : {0}.", T(TYPES_REFORMULATION[t][0]).toLowerCase()) + " " + T(TYPES_REFORMULATION[t][1]), "source"));
               if (t !== attendu && CONFUSIONS[attendu + "-" + t]) retour.appendChild(paragraphe(CONFUSIONS[attendu + "-" + t]));
               zone.appendChild(retour);
+              // Les boutons désactivés perdent le focus : la correction le reçoit, le lecteur d'écran la lit
+              focusSur(retour.querySelector(".verdict"));
               suite(retour);
             });
             zone.appendChild(b);
@@ -1313,6 +1315,7 @@ EXPERIENCES.push(
           continuer.addEventListener("click", () => {
             continuer.remove();
             etape("Quelle version est la plus forte que l'auteur accepterait encore ?", "acier", retour2 => fini(points, retour2));
+            focusSur([...zone.querySelectorAll(".consigne")].pop());   // la nouvelle question, et non le haut de la page
           });
           retour.appendChild(continuer);
           montrer(retour);
