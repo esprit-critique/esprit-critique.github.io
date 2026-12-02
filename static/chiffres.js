@@ -493,7 +493,7 @@ const JEUX = [
         const echelle = echelleLog(debut, fin);
         const valider = el("button", "bouton large", "Valider");
         valider.dataset.valider = "1";
-        zone.append(affichage, curseurAvecBoutons(curseur, 9), echelle, valider);
+        zone.append(affichage, curseurAvecBoutons(curseur, 9, affichage), echelle, valider);
         zone.appendChild(paragraphe("Chaque graduation multiplie par dix. Une estimation à un facteur 2 près est très bonne.", "source"));
         valider.addEventListener("click", () => {
           valider.remove();
