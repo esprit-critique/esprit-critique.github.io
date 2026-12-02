@@ -40,7 +40,7 @@ claire en sombre, où l'ombre ne se voit pas). Contraste : 4,5:1 pour le texte (
 le contrôle d'affichage (`contraste-faible`).
 
 - **Le spectre** : les 14 couleurs de catégorie (`donnees.js`), dans l'ordre des catégories, biais puis sophismes.
-  Elles ne se côtoient que dans le filet du spectre et dans le codex ; partout ailleurs, une seule couleur de
+  Elles ne se côtoient que dans le codex ; partout ailleurs, une seule couleur de
   catégorie par carte.
 - Le bleu `--accent` est **la seule couleur des boutons**, partout, y compris dans une carte de catégorie : une
   seule couleur d'action par écran. La couleur de catégorie reste à l'étiquette, à l'indice, aux numéros de catalogue, aux liens
@@ -85,12 +85,14 @@ Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour u
   (`.indice-bas`, caché aux lecteurs d'écran).
 - Pas d'icône posée dans un carré teinté ; pas de bordure en pointillés (elle fait « zone à remplir »).
 
-## Filet du spectre
+## Fil de mémoire
 
-Sous l'en-tête, un filet de 3 px découpé en 14 segments aux couleurs des catégories ; la largeur de chaque segment
-est proportionnelle au nombre de fiches de sa catégorie. C'est un graphique, pas un dégradé : il dit la composition
-du catalogue (nom accessible : « Composition du catalogue : … »). Dans le profil (lot 4), le même filet se remplit selon
-la maîtrise. C'est le seul usage de plusieurs couleurs vives côte à côte.
+Sous l'en-tête, un fil d'encre propre au visiteur (remplace en décembre 2026 le filet multicolore des catégories) : un
+trait par notion apprise au quiz, sur la longueur de tout le catalogue. Chaque trait pâlit et s'amincit à mesure que sa
+révision approche (boîtes de Leitner, clé `memoire`) : la courbe de l'oubli rendue visible, pas une barre qui ne fait
+que monter. Aucun progrès offert : un fil vide reste vide. Le toucher ouvre une légende (« 8 notions sur 45
+s'effacent ») et l'action utile (réviser, ou commencer un quiz). Sur ordinateur, les traits s'inscrivent juste sous le
+filet de l'en-tête, sans second filet. Absent en mode sobre et à l'impression.
 
 ## Mise en page
 

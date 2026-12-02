@@ -1445,7 +1445,7 @@ label[for] { display: block; margin: 0 0 8px; }
   }
   .entete, .navigation, .pied, .nav-atelier, .tete-atelier .picto-cadre, .actions, .calcul-detail, .annonce { display: none !important; }
   /* Fiche imprimée pour la classe : le contenu seul, sans contrôles ni navigation, et son adresse au bas */
-  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .spectre, .chargement { display: none !important; }
+  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .fil-memoire, .fil-legende, .chargement { display: none !important; }
   .carte-fiche[data-adresse]::after { content: attr(data-adresse); display: block; margin-top: 16px; font-size: 11px; color: #444; }
   .carte-fiche figure, .carte-fiche .exemple { break-inside: avoid; }
   body { background: #fff; color: #000; }
@@ -1594,11 +1594,25 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* ===================== Version 2 : cabinet d'illusions (DESIGN.md) ===================== */
 
-/* Filet du spectre : 14 segments aux couleurs des catégories, chacun de largeur proportionnelle au nombre de fiches
-   (--part, posé par app.js). Un graphique de la composition du catalogue, pas un dégradé. */
-.spectre { display: flex; height: 3px; margin: 0 0 20px; border-radius: var(--rayon); overflow: hidden; gap: 1px; background: var(--fond); }
-.spectre span { flex: var(--part) 1 0; background: var(--c); }
-@media (min-width: 760px) { .spectre { margin: -24px -16px 28px; border-radius: 0; } }
+/* Fil de mémoire (app.js) : un trait d'encre par notion apprise, puis le reste du catalogue en filet clair (--part).
+   --frais (0 à 1) : 1 juste après une révision, 0 quand elle est due. Le trait pâlit ET s'amincit, pour que
+   l'information ne tienne pas à la seule nuance. Le bouton fait 44 px de haut pour le doigt ; ses marges négatives
+   ne laissent voir que le trait, à la place de l'ancien filet. */
+.fil-memoire { display: flex; align-items: center; width: 100%; height: 44px; margin: -20px 0 0; padding: 0;
+  border: 0; background: none; }
+.fil-traits { display: flex; align-items: center; gap: 1px; width: 100%; height: 3px; }
+.fil-traits span { flex: 1 1 0; min-width: 0; height: calc(1px + 2px * var(--frais)); background: var(--texte);
+  opacity: calc(0.3 + 0.7 * var(--frais)); }
+.fil-traits .fil-reste { flex: var(--part) 1 0; height: 1px; background: var(--trait); opacity: 1; }
+.fil-memoire:hover .fil-reste { background: var(--discret); }
+.fil-legende { margin: 0 0 20px; }
+.fil-legende p { margin: 0 0 8px; }
+/* Ordinateur : l'en-tête collant a son propre filet ; les traits s'inscrivent juste dessous, sans second filet
+   (piste transparente), et la zone de 44 px descend vers le contenu au lieu de passer sous l'en-tête. */
+@media (min-width: 760px) {
+  .fil-memoire { width: calc(100% + 32px); margin: -22px -16px 0; align-items: flex-start; }
+  .fil-traits .fil-reste, .fil-memoire:hover .fil-reste { background: transparent; }
+}
 
 /* Indice de la carte en coin (« B 10 »), comme sur une carte à jouer */
 .indice-coin { position: absolute; top: 12px; right: 14px; font-family: var(--titre); font-size: 13px; font-weight: 600;
@@ -1609,7 +1623,7 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (min-width: 1040px) {
   .conteneur { max-width: var(--largeur-page); padding-left: 32px; padding-right: 32px; }
   .entete { margin-left: -32px; margin-right: -32px; padding-left: 32px; padding-right: 32px; }
-  .spectre { margin-left: -32px; margin-right: -32px; }
+  .fil-memoire { width: calc(100% + 64px); margin-left: -32px; margin-right: -32px; }
   .vue { max-width: var(--largeur-lecture); margin-left: auto; margin-right: auto; }
   .vue.large { max-width: none; }
   .deux-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 40px; align-items: start; }
@@ -2371,7 +2385,7 @@ label[for] { display: block; margin: 0 0 8px; }
 }
 @media (min-width: 760px) { .bouton-sobre { order: 3; } }
 /* Mode sobre : moins à regarder autour de la tâche ; le filet coloré du catalogue est un ornement */
-html.sobre .spectre { display: none; }
+html.sobre .fil-memoire, html.sobre .fil-legende { display: none; }
 /* Très petit téléphone (320 px) : la marque passait sous le bouton de profil. Bouton de langue réduit à « EN »
    (44 px, le globe retiré) et marque un peu plus petite ; profil et pastille de synchronisation suivent (− 22 px). */
 @media (max-width: 359px) {
