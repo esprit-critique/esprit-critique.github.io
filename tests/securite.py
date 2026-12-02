@@ -160,5 +160,13 @@ for nom in differes:
         if re.search(r'<script src="(?:\.\./)?' + re.escape(nom) + '"', open(os.path.join(STATIC, page), encoding="utf-8").read()):
             problemes.append(f"script différé chargé aussi par {page} : {nom}")
 
+# Tous les scripts du site en « defer » : la CSP en balise meta empêche Chrome de les repérer d'avance, et sans defer ils
+# se téléchargeaient un par un (12 s au lieu de 6 en 4G lente à la première visite, décembre 2026). L'ordre d'exécution
+# reste celui des balises.
+for page in ("index.html", "en/index.html"):
+    for balise in re.findall(r"<script src=[^>]*>", open(os.path.join(STATIC, page), encoding="utf-8").read()):
+        if " defer" not in balise:
+            problemes.append(f"{page} : script sans defer (téléchargements en série) : {balise}")
+
 print("sécurité :", f"{len(problemes)} problème(s)" if problemes else "OK")
 sys.exit(1 if problemes else 0)

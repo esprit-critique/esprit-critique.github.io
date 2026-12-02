@@ -19,7 +19,8 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
   de deux feuilles (`pieceDossier()`, zones marquées `feuille` et `format`) ; mentions manquantes : `PIECE_MENTIONS`.
 - `el`, `lienVers`, `lire`, `ecrire`, `melanger`, `generateur`, `aujourdHui`, `annoncer` sont dans `app.js` : un script
   chargé avant lui ne les appelle que dans des fonctions, jamais au chargement. `svg()` est dans `ateliers.js`.
-- Nouveau script : l'ajouter à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans
+- Nouveau script : l'ajouter avec `defer` (la CSP en `meta` empêche sinon Chrome de télécharger les scripts en parallèle)
+  à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans
   `static/sw.js` en changeant le numéro de `CACHE`, et à `verifierChargement()` au début de `app.js`.
 - Pages fixes (`mentions-legales`, `confidentialite`, `cgu`, `404` et leurs versions anglaises), pages statiques des
   fiches (`biais/`, `sophismes/`, `en/…`, pour les moteurs de recherche), `fiches.css` et `sitemap.xml` : générés par
