@@ -2571,7 +2571,6 @@ function transitionDeVue(majDom) {
   transition.finished.catch(() => {});
 }
 
-// Filet du spectre sous l'en-tête : un segment par catégorie, de largeur proportionnelle à son nombre de fiches
 // Article du guide « Lire une pièce » (piece-interface.js) : seulement quand la pièce du jour est publiée
 if (PIECE_VISIBLE) pieceArticleGuide();
 // Ce que contient le site, en tête du guide (la phrase était sous la salutation de l'accueil) ; chiffres à jour
@@ -2587,21 +2586,66 @@ document.querySelectorAll("#vue-guide article.carte[id^='g-']").forEach(article 
   article.after(p);
 });
 
-(function dessinerSpectre() {
+// Fil de mémoire sous l'en-tête : un trait d'encre par notion apprise au quiz, sur la longueur de tout le catalogue.
+// Chaque trait pâlit et s'amincit à mesure que sa révision approche (boîtes de Leitner, memoire) : la courbe de
+// l'oubli rendue visible, plutôt qu'une barre qui ne fait que monter. Aucun progrès offert au départ : un fil vide
+// reste vide (effet du progrès offert, Nunes et Drèze, 2006). Toucher le fil ouvre sa légende et l'action utile.
+function dessinerFilMemoire() {
   const entete = document.querySelector(".entete");
   if (!entete) return;
-  const parts = Object.values(TYPES).flatMap(conf => conf.categories.map(c => [c, conf.fiches.filter(f => f.categorie === c.nom).length]));
-  const filet = el("div", "spectre");
-  filet.setAttribute("role", "img");
-  filet.setAttribute("aria-label", T("Composition du catalogue, par catégorie : {0}", parts.map(([c, n]) => T(c.nom) + " " + n).join(", ")));
-  parts.forEach(([c, n]) => {
-    const segment = el("span");
-    segment.style.setProperty("--c", c.couleur);
-    segment.style.setProperty("--part", n);
-    filet.appendChild(segment);
+  let fil = $("fil-memoire"), legende = $("fil-legende");
+  if (!fil) {
+    fil = el("button", "fil-memoire");
+    fil.id = "fil-memoire";
+    fil.type = "button";
+    fil.setAttribute("aria-expanded", "false");
+    fil.setAttribute("aria-controls", "fil-legende");
+    legende = el("div", "fil-legende");
+    legende.id = "fil-legende";
+    legende.hidden = true;
+    fil.addEventListener("click", () => {
+      legende.hidden = !legende.hidden;
+      fil.setAttribute("aria-expanded", String(!legende.hidden));
+    });
+    entete.after(fil, legende);
+  }
+  const auj = aujourdHui();
+  const apprises = Object.keys(memoire).filter(c => INDEX.has(c))
+    // Les plus fraîches à gauche, celles qui s'effacent à droite
+    .map(c => [c, Math.min(1, Math.max(0, (memoire[c].d - auj) / (INTERVALLES[memoire[c].b] || 1)))])
+    .sort((a, b) => b[1] - a[1]);
+  const dues = apprises.filter(([, f]) => f === 0).length;
+  const traits = el("span", "fil-traits");
+  traits.setAttribute("aria-hidden", "true");
+  apprises.forEach(([, f]) => {
+    const t = el("span", f === 0 ? "efface" : null);
+    t.style.setProperty("--frais", f.toFixed(2));
+    traits.appendChild(t);
   });
-  entete.after(filet);
-})();
+  const reste = el("span", "fil-reste");
+  reste.style.setProperty("--part", Math.max(0, INDEX.size - apprises.length));
+  traits.appendChild(reste);
+  fil.replaceChildren(traits);
+
+  let phrase;
+  if (!apprises.length) phrase = T("Votre fil de mémoire est vide. Chaque notion apprise au quiz y laissera un trait, qui pâlira jusqu'à sa révision.");
+  else if (dues) phrase = T("{0} sur {1} s'effacent : leur révision est due.", pluriel(dues, "notion"), apprises.length);
+  else {
+    const dans = prochaineRevision() - auj;
+    phrase = T("{0} sur {1}, toutes encore fraîches. Prochaine révision dans {2}.", pluriel(apprises.length, "notion"), INDEX.size, pluriel(dans, "jour"));
+  }
+  fil.setAttribute("aria-label", T("Fil de mémoire : {0}", phrase));
+  legende.replaceChildren(el("p", null, phrase),
+    el("p", "source", "Chaque trait est une notion apprise ; il pâlit à mesure que l'oubli approche, et reprend son encre à chaque révision réussie."));
+  if (dues) {
+    const b = el("button", "bouton", "Réviser maintenant");
+    b.type = "button";
+    b.addEventListener("click", () => { legende.hidden = true; fil.setAttribute("aria-expanded", "false"); lancerSeance(); });
+    legende.appendChild(b);
+  } else if (!apprises.length) legende.appendChild(lienVers("#quiz", "Commencer un quiz", "bouton"));
+}
+dessinerFilMemoire();
+window.addEventListener("hashchange", dessinerFilMemoire);
 
 // Thème : automatique (selon l'appareil), clair ou sombre. Le script de l'en-tête l'applique avant l'affichage.
 function appliquerTheme(choix) {
