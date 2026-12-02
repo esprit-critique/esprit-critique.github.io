@@ -579,10 +579,10 @@ f.onload = async () => {
     // Lecture latérale : chercher ailleurs, puis juger
     await aller("accueil"); await aller("tests/laterale");
     for (let k = 0; k < 4; k++) {
-      const nom = [...vue().querySelectorAll(".consigne")].map(c => c.textContent).find(t => /Site fictif/.test(t));
+      const nom = [...vue().querySelectorAll(".consigne")].map(c => c.textContent).find(t => /^Site\s*:\s*«/.test(t));
       const site = w.eval("SITES_FICTIFS").find(s => nom.includes(s.nom));
       [...vue().querySelectorAll("button")].find(b => /Chercher ce que/.test(b.textContent)).click(); await pause(3);
-      if (k === 0) ok("latérale : les résultats de recherche apparaissent", /résultats fictifs/.test(vue().textContent) && vue().querySelectorAll(".encadre-lecture li").length === 3);
+      if (k === 0) ok("latérale : sites dits inventés une seule fois, résultats de recherche affichés", /sont inventés/.test(vue().textContent) && !/Site fictif|résultats fictifs/.test(vue().textContent) && vue().querySelectorAll(".encadre-lecture:not(.intro-laterale) li").length === 3);
       visibles(".choix")[site.verdict].click(); await pause(3);
       visibles("[data-suivant]")[0].click(); await pause(3);
     }
