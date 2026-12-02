@@ -160,6 +160,8 @@ function montrer(retour) {
   if (bas > window.innerHeight - hauteurNav) {
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollBy({ top: bas - window.innerHeight + hauteurNav + 80, behavior: reduit ? "auto" : "smooth" });
+    // Fin approximative du défilement doux : Safari ne l'interrompt pas quand remonter() défile ensuite
+    if (!reduit) montrer.fin = performance.now() + 700;
   }
 }
 
@@ -203,6 +205,9 @@ function remonter(cible) {
   };
   aligner();
   requestAnimationFrame(aligner);
+  // « Suivant » touché pendant le défilement doux de montrer() : Safari le mène à son terme, sous l'énoncé ; on réaligne après
+  const reste = (montrer.fin || 0) - performance.now();
+  if (reste > 0) setTimeout(aligner, reste);
 }
 
 // Déroule une série de questions.

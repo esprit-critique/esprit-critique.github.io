@@ -454,6 +454,33 @@ function focusSur(e) {
   e.focus({ preventScroll: true });
 }
 
+// Filet commun aux ateliers : un bouton touché disparaît ou se désactive (« Valider », « Voir le bilan », « Commencer »)
+// sans que l'atelier déplace le focus. On le porte sur ce qui vient d'apparaître : la correction, sinon le score, un
+// titre, une consigne ; à défaut, l'en-tête de la question. Les éléments présents avant le clic sont écartés.
+(function garderLeFocus() {
+  const CIBLES = [".verdict", ".grand-score", "h2, h3", ".consigne, .cas", ".quiz-entete span"];
+  let avant = null;
+  document.addEventListener("click", e => {
+    const vue = e.target.closest && e.target.closest("main > section");
+    avant = vue && e.target.closest("button") ? { vue, deja: new Set(vue.querySelectorAll(CIBLES.join(", "))) } : null;
+  }, true);
+  // Le bouton a souvent déjà quitté la page quand le clic remonte jusqu'ici : la vue est retenue dès la capture
+  document.addEventListener("click", () => {
+    if (!avant) return;
+    const { vue, deja } = avant;
+    avant = null;
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (a && a !== document.body && a.isConnected && !a.disabled) return;
+      if (!vue.isConnected || vue.hidden) return;
+      for (const sel of CIBLES) {
+        const nouveau = [...vue.querySelectorAll(sel)].find(x => x.offsetParent !== null && (!deja.has(x) || sel === ".quiz-entete span"));
+        if (nouveau) return focusSur(nouveau);
+      }
+    }, 0);
+  });
+})();
+
 // Affiche une question dans « carte ». « surReponse(option) » est appelé au premier clic ;
 // « actions(zone) » ajoute les boutons de suite sous la correction.
 // Avec « q.certitude », la certitude est demandée entre le choix et la correction ;
@@ -1321,6 +1348,7 @@ function afficherFiltres(type) {
   zone.replaceChildren();
   ["Toutes", ...TYPES[type].categories.map(c => c.nom), "À revoir"].forEach(nom => {
     const puce = el("button", "puce" + (etat.categorie[type] === nom ? " active" : ""));
+    puce.setAttribute("aria-pressed", String(etat.categorie[type] === nom));   // le filtre actif, sans se fier à la couleur
     if (COULEURS[nom]) {
       puce.style.setProperty("--c", COULEURS[nom]);
       puce.style.setProperty("--sur-c", "#ffffff");
@@ -1329,8 +1357,11 @@ function afficherFiltres(type) {
     puce.appendChild(texteNoeud(nom));
     puce.addEventListener("click", () => {
       etat.categorie[type] = nom;
+      const auClavier = document.activeElement === puce;
       afficherFiltres(type);
       afficherListe(type);
+      // Les puces sont redessinées : sans cela, le focus clavier retombait au début de la page
+      if (auClavier) zone.querySelector(".puce.active")?.focus();
     });
     zone.appendChild(puce);
   });
