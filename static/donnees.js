@@ -1768,7 +1768,7 @@ const SOPHISMES = [
     id: "continuum",
     num: 38,
     nom: "Sophisme du continuum",
-    autresNoms: "Sophisme de la barbe, paradoxe du tas",
+    autresNoms: "Sophisme de la barbe, paradoxe du tas, paradoxe sorite",
     etymologie: "Sorite : du grec sôreitês, de sôros, « tas ».",
     categorie: "Langage",
     definition: "Conclure qu'une distinction n'existe pas, ou ne compte pas, parce qu'on passe de l'un à l'autre par des étapes insensibles, sans frontière nette.",
