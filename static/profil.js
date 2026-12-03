@@ -1070,14 +1070,12 @@ function ongletEnsemble(p, m, etat) {
 }
 
 function ongletJeux(p, m) {
-  SECTIONS_ATELIERS.filter(s => s.id !== "melange").forEach(section => {
-    const dom = section.id === "philosopher" ? "raisonner" : section.id;
-    const domaineConnu = DOMAINES.some(([d]) => d === dom);
-    const lignes = tousLesAteliers().filter(a => a.atelier.section === section.id && MAITRISE_JEUX[a.atelier.id] && MAITRISE_JEUX[a.atelier.id][1] !== "aucun")
+  // Mêmes thèmes, mêmes noms et même ordre que la page Ateliers ; la maîtrise par domaine est dans l'onglet des domaines
+  THEMES_ATELIERS.forEach(section => {
+    const lignes = ateliersDuTheme(section).filter(a => MAITRISE_JEUX[a.atelier.id] && MAITRISE_JEUX[a.atelier.id][1] !== "aucun")
       .map(a => { const v = m.jeux[a.atelier.id] ? m.jeux[a.atelier.id][1] : 0; return [a.atelier.titre, resultatAtelier(a.atelier.id) ? v : null, a.atelier.couleur]; });
     if (!lignes.length) return;
     p.appendChild(graphiqueBarres(T("{0} : maîtrise de chaque jeu (repères 500 et 750 : plafonds des niveaux 1 et 2 d'un atelier à trois niveaux)", T(section.titre)), lignes, 1000, [500, 750], messageJeuxSection(lignes)));
-    if (domaineConnu) p.appendChild(el("p", "source", T("Maîtrise du domaine : {0}. Un jeu jamais joué compte pour zéro.", m.domaines[dom])));
   });
 }
 

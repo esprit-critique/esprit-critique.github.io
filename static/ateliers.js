@@ -16,8 +16,9 @@ const SECTIONS_ATELIERS = [
 
 // ===================== Thèmes de la page =====================
 // Huit sections pliables de 1 à 14 ateliers faisaient une longue liste (décembre 2026) : la page montre désormais des
-// thèmes de trois à six ateliers, chacun sur sa page (#ateliers/<thème>). Le champ « section » des ateliers reste : il
-// range les jeux du profil par domaine et le bilan de la Planche de Galton. Un banc vérifie que chaque atelier est dans
+// thèmes de trois à six ateliers, chacun sur sa page (#ateliers/<thème>). Le profil et le bilan de la Planche de Galton
+// rangent aussi les jeux par ces thèmes. Le champ « section » des ateliers ne sert plus qu'à varier les suggestions du
+// Grand test ; les points vont au domaine fixé par MAITRISE_JEUX (progression.js). Un banc vérifie que chaque atelier est dans
 // un thème et un seul, hors ATELIERS_HORS_THEME, présentés à part sur la page. Ordre des ateliers d'un thème : du plus
 // accessible au plus long. Les identifiants des ateliers ne changent pas : adresses, résultats et parcours restent.
 const THEMES_ATELIERS = [
