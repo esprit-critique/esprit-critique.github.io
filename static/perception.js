@@ -1038,7 +1038,7 @@ const PIEGES_GRAPHIQUES = [
         piege: T("L'axe vertical commence à {0} %, et non à zéro.", fr(min)),
         procedes: [0],
         verite: T("Axe depuis zéro : une hausse de {0} %, à peine visible.", hausse),
-        explication: T("Un axe qui ne commence pas à zéro grossit les écarts : la barre de 2025 paraît plusieurs fois plus haute alors que la valeur n'a augmenté que de {0} %. Pour des barres, dont on compare les longueurs, l'axe doit partir de zéro.", hausse)
+        explication: T("Un axe qui ne commence pas à zéro grossit les écarts : la barre de 2025 paraît bien plus haute alors que la valeur n'a augmenté que de {0} %. Pour des barres, dont on compare les longueurs, l'axe doit partir de zéro.", hausse)
       };
     }
   },

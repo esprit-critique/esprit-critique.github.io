@@ -305,7 +305,7 @@ const PROBLEMES = [
     enonce: "Un tiroir contient 10 chaussettes noires et 10 blanches, mélangées. Dans le noir, combien faut-il en sortir, au minimum, pour être sûr d'avoir deux chaussettes de la même couleur ?",
     unite: "chaussettes", reponse: 3, tolerance: 0,
     resultat: "Raisonnement : avec deux couleurs, trois chaussettes suffisent toujours.",
-    explication: "Les deux premières peuvent être de couleurs différentes ; la troisième est forcément de la couleur de l'une d'elles. La réponse 11, fréquente, répond à une autre question : être sûr d'avoir deux chaussettes noires." },
+    explication: "Les deux premières peuvent être de couleurs différentes ; la troisième est forcément de la couleur de l'une d'elles. La réponse 11, fréquente, répond à une autre question : être sûr d'avoir au moins une chaussette de chaque couleur." },
   { id: "des-11-12", niveau: 1, titre: "Onze ou douze", type: "choix",
     enonce: "On lance deux dés et l'on fait la somme des points. Qu'est-ce qui est le plus probable : obtenir 11, ou obtenir 12 ?",
     options: ["Obtenir 11", "Obtenir 12", "Les deux sont aussi probables"], juste: 0,

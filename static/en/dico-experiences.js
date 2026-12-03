@@ -252,7 +252,7 @@ EN_AJOUTER([
   ["Les chaussettes", "The socks"],
   ["Un tiroir contient 10 chaussettes noires et 10 blanches, mélangées. Dans le noir, combien faut-il en sortir, au minimum, pour être sûr d'avoir deux chaussettes de la même couleur ?", "A drawer contains 10 black socks and 10 white socks, mixed together. In the dark, how many must you take out, at a minimum, to be sure of having two socks of the same colour?"],
   ["Raisonnement : avec deux couleurs, trois chaussettes suffisent toujours.", "Reasoning: with two colours, three socks are always enough."],
-  ["Les deux premières peuvent être de couleurs différentes ; la troisième est forcément de la couleur de l'une d'elles. La réponse 11, fréquente, répond à une autre question : être sûr d'avoir deux chaussettes noires.", "The first two may be of different colours; the third is necessarily the colour of one of them. The answer 11, which is common, answers another question: being sure of having two black socks."],
+  ["Les deux premières peuvent être de couleurs différentes ; la troisième est forcément de la couleur de l'une d'elles. La réponse 11, fréquente, répond à une autre question : être sûr d'avoir au moins une chaussette de chaque couleur.", "The first two may be of different colours; the third is necessarily the colour of one of them. The answer 11, which is common, answers another question: being sure of having at least one sock of each colour."],
   ["Onze ou douze", "Eleven or twelve"],
   ["On lance deux dés et l'on fait la somme des points. Qu'est-ce qui est le plus probable : obtenir 11, ou obtenir 12 ?", "Two dice are thrown and the points added. Which is more probable: getting 11, or getting 12?"],
   ["Obtenir 11", "Getting 11"],
