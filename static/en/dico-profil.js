@@ -197,7 +197,7 @@ EN_AJOUTER([
   ["Point fort : {0} ({1}). Domaines encore à zéro : {2} sur 6.", "Strongest domain: {0} ({1}). Domains still at zero: {2} of 6."],
   ["Vos six domaines sont à peu près au même niveau.", "Your six domains are at about the same level."],
   ["Profil inégal : {0} devance {1} de {2} points.", "Uneven profile: {0} leads {1} by {2} points."],
-  ["Aucun jeu de cette section joué pour l'instant.", "No game in this section played yet."],
+  ["Aucun jeu de ce thème joué pour l'instant.", "No game in this theme played yet."],
   ["Le plus maîtrisé : {0} ({1}) ; le moins : {2} ({3}).", "Most mastered: {0} ({1}); least: {2} ({3})."],
   ["Un seul jeu joué : {0} ({1}).", "Only one game played: {0} ({1})."],
   ["Jamais joués : {0}.", "Never played: {0}."],
