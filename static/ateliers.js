@@ -378,7 +378,8 @@ function noterPartie(id, score, sur, niveau, surPoints, options = {}) {
   r.n++;
   r.jour = aujourdHui();
   let parNiveau = null, ancienRecordNiveau;
-  if (score !== undefined && score !== null) {
+  // Une partie « sur 0 » (rien à noter) compte comme jouée, sans note : sa note diviserait par zéro
+  if (score !== undefined && score !== null && sur > 0) {
     r.sur = sur;
     r.historique = [...(r.historique || []), score].slice(-12);
     if (r.record === undefined || score > r.record) r.record = score;
@@ -404,7 +405,7 @@ function noterPartie(id, score, sur, niveau, surPoints, options = {}) {
 
 // Résultats enregistrés avant les niveaux : ils comptent comme des parties de niveau 1
 function migrerResultat(r) {
-  if (r.niveaux || !r.historique || !r.historique.length || r.sur === undefined) return r;
+  if (r.niveaux || !r.historique || !r.historique.length || !(r.sur > 0)) return r;
   return Object.assign({}, r, { niveaux: { 1: { n: r.historique.length, record: r.record, sur: r.sur, historique: r.historique.slice() } } });
 }
 
@@ -894,7 +895,8 @@ function afficherPortrait() {
   } else ajouter("Vos fourchettes", "#2f6db5", "#chiffres/intervalles", null, "Vos intervalles « sûrs à 90 % » le sont-ils vraiment ?");
 
   // 3. Ancrage
-  const ancrages = lire("ancrages", []);
+  // Rapports nuls ignorés : enregistrés avant que l'ancre garde quatre chiffres significatifs (et non trois décimales)
+  const ancrages = lire("ancrages", []).filter(a => a.h > 0 && a.b > 0 && isFinite(a.h / a.b));
   if (ancrages.length) {
     const effet = Math.exp(moyenne(ancrages.map(a => Math.log(a.h / a.b)))) - 1;
     ajouter("L'ancre", "#c0601b", "#chiffres/ancre", paragraphe((effet >= 0 ? T("Après un nombre élevé, vos estimations sont en moyenne {0} plus élevées qu'après un nombre faible ({1}).", pct(effet), pluriel(ancrages.length, "partie")) : T("Après un nombre élevé, vos estimations sont en moyenne {0} plus basses qu'après un nombre faible ({1}).", pct(-effet), pluriel(ancrages.length, "partie"))) + " " + T("Sans effet d'ancrage, l'écart serait proche de zéro.")));
@@ -1056,12 +1058,13 @@ function afficherPortrait() {
       tr.append(nom, el("td", null, String(niveauAtelier(atelier.id).niveau)));
       colonnes.forEach(n => {
         const x = r.niveaux[n];
-        tr.appendChild(el("td", null, x && x.historique.length ? pct(moyenne(x.historique) / x.sur) : "—"));
+        // Sans « % » dans les cases : avec cinq niveaux, le tableau tient ainsi dans un téléphone (390 px)
+        tr.appendChild(el("td", null, x && x.historique.length && x.sur > 0 ? String(Math.round(100 * moyenne(x.historique) / x.sur)) : "—"));
       });
       table.appendChild(tr);
     });
     const bloc = el("div");
-    bloc.append(table, paragraphe("« Atteint » : niveau actuel. Colonnes 1, 2 et 3 : réussite moyenne des parties jouées à chaque niveau. Un atelier est maîtrisé après trois parties à 90 % ou plus au niveau 3.", "source"));
+    bloc.append(table, paragraphe("« Atteint » : niveau actuel. Colonnes numérotées : réussite moyenne, en %, des parties jouées à chaque niveau. Un atelier est maîtrisé après trois parties à 90 % ou plus au niveau 3.", "source"));
     ajouter("Niveaux", "#44546a", "#ateliers", bloc);
   } else ajouter("Niveaux", "#44546a", "#ateliers", null, "Jusqu'où montez-vous ? Les ateliers ajustent leur difficulté à vos réponses.");
 
