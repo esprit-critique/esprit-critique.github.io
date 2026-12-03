@@ -212,7 +212,7 @@ const CLES_SAUVEGARDE = [
   "pieceJour", "pieces", "pieceBilan",
   "acquis", "memoire", "records", "activite", "jour", "derniereFiche", "modeQuiz", "typeFiches", "erreurs",
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
-  "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "themePays", "vfJour",
+  "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "devinHabitudes", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
   "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours"
 ];
@@ -223,7 +223,7 @@ const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit", "imprevisible",
     "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
-    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours"],
+    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours"],
   nombre: ["objectif", "jourMax"],
   texte: ["derniereFiche", "modeQuiz", "typeFiches", "themePays", "theme"],
   booleen: ["certitudeQuiz", "ceciteFaite"]
@@ -603,12 +603,19 @@ function boutonIndice(carte, q) {
     if (morceaux.length < 3) morceaux.splice(0, morceaux.length, ...texte.match(/\S+\s*/g));
     p.replaceChildren();
     let pos = 0;
+    // Un passage est un <span> qui joue le rôle de bouton, pas un <button> : Safari affiche toujours un bouton comme un
+    // bloc (même en display: inline), qui ne passe pas à la ligne avec le texte et rogne l'espace final : « réunion,un ».
+    // L'espace qui suit le passage reste hors de lui, en texte simple.
     const passages = morceaux.map(m => {
-      const s = el("button", "passage");
-      s.textContent = m;
+      const s = el("span", "passage");
+      const mot = m.replace(/\s+$/, "");
+      s.textContent = mot;
+      s.setAttribute("role", "button");
+      s.tabIndex = 0;
       s.dataset.debut = pos;
       s.dataset.fin = pos + m.length;
       pos += m.length;
+      s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); s.click(); } });
       s.addEventListener("click", () => {
         const touche = Number(s.dataset.debut) < fin && Number(s.dataset.fin) > debut;
         // La situation, avec l'indice surligné
@@ -619,6 +626,7 @@ function boutonIndice(carte, q) {
         annoncer(touche ? "Bien vu." : "L'indice est surligné.");
       });
       p.appendChild(s);
+      if (mot.length < m.length) p.appendChild(document.createTextNode(m.slice(mot.length)));
       return s;
     });
     passages[0].focus();
@@ -1638,6 +1646,8 @@ function afficherFiche(type, fiche) {
   // Arrivée par un tirage au hasard (tirage.js) : bandeau de tirage et retournement ; sinon le tirage s'arrête
   const bandeau = bandeauTirage(cle);
   if (bandeau) colonne.appendChild(bandeau);
+  const enParcours = typeof bandeauParcours === "function" ? bandeauParcours("#" + type + "/" + fiche.id) : null;
+  if (enParcours) colonne.appendChild(enParcours);
   colonne.append(carte, nav);
   retournerALArrivee(carte);
   // Parcours en cours dont cette fiche est une étape : dire si elle compte déjà, et mener à la suite. Sans cela, l'étape

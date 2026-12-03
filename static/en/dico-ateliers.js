@@ -60,7 +60,6 @@ EN_AJOUTER([
   ["{0} questions", "{0} questions"],
   ["Tout le thème en mélange", "The whole theme, mixed"],
   ["Une Planche de Galton tirée de ces {0} jeux : une question à la fois, sans savoir lequel viendra.", "A Galton board drawn from these {0} games: one question at a time, without knowing which one comes next."],
-  ["Parcours : {0}", "Path: {0}"],
   ["Chargement…", "Loading…"],
   ["Les données de cet atelier n'ont pas pu être chargées. Vérifiez votre connexion à Internet.", "This workshop's data could not be loaded. Check your Internet connection."],
   ["les fiches « {0} » au quiz", "the “{0}” entries in the quiz"],

@@ -44,6 +44,8 @@ const SCHEMAS_SAUVEGARDE = {
   ancrages: ["liste", { j: "jour", h: "nombre", b: "nombre" }, 200],
   hasardEcrit: ["liste", { j: "jour", c: "entier", l: "entier" }, 200],
   imprevisible: ["liste", { j: "jour", v: "entier", n: "entier", k: "entier", "!": ["v", "n", "k"] }, 200],
+  // Par tâche (gd, pfc, cachette) : parties retenues, poids des hypothèses, comptes des contextes (devin.js, devinHabitudes)
+  devinHabitudes: ["dico", { n: "entier", p: ["dico", "nombre", 60], c: ["dico", ["dico", ["liste", "nombre", 9], 300], 60], "!": ["n"] }, 3],
   themePays: "texte",
   vfJour: { j: "jour", id: "id", r: "libre" },
   duels: ["dico", "paire", 2000],

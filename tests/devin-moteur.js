@@ -12,7 +12,7 @@ const fs = require("fs"), vm = require("vm"), path = require("path");
 const source = fs.readFileSync(path.join(__dirname, "..", "static", "devin.js"), "utf8");
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(source + "\n;this.D = { DEVIN_NIVEAUX, DEVIN_NIVEAU_MAX, devinNouvellePartie, devinPredire, devinJouer, devinScore, devinFailles, devinTestsDeLaTache, devinRemarque, devinExpertDominant, devinCourbe, devinBinomiale, devinPoissonBinomiale, devinQueue, devinAlea, devinBat, devinRangs };", ctx);
+vm.runInContext(source + "\n;this.D = { DEVIN_NIVEAUX, DEVIN_NIVEAU_MAX, devinNouvellePartie, devinPredire, devinJouer, devinScore, devinFailles, devinTestsDeLaTache, devinRemarque, devinExpertDominant, devinCourbe, DEVIN_FAMILLES, devinHabitudes, devinBinomiale, devinPoissonBinomiale, devinQueue, devinAlea, devinBat, devinRangs };", ctx);
 const D = ctx.D;
 
 const lignes = [];
@@ -24,12 +24,16 @@ const ok = (libelle, condition, detail = "") => {
 };
 const pc = x => (100 * x).toFixed(1) + " %";
 
-// Une partie complète : joueur(historique, alea, partie) rend le choix
+// Une partie complète : joueur(historique, alea, partie) rend le choix, ou [choix, temps en ms]
 function jouer(niveau, joueur, graine, coups) {
   const partie = D.devinNouvellePartie(niveau, graine);
   const r = D.devinAlea(graine * 7919 + 13);
   const n = coups || partie.coups;
-  for (let t = 0; t < n; t++) { D.devinPredire(partie); D.devinJouer(partie, joueur(partie.historique, r, partie)); }
+  for (let t = 0; t < n; t++) {
+    D.devinPredire(partie);
+    const j = joueur(partie.historique, r, partie);
+    if (Array.isArray(j)) D.devinJouer(partie, j[0], j[1]); else D.devinJouer(partie, j);
+  }
   return partie;
 }
 // Série de parties : précision moyenne, part des parties où la machine bat nettement le hasard, failles trouvées
@@ -70,12 +74,38 @@ const J = {
   revanche: () => (h, r) => { if (!h.length) return 0; const d = dernier(h); if (d.r === 1 && r() < 0.7) return d.c; if (d.r === -1 && r() < 0.7) return D.devinBat(d.m); return Math.floor(r() * 3); },
   // Cachette : couvre la grille (case parmi les trois moins récemment utilisées) ; ou fuit les cases fouillées
   couvre: () => (h, r) => { if (h.length && r() < 0.7) { const rg = D.devinRangs(h); const c = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(x => rg[x] < 3); return c[Math.floor(r() * 3)]; } return Math.floor(r() * 9); },
-  fuit: () => (h, r) => { if (!h.length || r() >= 0.85) return Math.floor(r() * 9); const a = dernier(h).a; const c = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(x => !a.includes(x)); return c[Math.floor(r() * c.length)]; }
+  fuit: () => (h, r) => { if (!h.length || r() >= 0.85) return Math.floor(r() * 9); const a = dernier(h).a; const c = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(x => !a.includes(x)); return c[Math.floor(r() * c.length)]; },
+  // Au hasard, avec un temps de réponse : plus court quand il rejoue la même touche (coût de changement moteur), ce qui
+  // ne rend pas ses choix prévisibles : le bilan ne doit pas lui prêter de faille de rythme
+  hasardTemps: K => (h, r) => { const x = Math.floor(r() * K); return [x, (h.length && x === dernier(h).c ? 350 : 650) + 400 * r()]; },
+  // Rééquilibre : sur six coups déséquilibrés, va vers le côté le moins joué
+  reequilibre: () => (h, r) => { if (h.length < 6 || r() >= 0.85) return r() < 0.5 ? 0 : 1; const d = h.slice(-6).filter(c => c.c === 1).length; return d === 3 ? (r() < 0.5 ? 0 : 1) : d > 3 ? 0 : 1; },
+  // Rythme : après un coup rapide, il change de côté ; après un coup lent, il joue au hasard
+  rythme: () => (h, r) => { const vite = r() < 0.5, t = vite ? 300 + 100 * r() : 900 + 300 * r(); if (!h.length || !(dernier(h).t < 600)) return [r() < 0.5 ? 0 : 1, t]; return [r() < 0.85 ? 1 - dernier(h).c : dernier(h).c, t]; },
+  // Se lasse : au hasard pendant les deux premiers tiers, puis alterne
+  lasse: () => (h, r) => h.length < 67 || r() >= 0.9 ? (r() < 0.5 ? 0 : 1) : 1 - dernier(h).c,
+  imite: () => (h, r) => !h.length || r() >= 0.65 ? Math.floor(r() * 3) : dernier(h).m,
+  miroir: () => (h, r) => !h.length || r() >= 0.6 ? Math.floor(r() * 9) : 8 - dernier(h).c,
+  // Les trois dépendances que les joueurs de Brockbank et Vul (2021) n'ont pas su briser, chacune tirée d'une table au
+  // hasard (graine fixe) et suivie sept fois sur dix
+  deuxCoups: table => (h, r) => h.length < 2 || r() >= 0.7 ? Math.floor(r() * 3) : table[h[h.length - 2].c * 3 + dernier(h).c],
+  croise: table => (h, r) => !h.length || r() >= 0.7 ? Math.floor(r() * 3) : table[dernier(h).c * 3 + dernier(h).m],
+  transitionResultat: table => (h, r) => { if (h.length < 2 || r() >= 0.7) return Math.floor(r() * 3); const tr = (dernier(h).c - h[h.length - 2].c + 3) % 3; return (dernier(h).c + table[tr * 3 + dernier(h).r + 1]) % 3; },
+  // Anticipe : tient sa propre machine de niveau 2 et joue ce qui bat le coup qu'elle jouerait (un coup d'avance)
+  anticipe: () => { let copie = null; return (h, r) => {
+    if (!h.length) copie = D.devinNouvellePartie(2, 77);
+    else D.devinJouer(copie, dernier(h).c);
+    const p = D.devinPredire(copie);
+    return r() < 0.75 ? D.devinBat(p.action[0]) : Math.floor(r() * 3);
+  }; },
+  // Change de manière tous les vingt coups : cyclique, puis revanche, puis rejoue toujours
+  changeant: () => { const a = J.cyclique(), b = J.revanche(); return (h, r) => h.length < 20 ? a(h, r) : h.length < 40 ? b(h, r) : (!h.length || r() >= 0.8 ? Math.floor(r() * 3) : dernier(h).c); }
 };
+const tableAuHasard = graine => { const r = D.devinAlea(graine); return Array.from({ length: 9 }, () => Math.floor(r() * 3)); };
 
 // ---------- Règle du jeu ----------
-ok("quatre niveaux", D.DEVIN_NIVEAU_MAX === 4 && [1, 2, 3, 4].every(n => !!D.DEVIN_NIVEAUX[n]));
-ok("chaque niveau crée ses experts", [1, 2, 3, 4].every(n => { try { return D.devinNouvellePartie(n, 1).experts.length === D.DEVIN_NIVEAUX[n].experts.length; } catch (e) { return false; } }));
+ok("cinq niveaux", D.DEVIN_NIVEAU_MAX === 5 && [1, 2, 3, 4, 5].every(n => !!D.DEVIN_NIVEAUX[n]));
+ok("chaque niveau crée ses experts", [1, 2, 3, 4, 5].every(n => { try { return D.devinNouvellePartie(n, 1).experts.length === D.DEVIN_NIVEAUX[n].experts.length; } catch (e) { return false; } }));
 ok("chaque niveau ajoute des hypothèses (plus d'experts au niveau 4 qu'au niveau 1)", D.DEVIN_NIVEAUX[4].experts.length > D.DEVIN_NIVEAUX[1].experts.length && D.DEVIN_NIVEAUX[1].experts.every(e => D.DEVIN_NIVEAUX[4].experts.includes(e)));
 const sans = D.devinNouvellePartie(1, 1);
 let refuse = false;
@@ -92,7 +122,7 @@ ok("déterminisme : même graine, mêmes prédictions", traces(3) === traces(3))
 
 // Aucune fuite : deux suites identiques jusqu'au coup t, différentes ensuite, ont les mêmes prédictions jusqu'au coup t
 let fuites = 0;
-for (const niveau of [1, 2, 3, 4]) {
+for (const niveau of [1, 2, 3, 4, 5]) {
   const K = D.DEVIN_NIVEAUX[niveau].K;
   for (let essai = 0; essai < 20; essai++) {
     const r = D.devinAlea(100 + essai);
@@ -104,7 +134,7 @@ for (const niveau of [1, 2, 3, 4]) {
     for (let i = 0; i <= t; i++) if (a[i] !== b[i]) { fuites++; break; }
   }
 }
-ok("aucune fuite : la prédiction d'un coup ne dépend d'aucun choix à venir (80 essais)", fuites === 0, fuites + " fuite(s)");
+ok("aucune fuite : la prédiction d'un coup ne dépend d'aucun choix à venir (100 essais)", fuites === 0, fuites + " fuite(s)");
 
 // Résultats des coups
 const pfc = jouer(2, J.hasard(3), 4);
@@ -131,7 +161,7 @@ ok("Poisson-binomiale à probabilités égales : la binomiale", pb.every((v, k) 
 
 // ---------- Honnêteté : joueurs vraiment au hasard ----------
 const hasards = {};
-for (const niveau of [1, 2, 3, 4]) {
+for (const niveau of [1, 2, 3, 4, 5]) {
   const n = D.DEVIN_NIVEAUX[niveau];
   const s = serie(niveau, J.hasard(n.K), 1000);
   hasards[niveau] = s;
@@ -141,10 +171,32 @@ for (const niveau of [1, 2, 3, 4]) {
   ok(`niveau ${niveau}, joueur au hasard : une faille annoncée dans au plus 7 % des parties (Holm à 5 %)`, s.avecFaille <= 0.07, pc(s.avecFaille) + " " + JSON.stringify(s.failles));
 }
 
+// Au hasard, mais plus rapide quand il rejoue la même touche : aucune faille de rythme ne doit lui être prêtée
+for (const niveau of [1, 2, 3]) {
+  const n = D.DEVIN_NIVEAUX[niveau];
+  const s = serie(niveau, J.hasardTemps(n.K), 500);
+  ok(`niveau ${niveau}, joueur au hasard plus rapide quand il rejoue : une faille annoncée dans au plus 7 % des parties`, s.avecFaille <= 0.07, pc(s.avecFaille) + " " + JSON.stringify(s.failles));
+}
+// Familles : chaque test produit appartient à une famille, une seule
+const ids = new Set();
+for (const [niveau, joueur] of [[1, J.hasardTemps(2)], [2, J.hasardTemps(3)], [3, J.hasardTemps(9)]]) {
+  const p = jouer(niveau, joueur, 3);
+  D.devinTestsDeLaTache(p.tache, p.historique).forEach(t => ids.add(t.id));
+}
+const familles = Object.values(D.DEVIN_FAMILLES).flat();
+ok("familles : chaque motif testé appartient à une famille, une seule", [...ids].every(id => familles.filter(f => f === id).length === 1), [...ids].filter(id => !familles.includes(id)).join(", "));
+
 // ---------- Efficacité : joueurs qui ont une faille connue ----------
 const cas = [
   [1, "alterne à 80 %", J.alterne(0.8), 0.68, "alterne"],
-  [1, "humain (alterne, rompt les séries)", J.humain(), 0.57, "alterne", 0.7, ["series"]],
+  // 65 % et non plus 70 % : les motifs ajoutés en décembre 2026 (équilibre, fin de partie) font deux tests de plus, que
+  // la correction de Holm paie en puissance
+  [1, "humain (alterne, rompt les séries)", J.humain(), 0.57, "alterne", 0.65, ["series", "equilibre"]],
+  [1, "rééquilibre", J.reequilibre(), 0.53, "equilibre", 0.7],
+  [1, "change de côté après un coup rapide", J.rythme(), 0.55, "rythme", 0.6],
+  [1, "se lasse (alterne en fin de partie)", J.lasse(), 0.55, "fin", 0.5, ["alterne"]],
+  [2, "imite le coup de la machine", J.imite(), 0.5, "imite"],
+  [3, "symétrique de la case précédente", J.miroir(), 0.45, "miroir"],
   [2, "cyclique", J.cyclique(), 0.55, "cycle"],
   [2, "revanche (rejoue après victoire, contre après défaite)", J.revanche(), 0.55, "contre"],
   [3, "couvre la grille", J.couvre(), 0.5, "recence"],
@@ -171,6 +223,52 @@ const h1 = serie(1, J.humain(), 200), h4 = serie(4, J.humain(), 200);
 ok("joueur « humain » : le niveau 4 presque aussi bon que le niveau 1 (1,5 point d'écart au plus)", h4.precision >= h1.precision - 0.015, pc(h1.precision) + " puis " + pc(h4.precision));
 const alt = serie(1, J.alterne(0.8), 100);
 ok("joueur qui alterne : l'hypothèse qui pèse le plus parle d'alternance", ((alt.dominants.alternance || 0) + (alt.dominants.suite1 || 0)) / 100 >= 0.8, JSON.stringify(alt.dominants));
+
+// Le stratège (niveau 5) contre le niveau 2, sur des joueurs plus fins : les dépendances complexes de Brockbank et Vul,
+// le joueur qui anticipe une machine, celui qui change de manière en cours de partie. Le niveau 2 lit déjà les deux
+// premières (deux derniers coups, coup de la machine) : le niveau 5 ne doit pas y perdre plus d'un point. Il doit
+// nettement gagner là où le niveau 2 est aveugle.
+const fins = [
+  ["coup selon ses deux coups précédents", () => J.deuxCoups(tableAuHasard(11)), -0.01],
+  ["coup selon son coup et celui de la machine", () => J.croise(tableAuHasard(12)), -0.01],
+  ["changement selon le changement et le résultat précédents", () => J.transitionResultat(tableAuHasard(13)), 0.05],
+  ["anticipe une machine de niveau 2", () => J.anticipe(), 0.3],
+  ["change de manière tous les vingt coups", () => J.changeant(), -0.01]
+];
+for (const [nom, fabrique, marge] of fins) {
+  const parties = n => { let somme = 0; for (let g = 1; g <= 150; g++) { const p = jouer(n, fabrique(), g, 60); somme += p.historique.filter(c => c.ok).length / 60; } return somme / 150; };
+  const p2 = parties(2), p5 = parties(5);
+  ok(marge > 0 ? `niveau 5, joueur qui ${nom} : au moins ${Math.round(100 * marge)} points de mieux que le niveau 2` : `niveau 5, joueur qui ${nom} : pas plus d'un point de moins que le niveau 2`, p5 >= p2 + marge, pc(p2) + " puis " + pc(p5));
+}
+
+// ---------- Habitudes d'une partie à l'autre ----------
+// Trois parties pour apprendre, puis une quatrième : avec les habitudes, la machine lit le joueur dès les premiers coups
+function avecHabitudes(niveau, fabrique, graine, retenir = true) {
+  let hab = null;
+  for (let k = 0; k < 4; k++) {
+    const partie = D.devinNouvellePartie(niveau, graine * 10 + k, retenir ? hab : null);
+    const r = D.devinAlea(graine * 7919 + k), joueur = fabrique();
+    const n = k < 3 ? partie.coups : 20;
+    for (let t = 0; t < n; t++) { D.devinPredire(partie); const j = joueur(partie.historique, r, partie); D.devinJouer(partie, Array.isArray(j) ? j[0] : j, Array.isArray(j) ? j[1] : undefined); }
+    if (k < 3) hab = JSON.parse(JSON.stringify(D.devinHabitudes(partie, hab)));   // comme après un passage par le stockage
+    else return partie.historique.filter(c => c.ok).length / 20;
+  }
+}
+for (const [niveau, nom, fabrique, gain] of [[1, "alterne à 80 %", () => J.alterne(0.8), 0.05], [5, "changement selon le changement et le résultat", () => J.transitionResultat(tableAuHasard(13)), 0.05]]) {
+  let sans = 0, avec = 0;
+  for (let g = 1; g <= 100; g++) { sans += avecHabitudes(niveau, fabrique, g, false); avec += avecHabitudes(niveau, fabrique, g); }
+  ok(`habitudes, niveau ${niveau}, joueur qui ${nom} : sur les vingt premiers coups, au moins ${Math.round(100 * gain)} points de mieux`, avec / 100 >= sans / 100 + gain, pc(sans / 100) + " puis " + pc(avec / 100));
+}
+{
+  let avec = 0;
+  for (let g = 1; g <= 400; g++) avec += avecHabitudes(2, () => J.hasard(3), g);
+  ok("habitudes, joueur au hasard : la machine reste au niveau du hasard sur les vingt premiers coups (33,3 %)", Math.abs(avec / 400 - 1 / 3) < 0.02, pc(avec / 400));
+  const p = jouer(3, J.hasard(9), 5), hab = D.devinHabitudes(p, null), json = JSON.stringify(hab);
+  ok("habitudes : ni les coups ni les temps ne sont gardés, et la taille reste bornée", !/"t"|"historique"/.test(json) && json.length < 60000, json.length + " caractères");
+  let refuse = false;
+  try { for (const junk of [{ n: 2, p: { frequence: "x" }, c: { frequence: { "": [1, 2, 3] }, suite1: 5 } }, { n: 1, c: null }, 7, "x"]) { const q = D.devinNouvellePartie(1, 1, junk); D.devinPredire(q); D.devinJouer(q, 0); } } catch (e) { refuse = true; }
+  ok("habitudes : une valeur stockée de forme inattendue est ignorée, sans erreur", !refuse);
+}
 
 // ---------- Remarques en direct (niveau 4) ----------
 // Alterne à 85 % pendant cinquante coups, puis joue au hasard : la machine le remarque, puis constate la correction
@@ -204,6 +302,10 @@ const debut = Date.now();
 for (let g = 0; g < 20; g++) jouer(4, J.hasard(2), g);
 const parPartie = (Date.now() - debut) / 20;
 ok("vitesse : une partie de 100 coups au niveau 4 en moins de 40 ms", parPartie < 40, parPartie.toFixed(1) + " ms");
+const debut5 = Date.now();
+for (let g = 0; g < 20; g++) jouer(5, J.hasardTemps(3), g);
+const parPartie5 = (Date.now() - debut5) / 20;
+ok("vitesse : une partie de 60 coups au niveau 5 en moins de 60 ms", parPartie5 < 60, parPartie5.toFixed(1) + " ms");
 
 const resume = `RÉSUMÉ : ${reussies} / ${total} vérifications réussies`;
 const texte = [resume, ...lignes].join("\n") + "\n";

@@ -1432,7 +1432,7 @@ label[for] { display: block; margin: 0 0 8px; }
   }
   .entete, .navigation, .pied, .nav-atelier, .tete-atelier .picto-cadre, .actions, .calcul-detail, .annonce { display: none !important; }
   /* Fiche imprimée pour la classe : le contenu seul, sans contrôles ni navigation, et son adresse au bas */
-  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .fil-memoire, .fil-legende, .chargement { display: none !important; }
+  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .bandeau-parcours, .fil-memoire, .fil-legende, .chargement { display: none !important; }
   .carte-fiche[data-adresse]::after { content: attr(data-adresse); display: block; margin-top: 16px; font-size: 11px; color: #444; }
   .carte-fiche figure, .carte-fiche .exemple { break-inside: avoid; }
   body { background: #fff; color: #000; }
@@ -2410,6 +2410,12 @@ html.sobre .pied::before { display: none; }
 /* Parcours en cours, au bas d'une fiche qui en est une étape (app.js) */
 .parcours-fiche:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait-doux); }
 .parcours-fiche .source { margin: 0 0 8px; }
+/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : filet d'accent à gauche, la
+   couleur n'étant pas seule à le distinguer (le texte dit « Parcours ») */
+.bandeau-parcours { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-doux); border-radius: 6px; }
+.carte + .bandeau-parcours { margin: 14px 0 0; }
+.bandeau-parcours p { margin: 0; }
+.bandeau-parcours .bandeau-parcours-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
 
 /* ===================== Finitions typographiques (décembre 2026, DESIGN.md « Finitions ») ===================== */
 

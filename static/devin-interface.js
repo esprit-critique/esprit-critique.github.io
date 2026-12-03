@@ -1,7 +1,9 @@
 // devin-interface.js : atelier « Imprévisible ? » (#chiffres/imprevisible), interface du moteur devin.js.
 // Avant chaque choix, le moteur arrête sa prédiction à partir des seuls coups passés (devinPredire) ; la page la
 // dit notée, face cachée, la révèle après le choix, puis dresse le bilan : score contre hasard, failles, courbe, poids
-// des hypothèses. Niveaux 1 à 3 : les failles au bilan ; niveau 4 : aussi en direct, tous les dix coups.
+// des hypothèses. Niveaux 1 à 3 : les failles au bilan ; niveaux 4 et 5 : aussi en direct, tous les dix coups.
+// Le temps de chaque choix est mesuré (de l'affichage du coup au clic) : il sert à l'hypothèse « rythme » et au bilan, et
+// n'est pas enregistré. Les habitudes retenues d'une partie à l'autre sont gardées sur l'appareil (« devinHabitudes »).
 // Une partie n'est pas enregistrée en cours de route : quitter la page l'abandonne (rien à reprendre).
 
 const DEVIN_ID = "imprevisible";
@@ -18,7 +20,8 @@ const DEVIN_PRESENTATION = {
   1: ["Gauche ou droite", "Choisissez gauche ou droite, le plus imprévisiblement possible. Avant chacun de vos choix, la machine note sa prédiction ; elle vous la montre juste après."],
   2: ["Pierre, feuille, ciseaux", "La machine joue ce qui bat le coup qu'elle vous prédit : si elle vous a deviné, vous perdez la manche. Elle choisit son coup avant vous."],
   3: ["La cachette", "Cachez-vous dans l'une des neuf cases : la machine en fouille trois, choisies avant votre choix."],
-  4: ["Le duel", "Gauche ou droite, contre une machine qui va plus loin : elle tient compte de vos réactions à ses réussites, de vos enchaînements, et se demande si vous cherchez à la déjouer. Tous les dix coups, elle dit ce qu'elle a remarqué."]
+  4: ["Le duel", "Gauche ou droite, contre une machine qui va plus loin : elle tient compte de vos réactions à ses réussites, de vos enchaînements, et se demande si vous cherchez à la déjouer. Tous les dix coups, elle dit ce qu'elle a remarqué."],
+  5: ["Le stratège", "Pierre, feuille, ciseaux contre la machine la plus fine : elle cherche vos enchaînements à toutes les longueurs, tient compte de vos réactions et de votre rythme, et se demande si vous avez un ou deux coups d'avance sur elle. Tous les dix coups, elle dit ce qu'elle a remarqué."]
 };
 // Ce sur quoi s'appuie chaque hypothèse de la machine (bilan : « ce qu'elle pense de vous »)
 const DEVIN_HYPOTHESES = {
@@ -38,7 +41,24 @@ const DEVIN_HYPOTHESES = {
   voisinageTrouve: "vos déplacements, selon que vous avez été trouvé ou non",
   recence: "les cases que vous délaissez",
   fouille: "votre réaction à ses fouilles",
-  fouilleTrouve: "votre réaction à ses fouilles, selon que vous avez été trouvé ou non"
+  fouilleTrouve: "votre réaction à ses fouilles, selon que vous avez été trouvé ou non",
+  croise: "votre dernier coup et le sien, ensemble",
+  transitionResultat: "votre façon de changer de coup, selon votre dernier changement et son résultat",
+  arbre: "vos enchaînements, à toutes les longueurs",
+  arbreJoint: "vos changements et leurs résultats, à toutes les longueurs",
+  miroir: "ce que vous croyez qu'elle va jouer",
+  rythme: "votre réaction après un coup rapide ou lent",
+  sosie1: "l'idée que vous anticipez une machine plus simple",
+  sosie2: "l'idée que vous avez deux coups d'avance sur une machine plus simple"
+};
+// Familles de motifs du bilan (DEVIN_FAMILLES, devin.js) : nom et ce qu'elles regardent
+const DEVIN_NOMS_FAMILLES = {
+  preferences: ["Préférences", "un choix plus fréquent que les autres"],
+  enchainements: ["Enchaînements", "ce que vous jouez après ce que vous venez de jouer"],
+  reactions: ["Réactions", "ce que vous faites après sa réussite ou son échec"],
+  equilibre: ["Rééquilibrage", "corriger un déséquilibre, comme si le hasard devait compenser"],
+  rythme: ["Rythme", "ce que vous faites après un coup rapide ou lent"],
+  evolution: ["Fin de partie", "votre jeu sur le dernier tiers de la partie"]
 };
 
 const devinNom = (tache, x) => tache === "cachette" ? T("case {0}", x + 1) : T(DEVIN_CHOIX[tache][x]);
@@ -80,7 +100,15 @@ function devinTexteFaille(tache, f) {
         const [a, b] = f.detail.paire.map(x => T(gd[x]));
         return [T("Après « {0}, {1} », vous allez plutôt vers « {2} »", a, b, T(gd[plus ? 1 : 0])),
           T("Après « {0}, {1} », vous choisissez « droite » {2} fois sur {3} ; au hasard, ce serait {4}.", a, b, ...nombres)];
-      }
+      },
+      equilibre: () => [plus ? "Vous rééquilibrez vos choix" : "Vous accentuez les déséquilibres",
+        T("Après six coups déséquilibrés (quatre au moins du même côté), vous allez vers le côté le moins joué {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      rythme: () => f.detail.vitesse === "vite"
+        ? [plus ? "Après un coup joué vite, vous changez de côté" : "Après un coup joué vite, vous gardez votre côté",
+          T("Après un coup joué plus vite que d'habitude, vous changez de côté {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)]
+        : [plus ? "Après un coup joué lentement, vous changez de côté" : "Après un coup joué lentement, vous gardez votre côté",
+          T("Après un coup joué plus lentement que d'habitude, vous changez de côté {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      fin: () => devinTexteFin(plus, nombres, "devine")
     },
     pfc: {
       favori: () => [T(plus ? "Vous jouez souvent « {0} »" : "Vous évitez « {0} »", T(pfc[f.detail.choix])),
@@ -97,7 +125,19 @@ function devinTexteFaille(tache, f) {
       defaite: () => [plus ? "Après une défaite, vous changez de coup" : "Après une défaite, vous gardez votre coup",
         T("Après une manche perdue, vous changez de coup {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
       contre: () => [plus ? "Vous jouez ce qui aurait battu la machine au tour d'avant" : "Vous évitez ce qui aurait battu la machine au tour d'avant",
-        T("Vous jouez le coup qui aurait battu le sien à la manche précédente {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)]
+        T("Vous jouez le coup qui aurait battu le sien à la manche précédente {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      imite: () => [plus ? "Vous rejouez le coup que la machine vient de jouer" : "Vous évitez le coup que la machine vient de jouer",
+        T("Vous jouez le coup que la machine a joué à la manche précédente {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      egalite: () => [plus ? "Après une égalité, vous changez de coup" : "Après une égalité, vous gardez votre coup",
+        T("Après une égalité, vous changez de coup {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      equilibre: () => [plus ? "Vous rééquilibrez vos coups" : "Vous délaissez les coups peu joués",
+        T("Vous jouez l'un des coups les moins joués de vos six dernières manches {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      rythme: () => f.detail.vitesse === "vite"
+        ? [plus ? "Après un coup joué vite, vous rejouez le même coup" : "Après un coup joué vite, vous changez de coup",
+          T("Après un coup joué plus vite que d'habitude, vous rejouez le même coup {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)]
+        : [plus ? "Après un coup joué lentement, vous rejouez le même coup" : "Après un coup joué lentement, vous changez de coup",
+          T("Après un coup joué plus lentement que d'habitude, vous rejouez le même coup {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      fin: () => devinTexteFin(plus, nombres, "devine")
     },
     cachette: {
       zone: () => {
@@ -114,11 +154,27 @@ function devinTexteFaille(tache, f) {
       recence: () => [plus ? "Vous allez vers les cases délaissées" : "Vous évitez les cases délaissées",
         T("Vous choisissez l'une des trois cases les moins récemment prises {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
       trouve: () => [plus ? "Trouvé, vous partez loin" : "Trouvé, vous restez près",
-        T("Juste après avoir été trouvé, vous partez vers une case non voisine {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)]
+        T("Juste après avoir été trouvé, vous partez vers une case non voisine {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      miroir: () => [plus ? "Vous passez à la case symétrique" : "Vous évitez la case symétrique",
+        T("Vous choisissez la case symétrique de la précédente par rapport au centre {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      ligne: () => [plus ? "Vous restez sur la même ligne ou la même colonne" : "Vous changez de ligne et de colonne",
+        T("Vous passez à une autre case de la même ligne ou de la même colonne {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      rythme: () => f.detail.vitesse === "vite"
+        ? [plus ? "Après un coup joué vite, vous restez près" : "Après un coup joué vite, vous partez loin",
+          T("Après un coup joué plus vite que d'habitude, vous restez sur la même case ou une case voisine {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)]
+        : [plus ? "Après un coup joué lentement, vous restez près" : "Après un coup joué lentement, vous partez loin",
+          T("Après un coup joué plus lentement que d'habitude, vous restez sur la même case ou une case voisine {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)],
+      fin: () => devinTexteFin(plus, nombres, "trouve")
     }
   };
   const [titre, detail] = textes[tache][f.id]();
   return { titre: T(titre), detail };
+}
+
+// Évolution : la réussite de la machine sur le dernier tiers (deviné, ou trouvé à la cachette)
+function devinTexteFin(plus, nombres, verbe) {
+  return [plus ? "En fin de partie, vous devenez plus prévisible" : "En fin de partie, vous la déjouez",
+    T(verbe === "trouve" ? "Sur le dernier tiers de la partie, elle vous a trouvé {0} fois sur {1} ; au hasard, ce serait {2}." : "Sur le dernier tiers de la partie, elle vous a deviné {0} fois sur {1} ; au hasard, ce serait {2}.", ...nombres)];
 }
 
 // ===================== Atelier =====================
@@ -129,13 +185,30 @@ function devinAtelier(zone) {
     texteAuto: "Auto : vous passez au niveau suivant dès que la machine ne fait pas nettement mieux que le hasard." }));
   const [titre, consigne] = DEVIN_PRESENTATION[niveau];
   zone.append(el("h2", "devin-titre", T("Niveau {0} : {1}", niveau, T(titre))), paragraphe(consigne));
+  // Habitudes retenues pour ce jeu (gauche ou droite, pierre-feuille-ciseaux, cachette) : le dire, et pouvoir les oublier
+  const tache = DEVIN_NIVEAUX[niveau].tache, hab = lire("devinHabitudes", {})[tache];
+  if (hab && hab.n) {
+    const memoire = el("div", "devin-memoire");
+    const oublier = el("button", "bouton secondaire", "Oublier mes habitudes");
+    oublier.type = "button";
+    oublier.addEventListener("click", () => {
+      const toutes = lire("devinHabitudes", {});
+      delete toutes[tache];
+      ecrire("devinHabitudes", toutes);
+      devinAtelier(zone);
+      annoncer(T("Habitudes oubliées : la machine repart de zéro."));
+    });
+    memoire.append(paragraphe(T(hab.n > 1 ? "La machine se souvient de vos habitudes à ce jeu, retenues sur {0} parties, sur cet appareil seulement : elle commence avec ce qu'elle a appris de vous." : "La machine se souvient de vos habitudes à ce jeu, retenues sur une partie, sur cet appareil seulement : elle commence avec ce qu'elle a appris de vous.", hab.n), "source"), oublier);
+    zone.appendChild(memoire);
+  } else zone.appendChild(paragraphe("La machine retiendra vos habitudes d'une partie à l'autre, sur cet appareil seulement.", "source"));
   devinPartie(zone, niveau);
 }
 
 function devinPartie(zone, niveau) {
-  const partie = devinNouvellePartie(niveau, 1 + Math.floor(Math.random() * 2147483646));
+  const habitudes = lire("devinHabitudes", {})[DEVIN_NIVEAUX[niveau].tache] || null;
+  const partie = devinNouvellePartie(niveau, 1 + Math.floor(Math.random() * 2147483646), habitudes);
   const { tache, coups, minimum } = partie;
-  let derniereRemarque = null, finie = false;
+  let derniereRemarque = null, finie = false, debut = performance.now();
 
   const tete = el("div", "quiz-entete");
   const compteur = el("span");
@@ -217,7 +290,7 @@ function devinPartie(zone, niveau) {
   function jouer(x) {
     if (finie || !partie.engagee) return;
     const prevu = partie.engagee;
-    const coup = devinJouer(partie, x);
+    const coup = devinJouer(partie, x, performance.now() - debut);
     const n = partie.historique.length;
     // Révélation de la prédiction qui vient d'être jouée
     let texte;
@@ -238,7 +311,7 @@ function devinPartie(zone, niveau) {
     const marque = el("span", coup.ok ? "devine" : null, tache === "cachette" ? String(x + 1) : devinNom(tache, x).charAt(0).toUpperCase());
     trace.appendChild(marque);
     while (trace.childNodes.length > n - Math.max(0, (Math.ceil(n / 10) - 2) * 10)) trace.firstChild.remove();
-    // Niveau 4 : ce que la machine remarque, tous les dix coups (constat sur les trente derniers coups)
+    // Niveaux 4 et 5 : ce que la machine remarque, tous les dix coups (constat sur les trente derniers coups)
     if (partie.second) {
       const r = devinRemarque(partie, derniereRemarque);
       if (r) {
@@ -256,6 +329,7 @@ function devinPartie(zone, niveau) {
     devinPredire(partie);
     afficher();
     devinCadrer(tete, scellee);
+    debut = performance.now();
   }
 
   function terminer() {
@@ -292,6 +366,12 @@ function devinBilan(zone, partie) {
   const parties = lire("imprevisible", []);
   parties.push({ j: aujourdHui(), v: niveau, n: s.n, k: s.k });
   ecrire("imprevisible", parties.slice(-200));
+  // Habitudes : retenues pour la partie suivante à ce jeu (pas pour une partie trop courte, qui ne dit presque rien)
+  if (h.length >= partie.minimum) {
+    const toutes = lire("devinHabitudes", {});
+    toutes[tache] = devinHabitudes(partie, toutes[tache]);
+    ecrire("devinHabitudes", toutes);
+  }
 
   zone.append(el("p", "consigne", T("Bilan · niveau {0}, {1}", niveau, T(DEVIN_PRESENTATION[niveau][0]).toLowerCase())),
     el("p", "grand-score", T("{0} / {1}", s.k, s.n)), place);
@@ -317,20 +397,30 @@ function devinBilan(zone, partie) {
     } else zone.appendChild(paragraphe("Vous avez échappé au niveau le plus difficile. Recommencez : une fois peut être de la chance, deux fois beaucoup moins."));
   }
 
-  // Ce que la machine a trouvé : failles retenues après correction de Holm, les trois plus nettes
-  const failles = devinFailles(tache, h), testes = devinTestsDeLaTache(tache, h).length;
+  // Ce que la machine a trouvé : failles retenues après correction de Holm, rangées par famille de motifs. Une famille
+  // sans faille nette n'est pas un brevet de hasard : rien ne s'y écarte assez du hasard pour l'affirmer.
+  const failles = devinFailles(tache, h), tests = devinTestsDeLaTache(tache, h), testes = tests.length;
   zone.appendChild(el("h2", "devin-titre", "Ce que la machine a trouvé"));
-  if (failles.length) {
-    const liste = el("ul", "liste-simple devin-failles");
-    failles.slice(0, 3).forEach(f => {
+  zone.appendChild(paragraphe(failles.length
+    ? T(failles.length > 1 ? "{0} habitudes nettes parmi les {1} comportements testés, famille par famille :" : "Une habitude nette parmi les {1} comportements testés, famille par famille :", failles.length, testes)
+    : T("Aucune régularité nette parmi les {0} comportements testés : aucun ne s'écarte assez du hasard pour l'affirmer, compte tenu du nombre de tests. Famille par famille :", testes)));
+  const familles = el("ul", "liste-simple devin-failles");
+  Object.keys(DEVIN_FAMILLES).forEach(fam => {
+    const testees = tests.filter(t => devinFamille(t.id) === fam);
+    if (!testees.length) return;   // famille sans test à ce jeu ou sur cette partie (trop courte pour « fin de partie »)
+    const [nom, regarde] = DEVIN_NOMS_FAMILLES[fam];
+    const li = el("li");
+    li.append(el("strong", null, T(nom)), texteNoeud(" (" + T(regarde) + ") : "));
+    const trouvees = failles.filter(f => devinFamille(f.id) === fam);
+    if (!trouvees.length) li.appendChild(texteNoeud(T("rien de net.")));
+    trouvees.forEach((f, i) => {
       const t = devinTexteFaille(tache, f);
-      const li = el("li");
-      li.append(el("strong", null, t.titre + "."), texteNoeud(" " + typo(t.detail) + " "), el("span", "source", "(" + devinP(f.p) + ")"));
-      liste.appendChild(li);
+      if (i) li.appendChild(texteNoeud(" "));
+      li.append(el("em", null, t.titre + "."), texteNoeud(" " + typo(t.detail) + " "), el("span", "source", "(" + devinP(f.p) + ")"));
     });
-    zone.appendChild(liste);
-    if (failles.length > 3) zone.appendChild(paragraphe(T("Et {0} autre(s), moins nette(s).", failles.length - 3), "source"));
-  } else zone.appendChild(paragraphe(T("Aucune régularité nette parmi les {0} comportements testés : aucun ne s'écarte assez du hasard pour l'affirmer, compte tenu du nombre de tests.", testes)));
+    familles.appendChild(li);
+  });
+  zone.appendChild(familles);
 
   // Courbe : réussite de la machine par tranche de dix coups, et la ligne du hasard
   const courbe = devinCourbe(h);
@@ -354,10 +444,15 @@ function devinBilan(zone, partie) {
     poids.appendChild(li);
   });
   zone.appendChild(poids);
-  if (partie.second) {
+  if (partie.second && partie.K === 3) {
+    // Rotations du second étage : 0 comme prédit, 2 un coup d'avance (bat son coup), 1 deux coups d'avance
+    const r = devinExpertDominant(partie).rotations.map(w => Math.round(100 * w) + PC);
+    zone.appendChild(paragraphe(T("Ses soupçons à la fin : vous jouez comme elle le prédit ({0}), vous avez un coup d'avance sur elle ({1}), vous en avez deux ({2}).", r[0], r[2], r[1]), "source"));
+  } else if (partie.second) {
     const { inverse } = devinExpertDominant(partie);
     zone.appendChild(paragraphe(T("Son soupçon « il lit mes prédictions et les déjoue » pèse {0} à la fin.", Math.round(100 * inverse) + PC), "source"));
   }
+  if (partie.habitudes) zone.appendChild(paragraphe("Elle a commencé cette partie avec ce qu'elle avait retenu de vos parties précédentes à ce jeu.", "source"));
 
   // Vos parties à ce niveau
   const memes = parties.filter(x => x.v === niveau && x.n > 0).slice(-8);
@@ -366,7 +461,11 @@ function devinBilan(zone, partie) {
   zone.appendChild(calculEnDetail([
     "Avant chacun de vos choix, la machine calcule sa prédiction à partir de vos seuls coups passés, et ne la change plus. Le banc d'essai du site vérifie qu'aucune prédiction ne dépend d'un coup à venir.",
     "Chaque hypothèse donne une probabilité à chaque choix possible. Après votre choix, son poids est multiplié par la probabilité qu'elle lui donnait, avec un léger oubli du passé pour suivre un joueur qui change de manière. La prédiction est le choix le plus probable selon le mélange pondéré.",
-    ...(partie.second ? ["Au niveau 4, un second étage met en concurrence cette prédiction et son contraire : si vous déjouez systématiquement la machine, c'est le contraire qui prend le poids."] : []),
+    ...(partie.second && partie.K === 2 ? ["Au niveau 4, un second étage met en concurrence cette prédiction et son contraire : si vous déjouez systématiquement la machine, c'est le contraire qui prend le poids."] : []),
+    ...(partie.second && partie.K === 3 ? [
+      "Au niveau 5, certaines hypothèses sont des arbres de contexte : elles pèsent ensemble tous les enchaînements possibles, du plus court au plus long, et chaque situation retient la longueur qui la prédit le mieux. D'autres font tourner en elles une machine plus simple, pour reconnaître le joueur qui croit la déjouer en l'anticipant.",
+      "Un second étage met en concurrence trois lectures de la prédiction : vous jouez comme prévu, vous jouez ce qui bat son coup (un coup d'avance), ou ce qui bat sa parade (deux coups d'avance). À chaque coup, une petite part du poids revient aux hypothèses écartées : si vous changez de manière, elle vous suit en quelques coups."] : []),
+    "Le temps de chaque choix est mesuré, mais seul celui des coups déjà joués sert : celui du coup en cours n'est connu qu'une fois le choix fait. Les habitudes retenues d'une partie à l'autre sont le poids des hypothèses et des comptes (« après une défaite, il change 7 fois sur 10 ») ; ni vos coups ni vos temps ne sont gardés.",
     T("Si vous choisissez au hasard, chaque coup est deviné avec la probabilité {0}, indépendamment des autres : le nombre de coups devinés suit une loi binomiale.", fr(Number(s.hasard.toFixed(3)))),
     T("= Devinés ~ B({0} ; {1}) : moyenne {2}", s.n, fr(Number(s.hasard.toFixed(3))), fr(Number(attendu.toFixed(1)))),
     T("= P(au moins {0} devinés) : {1}", s.k, devinP(s.p)),
@@ -378,6 +477,11 @@ function devinBilan(zone, partie) {
     "Quand on demande d'inventer une suite aléatoire, la plupart des gens changent trop souvent de face et évitent les longues séries, qui leur paraissent « trop régulières » pour être dues au hasard (synthèses de Wagenaar, 1972, et de Falk et Konold, 1997).",
     // Contre-vérifié le 3 décembre 2026 (tests/propositions-imprevisible.md, pfc-wang-2014) : article lu en texte
     // intégral (PMC5376050) ; Dyson et al., Scientific Reports, 6, 20479, 2016, confirme le changement après une défaite
+    // Vérifié sur la source primaire le 4 décembre 2026 : Brockbank et Vul, « Humans fail to outwit adaptive rock, paper,
+    // scissors opponents », Proceedings of the Annual Meeting of the Cognitive Science Society, 43, 2021 (texte intégral,
+    // escholarship.org/uc/item/1rc5v2nn) : 194 étudiants, 300 manches, huit programmes ; les deux plus simples
+    // contre-exploités, les trois plus complexes gagnants (t(24) = 2,44 ; t(19) = 4,36 ; t(25) = 5,68)
+    ...(niveau === 5 ? ["Dans une expérience publiée en 2021, des étudiants ont joué 300 manches de pierre-feuille-ciseaux contre l'un de huit programmes, chacun exploitant une régularité différente de leurs coups. Ils ont battu les deux plus simples, qui comptaient seulement la façon dont ils passaient d'un coup au suivant, mais ont perdu, régulièrement, contre les trois qui regardaient leurs deux coups précédents, leur coup et celui de l'adversaire, ou leur dernier changement et son résultat (Brockbank et Vul, Cognitive Science Society). Le niveau 5 cherche ces trois régularités."] : []),
     ...(tache === "pfc" ? ["Dans une expérience publiée en 2014, 360 étudiants, par groupes de six, ont joué 300 manches de pierre-feuille-ciseaux. Chaque coup revenait à peu près une fois sur trois, comme au hasard, mais les choix dépendaient du résultat de la manche précédente. Après une victoire, rejouer le même coup était, des trois choix possibles, le plus fréquent ; après une défaite, dans quatre des cinq variantes du jeu (le gain d'une victoire changeait de l'une à l'autre), les joueurs changeaient plus souvent de coup qu'ils ne le gardaient (Wang, Xu et Zhou, Scientific Reports)."] : []),
     "Être imprévisible ne demande pas d'être astucieux, mais de ne suivre aucune règle : ni « changer après une défaite », ni « ne jamais rejouer la même chose ». La seule défense sûre est un vrai tirage au sort (une pièce, un dé)."
   ], [["#biais/erreur-du-joueur", "Erreur du joueur"], ["#chiffres/ecrire-hasard", "Atelier : écrire le hasard"], ["#chiffres/hasard", "Atelier : le vrai hasard"]]);

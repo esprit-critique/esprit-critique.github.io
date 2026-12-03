@@ -151,7 +151,7 @@ page("confidentialite.html", "Politique de confidentialité", "Esprit critique :
         conservée chez un hébergeur ; personne d'autre que vous ne peut la lire, pas même l'éditeur.</p>
         <h2>Ce qui reste dans votre navigateur</h2>
         <p>Votre progression est enregistrée dans le stockage local de votre navigateur (« localStorage ») : fiches acquises,
-        réponses et révisions du quiz, résultats et niveaux des ateliers, prévisions et décisions que vous notez, repérages,
+        réponses et révisions du quiz, résultats et niveaux des ateliers, habitudes de jeu retenues par l'atelier « Imprévisible ? » (des comptes, jamais vos coups ni vos temps), prévisions et décisions que vous notez, repérages,
         fiches lues, parcours suivis, maîtrise, grade, points de lucidité et distinctions, objectif du jour, pseudonyme
         (facultatif) et réglages (thème, animations, mode sobre). Sans synchronisation, ces données ne quittent jamais votre appareil ; l'éditeur n'y a jamais accès. Elles servent uniquement
         au fonctionnement que vous demandez : ce stockage strictement nécessaire n'exige pas de consentement (article 82
@@ -322,7 +322,7 @@ page("privacy.html", "Privacy policy", "Esprit critique: progress kept in your b
         If you turn on sync, a copy encrypted on your device is kept by a host; no one but you can read it, not even the publisher.</p>
         <h2>What stays in your browser</h2>
         <p>Your progress is saved in your browser’s local storage (“localStorage”): entries marked as learned, quiz answers
-        and reviews, workshop results and levels, forecasts and decisions you record, anything you have spotted, cards read,
+        and reviews, workshop results and levels, playing habits kept by the “Unpredictable?” workshop (counts, never your moves or your times), forecasts and decisions you record, anything you have spotted, cards read,
         paths followed, mastery, rank, clarity points and distinctions, daily goal, nickname (optional) and settings (theme,
         animations, plain mode). Without sync, this data never leaves your device; the publisher never has access to it. It is used only to provide
         the features you ask for: this strictly necessary storage does not require consent (Article 82 of the French Data
