@@ -208,7 +208,7 @@ EXPERIENCES.push(
       const choix = { mesure: "sommeil", groupe: "tous", extremes: false };
       let ajouts = 0, analyses = 0;
       const essais = new Set();
-      zone.appendChild(paragraphe("Vous êtes chercheur. Vingt participants ont bu une tisane, vingt autres de l'eau chaude. Les données sont simulées : la tisane n'a aucun effet, sur rien. Votre but, pourtant : un résultat « significatif », c'est-à-dire p < 0,05. La valeur p est la probabilité d'obtenir, par le seul hasard, une différence au moins aussi grande si la tisane n'avait aucun effet."));
+      zone.appendChild(paragraphe("Vous êtes chercheur. Vingt participants ont bu une tisane, vingt autres de l'eau chaude. Les données sont simulées : la tisane n'a aucun effet, sur rien. Votre but, pourtant : un résultat « significatif », c'est-à-dire p < 0,05. La valeur p répond à la question : si la tisane ne faisait rien, quelle serait la probabilité de voir, par hasard, un écart au moins aussi grand entre les deux groupes ? Plus elle est petite, moins le hasard explique bien l'écart."));
       const controles = el("div", "controles-tisane");
       const resultat = el("div", "resultat-tisane");
       resultat.setAttribute("aria-live", "polite");
