@@ -726,7 +726,7 @@ f.onload = async () => {
       const avant = erreursJS.length;
       const cliquerJusqua = async (n, choisir) => { for (let k = 0; k < n; k++) { visibles(".choix")[choisir(k)].click(); if (k % 10 === 0) await pause(5); } await pause(30); };
       // Même adresse : pas de changement de page ; on passe donc par l'accueil pour relancer l'atelier
-      const ouvrir = async () => { await aller("accueil"); await ouvrir(); };
+      const ouvrir = async () => { await aller("accueil"); await aller("chiffres/imprevisible"); };
       const coup = () => Number((vue().querySelector(".quiz-entete").textContent.match(/(\d+) \//) || [])[1]);
       await ouvrir();
       ok("imprévisible : niveaux Auto et 1 à 4, auto par défaut", vue().querySelectorAll(".puces-niveau .puce").length === 5 && vue().querySelector(".puces-niveau .puce.active").textContent === "Auto");

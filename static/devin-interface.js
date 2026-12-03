@@ -51,6 +51,7 @@ function devinPart(p) {
 // Probabilité lisible : « moins d'une partie sur mille », « 3 parties sur mille », « 12 % des parties »
 function devinProba(p) {
   if (p < 0.001) return T("moins d'une partie sur mille");
+  if (p < 0.0015) return T("une partie sur mille");
   if (p < 0.01) return T("{0} parties sur mille", Math.round(1000 * p));
   return T("{0} des parties", Math.round(100 * p) + PC);
 }
@@ -139,7 +140,7 @@ function devinPartie(zone, niveau) {
   const tete = el("div", "quiz-entete");
   const compteur = el("span");
   tete.appendChild(compteur);
-  const jauge = el("div", "jauge"), rempli = el("div");
+  const jauge = el("div", "jauge devin-jauge"), rempli = el("div");
   jauge.appendChild(rempli);
   const tableau = el("p", "devin-tableau");
   // Prédiction du coup à venir : notée, pas montrée. Le dernier coup : révélé, avec son issue (lu par les lecteurs d'écran)
@@ -155,7 +156,7 @@ function devinPartie(zone, niveau) {
 
   // Boutons : de la classe « choix », pour que les touches 1 à 9 les actionnent (app.js), dans l'ordre de lecture
   const boutons = [];
-  const plateau = el("div", tache === "cachette" ? "devin-grille" : "devin-boutons");
+  const plateau = el("div", tache === "cachette" ? "devin-grille" : partie.K > 2 ? "devin-boutons devin-trois" : "devin-boutons");
   plateau.style.setProperty("--n", partie.K);
   plateau.setAttribute("role", "group");
   plateau.setAttribute("aria-label", tache === "cachette" ? T("Grille de neuf cases") : T("Votre choix"));
@@ -175,15 +176,19 @@ function devinPartie(zone, niveau) {
   }
   const trace = el("div", "devin-trace");
   trace.setAttribute("aria-hidden", "true");   // résumé visuel ; le tableau et la révélation disent la même chose en texte
-  const remarque = el("p", "devin-remarque");
+  // Remarque du niveau 4 : lue par les lecteurs d'écran grâce à la région qui l'entoure, présente dès le début ;
+  // pas d'annoncer(), dont le bandeau flottant couvrirait le score pendant trois secondes et doublerait le texte
+  const remarque = el("p", "devin-remarque"), regionRemarque = el("div");
   remarque.hidden = true;
+  regionRemarque.setAttribute("role", "status");
+  regionRemarque.appendChild(remarque);
   const bilanAvant = el("button", "bouton secondaire", "Voir le bilan maintenant");
   bilanAvant.type = "button";
   bilanAvant.hidden = true;
   bilanAvant.addEventListener("click", () => terminer());
   const aide = paragraphe(tache === "gd" ? "Touches : ← et →, ou 1 et 2." : tache === "pfc" ? "Touches : 1, 2, 3 ou P, F, C." : "Touches : 1 à 9, dans l'ordre de lecture.", "source");
   // Les boutons juste sous le score : sur téléphone, score, boutons et révélation tiennent ensemble à l'écran
-  zone.append(tete, jauge, tableau, plateau, scellee, remarque, trace, bilanAvant, aide);
+  zone.append(tete, jauge, tableau, plateau, scellee, regionRemarque, trace, bilanAvant, aide);
 
   const clavier = e => {
     // Partie abandonnée (autre page, ou niveau changé : la zone est la même, mais ses boutons ont été remplacés) : sans
@@ -232,7 +237,7 @@ function devinPartie(zone, niveau) {
     });
     const marque = el("span", coup.ok ? "devine" : null, tache === "cachette" ? String(x + 1) : devinNom(tache, x).charAt(0).toUpperCase());
     trace.appendChild(marque);
-    while (trace.childNodes.length > 30) trace.firstChild.remove();
+    while (trace.childNodes.length > n - Math.max(0, (Math.ceil(n / 10) - 2) * 10)) trace.firstChild.remove();
     // Niveau 4 : ce que la machine remarque, tous les dix coups (constat sur les trente derniers coups)
     if (partie.second) {
       const r = devinRemarque(partie, derniereRemarque);
@@ -240,11 +245,10 @@ function devinPartie(zone, niveau) {
         const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1), m = Math.min(n, DEVIN_FENETRE);
         const ancienne = devinTexteFaille(tache, r.faille);
         const phrase = T("Coup {0}.", n) + " " + (r.type === "faille"
-          ? T("Sur vos {0} derniers coups, je remarque ceci : {1}.", m, minuscule(ancienne.titre)) + " " + ancienne.detail
+          ? T("Sur vos {0} derniers coups, une habitude ressort : « {1} ».", m, minuscule(ancienne.titre)) + " " + ancienne.detail
           : T("Habitude corrigée : « {0} » ne se voit plus sur vos {1} derniers coups.", minuscule(ancienne.titre), m) + (r.actuelle ? " " + devinTexteFaille(tache, r.actuelle).detail : ""));
         remarque.textContent = typo(phrase);
         remarque.hidden = false;
-        annoncer(phrase);
         derniereRemarque = r.type === "faille" ? r.faille : null;
       }
     }
@@ -343,8 +347,10 @@ function devinBilan(zone, partie) {
   devinPoids(partie).slice(0, 4).forEach(({ id, poids: w }) => {
     const li = el("li");
     const barre = el("span", "devin-barre");
-    barre.style.setProperty("--part", Math.max(2, Math.round(100 * w)) + "%");
-    li.append(el("span", "devin-libelle", T(DEVIN_HYPOTHESES[id] || id)), barre, el("span", "devin-part", Math.round(100 * w) + PC));
+    // Une part non nulle reste visible (2 % au moins) ; une part nulle, vide
+    const pc = Math.round(100 * w);
+    barre.style.setProperty("--part", (pc ? Math.max(2, pc) : 0) + "%");
+    li.append(el("span", "devin-libelle", T(DEVIN_HYPOTHESES[id] || id)), barre, el("span", "devin-part", pc + PC));
     poids.appendChild(li);
   });
   zone.appendChild(poids);
