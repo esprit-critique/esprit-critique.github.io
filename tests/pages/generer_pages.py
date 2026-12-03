@@ -77,7 +77,7 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
       <p class="retour-site"><a class="bouton" href="{'./' if langue == 'en' else lien('./')}">{t['retour']}</a></p>
     </main>
     <footer class="pied">
-      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a> · <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a> · <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
+      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a>&nbsp;· <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a>&nbsp;· <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
@@ -537,7 +537,7 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
     <main>
 {corps}    </main>
     <footer class="pied">
-      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a> · <a href="{accueil}{pied[1]}">{t['pied'][1]}</a> · <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
+      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a>&nbsp;· <a href="{accueil}{pied[1]}">{t['pied'][1]}</a>&nbsp;· <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
