@@ -174,3 +174,19 @@ Voir `tests/propositions-etymologies.md`. À reprendre quand une source sérieus
 - S23 cum hoc ergo propter hoc, « avec ceci, donc à cause de ceci » : IEP (« Fallacies ») seulement, de nouveau lisible ;
   la SEP n'en parle pas. Manque une seconde source.
 - Sans aucune source : secundum quid (S27), cryptomnésie (B27), apophénie et paréidolie (B33), reductio ad Hitlerum (S3).
+
+## Atelier « Imprévisible ? » : sources non lues (3 décembre 2026, non affichées)
+
+Contre-vérification par l'agent `verificateur-sources` (détail dans `tests/propositions-imprevisible.md`, section
+« Écartés ») : sources primaires inaccessibles depuis la session (hôtes refusés), aucune seconde source sérieuse lue.
+Rien n'en est affiché ; l'atelier s'en passe.
+- L'« oracle d'Aaronson » : programme qui devine la prochaine touche (F ou D) d'après les précédentes, juste « about
+  70% » des fois selon une copie non officielle du passage. À lire : Scott Aaronson, *Quantum Computing Since
+  Democritus*, Cambridge University Press, 2013, chapitre 19 « Free will » (p. 290-306,
+  doi:10.1017/CBO9780511979309.020), ou https://www.scottaaronson.com/democritus/lec18.html. Texte prêt dans le fichier
+  de propositions. Attention : ce chiffre côtoierait le score de la machine du site (58 à 60 % pour un joueur simulé
+  ordinaire), ce que le texte devrait expliquer (autre jeu, autres joueurs).
+- Cache-cache de Rubinstein, Tversky et Heller (« Naive Strategies in Competitive Games », Springer, 1997, p. 394-402) :
+  évitement des cases des bouts parmi quatre cases en ligne, non vu dans une source lue (les extraits disent seulement
+  que la case centrale distinctive est la plus choisie). À lire : le chapitre, ou Crawford et Iriberri, *American
+  Economic Review*, 2007.

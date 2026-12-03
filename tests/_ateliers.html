@@ -721,6 +721,88 @@ f.onload = async () => {
     await pause(30);
     ok("écrire le hasard : saisie au clavier (P et F)", /Votre suite/.test(vue().textContent));
 
+    // ---------- Imprévisible ? (devin-interface.js ; le moteur a son banc, « devin ») ----------
+    {
+      const avant = erreursJS.length;
+      const cliquerJusqua = async (n, choisir) => { for (let k = 0; k < n; k++) { visibles(".choix")[choisir(k)].click(); if (k % 10 === 0) await pause(5); } await pause(30); };
+      // Même adresse : pas de changement de page ; on passe donc par l'accueil pour relancer l'atelier
+      const ouvrir = async () => { await aller("accueil"); await ouvrir(); };
+      const coup = () => Number((vue().querySelector(".quiz-entete").textContent.match(/(\d+) \//) || [])[1]);
+      await ouvrir();
+      ok("imprévisible : niveaux Auto et 1 à 4, auto par défaut", vue().querySelectorAll(".puces-niveau .puce").length === 5 && vue().querySelector(".puces-niveau .puce.active").textContent === "Auto");
+      ok("imprévisible : niveau 1, deux choix, prédiction notée avant le premier coup", visibles(".choix").length === 2 && /notée, face cachée/.test(vue().querySelector(".devin-etat").textContent) && !visibles(".devin-scellee + *").some(e => /bilan/.test(e.textContent)));
+      ok("imprévisible : pas de bilan avant le minimum", vue().querySelector(".zone-jeu .bouton.secondaire").hidden);
+      await cliquerJusqua(5, k => k % 2);
+      controler();
+      const boutons = visibles(".devin-boutons .choix")[1].getBoundingClientRect(), revele = vue().querySelector(".devin-revelation").getBoundingClientRect();
+      ok("imprévisible : boutons et révélation à l'écran pendant la partie", boutons.top >= 0 && revele.bottom <= w.innerHeight - (w.innerWidth < 760 ? 70 : 0), Math.round(boutons.top) + " / " + Math.round(revele.bottom) + " px");
+      ok("imprévisible : la prédiction révélée après chaque choix", /Prédiction\s:\s(gauche|droite)\.\s(Deviné|Raté pour elle)/.test(vue().querySelector(".devin-revelation").textContent) && vue().querySelectorAll(".devin-trace span").length === 5, vue().querySelector(".devin-revelation").textContent);
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "1", bubbles: true }));
+      await pause(20);
+      ok("imprévisible : flèches et chiffres au clavier", coup() === 9, String(coup()));
+      await cliquerJusqua(92, k => (k + 1) % 2);
+      ok("imprévisible : bilan à 100 coups", !!vue().querySelector(".grand-score") && /\/ 100/.test(vue().querySelector(".grand-score").textContent));
+      controler();
+      ok("imprévisible : alternance parfaite, lue et nommée", /La machine vous a lu/.test(vue().textContent) && /Vous changez de côté trop souvent/.test(vue().querySelector(".devin-failles").textContent), vue().textContent.slice(0, 200));
+      ok("imprévisible : courbe (dix tranches), quatre hypothèses pesées, calcul en détail", vue().querySelectorAll(".devin-courbe rect").length === 10 && vue().querySelectorAll(".devin-poids li").length === 4 && !!vue().querySelector(".calcul-detail"));
+      ok("imprévisible : bilan sans texte suspect", textesSuspects().length === 0, textesSuspects().join(", "));
+      const memo = w.eval("lire('imprevisible', [])");
+      ok("imprévisible : partie enregistrée (niveau, coups, devinés)", memo.length === 1 && memo[0].v === 1 && memo[0].n === 100 && memo[0].k > 80, JSON.stringify(memo));
+      ok("imprévisible : lu par la machine, le niveau automatique reste au 1", w.eval("niveauAtelier('imprevisible').niveau") === 1);
+      // Échapper à la machine : le joueur d'essai lit la prédiction notée (point d'accès réservé au banc) et la déjoue
+      w.eval("window.__devinOrig = devinPredire; devinPredire = p => (window.__devinNotee = window.__devinOrig(p));");
+      await ouvrir();
+      for (let k = 0; k < 40; k++) visibles(".devin-boutons .choix")[1 - w.__devinNotee.predit].click();
+      await pause(20);
+      vue().querySelector(".zone-jeu .bouton.secondaire").click();
+      await pause(30);
+      w.eval("devinPredire = window.__devinOrig;");
+      ok("imprévisible : déjouée, elle le dit ; le niveau automatique passe au 2", /Vous l'avez déjouée/.test(vue().textContent) && w.eval("niveauAtelier('imprevisible').niveau") === 2 && /Niveau suivant/.test(vue().textContent));
+      // Niveau 2 : pierre, feuille, ciseaux, au clavier (1 : pierre, à chaque manche)
+      await ouvrir();
+      ok("imprévisible : niveau 2 en auto, trois coups", visibles(".devin-boutons .choix").length === 3 && /Pierre, feuille, ciseaux/.test(vue().querySelector(".devin-titre").textContent));
+      for (let k = 0; k < 45; k++) d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "1", bubbles: true }));
+      await pause(30);
+      controler();
+      ok("imprévisible : niveau 2, toujours pierre, lu et nommé", !!vue().querySelector(".grand-score") && /pierre|même coup/.test(vue().querySelector(".devin-failles").textContent) && /360 étudiants/.test(vue().textContent), vue().textContent.slice(0, 200));
+      // Niveau changé en cours de partie : les touches vont à la nouvelle partie, pas à l'abandonnée
+      await ouvrir();
+      for (let k = 0; k < 3; k++) d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "1", bubbles: true }));
+      vue().querySelectorAll(".puces-niveau .puce")[1].click();
+      await pause(30);
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+      await pause(10);
+      ok("imprévisible : niveau changé en cours de partie, le clavier suit la nouvelle", visibles(".devin-boutons .choix").length === 2 && coup() === 2, String(coup()));
+      // Niveau 3 : la cachette, choisie à la main
+      vue().querySelectorAll(".puces-niveau .puce")[3].click();
+      await pause(30);
+      const cases = visibles(".devin-grille .choix");
+      ok("imprévisible : niveau 3, neuf cases nommées", cases.length === 9 && cases[4].getAttribute("aria-label") === "Case 5, au centre");
+      cases[4].click();
+      await pause(10);
+      ok("imprévisible : cachette, cases fouillées et la vôtre marquées en texte", vue().querySelectorAll(".devin-grille .fouillee").length === 3 && /vous/.test(vue().querySelector(".devin-grille .ici").textContent));
+      for (let k = 1; k < 36; k++) visibles(".devin-grille .choix")[4].click();
+      await pause(30);
+      controler();
+      ok("imprévisible : niveau 3, toujours au centre, lu et nommé", !!vue().querySelector(".grand-score") && /centre|même cachette/.test(vue().querySelector(".devin-failles").textContent));
+      // Niveau 4 : remarques en direct, tous les dix coups à partir du vingtième
+      vue().querySelector("button[data-suivant]").click();
+      await pause(30);
+      vue().querySelectorAll(".puces-niveau .puce")[4].click();
+      await pause(30);
+      await cliquerJusqua(19, k => k % 2);
+      const avantRemarque = vue().querySelector(".devin-remarque").hidden;
+      await cliquerJusqua(1, () => 0);
+      ok("imprévisible : niveau 4, remarque au coup 20 seulement", avantRemarque && !vue().querySelector(".devin-remarque").hidden && /^Coup 20\. Sur vos 20 derniers coups/.test(vue().querySelector(".devin-remarque").textContent), vue().querySelector(".devin-remarque").textContent);
+      controler();
+      ok("imprévisible : aucune erreur", erreursJS.length === avant, erreursJS.slice(avant).join(" | "));
+      await aller("portrait");
+      ok("imprévisible : bloc du portrait", /la machine vous a deviné \d+ fois sur \d+/.test(vue().textContent));
+      w.localStorage.removeItem("imprevisible");
+    }
+
     // ---------- Trois questions faciles (CRT) ----------
     await aller("tests/crt");
     let champsCRT = visibles("input.champ");
@@ -878,7 +960,7 @@ f.onload = async () => {
 
     // ---------- Portrait ----------
     await aller("portrait");
-    ok("portrait : page affichée (14 cartes + « Le Grand test »)", vue().id === "vue-portrait" && vue().querySelectorAll("article.carte").length === 15);
+    ok("portrait : page affichée (15 cartes + « Le Grand test »)", vue().id === "vue-portrait" && vue().querySelectorAll("article.carte").length === 16);
     ok("portrait : mesures disponibles", vue().querySelectorAll("article.carte:not(.a-mesurer)").length >= 7, vue().querySelectorAll("article.carte:not(.a-mesurer)").length + " mesures");
     ok("portrait : courbe d'étalonnage", !!vue().querySelector("svg.graphe"));
     ok("portrait : sans texte suspect", textesSuspects().length === 0, textesSuspects().join());

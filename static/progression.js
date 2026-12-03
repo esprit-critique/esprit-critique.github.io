@@ -28,6 +28,7 @@ const MAITRISE_JEUX = {
   illusion: ["perception", "aucun", 0],   // mesure d'une illusion, pas d'une force
   hasard: ["perception", "note", 0.5],   // laquelle des deux suites est au hasard
   "ecrire-hasard": ["perception", "aucun", 0],   // imiter le hasard : un profil, pas un score
+  imprevisible: ["perception", "aucun", 0],   // contre une machine : son score dépend d'elle autant que du joueur
   correlation: ["perception", "note", 0.25],   // estimer une corrélation parmi quatre
   graphiques: ["perception", "note", 0.25],   // repérer le piège parmi plusieurs
   crt: ["raisonner", "note", 0],   // réponse libre

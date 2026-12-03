@@ -22,7 +22,7 @@ const SECTIONS_ATELIERS = [
 // accessible au plus long. Les identifiants des ateliers ne changent pas : adresses, résultats et parcours restent.
 const THEMES_ATELIERS = [
   { id: "monde", titre: "Le monde en chiffres", picto: "monde", couleur: "#2a8a5c", ateliers: ["monde", "pays", "mortalite", "chronologie", "nord", "grandeurs"] },
-  { id: "hasard", titre: "Le hasard", picto: "hasard", couleur: "#9a4f9e", ateliers: ["hasard", "ecrire-hasard"] },
+  { id: "hasard", titre: "Le hasard", picto: "hasard", couleur: "#9a4f9e", ateliers: ["imprevisible", "hasard", "ecrire-hasard"] },
   { id: "confiance", titre: "Savoir ce qu'on sait", picto: "jauge", couleur: "#5b5bb5", ateliers: ["vrai-faux", "intervalles", "foule", "comprendre"] },
   { id: "percevoir", titre: "Percevoir", picto: "illusion", couleur: "#1d4f91", ateliers: ["illusion", "points", "correlation", "graphiques"] },
   { id: "pieges", titre: "Pièges célèbres", picto: "portes", couleur: "#8a3f8f", ateliers: ["crt", "monty-hall", "wason", "anniversaires", "wald", "classiques"] },
@@ -505,6 +505,8 @@ const PICTOS = {
   calendrier: '<rect x="6" y="10" width="36" height="32" class="fond"/><rect x="6" y="10" width="36" height="32"/><path d="M6 18h36M15 6v8M33 6v8"/><circle cx="12" cy="24" r="1.7" class="plein"/><circle cx="20" cy="24" r="1.7" class="plein"/><circle cx="28" cy="24" r="1.7" class="plein"/><circle cx="36" cy="24" r="1.7" class="plein"/><circle cx="12" cy="30" r="1.7" class="plein"/><circle cx="20" cy="30" r="3.2" class="plein"/><circle cx="28" cy="30" r="1.7" class="plein"/><circle cx="36" cy="30" r="1.7" class="plein"/><circle cx="12" cy="36" r="1.7" class="plein"/><circle cx="20" cy="36" r="1.7" class="plein"/><circle cx="28" cy="36" r="3.2" class="plein"/>',
   illusion: '<path d="M12 16h24M12 33h24"/><path d="M12 16 6 10M12 16l-6 6M36 16l6-6M36 16l6 6M12 33l6-6M12 33l6 6M36 33l-6-6M36 33l-6 6" class="ailette-picto"/>',
   pensee: '<path d="M14 30c-5 0-8-3.5-8-8 0-4 3-7.5 7-8 1-5 5.5-8 10-8 4 0 7.5 2.2 9 5.5 5.2-.3 9 3.5 9 8.5 0 5-4 8.5-8.5 8.5H14z" class="fond"/><path d="M14 30c-5 0-8-3.5-8-8 0-4 3-7.5 7-8 1-5 5.5-8 10-8 4 0 7.5 2.2 9 5.5 5.2-.3 9 3.5 9 8.5 0 5-4 8.5-8.5 8.5H14z"/><circle cx="16" cy="37" r="2.6" class="plein"/><circle cx="11" cy="43" r="1.8" class="plein"/><path d="M21 15.5c.8-2.5 3-3.8 5.3-3.4 2.4.4 3.9 2.6 3.5 4.9-.4 2.4-3.6 2.8-4 5.3"/><circle cx="25.7" cy="25.6" r="1.1" class="plein"/>',
+  // Imprévisible ? : un œil qui vous lit, et la prédiction qu'il a notée
+  devin: '<path d="M4 22c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12S9 30 4 22z" class="fond"/><path d="M4 22c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12S9 30 4 22z"/><circle cx="24" cy="22" r="6.5"/><circle cx="24" cy="22" r="2.6" class="plein"/><path d="M15 41h18"/><path d="M19 37.5h10"/>',
   carte: '<rect x="4" y="9" width="40" height="30" class="fond"/><rect x="4" y="9" width="40" height="30"/><path d="M4 24h40M17.3 9v30M30.7 9v30M4 16.5h40M4 31.5h40" class="pointille"/><circle cx="13" cy="19" r="3" class="plein"/><circle cx="35" cy="27" r="3" class="plein"/><path d="M24 2v5m-2.5-2.5L24 2l2.5 2.5"/>',
   citation: '<path d="M6 34c0-9 4-16 12-19l2 3c-4 2-7 6-7 10h6v12H6z" class="plein"/><path d="M26 34c0-9 4-16 12-19l2 3c-4 2-7 6-7 10h6v12H26z" class="fond"/><path d="M26 34c0-9 4-16 12-19l2 3c-4 2-7 6-7 10h6v12H26z"/>',
   arbre: '<circle cx="24" cy="8" r="4" class="plein"/><path d="M24 12v4M24 16 12 26M24 16l12 10"/><circle cx="12" cy="29" r="3.5" class="fond"/><circle cx="36" cy="29" r="3.5" class="fond"/><circle cx="12" cy="29" r="3.5"/><circle cx="36" cy="29" r="3.5"/><path d="M12 32.5 7 40M12 32.5l5 7.5M36 32.5 31 40M36 32.5l5 7.5"/><circle cx="7" cy="41" r="2.4" class="plein"/><circle cx="31" cy="41" r="2.4" class="plein"/>'
@@ -526,7 +528,7 @@ const ATELIERS_DES_FICHES = {
   "biais:conjonction": ["#tests/classiques"],
   "biais:taux-de-base": ["#tests/depistage", "#tests/classiques"],
   "biais:procureur": ["#tests/depistage", "#tests/classiques"],
-  "biais:erreur-du-joueur": ["#chiffres/ecrire-hasard", "#chiffres/hasard", "#tests/classiques"],
+  "biais:erreur-du-joueur": ["#chiffres/ecrire-hasard", "#chiffres/imprevisible", "#chiffres/hasard", "#tests/classiques"],
   "biais:apophenie": ["#chiffres/hasard", "#tests/anniversaires"],
   "biais:confirmation": ["#tests/regle-246", "#tests/wason"],
   "biais:croyance-logique": ["#tests/wason"],
@@ -911,6 +913,15 @@ function afficherPortrait() {
     for (let m = 1; m <= 50; m++) plusLongueAttendue += 1 - (m === 1 ? 0 : probaSeriesAuPlus(50, m - 1));
     ajouter("Le hasard", "#c23b5a", "#chiffres/ecrire-hasard", paragraphe(T("Dans vos suites inventées, vous changez de face {0} fois sur 49 en moyenne (une vraie pièce : 24,5), et votre plus longue série mesure {1} lancers (une vraie pièce : environ {2}).", fr(Number(moyenne(suites.map(x => x.c)).toFixed(1))), fr(Number(moyenne(suites.map(x => x.l)).toFixed(1))), fr(Number(plusLongueAttendue.toFixed(1))))));
   } else ajouter("Le hasard", "#c23b5a", "#chiffres/ecrire-hasard", null, "Savez-vous imiter une vraie pièce de monnaie ?");
+
+  // 5 bis. Imprévisible ? (devin-interface.js) : parties lues telles qu'importées, d'où le filtre sur leur cohérence
+  const devinees = lire("imprevisible", []).filter(x => DEVIN_NIVEAUX[x.v] && x.n > 0 && x.k <= x.n);
+  if (devinees.length) {
+    const n = devinees.reduce((t, x) => t + x.n, 0), k = devinees.reduce((t, x) => t + x.k, 0);
+    const attendu = devinees.reduce((t, x) => t + x.n * DEVIN_NIVEAUX[x.v].fouille / DEVIN_NIVEAUX[x.v].K, 0);
+    ajouter("Imprévisible ?", "#5b4b9a", "#chiffres/imprevisible", paragraphe(T("Sur {0}, la machine vous a deviné {1} fois sur {2} ({3}). Face à un joueur parfaitement au hasard, elle en aurait deviné {4} en moyenne ({5}).",
+      pluriel(devinees.length, "partie"), k, n, pct(k / n), fr(Math.round(attendu)), pct(attendu / n))));
+  } else ajouter("Imprévisible ?", "#5b4b9a", "#chiffres/imprevisible", null, "Une machine peut-elle deviner vos choix avant vous ?");
 
   // 6. Monty Hall
   const monty = lire("montyHall", null);
