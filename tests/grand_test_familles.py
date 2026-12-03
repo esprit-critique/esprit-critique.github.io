@@ -80,6 +80,8 @@ for f in ("chiffres.js", "perception.js", "experiences.js", "raisonner.js", "pra
         # Un atelier de JEUX s'ouvre en #chiffres/…, une expérience en #tests/… (selon le tableau qui le reçoit)
         jeu = src.rfind("JEUX", 0, m.start()) > src.rfind("EXPERIENCES", 0, m.start())
         ateliers.add(("#chiffres/" if jeu else "#tests/") + m.group(1))
+# « Imprévisible ? » est déclaré par une constante (JEUX.push({ id: DEVIN_ID, … }), devin-interface.js)
+ateliers.add("#chiffres/" + re.search(r'const DEVIN_ID = "([^"]+)"', lire("devin-interface.js")).group(1))
 
 # ===================== Oracle =====================
 def phrases(t):
@@ -180,7 +182,7 @@ if R:
     mauvaises_fiches = [(f["id"], x) for f in familles for x in f["fiches"] if x not in ids_fiches]
     ok("fiches liées : toutes existent dans donnees.js (" + str(len(ids_fiches)) + " fiches)", not mauvaises_fiches and len(ids_fiches) == 90, mauvaises_fiches)
     mauvais_ateliers = [(f["id"], x) for f in familles for x in f["ateliers"] if x not in ateliers]
-    ok("ateliers liés : tous existent (" + str(len(ateliers)) + " ateliers relevés)", not mauvais_ateliers and len(ateliers) == 45, mauvais_ateliers)
+    ok("ateliers liés : tous existent (" + str(len(ateliers)) + " ateliers relevés)", not mauvais_ateliers and len(ateliers) == 46, mauvais_ateliers)
 
     pb_texte, pb_choix, pb_phrases, pb_doublons, pb_oracle = [], [], [], [], []
     for f in familles:

@@ -530,8 +530,10 @@ f.onload = async () => {
     const espaces = t => t.replace(/[  ]/g, " ");
     const numI = qI.cas === qI.fiche.cas ? 1 : 2;
     const attendu = indices[w.eval("cleFiche")(qI.type, qI.fiche) + "#" + numI];
-    const debutI = espaces(passages.map(p => p.textContent).join("")).indexOf(attendu);
-    ok("indice : la situation se découpe en passages qui la recomposent", passages.length >= 2 && espaces(passages.map(p => p.textContent).join("")) === espaces(qI.cas) && debutI >= 0);
+    // Les passages (span role="button") laissent l'espace qui les suit hors d'eux : on relit le paragraphe entier
+    const recompose = espaces(vue().querySelector("p.cas").textContent);
+    const debutI = recompose.indexOf(attendu);
+    ok("indice : la situation se découpe en passages qui la recomposent", passages.length >= 2 && passages.every(p => p.getAttribute("role") === "button" && p.tabIndex === 0) && recompose === espaces(qI.cas) && debutI >= 0);
     passages.find(p => Number(p.dataset.debut) <= debutI && Number(p.dataset.fin) > debutI).click(); await pause(3);
     ok("indice : passage juste, indice surligné", /Bien vu/.test(vue().textContent) && espaces(vue().querySelector("p.cas mark.indice").textContent) === attendu);
     // Révision : une situation supplémentaire, différente d'une révision à l'autre

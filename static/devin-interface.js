@@ -255,7 +255,7 @@ function devinPartie(zone, niveau) {
   remarque.hidden = true;
   regionRemarque.setAttribute("role", "status");
   regionRemarque.appendChild(remarque);
-  const bilanAvant = el("button", "bouton secondaire", "Voir le bilan maintenant");
+  const bilanAvant = el("button", "bouton secondaire devin-avant", "Voir le bilan maintenant");
   bilanAvant.type = "button";
   bilanAvant.hidden = true;
   bilanAvant.addEventListener("click", () => terminer());
