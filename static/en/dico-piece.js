@@ -12,6 +12,8 @@ EN_AJOUTER([
   ["{0} : un lien observé avec {1}", "{0}: an observed link with {1}"],
   ["{0} améliore {1}", "{0} improves {1}"],
   ["{0} et {1} : les résultats d'une étude", "{0} and {1}: the results of a study"],
+  ["{0} : rien n'a bougé, c'est bien la preuve que ça ne marche pas", "{0}: nothing has changed, proof that it doesn't work"],
+  ["{0} : {1} de {2} %, c'est bien la preuve que ça ne marche pas", "{0}: {1} {2}%, proof that it doesn't work"],
   ["{0} : {1} de {2} %, c'est bien la preuve que ça marche", "{0}: {1} {2}%, proof that it works"],
   ["{0} : {1} de {2} % depuis {3}", "{0}: {1} {2}% since {3}"],
   ["{0} : {1} {2} en {3}, {4} en {5}.", "{0}: {1} {2} in {3}, {4} in {5}."],
@@ -34,6 +36,8 @@ EN_AJOUTER([
   ["Recommandation : {0}.", "Recommended by {0}."],
   ["« Sans {0}, {1}. Il faut donc continuer », prévient {2}.", "“Without {0}, {1}. So we must carry on,” warns {2}."],
   ["« C'est {0} ou {1} », tranche {2}.", "“It's {0} or {1},” declares {2}."],
+  ["« Depuis {0}, rien n'a bougé : c'est bien la preuve que cela ne marche pas », dénonce un détracteur {1}.", "“Since {0}, nothing has changed: proof that it doesn't work,” objects a critic of the measure."],
+  ["« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela ne marche pas », dénonce un détracteur {3}.", "“Since {0}, it's {1} {2}%: proof that it doesn't work,” objects a critic of the measure."],
   ["« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela marche », se félicite {3}.", "“Since {0}, it's {1} {2}%: proof that it works,” says {3}, delighted."],
   ["« {0} a changé la donne », affirme {1}.", "“{0} has changed everything,” says {1}."],
   ["« Dire que {0} a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise {1}.", "“To say that {0} has changed everything would be premature: it will take time to measure its effect,” {1} explains."],
@@ -59,7 +63,9 @@ EN_AJOUTER([
   ["C'est simple : {0}, ou {1}.", "It's simple: {0}, or {1}."],
   ["{0} : {1} € seulement. Oui, vraiment !", "{0}: only €{1}. Yes, really!"],
   ["{0} : de {1} à {2} {3}. Énorme !", "{0}: from {1} to {2} {3}. Huge!"],
-  ["Depuis {0}, {1} est {2} de {3} %. C'est bien la preuve que ça marche !", "Since {0}, {1} is {2} {3}%. Proof that it works!"],
+  ["Depuis {0}, {1} : rien n'a bougé. C'est bien la preuve que ça ne marche pas !", "Since {0}, {1}: no change. Proof that it doesn't work!"],
+  ["Depuis {0}, {1} : {2} de {3} %. C'est bien la preuve que ça ne marche pas !", "Since {0}, {1}: {2} {3}%. Proof that it doesn't work!"],
+  ["Depuis {0}, {1} : {2} de {3} %. C'est bien la preuve que ça marche !", "Since {0}, {1}: {2} {3}%. Proof that it works!"],
   ["{0} : {1} {2} en moyenne. Voilà ce que vit {3} !", "{0}: {1} {2} on average. That's life for {3}!"],
   ["{0} : {1} {2} en médiane. Voilà ce que vit {3}.", "{0}: {1} {2} as a median. That's life for {3}."],
   ["{0} : à découvrir, et à juger par vous-même.", "{0}: try it, and judge for yourself."],
@@ -118,5 +124,7 @@ EN_AJOUTER([
   ["Résultat : {0} %, objectif pas encore atteint.", "Result: {0}%, goal not yet met."],
   ["{0} passe de {1} % à {2} %, soit une hausse de {3} %.", "{0} goes from {1}% to {2}%, a rise of {3}%."],
   ["{0} passe de {1} % à {2} %, soit {3} points de plus.", "{0} goes from {1}% to {2}%, {3} points more."],
-  ["{0} passe de {1} % à {2} %, soit {3} points de moins.", "{0} goes from {1}% to {2}%, {3} points less."]
+  ["{0} passe de {1} % à {2} %, soit {3} points de moins.", "{0} goes from {1}% to {2}%, {3} points less."],
+  ["Depuis {0}, {1} est {2} de {3} %. C'est bien la preuve que ça ne marche pas !", "Since {0}, {1} is {2} {3}%. Proof that it doesn't work!"],
+  ["Depuis {0}, {1} est {2} de {3} %. C'est bien la preuve que ça marche !", "Since {0}, {1} is {2} {3}%. Proof that it works!"]
 ]);

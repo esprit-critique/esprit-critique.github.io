@@ -443,7 +443,8 @@ const pieceSigne = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fr(Math.abs(v));
 function pieceQuestion(p, q) {
   if (p.feuilles) return T("Pièce {0} : {1}", q.feuille + 1, pieceQuestion({ ...p, feuilles: null }, q));
   const m = PIECE_MONDES.find(x => x.id === p.monde);
-  if (q.type === "variation") return T("D'après la pièce, de combien {0} a-t-il varié entre {1} et {2}, en pourcentage ?", T(m.mesure), q.a1, q.a2);
+  // La mesure en tête, suivie de deux-points : elle peut être au pluriel (« les ventes »), qu'aucun verbe n'accorde ici
+  if (q.type === "variation") return T("D'après la pièce, {0} : quelle variation entre {1} et {2}, en pourcentage ?", T(m.mesure), q.a1, q.a2);
   if (q.type === "variation-bilan") return T("D'après l'encadré chiffré, de combien le dernier relevé s'écarte-t-il de la moyenne des trois années précédentes, en pourcentage ?");
   if (q.type === "remise") return T("Par rapport au prix pratiqué jusqu'au mois dernier, quelle est la vraie remise, en pourcentage ?");
   if (q.type === "ecart-sondage") return T("Combien de points de pourcentage séparent le oui du non ?");
