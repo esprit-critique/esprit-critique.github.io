@@ -42,7 +42,8 @@ f.onload = async () => {
     const visibles = sel => [...vue().querySelectorAll(sel)].filter(e => !e.disabled && e.offsetParent !== null);
     const textesSuspects = () => {
       const t = vue().textContent;
-      return ["undefined", "NaN", "null", "[object", "Infinity"].filter(m => t.includes(m));
+      // Chaque mot trouvé, avec ce qui l'entoure : le rapport dit où chercher
+      return ["undefined", "NaN", "null", "[object", "Infinity"].filter(m => t.includes(m)).map(m => { const i = t.indexOf(m); return m + " (« " + t.slice(Math.max(0, i - 60), i + 30).replace(/\s+/g, " ") + " »)"; });
     };
     const remplir = (champ, valeur) => { champ.value = valeur; champ.dispatchEvent(new w.Event("input", { bubbles: true })); };
 

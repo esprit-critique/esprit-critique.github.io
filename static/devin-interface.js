@@ -386,7 +386,7 @@ function devinBilan(zone, partie) {
 
 // Barres de la courbe d'apprentissage, et ligne du hasard (pointillée : pas de couleur seule)
 function devinDessinCourbe(courbe, hasard) {
-  const L = 320, H = 150, g = 34, d = 8, haut = 10, bas = 24;
+  const L = 320, H = 150, g = 40, d = 8, haut = 10, bas = 24;   // g : place des « 100 % », sans rognure
   const s = svg("svg", { viewBox: `0 0 ${L} ${H}`, class: "devin-courbe", role: "img", "aria-label": T("Coups devinés par tranche de dix coups") });
   const y = v => haut + (1 - v) * (H - haut - bas);
   [0, 0.5, 1].forEach(v => {
