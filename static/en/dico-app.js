@@ -259,7 +259,7 @@ EN_AJOUTER([
   ["Lien du site : {0}", "Site link: {0}"],
   ["Mode sobre activé : l'essentiel, sans points ni distractions.", "Plain mode on: the essentials, without points or distractions."],
   ["Mode sobre quitté.", "Plain mode off."],
-  ["{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", "{0} biases and {1} fallacies, a quiz that comes back to your mistakes, and {2} workshops: real data, perception, classic experiments and philosophy."],
+  ["{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers en {3} thèmes, des chiffres du monde à la vérification d'une information.", "{0} biases and {1} fallacies, a quiz that comes back to your mistakes, and {2} workshops in {3} themes, from world figures to checking a piece of information."],
   ["Revenir au sommaire", "Back to contents"],
   ["Votre fil de mémoire est vide. Chaque notion apprise au quiz y laissera un trait, qui pâlira jusqu'à sa révision.", "Your memory thread is empty. Each notion you learn in the quiz will leave a mark here, which will fade until it is due for review."],
   ["{0} sur {1} s'effacent : leur révision est due.", "{0} of {1} are fading: their review is due."],

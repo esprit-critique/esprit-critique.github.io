@@ -565,7 +565,7 @@ const EXPERIENCES_PENSEE = [
     options: ["Oui", "Non, mais il est raisonnable de ne pas y croire", "Non, et rien ne permet donc de croire quoi que ce soit"],
     discussion: "Descartes doutait de tout ce dont on peut douter, jusqu'à trouver une certitude : « Je pense, donc je suis. » Putnam soutient que l'hypothèse se réfute elle-même : un cerveau dans une cuve ne pourrait pas même former la pensée « je suis un cerveau dans une cuve », faute de lien avec de vraies cuves. D'autres répondent qu'il suffit que nos croyances soient raisonnables, sans être certaines.",
     critique: "Pour l'esprit critique : exiger la certitude absolue conduit à ne plus rien croire. Ce qui compte, c'est d'ajuster sa confiance aux preuves, ni plus ni moins.",
-    liens: [["#chiffres/vrai-faux", "Atelier : vrai ou faux, avec confiance"]] }
+    liens: [["#chiffres/vrai-faux", "Atelier : vrai ou faux ?"]] }
 ];
 
 // ===================== Les expériences =====================

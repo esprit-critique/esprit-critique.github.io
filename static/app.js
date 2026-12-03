@@ -2611,7 +2611,7 @@ function transitionDeVue(majDom) {
 if (PIECE_VISIBLE) pieceArticleGuide();
 // Ce que contient le site, en tête du guide (la phrase était sous la salutation de l'accueil) ; chiffres à jour
 function phraseDuSite() {
-  return T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers : données réelles, perception, expériences classiques et philosophie.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length);
+  return T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers en {3} thèmes, des chiffres du monde à la vérification d'une information.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length, THEMES_ATELIERS.length);
 }
 if ($("guide-site")) $("guide-site").prepend(texteNoeud(phraseDuSite() + " "));
 // Guide (plus de 30 écrans sur téléphone) : sous chaque article, un lien qui remonte au sommaire. Hors de l'article,
