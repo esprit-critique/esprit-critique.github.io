@@ -9,14 +9,22 @@
 const MELANGE_JEUX = ["monde", "mortalite", "pays", "nord", "chronologie", "vrai-faux", "hasard", "correlation",
   "graphiques", "classiques", "citations"];
 
-// Session en cours, en mémoire seulement (perdue au rechargement)
-const melange = { dernier: null, juste: 0, total: 0, passees: 0, parSection: {} };
+// Session en cours, en mémoire seulement (perdue au rechargement). jeux : ceux que la partie tire, tous ou ceux d'un
+// thème (#chiffres/melange/<thème>, lien de la page du thème : ateliers.js)
+const melange = { dernier: null, juste: 0, total: 0, passees: 0, parSection: {}, jeux: MELANGE_JEUX };
+
+// Jeux d'une partie : ceux du thème nommé dans l'adresse s'il en a au moins trois parmi les jeux rapides, sinon tous
+function jeuxDuMelange() {
+  const theme = themeAtelier(location.hash.slice(1).split("/")[2] || "");
+  const jeux = theme ? MELANGE_JEUX.filter(id => theme.ateliers.includes(id)) : [];
+  return jeux.length >= 3 ? jeux : MELANGE_JEUX;
+}
 // Une partie : vingt questions répondues (les questions passées ne comptent pas), puis le bilan par catégorie
 const MELANGE_LONGUEUR = 20;
 
 // Tire un jeu au hasard, différent du précédent
 function jeuAuHasard() {
-  const choix = tousLesAteliers().map(a => a.atelier).filter(j => MELANGE_JEUX.includes(j.id));
+  const choix = tousLesAteliers().map(a => a.atelier).filter(j => melange.jeux.includes(j.id));
   const autres = choix.filter(j => j.id !== melange.dernier);
   const pool = autres.length ? autres : choix;
   const jeu = pool[Math.floor(Math.random() * pool.length)];
@@ -132,7 +140,11 @@ JEUX.push({
     melange.total = 0;
     melange.passees = 0;
     melange.parSection = {};
+    melange.jeux = jeuxDuMelange();
     const cadre = el("div", "melange");
+    // Partie d'un seul thème : son nom en étiquette, au-dessus du jeu tiré
+    const theme = melange.jeux !== MELANGE_JEUX ? themeAtelier(location.hash.slice(1).split("/")[2]) : null;
+    if (theme) cadre.appendChild(el("p", "surtitre", T("Thème : {0}", T(theme.titre))));
     cadre.append(el("p", "melange-jeu"), el("div", "melange-partie"), el("p", "source melange-score"));
     zone.appendChild(cadre);
     afficherScoreMelange(cadre);

@@ -49,11 +49,39 @@ f.onload = async () => {
     // ---------- Page des ateliers ----------
     await aller("ateliers");
     const nbJeux = w.eval("JEUX.length"), nbExp = w.eval("EXPERIENCES.length");
-    ok("page ateliers : " + (nbJeux + nbExp) + " cartes", vue().querySelectorAll(".atelier").length === nbJeux + nbExp);
-    ok("page ateliers : 8 sections (mélanges et « Se protéger en ligne » compris)", vue().querySelectorAll(".section-ateliers").length === 8);
-    ok("page ateliers : un pictogramme par carte", vue().querySelectorAll(".atelier svg.picto path, .atelier svg.picto circle, .atelier svg.picto rect").length > 3 * (nbJeux + nbExp));
+    // Thèmes (ateliers.js, THEMES_ATELIERS) : chaque atelier dans un thème et un seul, hors Planche de Galton et Grand test
+    const nbThemes = w.eval("THEMES_ATELIERS.length");
+    const repartition = w.eval(`(() => { const ids = tousLesAteliers().map(a => a.atelier.id), vus = {};
+      THEMES_ATELIERS.forEach(t => t.ateliers.forEach(id => { vus[id] = (vus[id] || 0) + 1; }));
+      return { sansTheme: ids.filter(id => !vus[id] && !ATELIERS_HORS_THEME.includes(id)), doubles: Object.keys(vus).filter(id => vus[id] > 1),
+        inconnus: Object.keys(vus).filter(id => !ids.includes(id) && !(id === "piece" && !PIECE_VISIBLE)),
+        tailles: THEMES_ATELIERS.map(t => ateliersDuTheme(t).length) }; })()`);
+    ok("thèmes : chaque atelier dans un thème", repartition.sansTheme.length === 0, repartition.sansTheme.join(", "));
+    ok("thèmes : aucun atelier dans deux thèmes", repartition.doubles.length === 0, repartition.doubles.join(", "));
+    ok("thèmes : aucun identifiant inconnu", repartition.inconnus.length === 0, repartition.inconnus.join(", "));
+    ok("thèmes : de 2 à 6 ateliers chacun", repartition.tailles.every(n => n >= 2 && n <= 6), repartition.tailles.join(" "));
+    ok("page ateliers : une carte par thème, plus la Planche de Galton", vue().querySelectorAll(".carte-theme").length === nbThemes && vue().querySelectorAll(".grille-themes > .atelier:not(.carte-theme)").length === 1);
+    ok("page ateliers : le nombre de thèmes en étiquette", vue().querySelector(".surtitre").textContent.includes(nbThemes + " thèmes"));
+    ok("page ateliers : un pictogramme par carte", [...vue().querySelectorAll(".grille-themes > .atelier")].every(c => c.querySelectorAll("svg.picto path, svg.picto circle, svg.picto rect").length >= 2));
     ok("page ateliers : suggestion pour commencer", !!vue().querySelector(".conseil a"));
-    ok("page ateliers : l'illusion ouvre la section Percevoir", vue().querySelectorAll(".section-ateliers")[3].querySelector(".atelier").getAttribute("href") === "#chiffres/illusion");
+    ok("page ateliers : chaque carte de thème liste ses ateliers", [...vue().querySelectorAll(".carte-theme")].every(c => c.querySelector("h2 + p").textContent.split("·").length === w.eval("ateliersDuTheme(themeAtelier('" + c.getAttribute("href").split("/")[1] + "')).length")));
+    let cartesVues = 0;
+    for (const t of w.eval("THEMES_ATELIERS.map(t => t.id)")) {
+      await aller("ateliers/" + t);
+      cartesVues += vue().querySelectorAll(".grille-themes .atelier").length;
+      ok("page du thème " + t + " : titre, retour et thème suivant", vue().querySelector("h1").textContent === w.eval("T(themeAtelier('" + t + "').titre)")
+        && !!vue().querySelector('.nav-atelier a[href="#ateliers"]') && /^#ateliers\//.test(vue().querySelector(".atelier-suivant").getAttribute("href")));
+    }
+    ok("pages des thèmes : " + (nbJeux + nbExp - 2) + " cartes d'ateliers en tout", cartesVues === nbJeux + nbExp - 2, String(cartesVues));
+    await aller("ateliers/monde");
+    ok("thème du monde : le mélange de ses jeux en tête", vue().querySelector(".carte-melange-theme").getAttribute("href") === "#chiffres/melange/monde" && vue().querySelector(".carte-melange-theme + .grille-themes") !== null);
+    await aller("ateliers/hasard");
+    ok("thème à moins de trois jeux rapides : pas de mélange", !vue().querySelector(".carte-melange-theme"));
+    await aller("chiffres/pays");
+    ok("atelier : retour vers son thème, suivant dans le thème", vue().querySelector(".nav-atelier a").getAttribute("href") === "#ateliers/monde" && vue().querySelector(".atelier-suivant").getAttribute("href") === "#chiffres/mortalite");
+    await aller("ateliers/inexistant");
+    ok("thème inconnu : page des ateliers", vue().id === "vue-ateliers" && !!vue().querySelector(".grille-themes"));
+    await aller("ateliers");
     const ids = w.eval("tousLesAteliers().map(a => a.adresse)");
     const sansPicto = w.eval("tousLesAteliers().filter(a => !PICTOS[a.atelier.picto]).map(a => a.atelier.id)");
     ok("chaque atelier a un pictogramme existant", sansPicto.length === 0, sansPicto.join(", "));
@@ -858,8 +886,13 @@ f.onload = async () => {
 
     // ---------- Retour à la page des ateliers ----------
     await aller("ateliers");
+    // Les cartes de thème comptent les ateliers essayés (« ✓ 4 / 6 essayés »)
+    const essayesThemes = [...vue().querySelectorAll(".carte-theme .badge")].reduce((n, b) => n + (parseInt(b.textContent.replace(/^\D+/, ""), 10) || 0), 0);
+    ok("page ateliers : ateliers essayés comptés par thème", essayesThemes >= 20, essayesThemes + " essayés");
+    await aller("ateliers/monde");
     const badges = [...vue().querySelectorAll(".atelier .badge")].filter(b => b.textContent.trim());
-    ok("page ateliers : badges de parties jouées", badges.length >= 20, badges.length + " badges");
+    ok("page d'un thème : badges de parties jouées", badges.length >= 5, badges.length + " badges");
+    await aller("ateliers");
     ok("page ateliers : lien vers le portrait", !!vue().querySelector('a[href="#portrait"]'));
     ok("page ateliers : parcours affiché", /Votre parcours/.test(vue().textContent) && vue().querySelectorAll(".bilan-ateliers .tuile").length === 3);
     await aller("accueil");

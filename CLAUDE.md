@@ -19,6 +19,8 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
   de deux feuilles (`pieceDossier()`, zones marquées `feuille` et `format`) ; mentions manquantes : `PIECE_MENTIONS`.
 - `el`, `lienVers`, `lire`, `ecrire`, `melanger`, `generateur`, `aujourdHui`, `annoncer` sont dans `app.js` : un script
   chargé avant lui ne les appelle que dans des fonctions, jamais au chargement. `svg()` est dans `ateliers.js`.
+- Nouvel atelier : l'ajouter à un thème de `THEMES_ATELIERS` (`ateliers.js`, page `#ateliers/<thème>`) et à `MAITRISE_JEUX`
+  (`progression.js`) ; les bancs `ateliers` et `progression` échouent sinon. Son champ `section` range le profil.
 - Nouveau script : l'ajouter avec `defer` (la CSP en `meta` empêche sinon Chrome de télécharger les scripts en parallèle)
   à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans
   `static/sw.js` en changeant le numéro de `CACHE`, et à `verifierChargement()` au début de `app.js`.

@@ -1,4 +1,4 @@
-// Banc d'essai : recherche dans tout le site, sections d'ateliers pliables, « Question au hasard ».
+// Banc d'essai : recherche dans tout le site, thèmes des ateliers, « Question au hasard ».
 // Nécessite le serveur local (python3 app.py) et Playwright (npm ci), avec CHROME=$(python3 tests/navigateur.py) :
 //   node tests/recherche-melange.js            (adresse : http://localhost:8000/, ou variable URL_SITE)
 // Chaque ligne affichée est un contrôle ; le code de sortie vaut 1 si l'un d'eux échoue.
@@ -61,28 +61,36 @@ const ok = (libelle, condition, detail = '') => {
   ok('Échap une seconde fois efface la recherche', (await p.inputValue('#recherche-globale')) === '');
   await p.close();
 
-  // ---------- Sections pliables ----------
-  p = await nouvellePage();
+  // ---------- Thèmes des ateliers ----------
+  p = await nouvellePage(390, 844);
   await p.goto(SITE + '#ateliers', { waitUntil: 'load' });
-  await p.evaluate(() => localStorage.removeItem('sectionsOuvertes'));
-  await p.reload({ waitUntil: 'load' });
   await p.waitForTimeout(300);
-  const nSections = await p.$$eval('.section-ateliers', s => s.length);
-  ok('huit sections d\'ateliers', nSections === 8, String(nSections));
-  // Par défaut, seule la section de l'atelier conseillé (atelierConseille) est dépliée
-  const etat = await p.evaluate(() => ({ conseil: atelierConseille().atelier.section,
-    ouvertes: [...document.querySelectorAll('.section-ateliers')].filter(s => s.querySelector('.pliant').getAttribute('aria-expanded') === 'true' && !s.querySelector('.corps-section').hidden).map(s => s.dataset.section) }));
-  ok('par défaut, seule la section de l\'atelier conseillé est dépliée', etat.ouvertes.length === 1 && etat.ouvertes[0] === etat.conseil, JSON.stringify(etat));
-  await p.click('#section-melange .pliant');
-  const ouverte = await p.getAttribute('#section-melange .pliant', 'aria-expanded');
-  const visible = await p.isVisible('#section-melange .cartes-grille');
-  ok('un clic déplie la section', ouverte === 'true' && visible);
-  await p.reload({ waitUntil: 'load' });
+  const nThemes = await p.evaluate(() => THEMES_ATELIERS.length);
+  ok('une carte par thème', (await p.$$eval('.carte-theme', c => c.length)) === nThemes);
+  // Toucher une carte ouvre la page du thème ; le bouton Retour du navigateur ramène à la page des ateliers
+  await p.click('.carte-theme[href="#ateliers/pieges"]');
   await p.waitForTimeout(300);
-  ok('la section reste dépliée après rechargement', (await p.getAttribute('#section-melange .pliant', 'aria-expanded')) === 'true');
-  await p.click('.sommaire-ateliers .puce:nth-child(2)');
-  await p.waitForTimeout(400);
-  ok('le sommaire ouvre sa section', (await p.getAttribute('#section-monde .pliant', 'aria-expanded')) === 'true');
+  ok('une carte de thème ouvre sa page', p.url().endsWith('#ateliers/pieges') && (await p.textContent('#vue-ateliers h1')) === 'Pièges célèbres');
+  ok('le focus va au titre du thème', await p.evaluate(() => document.activeElement === document.querySelector('#vue-ateliers h1')));
+  await p.click('.carte[href="#tests/monty-hall"]');
+  await p.waitForTimeout(300);
+  ok('depuis un atelier, le lien de retour mène à son thème', (await p.getAttribute('#vue-tests .nav-atelier a', 'href')) === '#ateliers/pieges');
+  await p.goBack();
+  await p.waitForTimeout(300);
+  await p.goBack();
+  await p.waitForTimeout(300);
+  ok('Retour ramène à la page des ateliers', p.url().endsWith('#ateliers') && !!(await p.$('.grille-themes')));
+  // Mélange d'un thème : seuls ses jeux sont tirés
+  await p.goto(SITE + '#chiffres/melange/monde', { waitUntil: 'load' });
+  await p.waitForTimeout(300);
+  const tires = new Set();
+  for (let k = 0; k < 12; k++) {
+    tires.add(await p.getAttribute('.melange-jeu a', 'href'));
+    await p.click('.melange-passer');
+    await p.waitForTimeout(60);
+  }
+  const permis = await p.evaluate(() => themeAtelier('monde').ateliers.map(id => '#chiffres/' + id));
+  ok('mélange du thème : seulement ses jeux', [...tires].every(a => permis.includes(a)), [...tires].join(' '));
   await p.close();
 
   // ---------- Question au hasard ----------
