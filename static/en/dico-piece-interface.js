@@ -60,7 +60,7 @@ EN_AJOUTER([
   ["La conclusion du dossier est :", "The conclusion of the file is:"],
   ["La conclusion de la pièce est :", "The item's conclusion is:"],
   ["Pièce {0} : {1}", "Item {0}: {1}"],
-  ["D'après la pièce, de combien {0} a-t-il varié entre {1} et {2}, en pourcentage ?", "According to the item, by what percentage did {0} change between {1} and {2}?"],
+  ["D'après la pièce, {0} : quelle variation entre {1} et {2}, en pourcentage ?", "According to the item, by what percentage did {0} change between {1} and {2}?"],
   ["D'après l'encadré chiffré, de combien le dernier relevé s'écarte-t-il de la moyenne des trois années précédentes, en pourcentage ?", "According to the figures box, by what percentage does the latest figure differ from the average of the three previous years?"],
   ["Par rapport au prix pratiqué jusqu'au mois dernier, quelle est la vraie remise, en pourcentage ?", "Compared with the price charged until last month, what is the real discount, as a percentage?"],
   ["Combien de points de pourcentage séparent le oui du non ?", "How many percentage points separate yes from no?"],
@@ -159,6 +159,7 @@ EN_AJOUTER([
   ["Un procédé manqué trois fois, puis trouvé trois fois de suite.", "A trick missed three times, then found three times in a row."],
   ["Tour du cabinet", "Round of the cabinet"],
   ["Chaque famille de procédés repérée trois fois : graphique, chiffres, méthode, rhétorique, source.", "Each family of tricks spotted three times: graph, figures, method, rhetoric, source."],
+  ["D'après la pièce, de combien {0} a-t-il varié entre {1} et {2}, en pourcentage ?", "According to the item, by what percentage did {0} change between {1} and {2}?"],
   ["Un document fictif, peut-être truqué. Repérez ce qui trompe, nommez le procédé, puis lisez la contre-expertise.", "A fictional document, possibly rigged. Spot what misleads, name the trick, then read the expert review."],
   ["Des documents fictifs, peut-être truqués, à expertiser comme la pièce du jour : repérer, nommer, chiffrer, conclure. Les pièces libres se partagent par leur adresse.", "Fictional documents, possibly rigged, to examine like the item of the day: spot, name, calculate, conclude. Free items can be shared by their address."]
 ]);

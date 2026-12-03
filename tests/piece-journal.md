@@ -108,9 +108,12 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
 - **Prix.** Quand la même combinaison (format, monde, procédé) revient, le prix avance d'un cran dans la fourchette du
   produit : deux publicités du jour ne peuvent pas être identiques (le banc l'exigeait au niveau 1, où la pièce n'a que
   quatre zones). La boîte d'infusion passe à cinquante sachets, de 6 à 16 €.
-- **À relire (P2) :** `post-hoc` peut dire « en baisse de 31 % : c'est bien la preuve que ça marche » sur une mesure
-  dont la hausse est souhaitable (adhérents du club). Le piège reste juste (aucune preuve de causalité), mais la
-  phrase sonne faux : orienter le sens par monde (`baisseEstMieux` existe pour les études).
+- **Relu (P2, fermé le 3 décembre 2026) :** `post-hoc` pouvait dire « en baisse de 31 % : c'est bien la preuve que ça
+  marche » sur une mesure dont la hausse est souhaitable (adhérents du club). Les mondes dont la baisse est un succès
+  portent `baisseVoulue` (radar, cantine, portique) ; une évolution défavorable donne « la preuve que ça ne marche
+  pas » (un détracteur dans le bulletin), et une variation sous 3 % donne « rien n'a bougé » au lieu de « en baisse de
+  0 % ». Corrigés au passage, deux accords avec une mesure au pluriel (« les ventes … est », « de combien les ventes
+  … a-t-il varié »).
 - **P2, figure de la brève.** La figure a trois zones (axe, tracé, légende) ; le moteur peut n'en garder qu'une
   partie. Les parties non retenues sont gardées dans `piece.decor` et dessinées sans être touchables : elles sont
   saines par construction (toute zone piégée, tolérée ou leurre est retenue). Rien ne change pour les pièces.

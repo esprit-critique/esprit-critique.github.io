@@ -345,7 +345,13 @@ const PIECE_REGLES = {
   "post-hoc": {
     poser(piece, z) {
       const v = piece.verite;
-      z.d = { posthoc: true, sens: Math.sign(v.serie[11] - v.serie[v.k - 1]) || 1, pct: Math.abs(piecePct(v.serie[v.k - 1], v.serie[11])) };
+      const sens = Math.sign(v.serie[11] - v.serie[v.k - 1]) || 1;
+      // La série est tirée sans regarder le piège : quand elle évolue dans le mauvais sens, le même raisonnement
+      // conclut à l'échec (« la preuve que ça ne marche pas »), sinon la phrase sonnerait faux. Sous 3 %, la variation
+      // n'est pas un argument (« en baisse de 0 % ») : la phrase dit que rien n'a bougé
+      const pct = Math.abs(piecePct(v.serie[v.k - 1], v.serie[11])), stable = pct < 3;
+      const echec = stable || sens !== (PIECE_MONDES.find(x => x.id === piece.monde).baisseVoulue ? -1 : 1);
+      z.d = { posthoc: true, sens, echec, stable, pct };
       const preuve = pieceZoneDe(piece, piece.format === "reseau" ? "reponse" : "phrase-changement");
       preuve.d = piece.format === "reseau" ? { reponse: "changement", annee: v.anneeIntervention } : { autreChangement: true, annee: v.anneeIntervention };
     },
@@ -883,7 +889,9 @@ function pieceTexteZone(role, d, piece, m, notes) {
       if (d.etude) return d.associe ? T("{0} : un lien observé avec {1}", pieceCap(T(m.etude.pratique)), T(m.etude.resultat))
         : d.causal ? T("{0} améliore {1}", pieceCap(T(m.etude.pratique)), T(m.etude.resultat))
         : T("{0} et {1} : les résultats d'une étude", pieceCap(T(m.etude.pratique)), T(m.etude.resultat));
-      if (d.posthoc) return T("{0} : {1} de {2} %, c'est bien la preuve que ça marche", pieceCap(T(m.intervention)), sensTxt(d.sens), fr(d.pct));
+      if (d.posthoc) return d.stable ? T("{0} : rien n'a bougé, c'est bien la preuve que ça ne marche pas", pieceCap(T(m.intervention)))
+        : d.echec ? T("{0} : {1} de {2} %, c'est bien la preuve que ça ne marche pas", pieceCap(T(m.intervention)), sensTxt(d.sens), fr(d.pct))
+        : T("{0} : {1} de {2} %, c'est bien la preuve que ça marche", pieceCap(T(m.intervention)), sensTxt(d.sens), fr(d.pct));
       return T("{0} : {1} de {2} % depuis {3}", M, sensTxt(d.sens), fr(d.pct), d.depuis);
     case "chapo": return T("{0} : {1} {2} en {3}, {4} en {5}.", M, fr(d.v1), u, d.a1, fr(d.v2), d.a2);
     case "figure-axe": {
@@ -909,7 +917,9 @@ function pieceTexteZone(role, d, piece, m, notes) {
       if (role === "caution") return d.fort ? T("Recommandation : {0}, qui l'utilise tous les jours.", expert) : T("Recommandation : {0}.", expert);
       if (d.peur) return T("« Sans {0}, {1}. Il faut donc continuer », prévient {2}.", T(m.intervention), T(m.peur), T(m.acteur));
       if (d.dilemme) return T("« C'est {0} ou {1} », tranche {2}.", T(m.dilemme[0]), T(m.dilemme[1]), T(m.acteur));
-      if (d.posthoc) return T("« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela marche », se félicite {3}.", T(m.intervention), sensTxt(d.sens), fr(d.pct), T(m.acteur));
+      if (d.posthoc) return d.stable ? T("« Depuis {0}, rien n'a bougé : c'est bien la preuve que cela ne marche pas », dénonce un détracteur {1}.", T(m.intervention), T(m.acteurDe))
+        : d.echec ? T("« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela ne marche pas », dénonce un détracteur {3}.", T(m.intervention), sensTxt(d.sens), fr(d.pct), T(m.acteurDe))
+        : T("« Depuis {0}, c'est {1} de {2} % : c'est bien la preuve que cela marche », se félicite {3}.", T(m.intervention), sensTxt(d.sens), fr(d.pct), T(m.acteur));
       // Dossier : la citation coupée, et la phrase entière (dans l'autre pièce, ou en version rectifiée)
       if (d.tronquee) return T("« {0} a changé la donne », affirme {1}.", pieceCap(T(m.intervention)), expert);
       if (d.complete) return T("« Dire que {0} a changé la donne serait prématuré : il faudra du temps pour en mesurer l'effet », précise {1}.", T(m.intervention), expert);
@@ -930,7 +940,10 @@ function pieceTexteZone(role, d, piece, m, notes) {
       if (d.peur) return role === "slogan" ? T("Sans {0}, {1}. Alors, qu'attendez-vous ?", T(p.nom), T(m.peur)) : T("Sans {0}, {1}. Ouvrez les yeux !", T(m.intervention), T(m.peur));
       if (d.dilemme) return T("C'est simple : {0}, ou {1}.", T(m.dilemme[0]), T(m.dilemme[1]));
       if (d.tonVif) return role === "slogan" ? T("{0} : {1} € seulement. Oui, vraiment !", pieceCap(T(p.nom)), fr(v.prix.prix)) : T("{0} : de {1} à {2} {3}. Énorme !", M, fr(v.serie[0]), fr(v.serie[11]), u);
-      if (d.posthoc) return T("Depuis {0}, {1} est {2} de {3} %. C'est bien la preuve que ça marche !", T(m.intervention), T(m.mesure), sensTxt(d.sens), fr(d.pct));
+      // « {1} : {2} » et non « {1} est {2} » : la mesure peut être au pluriel (« les ventes de l'infusion »)
+      if (d.posthoc) return d.stable ? T("Depuis {0}, {1} : rien n'a bougé. C'est bien la preuve que ça ne marche pas !", T(m.intervention), T(m.mesure))
+        : d.echec ? T("Depuis {0}, {1} : {2} de {3} %. C'est bien la preuve que ça ne marche pas !", T(m.intervention), T(m.mesure), sensTxt(d.sens), fr(d.pct))
+        : T("Depuis {0}, {1} : {2} de {3} %. C'est bien la preuve que ça marche !", T(m.intervention), T(m.mesure), sensTxt(d.sens), fr(d.pct));
       if (d.distribution) return d.distribution.statistique === "moyenne"
         ? T("{0} : {1} {2} en moyenne. Voilà ce que vit {3} !", pieceCap(T(m.distribution[0])), fr(d.distribution.moyenne), T(m.distribution[1]), T(m.distribution[2]))
         : T("{0} : {1} {2} en médiane. Voilà ce que vit {3}.", pieceCap(T(m.distribution[0])), fr(d.distribution.mediane), T(m.distribution[1]), T(m.distribution[2]));

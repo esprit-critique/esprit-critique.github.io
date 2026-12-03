@@ -10,7 +10,7 @@ const RELECTURE_PIECE = { relu: true, date: "2026-12-01" };
 // ===================== Mondes =====================
 // Chaque monde fournit des groupes nominaux complets (articles et élisions compris) : les gabarits de piece.js les
 // assemblent sans accorder. Un champ absent rend incompatibles les procédés qui en ont besoin (PIECE_PROCEDES.requiert).
-// ordre : bornes de la valeur de départ de la série annuelle ; collectivite : le monde peut produire un bulletin municipal.
+// ordre : bornes de la valeur de départ de la série annuelle ; baisseVoulue : une baisse de la mesure est un succès ; collectivite : le monde peut produire un bulletin municipal.
 const PIECE_MONDES = [
   { id: "bus", couleur: "#2b7bb9", rubrique: "Transports", collectivite: true,
     sujet: "la ligne 7", mesure: "la fréquentation de la ligne 7", unite: "voyageurs par jour", ordre: [1800, 3200],
@@ -20,7 +20,7 @@ const PIECE_MONDES = [
     expert: ["une spécialiste des transports urbains", "un chef cuisinier"],
     dilemme: ["la gratuité", "un centre-ville asphyxié", "un tarif réduit pour les jeunes"],
     peur: "le centre-ville finira paralysé", sondage: "Êtes-vous favorable à la gratuité de la ligne 7 ?" },
-  { id: "radar", couleur: "#c0601b", rubrique: "Vie locale", collectivite: true,
+  { id: "radar", baisseVoulue: true, couleur: "#c0601b", rubrique: "Vie locale", collectivite: true,
     sujet: "l'entrée du village", mesure: "le nombre de conducteurs en excès de vitesse à l'entrée du village", unite: "conducteurs par jour", ordre: [40, 90],
     intervention: "le radar pédagogique", acteur: "la commune", acteurDe: "de la commune", population: "les habitants",
     autreChangement: "un nouveau ralentisseur", taux: "la part des conducteurs en excès de vitesse",
@@ -68,7 +68,7 @@ const PIECE_MONDES = [
     expert: ["une urbaniste", "un astronaute"],
     dilemme: ["la piétonnisation", "la mort du commerce", "une circulation réservée aux livraisons"],
     peur: "les commerces fermeront les uns après les autres", sondage: "Êtes-vous favorable à la piétonnisation de la rue ?" },
-  { id: "cantine", couleur: "#2a8a5c", rubrique: "Éducation", collectivite: true, naturel: true,
+  { id: "cantine", baisseVoulue: true, couleur: "#2a8a5c", rubrique: "Éducation", collectivite: true, naturel: true,
     sujet: "la cantine du collège", mesure: "le gaspillage à la cantine du collège", unite: "kilos par semaine", ordre: [80, 200],
     intervention: "le nouveau menu", acteur: "le collège", acteurDe: "du collège", population: "les élèves",
     autreChangement: "des assiettes plus petites", taux: "la part des plateaux terminés",
@@ -115,7 +115,7 @@ const PIECE_MONDES = [
     expert: ["une bibliothécaire", "un joueur de rugby"],
     dilemme: ["l'ouverture le dimanche", "une médiathèque vide", "des horaires élargis en soirée"],
     peur: "la lecture disparaîtra du quartier", sondage: "Êtes-vous favorable à l'ouverture de la médiathèque le dimanche ?" },
-  { id: "portique", couleur: "#c2412d", rubrique: "Commerce", depuis: 20790,
+  { id: "portique", baisseVoulue: true, couleur: "#c2412d", rubrique: "Commerce", depuis: 20790,
     sujet: "la librairie", mesure: "le nombre de livres volés à la librairie", unite: "livres par mois", ordre: [30, 80],
     intervention: "le nouveau portique antivol", acteur: "la librairie", acteurDe: "de la librairie", population: "les clients",
     autreChangement: "une caméra à l'entrée", taux: "la part des alertes du portique qui révèlent un vrai vol",
