@@ -10,5 +10,6 @@ EN_AJOUTER([
   ["Même réussite dans toutes les catégories : {0} %.", "Same success in every category: {0}%."],
   ["Bilan : {0} bonne(s) réponse(s) sur {1}.", "Summary: {0} correct out of {1}."],
   ["Vingt questions, une à la fois, tirées au hasard dans les jeux les plus rapides, puis un bilan par catégorie. Vous ne savez pas à l'avance quel jeu viendra.", "Twenty questions, one at a time, drawn at random from the quickest games, then a summary by category. You never know which game comes next."],
+  ["Thème : {0}", "Theme: {0}"],
   ["Douze questions, une à la fois, tirées au hasard dans les jeux les plus rapides, puis un bilan par catégorie. Vous ne savez pas à l'avance quel jeu viendra.", "Twelve questions, one at a time, drawn at random from the quickest games, then a summary by category. You never know which game comes next."]
 ]);

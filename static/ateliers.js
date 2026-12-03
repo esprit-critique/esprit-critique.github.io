@@ -14,6 +14,43 @@ const SECTIONS_ATELIERS = [
   { id: "philosopher", titre: "Philosopher", intro: "Des énigmes sans réponse évidente, pour éprouver ses intuitions et apprendre à les examiner." }
 ];
 
+// ===================== Thèmes de la page =====================
+// Huit sections pliables de 1 à 14 ateliers faisaient une longue liste (décembre 2026) : la page montre désormais des
+// thèmes de trois à six ateliers, chacun sur sa page (#ateliers/<thème>). Le champ « section » des ateliers reste : il
+// range les jeux du profil par domaine et le bilan de la Planche de Galton. Un banc vérifie que chaque atelier est dans
+// un thème et un seul, hors ATELIERS_HORS_THEME, présentés à part sur la page. Ordre des ateliers d'un thème : du plus
+// accessible au plus long. Les identifiants des ateliers ne changent pas : adresses, résultats et parcours restent.
+const THEMES_ATELIERS = [
+  { id: "monde", titre: "Le monde en chiffres", picto: "monde", couleur: "#2a8a5c", ateliers: ["monde", "pays", "mortalite", "chronologie", "nord", "grandeurs"] },
+  { id: "hasard", titre: "Le hasard", picto: "hasard", couleur: "#9a4f9e", ateliers: ["hasard", "ecrire-hasard"] },
+  { id: "confiance", titre: "Savoir ce qu'on sait", picto: "jauge", couleur: "#5b5bb5", ateliers: ["vrai-faux", "intervalles", "foule", "comprendre"] },
+  { id: "percevoir", titre: "Percevoir", picto: "illusion", couleur: "#1d4f91", ateliers: ["illusion", "points", "correlation", "graphiques"] },
+  { id: "pieges", titre: "Pièges célèbres", picto: "portes", couleur: "#8a3f8f", ateliers: ["crt", "monty-hall", "wason", "anniversaires", "wald", "classiques"] },
+  { id: "preuves", titre: "Preuves et probabilités", picto: "arbre", couleur: "#a77a12", ateliers: ["depistage", "douter-juste", "logique", "regle-246", "etudes", "fabriquer"] },
+  { id: "soi", titre: "Expériences sur soi", picto: "pensee", couleur: "#c0601b", ateliers: ["ancre", "faux-souvenirs", "moniteur", "cecite", "pensee"] },
+  { id: "argumenter", titre: "Argumenter", picto: "bulles", couleur: "#a8432e", ateliers: ["debat-truque", "qui-prouve", "pyramide", "demonter", "reparer", "reformuler"] },
+  { id: "verifier", titre: "Vérifier une info", picto: "carte", couleur: "#3d6b4f", ateliers: ["citations", "laterale", "hameconnage", "mots-de-passe", "piece"] },
+  { id: "plusieurs", titre: "À plusieurs", picto: "grille", couleur: "#0e7c86", ateliers: ["bingo", "debat-a-deux", "plusieurs"] },
+  // Outils : ils ne se jouent pas, ils servent (prévisions, décision, bilan) ; en dernier, comme sur la page avant
+  { id: "outils", titre: "Outils", picto: "calendrier", couleur: "#44546a", ateliers: ["carnet", "decision", "avant-apres"] }
+];
+// Présentés à part : la Planche de Galton (mélange de tous les thèmes), en tête de la grille ; le Grand test, mis en avant
+const ATELIERS_HORS_THEME = ["melange", "grand-test"];
+
+const themeAtelier = id => THEMES_ATELIERS.find(t => t.id === id) || null;
+const themeDeLAtelier = idAtelier => THEMES_ATELIERS.find(t => t.ateliers.includes(idAtelier)) || null;
+// Ateliers d'un thème, dans son ordre ; un atelier masqué par son drapeau (pièce du jour, Grand test) est sauté
+function ateliersDuTheme(theme) {
+  const tous = tousLesAteliers();
+  return theme.ateliers.map(id => tous.find(a => a.atelier.id === id)).filter(Boolean);
+}
+// Tous les ateliers dans l'ordre de la page : les thèmes l'un après l'autre, puis ceux qui sont hors thème. Sert au
+// lien « atelier suivant » : il reste dans le thème tant qu'il y a une suite.
+function ateliersDansLOrdre() {
+  const ordre = THEMES_ATELIERS.flatMap(ateliersDuTheme);
+  return [...ordre, ...tousLesAteliers().filter(a => !ordre.includes(a))];
+}
+
 // Tous les ateliers, avec leur adresse
 function tousLesAteliers() {
   return [
@@ -572,7 +609,7 @@ function afficherAteliers() {
   zone.replaceChildren();
   zone.classList.add("large");   // ordinateur large : les cartes d'atelier sur deux colonnes (style.css)
   // Pas de phrase grise sous le titre (motif des interfaces générées, décembre 2026) : les faits au-dessus, en étiquette
-  zone.append(el("p", "surtitre", T("{0} · {1} sections", pluriel(tousLesAteliers().length, "atelier"), SECTIONS_ATELIERS.length)), el("h1", "page-titre", "Ateliers"));
+  zone.append(el("p", "surtitre", T("{0} · {1} thèmes", pluriel(tousLesAteliers().length, "atelier"), THEMES_ATELIERS.length)), el("h1", "page-titre", "Ateliers"));
 
   // Bilan personnel
   const resultats = lire("resultatsAteliers", {});
@@ -616,77 +653,80 @@ function afficherAteliers() {
   if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) zone.appendChild(carteGrandTest());
   zone.appendChild(blocParcoursAteliers());   // parcours.js : accès aux parcours, sans onglet de plus
 
-  // Sommaire : un bouton par section, qui l'ouvre et y fait défiler la page
-  const sommaire = el("nav", "puces sommaire-ateliers");
-  sommaire.setAttribute("aria-label", "Sections des ateliers");
-  SECTIONS_ATELIERS.forEach(section => {
-    const b = el("button", "puce", section.titre);
-    b.addEventListener("click", () => basculerSection($("section-" + section.id), true, true));
-    sommaire.appendChild(b);
-  });
-  zone.insertBefore(sommaire, carte);
-
-  const ouvertes = lire("sectionsOuvertes", {});
-  SECTIONS_ATELIERS.forEach(section => {
-    const ateliers = tousLesAteliers().filter(a => a.atelier.section === section.id)
-      .sort((a, b) => (a.atelier.ordre || 50) - (b.atelier.ordre || 50));
-    if (!ateliers.length) return;
-    const essayes = ateliers.filter(a => resultats[a.atelier.id]).length;
-    const bloc = el("section", "section-ateliers");
-    bloc.id = "section-" + section.id;
-    bloc.dataset.section = section.id;
-    // En-tête pliable : un bouton, qui indique le nombre d'ateliers et ceux déjà essayés
-    const titre = el("h2", "titre-section");
-    const bouton = el("button", "pliant");
-    bouton.setAttribute("aria-controls", "corps-" + section.id);
-    bouton.append(el("span", "pliant-titre", section.titre),
-      el("span", "pliant-compte", T("{0} / {1} essayés", essayes, ateliers.length)));
-    const fleche = svg("svg", { viewBox: "0 0 24 24", class: "pliant-fleche", "aria-hidden": "true" });
-    fleche.appendChild(svg("path", { d: "m6 9 6 6 6-6" }));
-    bouton.appendChild(fleche);
-    bouton.addEventListener("click", () => basculerSection(bloc, bouton.getAttribute("aria-expanded") !== "true", false));
-    titre.appendChild(bouton);
-    bloc.appendChild(titre);
-    // Corps de la section : masqué tant que la section est pliée
-    const corps = el("div", "corps-section");
-    corps.id = "corps-" + section.id;
-    // Pas de paragraphe d'introduction sous le titre de section : le bouton dit déjà le nom et « 2 / 6 essayés »
-    const grille = el("div", "cartes-grille");
-    ateliers.forEach(a => grille.appendChild(carteAtelier(a)));
-    corps.appendChild(grille);
-    bloc.appendChild(corps);
-    zone.appendChild(bloc);
-    // Ouverte : si le visiteur l'a dépliée ; sinon, celle du prochain atelier conseillé, sauf s'il l'a repliée lui-même
-    basculerSection(bloc, ouvertes[section.id] === true || (ouvertes[section.id] === undefined && !!conseil && conseil.atelier.section === section.id), false, false);
-  });
+  // Les thèmes, précédés de la Planche de Galton, qui les mélange tous
+  zone.appendChild(el("h2", "titre-section titre-themes", "Par thème"));
+  const grille = el("div", "cartes-grille grille-themes");
+  tousLesAteliers().filter(a => a.atelier.id === "melange").forEach(a => grille.appendChild(carteAtelier(a)));
+  THEMES_ATELIERS.forEach(theme => { if (ateliersDuTheme(theme).length) grille.appendChild(carteTheme(theme, resultats)); });
+  zone.appendChild(grille);
 }
 
-// Ouvre ou plie une section d'ateliers. La position est retenue sur cet appareil (clé « sectionsOuvertes »),
-// sans être envoyée nulle part ni incluse dans la sauvegarde de la progression.
-function basculerSection(bloc, ouvrir, defiler, memoriser = true) {
-  if (!bloc) return;
-  bloc.querySelector(".pliant").setAttribute("aria-expanded", String(ouvrir));
-  bloc.querySelector(".corps-section").hidden = !ouvrir;
-  bloc.classList.toggle("ouverte", ouvrir);
-  if (memoriser) {
-    const ouvertes = lire("sectionsOuvertes", {});
-    ouvertes[bloc.dataset.section] = ouvrir;
-    ecrire("sectionsOuvertes", ouvertes);
+// Carte d'un thème : son pictogramme, le nombre d'ateliers, ceux déjà essayés, puis la liste de leurs titres (on voit ce
+// qu'il contient sans l'ouvrir). Espace insécable avant chaque « · » : aucune ligne ne commence par un point.
+function carteTheme(theme, resultats) {
+  const ateliers = ateliersDuTheme(theme);
+  const essayes = ateliers.filter(a => resultats[a.atelier.id]).length;
+  const carte = lienVers("#ateliers/" + theme.id, undefined, "carte entree atelier carte-theme");
+  carte.style.setProperty("--c", theme.couleur);
+  const cadre = el("div", "picto-cadre");
+  cadre.appendChild(pictogramme(theme.picto));
+  const corps = el("div", "atelier-corps");
+  const haut = el("div", "entete-carte");
+  haut.append(el("span", "etiquette", pluriel(ateliers.length, "atelier")),
+    el("span", "badge", essayes ? "✓ " + T("{0} / {1} essayés", essayes, ateliers.length) : ""));
+  corps.append(haut, el("h2", null, theme.titre), el("p", null, ateliers.map(a => T(a.atelier.titre)).join("\u00a0· ")));
+  carte.append(cadre, corps);
+  return carte;
+}
+
+// Page d'un thème (#ateliers/<thème>) : retour aux ateliers, thème suivant, puis les cartes de ses ateliers
+function afficherThemeAteliers(theme) {
+  const zone = $("vue-ateliers");
+  zone.replaceChildren();
+  zone.classList.add("large");
+  const nav = el("div", "nav-atelier");
+  const visibles = THEMES_ATELIERS.filter(t => ateliersDuTheme(t).length);
+  const suivant = visibles[(visibles.indexOf(theme) + 1) % visibles.length];
+  nav.append(lienVers("#ateliers", "← Ateliers", "lien retour"), lienVers("#ateliers/" + suivant.id, T(suivant.titre) + " →", "lien retour atelier-suivant"));
+  zone.appendChild(nav);
+  const resultats = lire("resultatsAteliers", {});
+  const ateliers = ateliersDuTheme(theme);
+  const essayes = ateliers.filter(a => resultats[a.atelier.id]).length;
+  // Mode sobre : la progression n'est pas affichée (style.css), le compte des ateliers essayés non plus
+  zone.append(el("p", "surtitre", modeSobre() ? pluriel(ateliers.length, "atelier") : T("{0} · {1} / {2} essayés", pluriel(ateliers.length, "atelier"), essayes, ateliers.length)),
+    el("h1", "page-titre", theme.titre));
+  // Un thème qui a au moins trois jeux rapides (MELANGE_JEUX, melange.js) se joue aussi en Planche de Galton : vingt
+  // questions tirées de ses seuls jeux. En tête : c'est la façon la plus rapide de faire le tour du thème.
+  const rapides = typeof MELANGE_JEUX !== "undefined" ? ateliers.filter(a => MELANGE_JEUX.includes(a.atelier.id)) : [];
+  if (rapides.length >= 3) {
+    const melange = lienVers("#chiffres/melange/" + theme.id, undefined, "carte entree atelier carte-melange-theme");
+    melange.style.setProperty("--c", theme.couleur);
+    const cadre = el("div", "picto-cadre");
+    cadre.appendChild(pictogramme("cartes"));
+    const corps = el("div", "atelier-corps");
+    const haut = el("div", "entete-carte");
+    haut.append(el("span", "etiquette", T("{0} questions", MELANGE_LONGUEUR)), el("span", "badge", ""));
+    corps.append(haut, el("h2", null, "Tout le thème en mélange"),
+      el("p", null, T("Une Planche de Galton tirée de ces {0} jeux : une question à la fois, sans savoir lequel viendra.", rapides.length)));
+    melange.append(cadre, corps);
+    zone.appendChild(melange);
   }
-  if (ouvrir && defiler) {
-    bloc.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
+  const grille = el("div", "cartes-grille grille-themes");
+  ateliers.forEach(a => grille.appendChild(carteAtelier(a)));
+  zone.appendChild(grille);
 }
 
 // Page d'un atelier : lien de retour, titre, puis le jeu lui-même
 function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   conteneur.replaceChildren();
-  const tous = tousLesAteliers();
+  const tous = ateliersDansLOrdre();
   const rang = tous.findIndex(a => a.atelier === atelier);
   const nav = el("div", "nav-atelier");
-  nav.appendChild(lienVers("#ateliers", "← Ateliers", "lien retour"));
+  // Retour au thème de l'atelier, d'où l'on vient le plus souvent ; à la page des ateliers pour ceux qui sont hors thème
+  const theme = themeDeLAtelier(atelier.id);
+  nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, "← " + T(theme.titre), "lien retour") : lienVers("#ateliers", "← Ateliers", "lien retour"));
   // Parcours en cours : le lien de droite mène à sa prochaine étape (en gris), pour ne pas perdre le fil ; sinon, à
-  // l'atelier suivant de la liste
+  // l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème d'après)
   const etape = typeof etapeApres === "function" && rang >= 0 ? etapeApres(tous[rang].adresse) : null;
   const suivant = tous[(rang + 1) % tous.length];
   nav.appendChild(etape ? lienVers(etape.adresse, T("Parcours : {0}", etape.texte) + " →", "lien retour atelier-suivant")

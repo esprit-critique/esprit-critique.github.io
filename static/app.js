@@ -2134,7 +2134,8 @@ function afficherPage() {
   // Adresse inconnue (#inexistant, #biais/inexistant, #tests/inexistant) : la page la plus proche, et un message
   // dans la zone d'annonce, lue par les lecteurs d'écran
   const inconnue = (vue && vue !== "defi" && !ONGLET_DE[vue]) || ((vue === "biais" || vue === "sophismes") && id && !trouverFiche(vue, id))
-    || ((vue === "chiffres" || vue === "tests") && id && !(vue === "chiffres" ? JEUX : EXPERIENCES).some(a => a.id === id));
+    || ((vue === "chiffres" || vue === "tests") && id && !(vue === "chiffres" ? JEUX : EXPERIENCES).some(a => a.id === id))
+    || (vue === "ateliers" && id && !themeAtelier(id));
   if (inconnue) setTimeout(() => annoncer(T("Cette page n'existe pas.")), 0);
   if (!ONGLET_DE[vue]) vue = "accueil";
   // Sans identifiant, les jeux et les expériences renvoient à la liste des ateliers
@@ -2241,7 +2242,11 @@ function afficherPage() {
     afficherQuiz();
   }
 
-  if (vue === "ateliers") { titre = "Ateliers"; afficherAteliers(); }
+  // #ateliers/<thème> : la page d'un thème (ateliers.js) ; un thème inconnu ramène à la page des ateliers
+  if (vue === "ateliers") {
+    const theme = id ? themeAtelier(id) : null;
+    if (theme) { titre = theme.titre; afficherThemeAteliers(theme); } else { titre = "Ateliers"; afficherAteliers(); }
+  }
   if (vue === "portrait") { titre = "Votre portrait"; afficherPortrait(); }
   if (vue === "chiffres") { if (!reprise) afficherChiffres($("vue-chiffres"), id); titre = JEUX.find(j => j.id === id).titre; }
   if (vue === "tests") { if (!reprise) afficherExperiences($("vue-tests"), id); titre = EXPERIENCES.find(e => e.id === id).titre; }

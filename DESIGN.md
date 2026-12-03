@@ -114,7 +114,7 @@ l'ouverture de l'accueil ; toucher l'un ou l'autre révèle les repères vertica
 - Un titre, une étiquette, un bouton ne prennent pas de point final (« Bonne soirée », pas « Bonne soirée. »).
 - Libellés courts : « Chercher », pas « Chercher partout… ».
 - **Pas de titre suivi d'une phrase grise qui l'explique** (motif typique des interfaces générées, retiré en décembre
-  2026). Les faits passent au-dessus du titre, en étiquette (`surtitre` : « 52 ateliers · 8 sections », « Auto-évaluation ·
+  2026). Les faits passent au-dessus du titre, en étiquette (`surtitre` : « 52 ateliers · 11 thèmes », « Auto-évaluation ·
   rien n'est enregistré ») ; une consigne va dans la carte où elle sert ; une carte d'atelier ou de parcours a son titre
   sur sa ligne et son résumé dessous, dans la couleur du texte (le titre courant le noyait dans le résumé) ; une mesure à faire du portrait a pour titre sa question.
   Exceptions : l'accueil (salutation et phrase), le contenu des fiches et du guide (intertitres de texte), les états
