@@ -529,6 +529,19 @@ f.onload = async () => {
     ok("cécité : révélation et marque « déjà faite »", /Révélation/.test(vue().textContent) && /Hall/.test(vue().textContent) && w.localStorage.getItem("ceciteFaite") === "true");
     await aller("accueil"); await aller("tests/cecite");
     ok("cécité : à la seconde visite, le principe est rappelé", /déjà fait cette expérience/.test(vue().textContent));
+    // Réponses « 5 » : un 5 inversé reste 5. Avec un seul avis net, c'est lui qui est inversé ; sans aucun, rien n'est
+    // testé, et la partie compte sans note (une note « sur 0 » donnait « Infinity % » dans le portrait)
+    const ceciteAvant = w.localStorage.getItem("resultatsAteliers");
+    for (const nets of [1, 0]) {
+      w.localStorage.removeItem("ceciteFaite");
+      await aller("accueil"); await aller("tests/cecite");
+      for (let k = 0; k < 12; k++) { visibles(".choix")[k < nets ? 1 : 4].click(); await pause(3); visibles("[data-suivant]")[0].click(); await pause(3); }
+      const montrees = [...vue().querySelectorAll(".question-test")].map(b => Number((b.textContent.match(/Votre réponse\s?: (\d)/) || [])[1]));
+      visibles("[data-valider]")[0].click(); await pause(10);
+      if (nets) ok("cécité : un seul avis net, c'est lui qui est inversé", montrees.filter(n => n === 8).length === 1 && montrees.filter(n => n === 5).length === 3 && /Une des quatre réponses/.test(vue().textContent) && vue().querySelector(".grand-score").textContent === "0 / 1", montrees.join(","));
+      else ok("cécité : que des 5, rien de testé, partie comptée sans note", montrees.every(n => n === 5) && /n'a rien testé/.test(vue().textContent) && !vue().querySelector(".grand-score") && w.eval("resultatAtelier('cecite')").sur === 1, montrees.join(",") + " | sur " + w.eval("resultatAtelier('cecite')").sur);
+    }
+    w.localStorage.setItem("resultatsAteliers", ceciteAvant);
     // Bingo
     await aller("accueil"); await aller("bingo/12345");
     const grille1 = [...vue().querySelectorAll(".bingo-case")].map(b => b.textContent).join("|");
@@ -966,6 +979,22 @@ f.onload = async () => {
     ok("portrait : courbe d'étalonnage", !!vue().querySelector("svg.graphe"));
     ok("portrait : sans texte suspect", textesSuspects().length === 0, textesSuspects().join());
     ok("onglet Ateliers actif sur le portrait", d.querySelector(".onglet.actif").dataset.onglet === "ateliers");
+    // Données dégénérées, déjà enregistrées chez des visiteurs : rapport d'ancrage arrondi à 0 (ancienne écriture),
+    // partie notée « sur 0 », ateliers joués jusqu'aux niveaux 4 et 5 (cinq colonnes, qui débordaient à 390 px)
+    {
+      const cles = ["ancrages", "resultatsAteliers"], gardees = cles.map(c => w.localStorage.getItem(c));
+      const niv = h => ({ n: h.length, sur: 10, historique: h, record: Math.max(...h) });
+      const res = JSON.parse(gardees[1] || "{}");
+      ["monde", "hameconnage", "reparer"].forEach(id => { res[id] = { n: 5, sur: 10, historique: [7], record: 7, jour: 1, niveaux: { 1: niv([7]), 2: niv([8]), 3: niv([9]), 4: niv([6]), 5: niv([10]) } }; });
+      res.cecite = { n: 2, sur: 0, historique: [1, 0], record: 1, jour: 1 };
+      w.localStorage.setItem("resultatsAteliers", JSON.stringify(res));
+      w.localStorage.setItem("ancrages", JSON.stringify([{ j: 1, h: 0.5, b: 0 }, { j: 2, h: 0, b: 0 }]));
+      await aller("accueil"); await aller("portrait");
+      const table = vue().querySelector(".tableau-niveaux");
+      ok("portrait : données dégénérées, sans « Infinity » ni « NaN »", textesSuspects().length === 0, textesSuspects().join());
+      ok("portrait : tableau à cinq niveaux dans la largeur de l'écran", !!table && table.getBoundingClientRect().right <= table.parentElement.getBoundingClientRect().right + 0.5 && d.documentElement.scrollWidth <= w.innerWidth, table && Math.round(table.getBoundingClientRect().right) + " / " + Math.round(table.parentElement.getBoundingClientRect().right) + " px");
+      cles.forEach((c, k) => gardees[k] === null ? w.localStorage.removeItem(c) : w.localStorage.setItem(c, gardees[k]));
+    }
 
     // ---------- Retour à la page des ateliers ----------
     await aller("ateliers");

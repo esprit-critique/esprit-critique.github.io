@@ -365,11 +365,15 @@ EXPERIENCES.push(
       }
       commencer();
 
-      // Quatre réponses à justifier, dont deux inversées en secret (n devient 10 − n), parmi les réponses nettes
+      // Quatre réponses à justifier, dont deux inversées en secret (n devient 10 − n), prises parmi les réponses nettes
+      // (un 5 inversé reste 5) : il y en a deux dès que deux réponses ne sont pas des 5. Les autres réponses montrées sont
+      // nettes elles aussi, tant qu'il y en a, pour que rien ne distingue les inversées.
       function justifier() {
-        const nettes = AFFIRMATIONS_CECITE.map((a, k) => k).filter(k => reponses[k] !== 5);
-        const choisies = melanger(nettes.length >= 4 ? nettes : AFFIRMATIONS_CECITE.map((a, k) => k)).slice(0, 4);
-        const inversees = new Set(choisies.filter(k => reponses[k] !== 5).slice(0, 2));
+        const tous = AFFIRMATIONS_CECITE.map((a, k) => k);
+        const nettes = melanger(tous.filter(k => reponses[k] !== 5));
+        const inversees = new Set(nettes.slice(0, 2));
+        const autres = [...nettes.slice(2), ...melanger(tous.filter(k => reponses[k] === 5))];
+        const choisies = melanger([...inversees, ...autres.slice(0, 4 - inversees.size)]);
         const signalees = new Set();
         zone.replaceChildren();
         zone.appendChild(el("p", "consigne", "Vos réponses"));
@@ -396,11 +400,14 @@ EXPERIENCES.push(
       function reveler(choisies, inversees, signalees) {
         ecrire("ceciteFaite", true);
         const reperees = [...inversees].filter(k => signalees.has(k)).length;
-        noterPartie("cecite", reperees, inversees.size);
+        // Que des 5 (ou un seul avis net) : rien ou presque à inverser ; la partie compte, sans note si rien n'a été testé
+        if (inversees.size) noterPartie("cecite", reperees, inversees.size); else noterPartie("cecite");
         zone.replaceChildren();
         zone.appendChild(el("p", "consigne", "Révélation"));
-        zone.appendChild(el("p", "grand-score", reperees + " / " + inversees.size));
-        zone.appendChild(paragraphe(T("Deux des quatre réponses affichées avaient été inversées : on vous montrait l'avis contraire du vôtre. Vous en avez signalé {0}.", reperees)));
+        if (inversees.size) zone.appendChild(el("p", "grand-score", reperees + " / " + inversees.size));
+        zone.appendChild(paragraphe(inversees.size === 2 ? T("Deux des quatre réponses affichées avaient été inversées : on vous montrait l'avis contraire du vôtre. Vous en avez signalé {0}.", reperees)
+          : inversees.size === 1 ? T(reperees ? "Une des quatre réponses affichées avait été inversée : on vous montrait l'avis contraire du vôtre. Vous l'avez signalée." : "Une des quatre réponses affichées avait été inversée : on vous montrait l'avis contraire du vôtre. Vous ne l'avez pas signalée.")
+          : T("Vous avez répondu 5 (ni d'accord ni pas d'accord) partout : une telle réponse, inversée, reste la même. Rien n'a donc pu être inversé, et l'expérience n'a rien testé : elle demande des avis nets.")));
         const liste = el("ul", "liste-simple");
         [...inversees].forEach(k => liste.appendChild(el("li", null, T("« {0} » : vous aviez répondu {1}, on vous a montré {2}.", T(AFFIRMATIONS_CECITE[k]), reponses[k], 10 - reponses[k]) + " " + T(signalees.has(k) ? "Repéré." : "Non repéré."))));
         zone.appendChild(liste);

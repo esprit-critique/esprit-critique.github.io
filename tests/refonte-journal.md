@@ -832,3 +832,10 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   fois sur dix) n'était nommée qu'une fois sur trois, d'où 100 coups au niveau 1. Sources : l'étude de
   pierre-feuille-ciseaux (Wang, Xu et Zhou, 2014) affichée après correction ; l'oracle d'Aaronson et le cache-cache de
   Rubinstein, Tversky et Heller écartés faute de source lisible (`tests/a-verifier.md`). 53 ateliers. `CACHE` v77.
+- « Infinity % » dans le portrait (intermittent au banc `ateliers`) : trois causes. L'ancre enregistrait ses rapports
+  avec `toFixed(3)`, qui arrondit à 0 une estimation très basse (100 pour 651 000) : quatre chiffres significatifs
+  désormais, et les rapports nuls déjà enregistrés sont ignorés à la lecture (portrait, distinction « sans ancre »).
+  Une partie notée « sur 0 » (cécité au choix avec des réponses « 5 ») divisait par zéro : `noterPartie` la compte
+  sans note, `migrerResultat` ne fabrique plus de niveau « sur 0 », et la cécité inverse ses deux réponses parmi tous
+  les avis nets (texte juste à une ou zéro inversion). Le tableau des niveaux débordait à 390 px dès cinq colonnes :
+  cases sans « % » (dit sous le tableau), marges réduites sur téléphone. Le banc donne le contexte d'un texte suspect.

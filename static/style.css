@@ -1340,6 +1340,12 @@ label[for] { display: block; margin: 0 0 8px; }
 .tableau-niveaux th { font-size: 13px; color: var(--discret); font-weight: 600; }
 .tableau-niveaux th:first-child, .tableau-niveaux td:first-child { text-align: left; }
 .tableau-niveaux .bloc { display: block; font-size: 13px; }
+/* Téléphone : cinq niveaux et le nom de l'atelier tiennent dans 390 px */
+@media (max-width: 559px) {
+  .tableau-niveaux { font-size: 13px; }
+  .tableau-niveaux th, .tableau-niveaux td { padding: 8px 2px 8px 8px; }
+  .tableau-niveaux th:first-child, .tableau-niveaux td:first-child { padding-left: 0; }
+}
 
 /* Le calcul, en détail : bloc repliable des bilans */
 .calcul-detail { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 8px 12px; margin: 12px 0; background: var(--carte); }

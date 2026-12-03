@@ -895,7 +895,9 @@ const JEUX = [
         const mh = moyenneGeometrique(hautes), mb = moyenneGeometrique(basses);
         if (hautes.length && basses.length) {
           const ancrages = lire("ancrages", []);
-          ancrages.push({ j: aujourdHui(), h: Number(mh.toFixed(3)), b: Number(mb.toFixed(3)) });
+          // Quatre chiffres significatifs, pas trois décimales : une estimation de 100 pour 651 000 donne un rapport de
+          // 0,00015, que toFixed(3) arrondissait à 0 (le portrait divisait alors par zéro : « Infinity % »)
+          ancrages.push({ j: aujourdHui(), h: Number(mh.toPrecision(4)), b: Number(mb.toPrecision(4)) });
           ecrire("ancrages", ancrages.slice(-30));
         }
 
