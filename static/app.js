@@ -1938,7 +1938,7 @@ function afficherQuiz() {
   const q = quiz.serie[quiz.index];
   const entete = el("div", "quiz-entete");
   // Référence gardée : en séance, « S'arrêter ici » vient après le compteur, qui n'est donc plus le dernier enfant
-  const compteur = el("span", null, pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses"));
+  const compteur = el("span", "compteur-bonnes", pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses"));
   entete.append(el("span", null, T("Question {0} / {1}", quiz.index + 1, quiz.serie.length)), compteur);
   const jauge = el("div", "jauge");
   const rempli = el("div");
