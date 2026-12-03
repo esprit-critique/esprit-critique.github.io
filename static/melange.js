@@ -65,7 +65,9 @@ function questionMelangee(zone) {
     if (resultat !== null && resultat !== undefined) {
       melange.total += 1;
       if (juste) melange.juste += 1;
-      const s = melange.parSection[jeu.section] || (melange.parSection[jeu.section] = { juste: 0, total: 0, couleur: jeu.couleur });
+      // Par thème de la page Ateliers, comme le profil (l'ancien champ « section » ne correspond plus aux catégories affichées)
+      const th = themeDeLAtelier(jeu.id), cle = th ? th.id : jeu.id;
+      const s = melange.parSection[cle] || (melange.parSection[cle] = { juste: 0, total: 0, couleur: th ? th.couleur : jeu.couleur });
       s.total += 1;
       if (juste) s.juste += 1;
     }
@@ -98,7 +100,7 @@ function bilanMelange(zone) {
   bilan.append(el("p", "consigne", "Bilan"), el("p", "grand-score", melange.juste + " / " + melange.total),
     el("p", "source", T("Par catégorie : la part de bonnes réponses. Questions passées : {0}.", melange.passees)));
   const anneaux = el("div", "anneaux");
-  SECTIONS_ATELIERS.filter(sec => melange.parSection[sec.id]).forEach(sec => {
+  THEMES_ATELIERS.filter(sec => melange.parSection[sec.id]).forEach(sec => {
     const { juste, total, couleur } = melange.parSection[sec.id];
     const part = Math.round(100 * juste / total);
     const figure = el("figure", "anneau");
@@ -109,11 +111,11 @@ function bilanMelange(zone) {
       svg("circle", { cx: 60, cy: 60, r: 48, class: "anneau-valeur" + (part ? "" : " anneau-vide"), pathLength: 100, "stroke-dasharray": part + " 100", transform: "rotate(-90 60 60)" }),
       texteSvg(60, 58, juste + " / " + total, { class: "anneau-score", "text-anchor": "middle" }),
       texteSvg(60, 80, part + PC, { class: "anneau-part", "text-anchor": "middle" }));
-    figure.append(dessin, el("figcaption", null, sec.titre));
+    figure.append(dessin, el("figcaption", null, T(sec.titre)));
     anneaux.appendChild(figure);
   });
   // Message : la catégorie la plus réussie et la plus fragile de la partie
-  const parts = SECTIONS_ATELIERS.filter(sec => melange.parSection[sec.id]).map(sec => [T(sec.titre), Math.round(100 * melange.parSection[sec.id].juste / melange.parSection[sec.id].total)]).sort((a, b) => b[1] - a[1]);
+  const parts = THEMES_ATELIERS.filter(sec => melange.parSection[sec.id]).map(sec => [T(sec.titre), Math.round(100 * melange.parSection[sec.id].juste / melange.parSection[sec.id].total)]).sort((a, b) => b[1] - a[1]);
   if (parts.length > 1 && parts[0][1] > parts[parts.length - 1][1]) bilan.appendChild(messageGraphique(T("Votre catégorie la plus sûre : {0} ({1} %) ; la plus fragile : {2} ({3} %).", parts[0][0], parts[0][1], parts[parts.length - 1][0], parts[parts.length - 1][1])));
   else if (parts.length > 1) bilan.appendChild(messageGraphique(T("Même réussite dans toutes les catégories : {0} %.", parts[0][1])));
   bilan.appendChild(anneaux);

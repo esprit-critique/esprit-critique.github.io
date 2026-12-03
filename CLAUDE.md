@@ -20,7 +20,7 @@ passe. Refonte en cours : brief dans `tests/refonte-brief.md`, plan dans `tests/
 - `el`, `lienVers`, `lire`, `ecrire`, `melanger`, `generateur`, `aujourdHui`, `annoncer` sont dans `app.js` : un script
   chargé avant lui ne les appelle que dans des fonctions, jamais au chargement. `svg()` est dans `ateliers.js`.
 - Nouvel atelier : l'ajouter à un thème de `THEMES_ATELIERS` (`ateliers.js`, page `#ateliers/<thème>`) et à `MAITRISE_JEUX`
-  (`progression.js`) ; les bancs `ateliers` et `progression` échouent sinon. Son champ `section` range le profil.
+  (`progression.js`) ; les bancs `ateliers` et `progression` échouent sinon. Le profil et la Planche de Galton rangent les jeux par ces thèmes ; ses points vont au domaine de `MAITRISE_JEUX`.
 - Nouveau script : l'ajouter avec `defer` (la CSP en `meta` empêche sinon Chrome de télécharger les scripts en parallèle)
   à `static/index.html`, `static/en/index.html` (chemin `../`), à `FICHIERS` dans
   `static/sw.js` en changeant le numéro de `CACHE`, et à `verifierChargement()` au début de `app.js`.
