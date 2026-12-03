@@ -188,7 +188,7 @@ EN_AJOUTER([
   ["Elle a à peu près doublé d'une année sur l'autre", "It has roughly doubled from one year to the next"],
   ["L'axe vertical commence à {0} %, et non à zéro.", "The vertical axis starts at {0}%, not at zero."],
   ["Axe depuis zéro : une hausse de {0} %, à peine visible.", "Axis from zero: a {0}% rise, barely visible."],
-  ["Un axe qui ne commence pas à zéro grossit les écarts : la barre de 2025 paraît plusieurs fois plus haute alors que la valeur n'a augmenté que de {0} %. Pour des barres, dont on compare les longueurs, l'axe doit partir de zéro.", "An axis that does not start at zero magnifies differences: the 2025 bar looks several times taller although the value rose by only {0}%. For bars, whose lengths are compared, the axis must start at zero."],
+  ["Un axe qui ne commence pas à zéro grossit les écarts : la barre de 2025 paraît bien plus haute alors que la valeur n'a augmenté que de {0} %. Pour des barres, dont on compare les longueurs, l'axe doit partir de zéro.", "An axis that does not start at zero magnifies differences: the 2025 bar looks much taller although the value rose by only {0}%. For bars, whose lengths are compared, the axis must start at zero."],
   ["Nombre d'adhérents d'une association (en milliers)", "Number of members of an association (in thousands)"],
   ["D'après ce graphique, quelle est la tendance de long terme ?", "According to this graph, what is the long-term trend?"],
   ["À la baisse, comme le montre toute la courbe", "Downwards, as the whole curve shows"],
