@@ -811,3 +811,24 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   affichage : environ 165 Kio compressés. `tests/securite.py` vérifie qu'il n'y a qu'une règle, que chaque fichier de
   la liste existe, figure dans `sw.js` et n'est chargé par aucun `index.html`. Le reste (séparer description et code
   des autres ateliers) n'est pas fait : gain moindre pour une réorganisation de neuf fichiers.
+
+### Thèmes d'ateliers et atelier « Imprévisible ? » (3 décembre 2026)
+
+- **Thèmes (PR #161, en ligne).** Les ateliers sont rangés en onze thèmes de deux à six ateliers, chacun sur sa page
+  (`#ateliers/<thème>`, `THEMES_ATELIERS` dans `ateliers.js`) ; un thème d'au moins trois jeux rapides propose son
+  mélange (Planche de Galton restreinte au thème). Les outils (carnet, décision, avant-après) forment le thème
+  « Outils », en bas de page. Règle ajoutée à CLAUDE.md : tout nouvel atelier entre dans un thème.
+- **« Imprévisible ? » (`devin.js`, moteur pur ; `devin-interface.js`).** Avant chaque choix, une machine arrête sa
+  prédiction à partir des seuls coups passés, puis la révèle. Quatre niveaux : gauche ou droite (100 coups),
+  pierre-feuille-ciseaux (45), cachette sur 3 × 3 où elle fouille trois cases (36), duel (100 coups, quinze hypothèses
+  et un second étage qui soupçonne le joueur de la déjouer, remarques en direct tous les dix coups). Moteur : mélange
+  bayésien d'experts à comptes (estimateur de Krichevsky-Trofimov, oubli), a priori de complexité. Bilan : score contre
+  loi binomiale, failles testées (binomiale ou Poisson-binomiale, correction de Holm à 5 %), courbe par dix coups,
+  poids des hypothèses. Niveau automatique : on monte quand la machine ne fait pas nettement mieux que le hasard.
+  Compté sans note (`MAITRISE_JEUX` : « aucun »), clé `imprevisible` (parties : jour, niveau, coups, devinés), bloc du
+  portrait. Banc `devin` (Node, 64 vérifications, ≈ 25 s) : aucune fuite du futur, lois exactes contre un calcul en
+  entiers, joueur au hasard deviné au niveau du hasard et faille annoncée dans moins de 5 % des parties, failles
+  connues de joueurs simulés nommées. Réglage : à 60 coups, la faille d'un joueur « ordinaire » (change de côté six
+  fois sur dix) n'était nommée qu'une fois sur trois, d'où 100 coups au niveau 1. Sources : l'étude de
+  pierre-feuille-ciseaux (Wang, Xu et Zhou, 2014) affichée après correction ; l'oracle d'Aaronson et le cache-cache de
+  Rubinstein, Tversky et Heller écartés faute de source lisible (`tests/a-verifier.md`). 53 ateliers. `CACHE` v77.

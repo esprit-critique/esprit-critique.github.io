@@ -43,6 +43,7 @@ const SCHEMAS_SAUVEGARDE = {
   reponsesPensee: ["dico", "entier", 500],
   ancrages: ["liste", { j: "jour", h: "nombre", b: "nombre" }, 200],
   hasardEcrit: ["liste", { j: "jour", c: "entier", l: "entier" }, 200],
+  imprevisible: ["liste", { j: "jour", v: "entier", n: "entier", k: "entier", "!": ["v", "n", "k"] }, 200],
   themePays: "texte",
   vfJour: { j: "jour", id: "id", r: "libre" },
   duels: ["dico", "paire", 2000],
