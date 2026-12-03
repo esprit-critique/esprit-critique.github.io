@@ -1,6 +1,9 @@
 // dico-progression.js : traductions anglaises des textes de progression.js (français à gauche, anglais à droite).
 // Les {0}, {1}… sont remplacés par les valeurs que passe le code : T("… {0} …", valeur).
 EN_AJOUTER([
+  ["Savoir ce qu'on sait", "Knowing what you know"],
+  ["Pièges et preuves", "Traps and evidence"],
+  ["Argumenter et vérifier", "Arguing and checking"],
   ["Novice", "Novice"],
   ["Élève", "Pupil"],
   ["Sceptique", "Sceptic"],

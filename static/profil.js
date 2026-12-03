@@ -1004,11 +1004,11 @@ function messageToile(valeurs, anciennes) {
   return T("Profil inégal : {0} devance {1} de {2} points.", noms[fort], noms[faible], valeurs[fort] - valeurs[faible]);
 }
 
-// Jeux d'une section : le plus et le moins maîtrisés, et le nombre de jeux jamais joués
+// Jeux d'un thème : le plus et le moins maîtrisés, et le nombre de jeux jamais joués
 function messageJeuxSection(lignes) {
   const joues = lignes.filter(([, v]) => v !== null).sort((a, b) => b[1] - a[1]);
   const jamais = lignes.length - joues.length;
-  if (!joues.length) return T("Aucun jeu de cette section joué pour l'instant.");
+  if (!joues.length) return T("Aucun jeu de ce thème joué pour l'instant.");
   const debut = joues.length > 1 ? T("Le plus maîtrisé : {0} ({1}) ; le moins : {2} ({3}).", T(joues[0][0]), joues[0][1], T(joues[joues.length - 1][0]), joues[joues.length - 1][1])
     : T("Un seul jeu joué : {0} ({1}).", T(joues[0][0]), joues[0][1]);
   return jamais ? debut + " " + T("Jamais joués : {0}.", jamais) : debut;

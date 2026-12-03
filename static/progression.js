@@ -64,10 +64,11 @@ const MAITRISE_JEUX = {
   "grand-test": ["raisonner", "aucun", 0]   // ses axes comptent à part (maitriseGrandTest)
 };
 
-// Six domaines : cinq sections d'ateliers (philosopher, trop petite, rattachée à raisonner) et les notions
+// Six domaines de points, et les notions. Les identifiants sont enregistrés dans l'historique du profil (e.jours, dans cet
+// ordre) : ils ne changent pas. Les noms affichés suivent les thèmes de la page Ateliers qu'ils regroupent.
 const DOMAINES = [
-  ["monde", "Le monde en chiffres"], ["confiance", "Mesurer sa confiance"], ["perception", "Percevoir"],
-  ["raisonner", "Raisonner"], ["debattre", "Débattre"], ["notions", "Notions"]
+  ["monde", "Le monde en chiffres"], ["confiance", "Savoir ce qu'on sait"], ["perception", "Percevoir"],
+  ["raisonner", "Pièges et preuves"], ["debattre", "Argumenter et vérifier"], ["notions", "Notions"]
 ];
 // Plafond de maîtrise d'un niveau : 500 au niveau 1, 1 000 au plus haut niveau de l'atelier (3 ou 5, niveauMax()),
 // régulier entre les deux. Un niveau plus difficile rapporte donc plus, et tout atelier peut atteindre 1 000.
