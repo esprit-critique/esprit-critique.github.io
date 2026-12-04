@@ -1,5 +1,7 @@
 # Niveaux à relire
 
+**Relu par le propriétaire du site le 4 décembre 2026** (relecture déclarée) : plus rien en attente.
+
 Les niveaux des ateliers à contenu écrit ont été attribués à la main, selon les critères écrits en tête de chaque
 tableau (rappelés ci-dessous). Pour changer un niveau, modifier le champ `niveau` de l'item dans `static/jeux-donnees.js`
 ou `static/experiences.js`. Le décompte par niveau et les manques : `tests/lancer.sh items` (ou `tests/niveaux.html`).
