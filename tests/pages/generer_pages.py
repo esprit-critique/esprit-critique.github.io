@@ -589,7 +589,8 @@ def generer_fiches():
                          + section(txt(tf["titre_mecanisme"][type_], langue), f'<p>{txt(f["mecanisme"], langue)}</p>', None if f.get("forme") else lib("L'essentiel"))
                          + '        </div>\n'
                          + groupe(lib("En pratique"), [section(lib("Exemple"), f'<p class="encadre">{txt(f["exemple"], langue)}</p>'),
-                                                       section(lib("Cas célèbre"), f'<p class="celebre">{txt(f["celebre"], langue)}</p>' if f.get("celebre") else "")])
+                                                       section(lib("Cas célèbres" if f.get("celebre2") else "Cas célèbre"),
+                                                               "".join(f'<p class="celebre">{txt(f[c], langue)}</p>' for c in ("celebre", "celebre2") if f.get(c)))])
                          + groupe(lib("Se défendre"), [section(txt(tf["titre_parade"][type_], langue), f'<p>{txt(f["parade"], langue)}</p>'),
                                                        section(lib("Ne pas confondre"), distinction)])
                          + groupe(lib("Aller plus loin"), [section(lib("Source"), f'<p class="source">{txt(f["source"], langue)}</p>'),

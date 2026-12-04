@@ -83,6 +83,7 @@
     parade: "Check whether the events are really independent. If they are, the history tells you nothing about the next draw.",
     source: "Tversky and Kahneman (1971), “Belief in the law of small numbers”.",
     celebre: "Monte Carlo Casino, 18 August 1913: black comes up 26 times in a row at roulette. Gamblers lose considerable sums betting on red, persuaded that it “has to” come up.",
+    celebre2: "In May 2003, the number 53 stopped coming up in the Italian lottery on the Venice wheel. Convinced it was “due”, players bet more and more, some to the point of ruin; the press reported suicides linked to these debts. 53 finally came up on 9 February 2005, after 182 draws without it. Since the draws were independent, it was no more likely to come up after a long absence.",
     distinction: "The gambler’s fallacy concerns the odds of a draw (“red has to come up”); the illusion of control concerns the ability to influence that draw (“if I throw the dice myself…”)."
   },
   "biais:regression-moyenne": {
@@ -98,6 +99,7 @@
     parade: "Before attributing an improvement or a decline to an intervention, ask whether the starting point was extreme. Compare with a control group that did not receive the intervention.",
     source: "Francis Galton (1886), on the height of the children of very tall or very short parents.",
     celebre: "Daniel Kahneman tells how an Israeli Air Force instructor claimed that praise made trainee pilots perform worse and that reprimands made them perform better. It was regression to the mean: after an exceptional flight, the next one is on average worse, whatever the instructor’s reaction.",
+    celebre2: "In the United States, legend has it that athletes and teams on the cover of Sports Illustrated then suffer a setback. In 2002, the magazine reviewed its own 2,456 covers: 913 of them, or 37.2%, were followed by a setback, under a broad definition (defeat, slump, injury…). Its executive editor, Peter Carry, put it down to regression to the mean: athletes make the cover at the peak of an exceptional run, and what follows is usually closer to average.",
     distinction: "Post hoc attributes an effect to whatever precedes it; regression to the mean explains why that attribution so often misleads after an extreme result."
   },
   "biais:survivant": {
@@ -128,6 +130,7 @@
     parade: "Separate two questions: “What is the probability of this evidence if the person is innocent?” and “What is the probability that they are innocent, given this evidence?” To get from one to the other, you need the base rate (Bayes’ formula).",
     source: "Thompson and Schumann (1987) gave this fallacy its name.",
     celebre: "The Sally Clark case (United Kingdom, 1999). She was convicted of the deaths of her two babies, notably on the word of an expert who put the probability of two cot deaths in the same family at 1 in 73 million. That figure wrongly assumes that the two deaths are independent, and it was presented as if it were the probability of her innocence. The Royal Statistical Society protested publicly; she was freed on appeal in 2003.",
+    celebre2: "Los Angeles, June 1964: a woman was pushed down in an alley and her purse was stolen; witnesses described a young blonde woman with a ponytail and a Black man with a beard and moustache, in a yellow car. At the trial, the prosecutor himself proposed a probability for each trait, without any data, and had a mathematics instructor calculate that a couple had only one chance in 12 million of combining them all. According to the Supreme Court of California, the jury was invited to infer that there was only one chance in 12 million that the defendants were innocent. In 1968 it overturned the conviction: by the prosecution’s own figures, there was a more than 40% chance that at least one other couple matched the description.",
     distinction: "Base rate neglect is the general error; the prosecutor’s fallacy is its courtroom form, which consists of inverting a conditional probability."
   },
   "biais:simpson": {
@@ -144,6 +147,7 @@
     parade: "Before drawing a conclusion from an overall average, break it down by subgroup. Look for variables that could influence both the distribution and the outcome.",
     source: "Edward Simpson (1951). The phenomenon had been described before him by Karl Pearson (1899) and George Udny Yule (1903).",
     celebre: "University of California, Berkeley, 1973: 44% of male applicants to graduate programmes are admitted, against 35% of female applicants. Bickel, Hammel and O’Connell (1975) show that, department by department, women are not disadvantaged: they applied more to the most selective departments.",
+    celebre2: "In 1986, a study published in the British Medical Journal compared, among other things, two ways of operating on kidney stones. Open surgery did better for stones under 2 cm (93% against 87%), and better for larger ones too (73% against 69%). Yet, with all stones combined, percutaneous nephrolithotomy looked better (83% against 78%): it had mostly been used on small stones, which are easier to treat. In 1994, Julious and Mullee used it as an example of Simpson’s paradox.",
     distinction: "Correlation mistaken for causation overlooks that a common factor can create an apparent link; Simpson’s paradox shows that such a factor can even reverse the direction of a comparison."
   },
   "biais:taille-echantillon": {
@@ -235,6 +239,7 @@
     parade: "Ask yourself: if I were starting from scratch, would I choose the current situation? Assess the default option like any other.",
     source: "Samuelson and Zeckhauser (1988). Johnson and Goldstein (2003): the rate of consent to organ donation varies by several dozen points between neighbouring countries, depending on whether consent is presumed or must be given explicitly.",
     celebre: "Johnson and Goldstein (2003): in Germany, where people have to register to be organ donors, about 12% of the population consents. In neighbouring Austria, where consent is presumed, the rate exceeds 99%. This is registered consent, not the number of actual donations, which also depends on other factors.",
+    celebre2: "Around 1990, New Jersey and Pennsylvania offered drivers the same option: cheaper insurance that limits the right to sue. In New Jersey it was the default; in Pennsylvania drivers had to ask for it. About 80% of New Jersey drivers kept it, against about 25% of Pennsylvania drivers who chose it.",
     distinction: "Loss aversion is the mechanism; status quo bias is one of its manifestations: changing exposes us to losses that weigh more than the gains."
   },
   "biais:dotation": {
@@ -442,6 +447,7 @@
     parade: "Actively look for what would refute your hypothesis. Ask what observation would make you change your mind, and whether you have really looked for it.",
     source: "Peter Wason (1960), the “2-4-6” task. Participants must guess the rule (in fact: “three increasing numbers”). They propose almost only sequences that fit their hypothesis, instead of trying to refute it.",
     celebre: "The Brandon Mayfield case (2004). After the Madrid bombings, the FBI matched a fingerprint to an American lawyer. Three experts confirmed the identification, until the Spanish police identified the real culprit. The report of the Justice Department’s Inspector General (2006) noted that the examiners had been asked to confirm a colleague’s identification rather than examine it independently, and that ambiguous details were interpreted in favour of that identification. The Spanish police’s warnings were not enough to call it into question.",
+    celebre2: "In October 2002, a US National Intelligence Estimate concluded that Iraq was pursuing weapons of mass destruction programmes. After the 2003 invasion, the Iraq Survey Group did not find the weapons that had been announced. In July 2004, the Senate Intelligence Committee pointed to a “collective presumption” that had led analysts to read ambiguous evidence as conclusive and to minimise evidence that contradicted it. In 2005, the Robb–Silberman Commission wrote that analysts had skewed the analysis “toward confirmation of their original hypothesis”.",
     distinction: "Confirmation bias concerns how information is sought and interpreted; belief bias, how the validity of a line of reasoning is assessed."
   },
   "biais:croyance-logique": {
@@ -501,6 +507,7 @@
     parade: "Identify what really depends on you. Ask whether the result would change if someone else acted in your place.",
     source: "Ellen Langer (1975), “The illusion of control”.",
     celebre: "In Langer’s experiment, participants who had chosen their own lottery ticket asked on average $8.67 to sell it back, against $1.96 for those who had been assigned the ticket. Klusowski, Small and Simmons (2021) dispute this interpretation: the effect rarely appears in better-controlled experiments.",
+    celebre2: "In 1967, the sociologist James Henslin published his observations of St. Louis cab drivers playing dice: they believed that a hard throw produces a high number and a soft throw a low one, took their time, concentrated and talked to the dice. None of these gestures changes how a die lands. Ellen Langer cited these observations in 1975, in the paper in which she described the illusion of control.",
     distinction: "The illusion of control concerns the ability to influence chance; the gambler’s fallacy, the supposed odds of a draw based on previous ones."
   },
   "biais:apophenie": {
@@ -516,6 +523,7 @@
     parade: "Ask how many patterns you would have found in purely random data. Test the pattern on new data, without knowing in advance what you should find in it.",
     source: "Term introduced by the psychiatrist Klaus Conrad (1958).",
     celebre: "The “face on Mars”, photographed by the Viking 1 probe in 1976 in the Cydonia region. Higher-resolution images from Mars Global Surveyor (1998, 2001) show a simple eroded mesa.",
+    celebre2: "In November 2004, a Florida woman, Diana Duyser, auctioned on eBay a ten-year-old grilled cheese sandwich in which she saw the face of the Virgin Mary: the online casino GoldenPalace.com bought it for $28,000. Psychologists call this pareidolia: seeing a definite, meaningful shape in a vague or random stimulus. In 2014, a study titled “Seeing Jesus in toast” won the Ig Nobel Prize in Neuroscience: when told that a face might be hidden in them, its participants “saw” one in 34% of images of pure noise.",
     distinction: "Apophenia is the spontaneous perception of a pattern; the Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument."
   },
   "biais:raisonnement-motive": {
@@ -834,6 +842,7 @@
       "“This writer is admired by disreputable people: his novels must be dubious.”"],
     parade: "Separate the idea from those who carry it: “Who else defends it is not the question. What are the arguments against it?”",
     source: "The expression “reductio ad Hitlerum” is Leo Strauss’s (1951). “Godwin’s law” (1990) is a humorous observation of the same tendency.",
+    celebre: "Since at least the late 1960s, the tobacco industry and groups it funds have recalled that Nazi Germany fought smoking, in order to portray public health measures and their advocates as “Nazi” or “fascist”. In the United Kingdom, the industry-funded group FOREST denounced “health fascism”; in 1992, supporters dressed in SS uniforms thanked the health secretary for “continuing the good work of his predecessors in Nazi Germany”. The historian Robert Proctor, author of The Nazi War on Cancer (1999), stresses that the Nazis’ measures do not make tobacco control fascist.",
     distinction: "The personal attack targets the person who defends an idea; guilt by association targets other people, considered despicable, who also defend it."
   },
   "sophismes:autorite": {
@@ -959,6 +968,7 @@
       "A landlord reminds a tenant who is disputing a charge: “The lease is up for renewal next year, think carefully.”"],
     parade: "Separate the question of truth from that of personal consequences: “The threat changes nothing about the substance. What are the reasons?”",
     source: "Douglas Walton, “Scare Tactics: Arguments that Appeal to Fear and Threats” (2000), which distinguishes threats (ad baculum) from appeals to fear. The Latin “baculum” means “stick”.",
+    celebre: "In 416 BC, an Athenian fleet landed on the island of Melos and called on the city to submit. In the dialogue reconstructed by the historian Thucydides, who did not witness the talks, the Athenian envoys set aside the question of justice: between unequal powers, “the strong do what they can and the weak suffer what they must” (Richard Crawley’s translation). The Melians refused; the besieged city surrendered the following winter, its adult men were put to death and its women and children were enslaved.",
     distinction: "The appeal to emotion stirs a feeling to win agreement; the appeal to force threatens consequences for whoever does not agree."
   },
   "sophismes:homme-de-paille": {
@@ -1177,6 +1187,7 @@
       "An investor picks out after the fact, from years of share prices, the few patterns that preceded a rise, and sees an infallible method."],
     parade: "State the hypothesis before examining the data. Ask how many comparisons were made to find this result.",
     source: "Public health services know the difficulty with cancer clusters: cases are noticed first, then the cluster’s boundary is drawn around them (Connecticut Department of Public Health, technical brief “Cancer Clusters”).",
+    celebre: "On 24 March 2003, in the Netherlands, the nurse Lucia de Berk was sentenced to life for four murders and three attempted murders of patients; on appeal, in 2004, for seven murders and three attempts. An expert had put at one in 342 million the probability that so many incidents would occur by chance during her shifts. The statistician Richard Gill and his colleagues showed that the incidents had been listed after the fact, partly by witnesses who knew who was suspected, and that allowing for differences between nurses gives about one chance in 49. The doctor Ben Goldacre likened the prosecution to a shooter who draws the target around his bullet holes. Lucia de Berk was acquitted on 14 April 2010.",
     distinction: "The Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument; apophenia is the spontaneous tendency to perceive patterns."
   },
   "sophismes:cause-unique": {

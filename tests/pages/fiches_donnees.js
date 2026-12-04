@@ -8,7 +8,7 @@ const STATIC = path.join(__dirname, "..", "..", "static");
 // Intitulés repris de l'application (app.js), traduits par les dictionnaires du site
 const LIBELLES = ["biais", "sophisme", "Biais", "Sophismes", "Mécanisme", "Comment s'en prémunir",
   "Pourquoi l'argument est invalide", "Comment répondre", "Schéma de l'argument", "En pratique", "Exemple",
-  "Cas célèbre", "Se défendre", "Ne pas confondre", "À ne pas confondre avec : ", "Aller plus loin", "Source",
+  "Cas célèbre", "Cas célèbres", "Se défendre", "Ne pas confondre", "À ne pas confondre avec : ", "Aller plus loin", "Source",
   "Voir aussi", "L'essentiel"];
 
 function charger(langue, fichiers) {

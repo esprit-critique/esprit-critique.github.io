@@ -153,6 +153,7 @@ EN_AJOUTER([
   ["Schéma de l'argument", "Argument diagram"],
   ["En pratique", "In practice"],
   ["Exemple", "Example"],
+  ["Cas célèbres", "Famous cases"],
   ["Cas célèbre", "Famous case"],
   ["À ne pas confondre avec : ", "Not to be confused with: "],
   ["Ne pas confondre", "Don’t confuse"],
