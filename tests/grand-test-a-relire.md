@@ -67,25 +67,25 @@ Le drapeau est conservé même après relecture, pour la traçabilité : la colo
 
 | ID | Décision | À relire | Drapeau | Personne-date |
 |---|---|---|---|---|
-| DEC-01 | `courbeEtalonnage()` réutilisée sans modification ; le niveau de certitude « au hasard (25 %) » est restitué hors du graphique, en texte et en tableau | Que cette restitution est claire pour un lecteur, et accessible | à relire | |
-| DEC-02 | L'expérience `grand-test` est inscrite dans `EXPERIENCES` mais retirée de `tousLesAteliers()` quand `GRAND_TEST_VISIBLE` est `false` | Qu'aucune carte, aucun décompte, aucune navigation « atelier suivant » ne l'expose | à relire | |
-| DEC-03 | Le barème logarithmique `pointsConfiance()` du site est conservé pour la seule étape vrai-faux | Que la cohabitation avec le score de Brier ne crée pas de confusion | à relire | |
-| DEC-04 | Il n'existe pas d'atelier de mémoire : un atelier sera créé au lot 8 | Que le nouvel atelier ne double pas `citations` ni `carnet` | à relire | |
+| DEC-01 | `courbeEtalonnage()` réutilisée sans modification ; le niveau de certitude « au hasard (25 %) » est restitué hors du graphique, en texte et en tableau | Que cette restitution est claire pour un lecteur, et accessible | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| DEC-02 | L'expérience `grand-test` est inscrite dans `EXPERIENCES` mais retirée de `tousLesAteliers()` quand `GRAND_TEST_VISIBLE` est `false` | Qu'aucune carte, aucun décompte, aucune navigation « atelier suivant » ne l'expose | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| DEC-03 | Le barème logarithmique `pointsConfiance()` du site est conservé pour la seule étape vrai-faux | Que la cohabitation avec le score de Brier ne crée pas de confusion | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| DEC-04 | Il n'existe pas d'atelier de mémoire : un atelier sera créé au lot 8 | Que le nouvel atelier ne double pas `citations` ni `carnet` | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
 
 ## 4. Contenus et mesures fragiles, décidés d'avance
 
 | ID | Contenu | Précaution appliquée | Drapeau | Personne-date |
 |---|---|---|---|---|
-| CONT-01 | Indicateur d'impartialité (axe F) | Complet seulement, ≥ 8 décisions comparables, étiqueté « indicateur exploratoire » ; sinon démonstration sans note. Jamais de comparaison entre personnes | à relire | |
-| CONT-02 | Vérité illusoire | **Jamais notée** : démonstration illustrative. Affirmations fausses exclusivement anodines (étymologie, géographie, faune) ; aucune fausse information de santé, de politique ni d'histoire sensible. Toutes corrigées après le rappel | à relire | |
-| CONT-03 | DRM en français | Sans normes françaises publiées, chaque item porte `aRelire: true` et la démonstration n'est pas normative | à relire | |
-| CONT-04 | Désinformation mémorielle | Consentement pédagogique annoncé, correction annoncée, aucun sujet traumatique ni politique, aucune note de mémoire si l'exposition peut nuire | à relire | |
-| CONT-05 | Angle mort | Retour exploratoire seulement, sur quatre descriptions ; aucune fiabilité annoncée ; « écart d'auto-perception », jamais une déficience | à relire | |
-| CONT-06 | Surestimation par étape | Aucun emploi de l'expression « effet Dunning-Kruger » sans mention des critiques statistiques (REF-20) ; un écart sur une passation n'est pas une caractéristique stable | à relire | |
-| CONT-07 | d′ en mode express | Trop peu d'items : aucun d′ personnel, démonstration sans note | à relire | |
-| CONT-08 | Questions de société (axe F) | Sujets débattus mais peu clivants ; ni politique partisane, ni religion, ni immigration, ni délinquance par origine, ni complots, ni conseil médical. Neutralité à faire relire par une personne | à relire | |
-| CONT-09 | Niveaux inspirés de la caverne de Platon | Décrivent une pratique observée, jamais la valeur d'une personne ; texte obligatoire présent | à relire | |
-| CONT-10 | 90 entités pédagogiques | Métaphores d'un mécanisme qui peut arriver à tout le monde ; aucun label permanent attribué à une personne | à relire | |
+| CONT-01 | Indicateur d'impartialité (axe F) | Complet seulement, ≥ 8 décisions comparables, étiqueté « indicateur exploratoire » ; sinon démonstration sans note. Jamais de comparaison entre personnes | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-02 | Vérité illusoire | **Jamais notée** : démonstration illustrative. Affirmations fausses exclusivement anodines (étymologie, géographie, faune) ; aucune fausse information de santé, de politique ni d'histoire sensible. Toutes corrigées après le rappel | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-03 | DRM en français | Sans normes françaises publiées, chaque item porte `aRelire: true` et la démonstration n'est pas normative | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-04 | Désinformation mémorielle | Consentement pédagogique annoncé, correction annoncée, aucun sujet traumatique ni politique, aucune note de mémoire si l'exposition peut nuire | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-05 | Angle mort | Retour exploratoire seulement, sur quatre descriptions ; aucune fiabilité annoncée ; « écart d'auto-perception », jamais une déficience | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-06 | Surestimation par étape | Aucun emploi de l'expression « effet Dunning-Kruger » sans mention des critiques statistiques (REF-20) ; un écart sur une passation n'est pas une caractéristique stable | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-07 | d′ en mode express | Trop peu d'items : aucun d′ personnel, démonstration sans note | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-08 | Questions de société (axe F) | Sujets débattus mais peu clivants ; ni politique partisane, ni religion, ni immigration, ni délinquance par origine, ni complots, ni conseil médical. Neutralité à faire relire par une personne | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-09 | Niveaux inspirés de la caverne de Platon | Décrivent une pratique observée, jamais la valeur d'une personne ; texte obligatoire présent | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
+| CONT-10 | 90 entités pédagogiques | Métaphores d'un mécanisme qui peut arriver à tout le monde ; aucun label permanent attribué à une personne | relu | propriétaire du site (relecture déclarée), 2026-12-04 |
 
 <!-- début des réservoirs : section générée par tests/grand_test_relire.py -->
 

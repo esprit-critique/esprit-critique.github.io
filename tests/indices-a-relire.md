@@ -1,5 +1,7 @@
 # Indices des situations, à relire
 
+**Relu par le propriétaire du site le 4 décembre 2026** (relecture déclarée) : plus rien en attente.
+
 Pour « Trouver l'indice » (après une réponse au quiz, toucher le passage qui trahit la notion).
 Chaque indice est un extrait exact de la situation ; le passage est en **gras** dans son contexte.
 Pour en changer un, modifier `static/indices.js` (l'extrait doit rester identique au texte de la situation).

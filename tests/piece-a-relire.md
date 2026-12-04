@@ -139,10 +139,10 @@ Couleur de chaque monde : une couleur de catégorie existante de `donnees.js`, f
 
 En service au lot P1 : mondes 1, 2, 3, 4, 5, 6, 9 et 11 (`PIECE_MONDES`, `static/piece-donnees.js`) ; les autres en P4.
 
-**Ajout du 2 décembre 2026 (à relire)** : les mondes 7 (application de covoiturage d'une jeune entreprise), 8 (lycée,
+**Ajout du 2 décembre 2026 (relu par le propriétaire le 4 décembre 2026)** : les mondes 7 (application de covoiturage d'une jeune entreprise), 8 (lycée,
 section internationale), 10 (médiathèque, ouverture le dimanche) et 12 (librairie et portique antivol) sont en service à
 partir du jour 20790 (`depuis`) : les pièces des jours précédents ne changent pas. Leurs groupes nominaux, en français et
-en anglais (`static/en/dico-piece-donnees.js`), attendent la relecture du propriétaire.
+en anglais (`static/en/dico-piece-donnees.js`), ont été relus par le propriétaire.
 La boîte d'infusion contient cinquante sachets (6 à 16 €).
 
 ## 6. Formats
