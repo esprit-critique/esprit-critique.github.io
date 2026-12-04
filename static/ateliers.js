@@ -232,14 +232,17 @@ function curseurAvecBoutons(curseur, pas, affichage) {
 // de l'ordinateur. Le défilement est immédiat : il interrompt un défilement doux encore en cours (celui de
 // montrer()), qui sinon emmènerait la page plus bas et cacherait l'énoncé. Refait à l'image suivante,
 // une fois la nouvelle question mise en page.
-function remonter(cible) {
+// etape : la cible est la consigne d'une étape ajoutée sous la précédente (« Deuxième question », « Réparer
+// l'argument ») ; elle est aussi ramenée si elle reste sous l'écran.
+function remonter(cible, etape) {
   const carte = cible && cible.isConnected ? cible : document.querySelector("main > section:not([hidden]) article.carte");
   if (!carte) return;
   const aligner = () => {
     const entete = document.querySelector(".entete");
     const haut = entete && getComputedStyle(entete).position === "sticky" ? entete.getBoundingClientRect().bottom : 0;
     const top = carte.getBoundingClientRect().top;
-    if (top < haut + 8) window.scrollTo({ top: window.scrollY + top - haut - 8, behavior: "instant" });
+    const bas = window.innerHeight - (window.innerWidth < 760 ? 70 : 0);
+    if (top < haut + 8 || (etape && top > bas - 160)) window.scrollTo({ top: window.scrollY + top - haut - 8, behavior: "instant" });
   };
   aligner();
   requestAnimationFrame(aligner);
