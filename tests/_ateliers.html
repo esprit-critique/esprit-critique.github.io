@@ -585,6 +585,9 @@ f.onload = async () => {
     // Rangée de deux boutons dont le second est décalé de 12 px vers le bas
     const rangee = w.document.createElement("div"); rangee.style.cssText = "display: flex; gap: 8px; align-items: flex-start";
     ["Un", "Deux"].forEach((t, k) => { const b = w.document.createElement("button"); b.className = "bouton"; b.textContent = t; if (k) b.style.marginTop = "12px"; rangee.appendChild(b); });
+    // Le Safari de macOS 12, sans transition de vue, anime l'apparition de la section (180 ms, animer() d'app.js) : les
+    // détecteurs « collé » et « décalés » ignorent ce qui bouge. On attend donc la fin des animations finies en cours
+    await Promise.all(d.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => null)));
     vue().append(piege, double, pale, colle, rangee);
     const signales = w.controleAffichage().map(x => x.type);
     piege.remove(); double.remove(); pale.remove(); colle.remove(); rangee.remove();
