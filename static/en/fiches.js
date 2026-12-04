@@ -359,6 +359,7 @@
     parade: "Be wary of how vivid a memory is: vividness is no guarantee of accuracy. Collect testimonies early, separately, with open questions.",
     source: "Loftus and Palmer (1974). After a video of an accident, participants estimate a higher speed if the question uses “smashed” rather than “hit”. A week later, more of them remember broken glass that was not there.",
     celebre: "Loftus and Pickrell (1995) manage to implant in some participants the memory of having been lost in a shopping mall in childhood: 6 participants out of 24 end up “remembering” it; a preregistered replication in 2023, with 123 participants, finds 35%. In the United States, a mistaken identification by a witness features in 69% of convictions overturned thanks to DNA (Innocence Project).",
+    celebre2: "The psychologist Jean Piaget long “saw” a scene from when he was two: in his pram on the Champs-Élysées, a man tried to kidnap him and his nurse fought him off, her face scratched. When Piaget was about fifteen, his parents received a letter from the former nurse, who had joined the Salvation Army: she confessed she had made up the whole story and faked the scratches. Piaget concluded that he had heard the story as a child and projected it into his memory. In 2010, a study of memories people no longer believe, published in Psychological Science, still cites the case.",
     distinction: "The misinformation effect alters the memory of the facts themselves; hindsight bias, the memory of what we thought before the outcome was known."
   },
   "biais:primaute": {
@@ -432,6 +433,7 @@
     parade: "Note the source of ideas at the moment you come across them. Before claiming an idea, check that it does not already exist.",
     source: "The term was proposed by the psychologist Théodore Flournoy around 1900. Brown and Murphy (1989) reproduced the phenomenon in the laboratory: participants put forward as new ideas heard a few minutes earlier.",
     celebre: "In 1976, Judge Richard Owen concluded that George Harrison’s song “My Sweet Lord” reuses the melody of “He’s So Fine” by the Chiffons (1963). He found that Harrison had not copied deliberately, but unconsciously, a tune he knew.",
+    celebre2: "In his 1902 dissertation, Carl Gustav Jung noticed that a passage of “Thus Spoke Zarathustra” (1883), in which sailors who have gone ashore “to shoot rabbits” see Zarathustra fly past towards a volcano, closely follows a ship’s log from 1686 published by Justinus Kerner in his “Blätter aus Prevorst”. Jung asked Nietzsche’s sister: her brother had read Kerner between the ages of twelve and fifteen, at their grandfather’s, and never afterwards. For Jung, a trivial detail forgotten since youth had come back almost word for word without being recognised as a memory: a typical case of cryptomnesia.",
     distinction: "The misinformation effect alters the content of a memory; cryptomnesia erases its origin, so that a memory is taken for a creation."
   },
   "biais:confirmation": {
@@ -860,6 +862,7 @@
     parade: "Ask whether the person is competent in that precise field, whether they express the consensus of their discipline, and what evidence they rely on.",
     source: "Latin name proposed by John Locke (An Essay Concerning Human Understanding, 1690, Book IV, Chapter 17).",
     celebre: "Linus Pauling, twice a Nobel laureate (chemistry in 1954, peace in 1962), promoted from the 1970s large doses of vitamin C against the common cold, then against cancer. Clinical trials did not confirm these effects, but his prestige lastingly fixed the idea in the public mind.",
+    celebre2: "From 1946 to 1952, Camel cigarette advertisements claimed: “More doctors smoke Camels than any other cigarette”, based on a “nationwide” survey of 113,597 doctors. The historians Martha Gardner and Allan Brandt (2006) note that most doctors appear to have been surveyed just after receiving free cartons of Camels. Above all, the brand doctors smoke says nothing about whether tobacco is safe: the advertisements borrowed their authority to reassure smokers.",
     distinction: "The appeal to authority consists of believing a claim because an authority supports it; obedience to authority, of following its orders."
   },
   "sophismes:popularite": {
@@ -1156,6 +1159,7 @@
     parade: "Look for a common factor, consider reverse causation, and ask whether there is a controlled study (a randomised trial).",
     source: "Tyler Vigen, “Spurious Correlations” (2015): for example, the number of films starring Nicolas Cage and the number of swimming-pool drownings in the United States.",
     celebre: "Hormone therapy for the menopause: observational studies showed that treated women had less heart disease. In 2002, the Women’s Health Initiative randomised trial found instead a slight increase in risk. In the observational studies, the women taking the treatment were, on average, better off and in better health.",
+    celebre2: "In 2004, three Berlin researchers published “New evidence for the theory of the stork” in an epidemiology journal. From 1991 to 1999, out-of-hospital births in Berlin rose along with the number of stork pairs in neighbouring Brandenburg, a statistically significant correlation; births in hospital did not follow. The article describes itself as a humorous case study: it shows how a coincidental statistical association can lend a popular belief the appearance of scientific endorsement.",
     distinction: "Mistaking correlation for causation relies on joint variation; post hoc, on mere succession in time."
   },
   "sophismes:pente-glissante": {
