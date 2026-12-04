@@ -299,6 +299,8 @@ const BIAIS = [
       "Une municipalité poursuit la construction d'un stade dont le coût a triplé et dont personne ne veut plus, au motif que « des millions y ont déjà été investis »."],
     parade: "Ne considérer que l'avenir : à partir d'aujourd'hui, quelle option offre le meilleur rapport entre coût restant et bénéfice attendu ?",
     source: "Arkes et Blumer (1985). Des participants ayant payé deux séjours de ski incompatibles (100 $ et 50 $) choisissaient majoritairement le plus cher, même en sachant qu'ils préféreraient le moins cher. L'expression « effet Concorde » vient de la poursuite du programme d'avion supersonique malgré sa non-rentabilité connue.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
+    celebre: "Canal Tennessee-Tombigbee, 1981. Le Congrès doit réexaminer le financement de cette voie navigable du sud des États-Unis, autorisée en 1946 et commencée en 1971. Le 4 novembre 1981, le sénateur Jeremiah Denton plaide pour la terminer : « Arrêter un projet dans lequel 1,1 milliard de dollars ont été investis serait gaspiller de façon inadmissible l'argent des contribuables. » Arkes et Blumer (1985) ouvrent leur étude des coûts irrécupérables sur cette phrase : seuls les coûts et les bénéfices à venir devaient décider. Ils admettent que les sénateurs pouvaient avoir d'autres motifs, mais relèvent que c'est cet argument-là qu'ils ont choisi.",
     distinction: ["biais:statu-quo", "Le biais des coûts irrécupérables pousse à persévérer à cause de ce qu'on a déjà investi ; le biais du statu quo, à ne rien changer, même sans investissement passé."],
     lies: ["biais:aversion-perte", "biais:ikea"]
   },
@@ -413,6 +415,8 @@ const BIAIS = [
       "Des personnes interrogées jugent plus grave de casser volontairement une vitrine que de laisser quelqu'un la casser sans intervenir, alors qu'elles auraient pu l'en empêcher sans risque."],
     parade: "Comparer les conséquences des deux options, agir et ne pas agir, comme si elles résultaient toutes deux d'une décision. Ne rien faire est aussi un choix.",
     source: "Ilana Ritov et Jonathan Baron (1990), « Reluctance to vaccinate: omission bias and ambiguity ». Le résultat est discuté : Connolly et Reb (2003) ne le retrouvent pas dans leur version de l'expérience.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-2.md
+    celebre: "Dans les années 1970, des craintes sur la sécurité du vaccin contre la coqueluche font chuter la vaccination dans plusieurs pays, notamment au Royaume-Uni et au Japon, où la maladie revient. En 1994, David Asch, Jonathan Baron et leurs collègues interrogent par courrier les lecteurs d'un magazine qui avait publié des articles pour et contre ce vaccin. Les répondants qui refusent de faire vacciner leur enfant jugent plus souvent le vaccin plus dangereux que l'absence de vaccin. Mais, à croyances égales sur ce danger, ils montrent aussi davantage de biais d'omission : un tort causé en agissant leur paraît pire qu'un tort causé en s'abstenant.",
     distinction: ["biais:statu-quo", "Le biais du statu quo est une préférence pour l'état actuel ; le biais d'omission, un jugement qui rend l'action nuisible plus condamnable que l'inaction nuisible."],
     lies: ["biais:statu-quo", "biais:aversion-perte"]
   },
@@ -451,6 +455,8 @@ const BIAIS = [
       "Une fois le coupable d'un roman policier révélé, Clémence assure qu'elle l'avait deviné dès le début, alors qu'elle soupçonnait un autre personnage jusqu'au dernier chapitre."],
     parade: "Noter ses prévisions par écrit avant de connaître le résultat. Juger une décision selon l'information disponible au moment où elle a été prise, et non selon son issue.",
     source: "Baruch Fischhoff (1975), « Hindsight ≠ foresight ». Fischhoff et Beyth (1975) ont recueilli les prévisions de participants avant le voyage de Nixon en Chine. Après le voyage, ces participants se souvenaient avoir donné des probabilités plus proches de ce qui s'était réellement passé.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
+    celebre: "Rapport de la Commission nationale sur les attentats du 11 septembre 2001 (2004), chapitre 11, « Prévoyance, et recul » : ses auteurs préviennent qu'ils écrivent « avec l'avantage et le handicap du recul ». Ils citent Roberta Wohlstetter, historienne de Pearl Harbor (1962) : « Après l'événement, bien sûr, un signal est toujours limpide. » Avant, il était obscur et chargé de sens contradictoires.",
     distinction: ["biais:faux-souvenirs", "Le biais rétrospectif déforme le souvenir de ce que l'on prévoyait ; l'effet de désinformation, le souvenir de ce qui s'est passé."],
     lies: ["biais:faux-souvenirs", "biais:malediction-savoir", "biais:resultat"]
   },
@@ -733,6 +739,8 @@ const BIAIS = [
       "Face à des sans-abri, Delphine pense qu'ils ont « sûrement fait de mauvais choix », sans rien savoir de leur histoire."],
     parade: "Distinguer la cause d'un événement de la faute d'une personne. Se rappeler que le hasard et les circonstances jouent un grand rôle dans ce qui arrive à chacun.",
     source: "Melvin Lerner et Carolyn Simmons (1966) : des participants qui regardent une jeune femme recevoir de prétendus chocs électriques la jugent plus sévèrement lorsqu'ils ne peuvent pas faire cesser sa souffrance. Melvin Lerner, « The Belief in a Just World » (1980).",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-2.md
+    celebre: "Pendant la guerre du Vietnam, les États-Unis tirent au sort chaque année, en direct à la radio, l'ordre d'appel des jeunes hommes à la conscription. Zick Rubin et Letitia Anne Peplau réunissent par groupes de six des jeunes hommes de 19 ans qui écoutent ensemble le tirage et y reçoivent chacun un bon ou un mauvais numéro. En général, ils réagissent plus favorablement aux perdants qu'aux gagnants. Chez ceux qui croient le plus en un monde juste, cette compassion disparaît : ils jugent les gagnants au moins aussi favorablement que les perdants, et en veulent davantage aux perdants, que seul le hasard a désignés.",
     distinction: ["biais:attribution", "L'erreur fondamentale d'attribution explique un comportement par la personnalité ; la croyance en un monde juste explique un malheur par une faute de la victime."],
     lies: ["biais:attribution", "biais:autocomplaisance"]
   },
@@ -1003,6 +1011,8 @@ const BIAIS = [
       "Une juge reconnaît que les magistrats en général peuvent être influencés par la fatigue, mais affirme qu'elle-même rend des décisions identiques le matin et le soir."],
     parade: "S'appuyer sur des procédures plutôt que sur sa propre impression d'objectivité : critères fixés à l'avance, évaluation à l'aveugle, relecture par un tiers.",
     source: "Pronin, Lin et Ross (2002). Les participants se jugent en moyenne moins sujets aux biais que l'Américain moyen et que leurs camarades.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-2.md
+    celebre: "En 2017, Jeff Kukucka, Saul Kassin et leurs collègues publient une enquête menée auprès de 403 experts de police scientifique de 21 pays. La plupart se croient à l'abri des biais cognitifs ou pensent pouvoir les réduire par la seule volonté, et moins de la moitié approuvent le travail « à l'aveugle », sans les informations sur l'affaire qui pourraient les influencer. Beaucoup voient des biais dans d'autres disciplines mais pas dans la leur, chez leurs collègues mais pas chez eux-mêmes.",
     distinction: ["biais:dunning-kruger", "L'angle mort des biais concerne la conscience de ses propres biais ; l'effet Dunning-Kruger, l'évaluation de sa compétence dans un domaine."],
     lies: ["biais:dunning-kruger", "biais:confirmation"]
   },
@@ -1046,6 +1056,8 @@ const SOPHISMES = [
       "Dans un débat sur l'urbanisme, un élu répond à une habitante : « Vous n'êtes pas architecte, alors laissez parler ceux qui savent. »"],
     parade: "Ramener la discussion à l'argument : « Admettons. Qu'est-ce qui est faux dans le raisonnement lui-même ? »",
     source: "Analysé dès Aristote (Réfutations sophistiques). Schopenhauer en fait le dernier stratagème de « L'Art d'avoir toujours raison » (publié en 1864) : quand on n'a plus d'arguments, devenir personnel.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-2.md
+    celebre: "En 1962, la biologiste Rachel Carson publie « Printemps silencieux », sur les dégâts des pesticides comme le DDT. Une partie des réponses vise sa personne plutôt que ses données : des revues professionnelles de la chimie et de l'agriculture, puis la presse grand public, la présentent comme une femme hystérique. Faute de poste dans une institution, elle est aussi rejetée comme une amatrice qui ne comprendrait pas la science. Le 15 mai 1963, le rapport du comité scientifique du président Kennedy appuie pour l'essentiel ses conclusions.",
     distinction: ["sophismes:tu-quoque", "Le « toi aussi » est une forme particulière d'attaque personnelle : il vise la contradiction entre ce que la personne dit et ce qu'elle fait."],
     lies: ["sophismes:tu-quoque", "sophismes:association", "sophismes:genetique"]
   },
@@ -1065,6 +1077,8 @@ const SOPHISMES = [
       "Accusé de retards répétés, un employé répond à son chef : « Vous êtes arrivé en retard lundi », et considère la discussion close."],
     parade: "Reconnaître éventuellement l'incohérence, puis la séparer de la question : « Peut-être, mais cela ne dit rien sur la question de savoir si c'est vrai. »",
     source: "Douglas Walton, « Ad Hominem Arguments » (1998) : le tu quoque (« toi aussi ») y est l'un des types d'attaque personnelle, qui reproche à l'adversaire d'agir à l'encontre de ce qu'il soutient.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
+    celebre: "Guerre froide. Aux critiques occidentales contre l'URSS (l'Afghanistan, les dissidents emprisonnés, la censure), la propagande soviétique répondait par un « Et vous ? » : l'apartheid en Afrique du Sud, les Contras au Nicaragua. Une blague russe a résumé le procédé : « Et chez vous, on lynche les Noirs. » La réplique ne répondait pas à la critique ; elle la retournait contre son auteur. En 2008, Edward Lucas l'a fait connaître dans The Economist sous le nom que lui donnaient les Occidentaux : « whataboutism ».",
     distinction: ["sophismes:ad-hominem", "L'attaque personnelle vise les défauts de la personne en général ; le « toi aussi », la contradiction entre ses paroles et ses actes."],
     lies: ["sophismes:ad-hominem", "sophismes:fausse-equivalence"]
   },
@@ -1402,6 +1416,8 @@ const SOPHISMES = [
       "« Le cerveau est comme un muscle : plus on fait de mots croisés, plus on devient intelligent dans tous les domaines. »"],
     parade: "Demander en quoi, précisément, les deux situations se ressemblent, et si cette ressemblance porte sur ce qui justifie la conclusion. Chercher les différences importantes.",
     source: "Les limites du raisonnement par analogie sont discutées depuis Aristote. David Hume, dans les « Dialogues sur la religion naturelle » (1779), critique l'analogie entre l'univers et une machine.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
+    celebre: "En 1965, le président Lyndon Johnson et ses conseillers décident d'envoyer des troupes de combat au Vietnam. Le politiste Yuen Foong Khong (« Analogies at War », 1992) montre, archives à l'appui, qu'ils raisonnent par analogie avec la guerre de Corée et avec Munich. Dès octobre 1964, le sous-secrétaire d'État George Ball avait relevé ce qui séparait le Vietnam de la Corée : pas de mandat de l'ONU, un gouvernement instable à Saigon, aucun allié en nombre. Une étude publiée par la CIA (2026) parle d'une analogie « frappante mais fausse ».",
     distinction: ["sophismes:fausse-equivalence", "La fausse analogie transfère une propriété d'une chose à une autre ; la fausse équivalence affirme que deux choses se valent alors qu'elles diffèrent fortement en importance."],
     lies: ["sophismes:fausse-equivalence", "sophismes:composition"]
   },
@@ -1562,6 +1578,8 @@ const SOPHISMES = [
       "Ayant croisé trois touristes impolis venant du même pays, Nadia conclut que « tous les gens de ce pays sont mal élevés »."],
     parade: "Demander combien de cas ont été observés, comment ils ont été choisis, et ce que disent des données plus larges.",
     source: "John Stuart Mill, Système de logique (1843), livre V, chapitre 5, « Sophismes de généralisation » : à la suite de Bacon, il y critique l'induction par simple énumération, qui s'appuie sur moins de cas qu'il n'en faudrait.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
+    celebre: "Élection présidentielle américaine de 1936. Le magazine Literary Digest envoie environ dix millions de bulletins, en reçoit près de 2,4 millions et annonce la victoire d'Alf Landon. Franklin Roosevelt l'emporte dans 46 États sur 48. Ceux qui avaient répondu ne représentaient pas les électeurs : la taille de l'échantillon n'y changeait rien. On a longtemps accusé les annuaires du téléphone et les listes de propriétaires de voitures ; Dominic Lusinchi (2012) montre que l'erreur vient surtout de ceux qui n'ont pas répondu, en majorité partisans de Roosevelt.",
     distinction: ["sophismes:cherry-picking", "La généralisation hâtive conclut à partir de trop peu de cas ; la cueillette de cerises, à partir de cas choisis parmi d'autres qui contredisent la conclusion."],
     lies: ["biais:survivant", "sophismes:cherry-picking", "biais:taille-echantillon"]
   },
