@@ -437,7 +437,7 @@ FAMILLES_GT.push(
   {
     id: "b-joueur", axe: "B", type: "qcm", generer: "joueur", difficulte: 1, mode: "note", aRelire: false,
     construit: "Erreur du joueur : un tirage au hasard n'a pas de mémoire, une série ne change pas la probabilité suivante",
-    fiches: ["biais:erreur-du-joueur"], ateliers: ["#chiffres/ecrire-hasard", "#chiffres/hasard"],
+    fiches: ["biais:erreur-du-joueur"], ateliers: ["#chiffres/ecrire-hasard", "#chiffres/imprevisible", "#chiffres/hasard"],
     // [objet, issue, k (une chance sur k), longueur de la série]
     surfaces: [
       ["Une pièce équilibrée", "pile", 2, 6], ["Un dé équilibré", "le 6", 6, 4], ["Une roue à quatre secteurs égaux", "le secteur rouge", 4, 5],

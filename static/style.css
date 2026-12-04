@@ -1432,7 +1432,7 @@ label[for] { display: block; margin: 0 0 8px; }
   }
   .entete, .navigation, .pied, .nav-atelier, .tete-atelier .picto-cadre, .actions, .calcul-detail, .annonce { display: none !important; }
   /* Fiche imprimée pour la classe : le contenu seul, sans contrôles ni navigation, et son adresse au bas */
-  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .fil-memoire, .fil-legende, .chargement { display: none !important; }
+  .barre-fiche, .pied-fiche, .reperage, .suivantes, .rail-fiche, .lien.retour, .parcours-fiche, .bandeau-parcours, .fil-memoire, .fil-legende, .chargement { display: none !important; }
   .carte-fiche[data-adresse]::after { content: attr(data-adresse); display: block; margin-top: 16px; font-size: 11px; color: #444; }
   .carte-fiche figure, .carte-fiche .exemple { break-inside: avoid; }
   body { background: #fff; color: #000; }
@@ -2201,13 +2201,14 @@ label[for] { display: block; margin: 0 0 8px; }
 .pdj-figure { margin: 8px 0 12px; }
 .pdj-figure-rang { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
 .pdj-figure .pdj-zone, .pdj-decor { margin: 0; padding: 4px; }
-.pdj-figure svg { display: block; width: 100%; height: auto; }
+.pdj-figure svg { display: block; overflow: visible; }
+.pdj-figure .pdj-svg-trace { width: 100%; }
 .pdj-f-legende { font-size: 14px; color: var(--discret); text-align: center; }
 .pdj-graduation { font: 12px var(--police); fill: var(--discret); }
 .pdj-trait { stroke: var(--texte); stroke-width: 1.2; }
 .pdj-grille { stroke: var(--trait-doux); stroke-width: 1; }
 .pdj-barre { fill: var(--c-fort); }
-.pdj-courbe { fill: none; stroke: var(--c-fort); stroke-width: 2.5; stroke-linejoin: round; }
+.pdj-courbe { fill: none; stroke: var(--c-fort); stroke-width: 2.5; stroke-linecap: round; }
 .pdj-point { fill: var(--c-fort); }
 
 /* Publicité : aplat de la couleur, chiffre-clé en grand */
@@ -2410,6 +2411,12 @@ html.sobre .pied::before { display: none; }
 /* Parcours en cours, au bas d'une fiche qui en est une étape (app.js) */
 .parcours-fiche:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait-doux); }
 .parcours-fiche .source { margin: 0 0 8px; }
+/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : filet d'accent à gauche, la
+   couleur n'étant pas seule à le distinguer (le texte dit « Parcours ») */
+.bandeau-parcours { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-doux); border-radius: 6px; }
+.carte + .bandeau-parcours { margin: 14px 0 0; }
+.bandeau-parcours p { margin: 0; }
+.bandeau-parcours .bandeau-parcours-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
 
 /* ===================== Finitions typographiques (décembre 2026, DESIGN.md « Finitions ») ===================== */
 

@@ -14,9 +14,11 @@ const PARCOURS = [
     conclusion: "Un chiffre n'est jamais seul : il a un dénominateur, un échantillon, une sélection et une mise en page. Repérez la prochaine statistique trompeuse que vous croiserez, et notez-la sur la fiche du piège qu'elle tend.",
     etapes: ["f:biais:taux-de-base", "a:depistage", "f:biais:taille-echantillon", "a:correlation", "f:biais:regression-moyenne", "a:moniteur", "f:biais:survivant", "a:wald", "f:biais:simpson", "a:graphiques", "f:sophismes:correlation", "f:sophismes:cherry-picking", "a:fabriquer", "q"] },
   { id: "hasard", titre: "Le hasard n'a pas de mémoire",
+    // « Imprévisible ? » (décembre 2026) ajouté juste avant le quiz : les étapes sont repérées par leur rang (points
+    // « hasard:k »), et une insertion plus haut décalerait toutes celles que les visiteurs ont déjà faites
     promesse: "Séries, coïncidences, portes et anniversaires : ce que le hasard fait vraiment, et ce que nous croyons y voir.",
     conclusion: "Le hasard produit des séries, des grappes et des coïncidences bien plus souvent qu'on ne le croit. La prochaine fois qu'une série vous paraît trop belle pour être fortuite, demandez-vous combien de chances elle avait d'arriver à quelqu'un.",
-    etapes: ["f:biais:erreur-du-joueur", "a:hasard", "f:biais:apophenie", "a:ecrire-hasard", "f:biais:illusion-controle", "a:monty-hall", "f:biais:conjonction", "a:anniversaires", "f:sophismes:tireur-elite", "f:sophismes:post-hoc", "a:classiques", "q"] },
+    etapes: ["f:biais:erreur-du-joueur", "a:hasard", "f:biais:apophenie", "a:ecrire-hasard", "f:biais:illusion-controle", "a:monty-hall", "f:biais:conjonction", "a:anniversaires", "f:sophismes:tireur-elite", "f:sophismes:post-hoc", "a:classiques", "a:imprevisible", "q"] },
   { id: "savoir", titre: "Savoir ce que l'on sait",
     promesse: "Mesurer sa propre confiance : quand elle est justifiée, quand elle ne l'est pas.",
     conclusion: "Être sûr n'est pas avoir raison. Votre étalonnage se suit dans le profil ; pour le garder honnête, continuez d'indiquer votre certitude au quiz et de tenir un carnet de prévisions.",
@@ -160,6 +162,26 @@ function etapeApres(adresse) {
   if (!p) return null;
   const e = p.etapes.map(x => ({ x, ...descriptionEtape(x, p) })).find(({ x, adresse: a }) => !etapeFaite(x, p, d) && a !== adresse);
   return e ? { parcours: p, texte: e.texte, adresse: e.adresse } : null;
+}
+
+// Bandeau « parcours en cours », en tête des fiches et des ateliers (et au bas des ateliers) : on peut quitter le
+// parcours pour lire autre chose (une fiche liée, un autre atelier) sans perdre le fil, et la suite reste à un clic.
+// Avant, la suite n'était qu'au bas des fiches qui sont des étapes, et en lien gris en haut des ateliers : peu visible.
+function bandeauParcours(adresse) {
+  const d = donneesParcours();
+  const p = PARCOURS.find(x => x.id === d.parcours.actif && avancementParcours(x, d) < x.etapes.length);
+  if (!p) return null;
+  const rang = p.etapes.findIndex(e => descriptionEtape(e, p).adresse === adresse);
+  const suite = etapeApres(adresse);
+  const b = el("nav", "bandeau-parcours");
+  b.setAttribute("aria-label", T("Parcours en cours"));
+  b.appendChild(el("p", null, rang >= 0 ? T("Parcours « {0} » : cette page en est l'étape {1} sur {2}.", T(p.titre), rang + 1, p.etapes.length)
+    : T("Parcours « {0} » en cours : {1}.", T(p.titre), etapesSur(avancementParcours(p, d), p.etapes.length))));
+  const liens = el("p", "bandeau-parcours-liens");
+  if (suite) liens.appendChild(lienVers(suite.adresse, T("Étape suivante : {0}", suite.texte) + " →", "bouton"));
+  liens.appendChild(lienVers("#parcours/" + p.id, "Voir tout le parcours", "lien-texte"));
+  b.appendChild(liens);
+  return b;
 }
 
 // Pièce du jour publiée : son atelier entre dans « Info ou intox » et « Les chiffres qui trompent », avant le quiz ciblé

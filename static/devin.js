@@ -2,7 +2,8 @@
 // stockage ni texte affiché : le banc « devin » (tests/devin-moteur.js) les teste sous Node, contre des joueurs simulés.
 //
 // Le joueur choisit « au hasard » ; avant chacun de ses choix, la machine arrête sa prédiction (cachée, révélée après).
-// Elle n'a aucune donnée sur d'autres joueurs : elle apprend sur celui-ci, pendant la partie, et oublie tout à la fin.
+// Elle n'a aucune donnée sur d'autres joueurs : elle apprend sur celui-ci, pendant la partie, et retient d'une partie à
+// l'autre ses habitudes (devinHabitudes), sur l'appareil seulement.
 //
 // Principe : un mélange d'experts. Chaque expert est une hypothèse sur la façon de jouer (« il change de côté plus
 // souvent qu'une pièce », « il rejoue le coup qui vient de gagner »…) ; il donne une loi de probabilité sur le prochain
@@ -33,9 +34,18 @@ const DEVIN_NIVEAUX = {
   // jouée, et un second étage qui se demande si le joueur cherche à déjouer la prédiction (il en joue alors l'inverse)
   4: { tache: "gd", K: 2, fouille: 1, coups: 100, minimum: 40, oubli: 0.98, memoire: 0.99, second: true,
     experts: ["uniforme", "frequence", "suite1", "suite2", "suite3", "suite4", "suite5", "suite6", "alternance", "serie",
-      "resultat", "resultat2", "contre", "equilibre", "correspondance"] }
+      "resultat", "resultat2", "contre", "equilibre", "correspondance"] },
+  // Le stratège : pierre, feuille, ciseaux, avec en plus les trois dépendances que les joueurs de Brockbank et Vul
+  // (2021) n'ont pas su briser (le coup selon ses deux coups précédents, selon son coup et celui de l'adversaire, le
+  // changement selon le changement et le résultat précédents), des arbres de contexte de toutes longueurs, le rythme du
+  // joueur et un second étage à trois rotations (le joueur a zéro, un ou deux coups d'avance). partage remplace l'oubli :
+  // à chaque coup, une petite part du poids revient aux hypothèses écartées (« fixed share », Herbster et Warmuth, 1998),
+  // si bien qu'un joueur qui change de manière est suivi en quelques coups sans que la machine oublie ce qu'elle a appris.
+  5: { tache: "pfc", K: 3, fouille: 1, coups: 60, minimum: 30, oubli: 1, partage: 0.02, memoire: 0.98, second: true, prioriSecond: [0, -3, -3],
+    experts: ["uniforme", "frequence", "suite1", "suite2", "alternance", "resultat", "resultat2", "contre", "equilibre",
+      "croise", "transitionResultat", "correspondance", "arbre", "arbreJoint", "miroir", "rythme", "sosie1", "sosie2"] }
 };
-const DEVIN_NIVEAU_MAX = 4;
+const DEVIN_NIVEAU_MAX = 5;
 
 // ===================== Outils =====================
 // Générateur pseudo-aléatoire à graine (mulberry32) : départage des ex aequo, reproductible pour les bancs
@@ -72,6 +82,16 @@ function devinRangs(coups) {
   return rang;
 }
 
+// Vitesse du coup i : « v » (plus rapide que la médiane des coups d'avant), « l » sinon ; null sans temps mesuré ou avec
+// moins de cinq coups d'avant. Seul le passé du coup i compte : la prédiction suivante peut s'en servir sans fuite.
+function devinVitesse(h, i) {
+  if (i < 5 || !Number.isFinite(h[i].t)) return null;
+  const avant = h.slice(0, i).map(c => c.t);
+  if (!avant.every(Number.isFinite)) return null;
+  return h[i].t < devinMediane(avant) ? "v" : "l";
+}
+const devinMediane = v => { const t = [...v].sort((a, b) => a - b), m = t.length >> 1; return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2; };
+
 // Longueur de la série en cours (coups identiques à la fin)
 function devinSerie(coups) {
   let n = 0;
@@ -105,6 +125,13 @@ function devinExpertsPour(id, K) {
     resultat2: { T: K, contexte: h => h.length >= 2 ? h.slice(-2).map(pfcResultat).join("") : null, cible: relatif, versChoix: versRelatif },
     // Par rapport au dernier coup de la machine (sa prédiction en gd, son coup en pfc), selon le résultat
     contre: { T: K, contexte: h => h.length ? pfcResultat(dernier(h)) : null, cible: (h, x) => (x - dernier(h).m + K) % K, versChoix: devinDecaler(K, h => dernier(h).m) },
+    // Brockbank et Vul (2021) : selon son dernier coup et le dernier coup de l'adversaire
+    croise: { T: K, contexte: h => h.length ? dernier(h).c + "," + dernier(h).m : null, cible: (h, x) => x, versChoix: devinIdentite },
+    // Brockbank et Vul (2021) : le changement (garder, un cran, deux crans) selon le changement et le résultat précédents
+    transitionResultat: { T: K, contexte: h => h.length >= 2 ? ((dernier(h).c - h[h.length - 2].c + K) % K) + pfcResultat(dernier(h)) : null, cible: relatif, versChoix: versRelatif },
+    // Rythme : la réaction selon que le coup précédent a été joué vite ou lentement, et son résultat. Le temps du coup à
+    // venir n'est pas connu quand la prédiction est arrêtée : il ne peut pas servir (ce serait lire le choix en cours).
+    rythme: { T: K, contexte: h => { const v = h.length ? devinVitesse(h, h.length - 1) : null; return v === null ? null : v + pfcResultat(dernier(h)); }, cible: relatif, versChoix: versRelatif },
     // Rééquilibrer : sur les six derniers coups, le choix le moins joué est-il « dû » ?
     equilibre: {
       T: K,
@@ -131,6 +158,17 @@ function devinExpertsPour(id, K) {
   }
   if (id === "uniforme") return { id, predire: () => new Array(K).fill(1 / K), apprendre: () => {} };
   if (id === "correspondance") return devinCorrespondance(K);
+  // Arbres de contexte : toutes les longueurs d'enchaînement à la fois (voir devinArbre)
+  const transition = (h, i) => String(i ? (h[i].c - h[i - 1].c + K) % K : K) + pfcResultat(h[i]);
+  if (id === "sosie1" || id === "sosie2") return devinSosie(id, K, id === "sosie1" ? (K === 2 ? 1 : 2) : 1);
+  if (id === "arbre") return devinArbre(id, K, 6, { symboles: h => h.slice(-6).reverse().map(c => c.c), cible: (h, x) => x, versChoix: devinIdentite });
+  if (id === "arbreJoint") return devinArbre(id, K, 4, {
+    symboles: h => h.map((c, i) => transition(h, i)).slice(-4).reverse(),
+    cible: (h, x) => h.length ? relatif(h, x) : null, versChoix: (h, q) => h.length ? versRelatif(h, q) : q });
+  // Miroir : la machine se prédit elle-même, comme le ferait un joueur qui l'observe, et suppose qu'il joue ce qui bat
+  // son prochain coup (à deux options : l'autre côté que celui qu'elle annoncera)
+  if (id === "miroir") return devinArbre(id, K, 4, { symboles: h => h.slice(-4).reverse().map(c => c.m), cible: (h, x, coup) => coup.m,
+    versChoix: (h, q) => Array.from({ length: K }, (_, x) => K === 2 ? q[1 - x] : q[(x - 1 + K) % K]) });
   const d = definitions[id];
   if (!d) throw new Error("devin:expert-inconnu:" + id);
   return devinExpertAComptes(id, K, d);
@@ -158,6 +196,87 @@ function devinExpertAComptes(id, K, d) {
       for (let t = 0; t < d.T; t++) c[t] *= this.memoire;
       c[d.cible(h, x)] += 1;
       comptes.set(cle, c);
+    },
+    // Habitudes : les contextes les plus visités (au plus DEVIN_HABITUDES.contextes), chacun ramené à DEVIN_HABITUDES.total
+    exporter() {
+      const tot = c => c.reduce((a, b) => a + b, 0);
+      return Object.fromEntries([...comptes].sort((a, b) => tot(b[1]) - tot(a[1])).slice(0, DEVIN_HABITUDES.contextes)
+        .map(([cle, c]) => { const f = Math.min(1, DEVIN_HABITUDES.total / tot(c)); return [cle, c.map(v => Math.round(100 * v * f) / 100)]; }));
+    },
+    // Ce qui vient du stockage est vérifié ici aussi : une forme inattendue est ignorée, sans erreur
+    importer(sauve, facteur) {
+      if (!sauve || typeof sauve !== "object") return;
+      for (const [cle, c] of Object.entries(sauve)) {
+        if (Array.isArray(c) && c.length === d.T && c.every(v => Number.isFinite(v) && v >= 0 && v <= DEVIN_HABITUDES.total)) comptes.set(cle, c.map(v => v * facteur));
+      }
+    }
+  };
+}
+
+// Sosie : le joueur qui croit déjouer la machine en anticipe une version simple (la sienne : « elle va croire que je
+// rejoue ») et joue ce qui la bat. La machine fait tourner en elle une copie d'une machine plus simple (niveau 1 à deux
+// options, niveau 2 à trois), nourrie des mêmes coups, et prédit le coup décalé de r crans par rapport à ce que cette
+// copie prédit : r = 2 à pierre-feuille-ciseaux, ce qui bat le coup de la copie ; r = 1, un cran plus loin.
+function devinSosie(id, K, r) {
+  let copie = null;
+  const engager = () => {
+    if (!copie) copie = devinNouvellePartie(K === 2 ? 1 : 2, 1);
+    return copie.engagee || devinPredire(copie);
+  };
+  return {
+    id,
+    predire() {
+      const cible = (engager().predit + r) % K;
+      return Array.from({ length: K }, (_, x) => x === cible ? 0.7 : 0.3 / (K - 1));
+    },
+    apprendre(h, x) { engager(); devinJouer(copie, x); }
+  };
+}
+
+// Arbre de contexte pondéré (Willems, Shtarkov et Tjalkens, 1995) : un mélange bayésien de tous les modèles « le coup
+// dépend des d derniers symboles », d de 0 à D, chaque branche de l'arbre choisissant sa propre profondeur. Là où un
+// enchaînement long se répète, il prend la main ; ailleurs, le contexte court suffit. Chaque nœud tient les comptes de
+// ce qui a suivi son contexte (estimateur de Krichevsky-Trofimov), lpe (log-vraisemblance de ces comptes) et lpw
+// (log-vraisemblance pondérée : moitié « ici s'arrête le contexte », moitié « les sous-contextes expliquent mieux »).
+// symboles(h) : contexte du plus récent au plus ancien ; cible(h, x, coup) : l'issue apprise (null : rien) ; versChoix.
+function devinArbre(id, K, D, { symboles, cible, versChoix }) {
+  const noeud = () => ({ n: new Array(K).fill(0), lpe: 0, lpw: 0, somme: 0, enfants: new Map() });
+  const racine = noeud();
+  const kt = (v, x) => (v.n[x] + 0.5) / (v.n.reduce((a, b) => a + b, 0) + K / 2);
+  const demi = (a, b) => { const m = Math.max(a, b); return Math.log(0.5) + m + Math.log(Math.exp(a - m) + Math.exp(b - m)); };
+  const chemin = h => {
+    const c = [racine];
+    for (const a of symboles(h).slice(0, D)) {
+      const v = c[c.length - 1];
+      if (!v.enfants.has(a)) v.enfants.set(a, noeud());
+      c.push(v.enfants.get(a));
+    }
+    return c;
+  };
+  return {
+    id,
+    predire(h) {
+      const c = chemin(h);
+      // Du plus profond au plus court : P = β·KT + (1 − β)·P(sous-contexte), β = part a posteriori de « ici s'arrête »
+      let p = Array.from({ length: K }, (_, x) => kt(c[c.length - 1], x));
+      for (let i = c.length - 2; i >= 0; i--) {
+        const beta = Math.exp(Math.log(0.5) + c[i].lpe - c[i].lpw);
+        p = p.map((v, x) => beta * kt(c[i], x) + (1 - beta) * v);
+      }
+      return versChoix(h, p);
+    },
+    apprendre(h, x, coup) {
+      const y = cible(h, x, coup);
+      if (y === null) return;
+      const c = chemin(h);
+      for (let i = c.length - 1; i >= 0; i--) {
+        const v = c[i];
+        v.lpe += Math.log(kt(v, y));
+        v.n[y]++;
+        const avant = v.lpw;
+        v.lpw = i === D || i === c.length - 1 && v.enfants.size === 0 ? v.lpe : demi(v.lpe, v.somme);
+        if (i > 0) c[i - 1].somme += v.lpw - avant;
+      }
     }
   };
 }
@@ -189,22 +308,36 @@ function devinCorrespondance(K) {
 // qu'en prédisant mieux que les hypothèses simples. Sans cela, quinze hypothèses brouillaient le niveau 4 : il devinait
 // moins bien que le niveau 1 un joueur qui alterne simplement trop (réglage sur joueurs simulés, banc « devin »).
 const DEVIN_COMPLEXITE = { suite1: 0.5, suite2: 1, suite3: 1.5, suite4: 2, suite5: 2.5, suite6: 3, serie: 1, resultat: 1, resultat2: 2,
-  contre: 1, equilibre: 1.5, correspondance: 2, zone: 0.5, voisinage: 0.5, voisinageTrouve: 1, recence: 1, fouille: 0.5, fouilleTrouve: 1 };
+  contre: 1, equilibre: 1.5, correspondance: 2, croise: 1.5, transitionResultat: 2, arbre: 1.5, arbreJoint: 2, miroir: 2.5, rythme: 2, sosie1: 2.5, sosie2: 3, zone: 0.5, voisinage: 0.5, voisinageTrouve: 1, recence: 1, fouille: 0.5, fouilleTrouve: 1 };
 
-function devinNouvellePartie(niveau, graine = 1) {
+// habitudes : ce que la machine a retenu de ce joueur à cette tâche (devinHabitudes), ou rien
+function devinNouvellePartie(niveau, graine = 1, habitudes = null) {
   const n = DEVIN_NIVEAUX[niveau];
   if (!n) throw new Error("devin:niveau-inconnu:" + niveau);
   const experts = n.experts.map(id => devinExpertsPour(id, n.K));
   experts.forEach(e => { if ("memoire" in e) e.memoire = n.memoire; });
+  const prioriSecond = n.prioriSecond || [0, -4];
+  let priori = experts.map(e => -(DEVIN_COMPLEXITE[e.id] || 0));
+  const connu = habitudes && typeof habitudes === "object" && Number.isInteger(habitudes.n) && habitudes.n > 0;
+  if (connu) {
+    // Comptes repris à moitié ; poids de départ : moitié a priori, moitié poids retenus (les hypothèses qui
+    // décrivaient ce joueur partent devant, sans écraser les autres)
+    const a = DEVIN_HABITUDES.attenuation, c = habitudes.c || {}, p = habitudes.p || {};
+    experts.forEach(e => { if (e.importer) e.importer(c[e.id], a); });
+    const w0 = devinNormaliser(priori);
+    const wm = experts.map((e, i) => Number.isFinite(p[e.id]) && p[e.id] >= 0 ? p[e.id] : w0[i]);
+    const s = wm.reduce((x, y) => x + y, 0) || 1;
+    priori = w0.map((v, i) => Math.log((1 - a) * v + a * wm[i] / s));
+  }
   return {
     niveau, tache: n.tache, K: n.K, fouille: n.fouille, coups: n.coups, minimum: n.minimum,
     historique: [],
-    experts, logPoids: experts.map(e => -(DEVIN_COMPLEXITE[e.id] || 0)),
-    // Second étage (niveau 4) : la prédiction du premier étage, ou son inverse (le joueur la déjoue). À deux options,
-    // un mélange à parts égales des deux serait uniforme : l'inverse part avec un a priori faible (e⁻⁴, environ 2 %) et
-    // ne l'emporte que si le joueur déjoue vraiment la prédiction, plusieurs coups de suite.
-    second: !!n.second, logPoidsSecond: [0, -4],
-    alea: devinAlea(graine), oubli: n.oubli,
+    experts, logPoids: priori, priori, habitudes: connu ? habitudes.n : 0,
+    // Second étage (niveaux 4 et 5) : la prédiction du premier étage, ou l'une de ses rotations (le joueur la déjoue).
+    // Un mélange à parts égales des rotations serait uniforme : elles partent avec un a priori faible (e⁻⁴ ≈ 2 % à deux
+    // options, e⁻³ ≈ 5 % à trois) et ne l'emportent que si le joueur déjoue vraiment la prédiction, plusieurs coups de suite.
+    second: !!n.second, logPoidsSecond: prioriSecond, prioriSecond,
+    alea: devinAlea(graine), oubli: n.oubli, partage: n.partage || 0,
     engagee: null
   };
 }
@@ -218,11 +351,15 @@ function devinLois(partie) {
   const w = devinNormaliser(partie.logPoids);
   const premier = Array.from({ length: partie.K }, (_, x) => lois.reduce((s, p, e) => s + w[e] * p[x], 0));
   if (!partie.second) return { lois, premier, finale: premier };
-  // Inverse : le joueur joue un autre choix que celui que le premier étage croit le plus probable
-  const inverse = Array.from({ length: partie.K }, (_, x) => premier.reduce((s, p, y) => s + (y === x ? 0 : p / (partie.K - 1)), 0));
+  // Rotation r : le joueur joue le choix prédit décalé de r crans. À deux options, la rotation 1 est l'inverse. À
+  // pierre-feuille-ciseaux, la machine qui prédit P joue ce qui bat P ; r = 2 : le joueur joue ce qui bat ce coup-là
+  // (un coup d'avance) ; r = 1 : ce qui bat la parade à ce coup (deux coups d'avance). C'est l'idée du programme Iocaine
+  // Powder, vainqueur du premier concours international de programmes de pierre-feuille-ciseaux (1999).
+  const K = partie.K;
+  const rotations = Array.from({ length: K }, (_, r) => premier.map((_, x) => premier[(x - r + K) % K]));
   const w2 = devinNormaliser(partie.logPoidsSecond);
-  const finale = premier.map((p, x) => w2[0] * p + w2[1] * inverse[x]);
-  return { lois, premier, inverse, finale };
+  const finale = premier.map((_, x) => rotations.reduce((s, rot, r) => s + w2[r] * rot[x], 0));
+  return { lois, premier, rotations, finale };
 }
 
 // Arrête la prédiction du prochain coup, avant que le joueur ne choisisse. Rend { loi, predit, action } : predit est le
@@ -237,24 +374,32 @@ function devinPredire(partie) {
   return partie.engagee;
 }
 
+// Partage fixe : (1 − α) × poids + α × poids a priori, en log
+function devinPartager(lp, alpha, priori) {
+  if (!alpha) return lp;
+  const w = devinNormaliser(lp), p = devinNormaliser(priori);
+  return w.map((v, i) => Math.log((1 - alpha) * v + alpha * p[i]));
+}
+
 // Le joueur a choisi x : résultat du coup, puis apprentissage. La prédiction doit avoir été arrêtée avant.
-function devinJouer(partie, x) {
+// duree : temps de réflexion en millisecondes (facultatif), gardé pour l'hypothèse « rythme » et le bilan.
+function devinJouer(partie, x, duree) {
   // Messages d'erreur pour le développeur, jamais affichés : écrits comme des identifiants (rien à traduire)
   if (!partie.engagee) throw new Error("devin:prediction-non-arretee");
   if (!(Number.isInteger(x) && x >= 0 && x < partie.K)) throw new Error("devin:choix-invalide:" + x);
   const { predit, action } = partie.engagee;
   const h = partie.historique;
-  const { lois, premier, inverse } = devinLois(partie);
-  // Poids : vraisemblance du choix réel selon chaque expert, avec oubli du passé
-  partie.logPoids = partie.logPoids.map((lp, e) => partie.oubli * lp + Math.log(Math.max(lois[e][x], 1e-9)));
+  const { lois, rotations } = devinLois(partie);
+  // Poids : vraisemblance du choix réel selon chaque expert, avec oubli du passé, puis partage fixe (niveau 5)
+  partie.logPoids = devinPartager(partie.logPoids.map((lp, e) => partie.oubli * lp + Math.log(Math.max(lois[e][x], 1e-9))), partie.partage, partie.priori);
   if (partie.second) {
-    partie.logPoidsSecond = [partie.oubli * partie.logPoidsSecond[0] + Math.log(Math.max(premier[x], 1e-9)),
-      partie.oubli * partie.logPoidsSecond[1] + Math.log(Math.max(inverse[x], 1e-9))];
+    partie.logPoidsSecond = devinPartager(partie.logPoidsSecond.map((lp, r) => partie.oubli * lp + Math.log(Math.max(rotations[r][x], 1e-9))), partie.partage, partie.prioriSecond);
   }
-  partie.experts.forEach(e => e.apprendre(h, x));
   const coup = { c: x, m: partie.tache === "pfc" ? action[0] : predit, a: action, ok: partie.tache === "cachette" ? action.includes(x) : x === predit };
   // Pierre, feuille, ciseaux : r = 1 si le joueur gagne, 0 nul, -1 s'il perd (la machine a deviné son coup)
   if (partie.tache === "pfc") coup.r = x === predit ? -1 : x === action[0] ? 0 : 1;
+  if (Number.isFinite(duree) && duree >= 0) coup.t = Math.min(Math.round(duree), 60000);
+  partie.experts.forEach(e => e.apprendre(h, x, coup));
   h.push(coup);
   partie.engagee = null;
   return coup;
@@ -271,7 +416,31 @@ function devinExpertDominant(partie) {
   const w = devinNormaliser(partie.logPoids);
   let meilleur = null;
   partie.experts.forEach((e, i) => { if (e.id !== "uniforme" && (!meilleur || w[i] > meilleur.poids)) meilleur = { id: e.id, poids: w[i] }; });
-  return { ...meilleur, inverse: partie.second ? devinNormaliser(partie.logPoidsSecond)[1] : 0 };
+  // inverse : part de toutes les rotations autres que « comme prédit » ; rotations : le détail (index = décalage)
+  const w2 = partie.second ? devinNormaliser(partie.logPoidsSecond) : [1];
+  return { ...meilleur, inverse: 1 - w2[0], rotations: w2 };
+}
+
+// ===================== Habitudes (d'une partie à l'autre) =====================
+// La machine garde, par tâche, ce qu'elle a appris du joueur : le poids final de chaque hypothèse et les comptes de ses
+// contextes (« après une défaite : 7 changements sur 10 »), jamais les coups eux-mêmes ni leurs temps. Les comptes
+// repris au début d'une partie y sont divisés par deux ; une habitude abandonnée s'efface donc en quelques parties.
+// Stockées sur l'appareil seulement (clé « devinHabitudes »), effaçables depuis l'atelier.
+const DEVIN_HABITUDES = { attenuation: 0.5, contextes: 300, total: 30 };
+
+// Habitudes à garder après la partie : celles d'avant (ancien), mises à jour par celle-ci. Les hypothèses d'un autre
+// niveau de la même tâche, absentes de cette partie, sont gardées telles quelles.
+function devinHabitudes(partie, ancien) {
+  const a = DEVIN_HABITUDES.attenuation;
+  const avant = ancien && typeof ancien === "object" ? ancien : {};
+  const p = Object.assign({}, avant.p), c = Object.assign({}, avant.c);
+  const w = devinNormaliser(partie.logPoids);
+  partie.experts.forEach((e, i) => {
+    const vieux = Number.isFinite(p[e.id]) ? p[e.id] : w[i];
+    p[e.id] = Math.round(10000 * (a * vieux + (1 - a) * w[i])) / 10000;
+    if (e.exporter) c[e.id] = e.exporter();
+  });
+  return { n: Math.min(1e6, (Number.isInteger(avant.n) ? avant.n : 0) + 1), p, c };
 }
 
 // ===================== Statistiques =====================
@@ -346,9 +515,23 @@ function devinLePlusNet(tests) {
   return { ...t, p: Math.min(1, t.p * valides.length) };
 }
 
+// Familles de motifs (bilan : une analyse par famille). Chaque test de devinTestsDeLaTache appartient à une seule.
+const DEVIN_FAMILLES = {
+  preferences: ["cote", "favori", "zone"],
+  enchainements: ["alterne", "repete", "series", "motif", "cycle", "voisin", "miroir", "ligne"],
+  reactions: ["demasque", "rate", "victoire", "defaite", "egalite", "contre", "imite", "fouille", "trouve"],
+  equilibre: ["equilibre", "recence"],
+  rythme: ["rythme"],
+  evolution: ["fin"]
+};
+const devinFamille = id => Object.keys(DEVIN_FAMILLES).find(f => DEVIN_FAMILLES[f].includes(id));
+
 function devinTestsDeLaTache(tache, h) {
   const apres = (cond, f) => h.slice(1).map((c, i) => cond(h[i], i) ? f(c, h[i], i) : null).filter(v => v !== null);
   const tests = [];
+  const K = { gd: 2, pfc: 3, cachette: 9 }[tache];
+  // Les six coups d'avant le coup i : nombre de fois où chaque choix y figure
+  const six = i => h.slice(i - 6, i).reduce((n, c) => { n[c.c]++; return n; }, new Array(K).fill(0));
   if (tache === "gd") {
     tests.push(devinTest("alterne", apres(() => true, (c, prec) => +(c.c !== prec.c)), 0.5));
     // Un côté préféré : un seul test (les deux côtés donnent la même probabilité), rapporté au côté le plus choisi
@@ -364,6 +547,8 @@ function devinTestsDeLaTache(tache, h) {
       const suites = h.map((c, i) => i >= 2 && "" + h[i - 2].c + h[i - 1].c === paire ? c.c : null).filter(v => v !== null);
       return devinTest("motif", suites, 0.5, { paire: paire.split("").map(Number) });
     })));
+    // Rééquilibrer : après six coups déséquilibrés (quatre au moins d'un même côté), aller vers le côté le moins joué
+    tests.push(devinTest("equilibre", h.map((c, i) => { if (i < 6) return null; const n = six(i); return n[0] === 3 ? null : +(c.c === (n[0] < 3 ? 0 : 1)); }).filter(v => v !== null), 0.5));
   } else if (tache === "pfc") {
     tests.push(devinLePlusNet([0, 1, 2].map(x => devinTest("favori", h.map(c => +(c.c === x)), 1 / 3, { choix: x }))));
     tests.push(devinTest("repete", apres(() => true, (c, prec) => +(c.c === prec.c)), 1 / 3));
@@ -371,6 +556,11 @@ function devinTestsDeLaTache(tache, h) {
     tests.push(devinTest("victoire", apres(prec => prec.r === 1, (c, prec) => +(c.c === prec.c)), 1 / 3));
     tests.push(devinTest("defaite", apres(prec => prec.r === -1, (c, prec) => +(c.c !== prec.c)), 2 / 3));
     tests.push(devinTest("contre", apres(() => true, (c, prec) => +(c.c === devinBat(prec.m))), 1 / 3));
+    tests.push(devinTest("imite", apres(() => true, (c, prec) => +(c.c === prec.m)), 1 / 3));
+    tests.push(devinTest("egalite", apres(prec => prec.r === 0, (c, prec) => +(c.c !== prec.c)), 2 / 3));
+    // Rééquilibrer : jouer l'un des coups les moins joués sur les six derniers (probabilité attendue : leur nombre / 3)
+    const eq = h.map((c, i) => { if (i < 6) return null; const n = six(i), min = Math.min(...n); if (n.every(v => v === min)) return null; const moins = [0, 1, 2].filter(x => n[x] === min); return [+moins.includes(c.c), moins.length / 3]; }).filter(Boolean);
+    tests.push(devinTest("equilibre", eq.map(v => v[0]), eq.map(v => v[1])));
   } else if (tache === "cachette") {
     tests.push(devinLePlusNet([0, 1, 2].map(z => devinTest("zone", h.map(c => +(DEVIN_ZONE[c.c] === z)), DEVIN_TAILLE_ZONE[z] / 9, { zone: z }))));
     tests.push(devinTest("repete", apres(() => true, (c, prec) => +(c.c === prec.c)), 1 / 9));
@@ -380,7 +570,30 @@ function devinTestsDeLaTache(tache, h) {
     tests.push(devinTest("recence", h.map((c, i) => i >= 1 ? +(devinRangs(h.slice(0, i))[c.c] < 3) : null).filter(v => v !== null), 3 / 9));
     const loin = h.slice(1).map((c, i) => h[i].ok ? (8 - devinVoisines(h[i].c).length) / 9 : null).filter(v => v !== null);
     tests.push(devinTest("trouve", apres(prec => prec.ok, (c, prec) => +(devinDeplacement(prec.c, c.c) === 2)), loin));
+    // Symétrie : la case opposée par rapport au centre (le centre est son propre symétrique)
+    tests.push(devinTest("miroir", apres(() => true, (c, prec) => +(c.c === 8 - prec.c)), 1 / 9));
+    // Même ligne ou même colonne que la case précédente, sans la reprendre : quatre cases sur neuf
+    tests.push(devinTest("ligne", apres(() => true, (c, prec) => +(c.c !== prec.c && (c.c % 3 === prec.c % 3 || Math.floor(c.c / 3) === Math.floor(prec.c / 3)))), 4 / 9));
   }
+  // Rythme : le même comportement (changer en gd ; rejouer en pfc ; rester sur place ou à côté en cachette) après un
+  // coup joué vite, puis après un coup joué lentement (devinVitesse : par rapport aux coups d'avant). C'est le temps du
+  // coup précédent qui classe, jamais celui du coup jugé : rejouer la même touche est plus rapide, et un joueur au
+  // hasard paraîtrait sinon « garder son côté quand il va vite ». Le passé seul classant, la proportion attendue d'un
+  // joueur au hasard est exacte.
+  if (h.length >= 20) {
+    const issue = {
+      gd: (c, prec) => [+(c.c !== prec.c), 0.5],
+      pfc: (c, prec) => [+(c.c === prec.c), 1 / 3],
+      cachette: (c, prec) => [+(devinDeplacement(prec.c, c.c) < 2), (devinVoisines(prec.c).length + 1) / 9]
+    }[tache];
+    tests.push(devinLePlusNet(["vite", "lent"].map(vitesse => {
+      const sel = h.slice(1).map((c, i) => devinVitesse(h, i) === vitesse[0] ? issue(c, h[i]) : null).filter(Boolean);
+      return devinTest("rythme", sel.map(v => v[0]), sel.map(v => v[1]), { vitesse });
+    })));
+  }
+  // Évolution : la réussite de la machine sur le dernier tiers de la partie. Face à un joueur au hasard, chaque coup est
+  // deviné avec la probabilité fouille / K, du premier au dernier.
+  if (h.length >= 30) tests.push(devinTest("fin", h.slice(-Math.floor(h.length / 3)).map(c => +c.ok), tache === "cachette" ? 3 / 9 : 1 / K));
   return tests.filter(Boolean);
 }
 
@@ -405,7 +618,8 @@ function devinRemarque(partie, derniere) {
   const h = partie.historique;
   if (h.length < 20 || h.length % 10 !== 0) return null;
   const fenetre = h.slice(-DEVIN_FENETRE);
-  const tests = devinTestsDeLaTache(partie.tache, fenetre);
+  // « fin » compare le dernier tiers au hasard : sur une fenêtre glissante, cela ne dirait rien de neuf
+  const tests = devinTestsDeLaTache(partie.tache, fenetre).filter(t => t.id !== "fin");
   if (derniere) {
     const meme = tests.find(t => t.id === derniere.id);
     if (!meme || meme.p > 0.2) return { type: "corrigee", faille: derniere, actuelle: meme || null };

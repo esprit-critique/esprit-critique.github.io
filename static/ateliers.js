@@ -729,13 +729,14 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   // Retour au thème de l'atelier, d'où l'on vient le plus souvent ; à la page des ateliers pour ceux qui sont hors thème
   const theme = themeDeLAtelier(atelier.id);
   nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, "← " + T(theme.titre), "lien retour") : lienVers("#ateliers", "← Ateliers", "lien retour"));
-  // Parcours en cours : le lien de droite mène à sa prochaine étape (en gris), pour ne pas perdre le fil ; sinon, à
-  // l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème d'après)
-  const etape = typeof etapeApres === "function" && rang >= 0 ? etapeApres(tous[rang].adresse) : null;
+  // Lien de droite : l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème
+  // d'après). Un parcours en cours a son propre bandeau, en haut et en bas de la page, avec l'étape suivante en bouton.
   const suivant = tous[(rang + 1) % tous.length];
-  nav.appendChild(etape ? lienVers(etape.adresse, T("Parcours : {0}", etape.texte) + " →", "lien retour atelier-suivant")
-    : lienVers(suivant.adresse, T(suivant.atelier.titre) + " →", "lien retour atelier-suivant"));
+  nav.appendChild(lienVers(suivant.adresse, T(suivant.atelier.titre) + " →", "lien retour atelier-suivant"));
   conteneur.appendChild(nav);
+  const enParcours = typeof bandeauParcours === "function" && rang >= 0 ? () => bandeauParcours(tous[rang].adresse) : () => null;
+  const haut = enParcours();
+  if (haut) conteneur.appendChild(haut);
 
   const carte = el("article", "carte");
   carte.style.setProperty("--c", atelier.couleur);
@@ -748,6 +749,8 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   const zone = el("div", "zone-jeu");
   carte.appendChild(zone);
   conteneur.appendChild(carte);
+  const bas = enParcours();
+  if (bas) conteneur.appendChild(bas);
   // Atelier dont les données se chargent à la demande (chargerDiffere, app.js) : un message le temps du chargement,
   // une nouvelle tentative si le réseau manque
   if (atelier.differe) {

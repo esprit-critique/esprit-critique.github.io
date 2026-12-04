@@ -585,6 +585,9 @@ f.onload = async () => {
     // Rangée de deux boutons dont le second est décalé de 12 px vers le bas
     const rangee = w.document.createElement("div"); rangee.style.cssText = "display: flex; gap: 8px; align-items: flex-start";
     ["Un", "Deux"].forEach((t, k) => { const b = w.document.createElement("button"); b.className = "bouton"; b.textContent = t; if (k) b.style.marginTop = "12px"; rangee.appendChild(b); });
+    // Le Safari de macOS 12, sans transition de vue, anime l'apparition de la section (180 ms, animer() d'app.js) : les
+    // détecteurs « collé » et « décalés » ignorent ce qui bouge. On attend donc la fin des animations finies en cours
+    await Promise.all(d.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => null)));
     vue().append(piege, double, pale, colle, rangee);
     const signales = w.controleAffichage().map(x => x.type);
     piege.remove(); double.remove(); pale.remove(); colle.remove(); rangee.remove();
@@ -743,9 +746,9 @@ f.onload = async () => {
       const ouvrir = async () => { await aller("accueil"); await aller("chiffres/imprevisible"); };
       const coup = () => Number((vue().querySelector(".quiz-entete").textContent.match(/(\d+) \//) || [])[1]);
       await ouvrir();
-      ok("imprévisible : niveaux Auto et 1 à 4, auto par défaut", vue().querySelectorAll(".puces-niveau .puce").length === 5 && vue().querySelector(".puces-niveau .puce.active").textContent === "Auto");
+      ok("imprévisible : niveaux Auto et 1 à 5, auto par défaut", vue().querySelectorAll(".puces-niveau .puce").length === 6 && vue().querySelector(".puces-niveau .puce.active").textContent === "Auto");
       ok("imprévisible : niveau 1, deux choix, prédiction notée avant le premier coup", visibles(".choix").length === 2 && /notée, face cachée/.test(vue().querySelector(".devin-etat").textContent) && !visibles(".devin-scellee + *").some(e => /bilan/.test(e.textContent)));
-      ok("imprévisible : pas de bilan avant le minimum", vue().querySelector(".zone-jeu .bouton.secondaire").hidden);
+      ok("imprévisible : pas de bilan avant le minimum", vue().querySelector(".zone-jeu .devin-avant").hidden);
       await cliquerJusqua(5, k => k % 2);
       controler();
       const boutons = visibles(".devin-boutons .choix")[1].getBoundingClientRect(), revele = vue().querySelector(".devin-revelation").getBoundingClientRect();
@@ -770,7 +773,7 @@ f.onload = async () => {
       await ouvrir();
       for (let k = 0; k < 40; k++) visibles(".devin-boutons .choix")[1 - w.__devinNotee.predit].click();
       await pause(20);
-      vue().querySelector(".zone-jeu .bouton.secondaire").click();
+      vue().querySelector(".zone-jeu .devin-avant").click();
       await pause(30);
       w.eval("devinPredire = window.__devinOrig;");
       ok("imprévisible : déjouée, elle le dit ; le niveau automatique passe au 2", /Vous l'avez déjouée/.test(vue().textContent) && w.eval("niveauAtelier('imprevisible').niveau") === 2 && /Niveau suivant/.test(vue().textContent));
@@ -811,10 +814,25 @@ f.onload = async () => {
       await cliquerJusqua(1, () => 0);
       ok("imprévisible : niveau 4, remarque au coup 20 seulement", avantRemarque && !vue().querySelector(".devin-remarque").hidden && /^Coup 20\. Sur vos 20 derniers coups/.test(vue().querySelector(".devin-remarque").textContent), vue().querySelector(".devin-remarque").textContent);
       controler();
+      // Niveau 5 : le stratège ; puis les habitudes retenues d'une partie à l'autre, et leur oubli
+      vue().querySelectorAll(".puces-niveau .puce")[5].click();
+      await pause(30);
+      ok("imprévisible : niveau 5, le stratège, trois coups", visibles(".devin-boutons .choix").length === 3 && /Le stratège/.test(vue().querySelector(".devin-titre").textContent));
+      for (let k = 0; k < 60; k++) d.dispatchEvent(new w.KeyboardEvent("keydown", { key: String(1 + k % 3), bubbles: true }));
+      await pause(30);
+      controler();
+      ok("imprévisible : niveau 5, cycle lu, familles de motifs et soupçons au bilan", /La machine vous a lu/.test(vue().textContent) && vue().querySelectorAll(".devin-failles > li").length >= 4 && /Enchaînements/.test(vue().querySelector(".devin-failles").textContent) && /coup d'avance/.test(vue().textContent), vue().textContent.slice(0, 200));
+      ok("imprévisible : habitudes retenues pour pierre-feuille-ciseaux, sans les coups ni les temps", (h => !!h.pfc && h.pfc.n >= 1 && !/"t"/.test(JSON.stringify(h)))(w.eval("lire('devinHabitudes', {})")));
+      await ouvrir();
+      const oublier = vue().querySelector(".devin-memoire button");
+      ok("imprévisible : l'atelier dit qu'il se souvient, et propose d'oublier", !!oublier && /se souvient de vos habitudes/.test(vue().querySelector(".devin-memoire").textContent));
+      if (oublier) { oublier.click(); await pause(20); }
+      ok("imprévisible : habitudes oubliées pour ce jeu", !w.eval("lire('devinHabitudes', {})").pfc && !vue().querySelector(".devin-memoire"));
       ok("imprévisible : aucune erreur", erreursJS.length === avant, erreursJS.slice(avant).join(" | "));
       await aller("portrait");
       ok("imprévisible : bloc du portrait", /la machine vous a deviné \d+ fois sur \d+/.test(vue().textContent));
       w.localStorage.removeItem("imprevisible");
+      w.localStorage.removeItem("devinHabitudes");
     }
 
     // ---------- Trois questions faciles (CRT) ----------
