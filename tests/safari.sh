@@ -29,17 +29,21 @@ fi
 
 for banc in $BANCS; do
   rapport="tests/rapports/safari-$banc-$LARGEUR.txt"
-  url="http://localhost:8000/_$banc.html?l=$LARGEUR&h=$HAUTEUR&safari=$RANDOM"
+  marque="safari=$RANDOM$RANDOM"
+  url="http://localhost:8000/_$banc.html?l=$LARGEUR&h=$HAUTEUR&$marque"
+  # La page du banc est retrouvée par son adresse, jamais comme « document 1 » : si quelqu'un se sert de Safari, ou
+  # si une autre page locale est restée ouverte, on ne lit ni ne ferme rien d'autre
+  page="(first document whose URL contains \"$marque\")"
   # Safari au premier plan : dans une fenêtre cachée, il gèle requestAnimationFrame et espace les minuteurs
   osascript -e "tell application \"Safari\" to make new document with properties {URL:\"$url\"}" -e 'tell application "Safari" to activate' > /dev/null
   texte=""
   for _ in $(seq 1 360); do   # jusqu'à 30 minutes (les bancs tournent en temps réel dans Safari)
     sleep 5
-    texte=$(osascript -e 'tell application "Safari" to get text of document 1' 2>/dev/null)
+    texte=$(osascript -e "tell application \"Safari\" to get text of $page" 2>/dev/null)
     echo "$texte" | grep -q "^RÉSUMÉ" && break
   done
   echo "$texte" | sed -n '/^RÉSUMÉ/,$p' > "$rapport"
-  osascript -e 'tell application "Safari" to close document 1' > /dev/null 2>&1
+  osascript -e "tell application \"Safari\" to close $page" > /dev/null 2>&1
   echo "== Safari, $banc, $LARGEUR px : $(grep -m1 '^RÉSUMÉ' "$rapport" || echo 'pas de rapport')"
 done
 echo "Rapports : tests/rapports/safari-*.txt"

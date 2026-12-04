@@ -120,10 +120,15 @@ f.onload = async () => {
         if (libres.length) { libres[Math.min(1, libres.length - 1)].click(); continue; }
         const suivant = visibles("[data-suivant]").find(b => !/Rejouer|Recommencer|Nouvelle série|autres|nouvelle|Deux nouvelles|Trois autres|Quatre autres|Cinq autres/.test(b.textContent));
         if (suivant) {
+          const enoncesAvant = [...vue().querySelectorAll(".cas, .consigne")].filter(e => e.offsetParent !== null);
           suivant.click();
-          await pause(30);
-          // Après « Suivant », l'énoncé de la nouvelle question doit être à l'écran, sous l'en-tête collant éventuel
-          const enonce = [...vue().querySelectorAll(".cas, .consigne")].find(e => e.offsetParent !== null);
+          // Position finale : Safari mène à son terme le défilement doux de montrer() (≈ 700 ms), puis remonter() réaligne
+          await pause(Math.max(30, (w.montrer.fin || 0) - w.performance.now() + 60));
+          // Après « Suivant », l'énoncé de la nouvelle question doit être à l'écran, sous l'en-tête collant éventuel :
+          // l'étape ajoutée sous la précédente (« Deuxième question »), sinon le premier énoncé de la nouvelle carte
+          const enoncesApres = [...vue().querySelectorAll(".cas, .consigne")].filter(e => e.offsetParent !== null);
+          const ajoute = enoncesApres.find(e => !enoncesAvant.includes(e));
+          const enonce = enoncesApres.length > enoncesAvant.length && enoncesAvant.every(e => e.isConnected) && ajoute ? ajoute : enoncesApres[0];
           if (enonce && !vue().querySelector(".grand-score")) {
             const entete = d.querySelector(".entete");
             const haut = getComputedStyle(entete).position === "sticky" ? entete.getBoundingClientRect().bottom : 0;

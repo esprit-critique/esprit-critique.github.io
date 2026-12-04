@@ -1210,7 +1210,7 @@ EXPERIENCES.push(
               zone.appendChild(retourS);
               const bouton = el("button", "bouton", x.premisse ? "Trouver la prémisse cachée" : "Réparer l'argument");
               bouton.dataset.suivant = "1";
-              bouton.addEventListener("click", () => { bouton.remove(); suite(); });
+              bouton.addEventListener("click", () => { bouton.remove(); suite(); remonter([...zone.querySelectorAll(".consigne")].pop(), true); });
               retourS.appendChild(bouton);
               montrer(retourS);
             });
@@ -1238,7 +1238,7 @@ EXPERIENCES.push(
             zone.appendChild(retourP);
             const suite = el("button", "bouton", "Réparer l'argument");
             suite.dataset.suivant = "1";
-            suite.addEventListener("click", () => { suite.remove(); etapeReparation(); });
+            suite.addEventListener("click", () => { suite.remove(); etapeReparation(); remonter([...zone.querySelectorAll(".consigne")].pop(), true); });
             retourP.appendChild(suite);
             montrer(retourP);
           });
@@ -1316,6 +1316,8 @@ EXPERIENCES.push(
             continuer.remove();
             etape("Quelle version est la plus forte que l'auteur accepterait encore ?", "acier", retour2 => fini(points, retour2));
             focusSur([...zone.querySelectorAll(".consigne")].pop());   // la nouvelle question, et non le haut de la page
+            // Safari mène à son terme le défilement doux de montrer() : sans cela, la page glisse sous la question
+            remonter([...zone.querySelectorAll(".consigne")].pop(), true);
           });
           retour.appendChild(continuer);
           montrer(retour);
