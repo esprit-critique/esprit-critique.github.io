@@ -1327,7 +1327,7 @@ function rechercheDansFiches() {
 }
 
 function texteRecherche(f) {
-  return normaliser([f.nom, f.autresNoms || "", f.definition, f.categorie, f.source, f.celebre || ""].join(" "));
+  return normaliser([f.nom, f.autresNoms || "", f.definition, f.categorie, f.source, f.celebre || "", f.celebre2 || ""].join(" "));
 }
 
 function fichesFiltrees(type) {
@@ -1531,7 +1531,11 @@ function afficherFiche(type, fiche) {
     illustration = creerSection("Illustration", figure);
   }
   ajouterGroupe(carte, null, [creerSection("Schéma de l'argument", fiche.forme && schemaArgument(fiche.forme)), illustration, creerSection(conf.titreMecanisme, fiche.mecanisme)]);
-  ajouterGroupe(carte, "En pratique", [creerSection("Exemple", fiche.exemple, "encadre"), creerSection("Cas célèbre", fiche.celebre, "celebre")]);
+  // Un ou deux cas réels (celebre, puis celebre2) : un titre au pluriel quand il y en a deux
+  const celebres = [fiche.celebre, fiche.celebre2].filter(Boolean);
+  const blocCelebres = celebres.length > 1 ? el("div") : celebres[0];
+  if (celebres.length > 1) celebres.forEach(c => blocCelebres.appendChild(el("p", "celebre", c)));
+  ajouterGroupe(carte, "En pratique", [creerSection("Exemple", fiche.exemple, "encadre"), creerSection(celebres.length > 1 ? "Cas célèbres" : "Cas célèbre", blocCelebres, "celebre")]);
   let distinction = null;
   if (fiche.distinction) {
     const [cible, texte] = fiche.distinction;

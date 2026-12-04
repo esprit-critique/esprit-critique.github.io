@@ -126,6 +126,8 @@ const BIAIS = [
     parade: "Vérifier si les événements sont réellement indépendants. Si c'est le cas, l'historique n'apporte aucune information sur le prochain tirage.",
     source: "Tversky et Kahneman (1971), « Belief in the law of small numbers ».",
     celebre: "Casino de Monte-Carlo, 18 août 1913 : le noir sort 26 fois de suite à la roulette. Des joueurs perdent des sommes considérables en misant sur le rouge, persuadés qu'il « doit » sortir.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "En mai 2003, le numéro 53 cesse de sortir au loto italien sur la roue de Venise. Convaincus qu'il « doit » sortir, des joueurs misent de plus en plus, certains jusqu'à la ruine ; la presse rapporte des suicides liés à ces dettes. Le 53 sort enfin le 9 février 2005, après 182 tirages sans lui. Les tirages étant indépendants, il n'avait pas plus de chances de sortir après une longue absence.",
     distinction: ["biais:illusion-controle", "L'erreur du joueur porte sur les chances d'un tirage (« le rouge doit sortir ») ; l'illusion de contrôle, sur la capacité à influencer ce tirage (« si je lance moi-même les dés… »)."],
     lies: ["biais:illusion-controle", "biais:regression-moyenne", "biais:apophenie", "biais:taille-echantillon"]
   },
@@ -145,6 +147,8 @@ const BIAIS = [
     parade: "Avant d'attribuer une amélioration ou une dégradation à une intervention, se demander si le point de départ était extrême. Comparer à un groupe témoin qui n'a pas reçu l'intervention.",
     source: "Francis Galton (1886), à propos de la taille des enfants de parents très grands ou très petits.",
     celebre: "Daniel Kahneman raconte qu'un instructeur de l'armée de l'air israélienne lui affirma que les félicitations dégradaient les performances des élèves pilotes et que les réprimandes les amélioraient. Il s'agissait d'une régression vers la moyenne : après un vol exceptionnel, le suivant est en moyenne moins bon, quelle que soit la réaction de l'instructeur.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "Aux États-Unis, une légende veut que les sportifs et les équipes en couverture du magazine Sports Illustrated connaissent ensuite un revers. En 2002, le magazine examine lui-même ses 2 456 couvertures : 913, soit 37,2 %, ont été suivies d'un revers, selon une définition large (défaite, baisse de forme, blessure…). Son rédacteur en chef exécutif, Peter Carry, y voit une régression vers la moyenne : on fait la couverture au sommet d'une période exceptionnelle, et la suite est le plus souvent plus proche de la moyenne.",
     distinction: ["sophismes:post-hoc", "Le post hoc attribue un effet à ce qui le précède ; la régression vers la moyenne explique pourquoi cette attribution trompe si souvent après un résultat extrême."],
     lies: ["sophismes:post-hoc", "biais:erreur-du-joueur", "biais:taille-echantillon"]
   },
@@ -183,6 +187,8 @@ const BIAIS = [
     parade: "Distinguer deux questions : « Quelle est la probabilité de cet indice si la personne est innocente ? » et « Quelle est la probabilité qu'elle soit innocente, étant donné cet indice ? ». Pour passer de l'une à l'autre, il faut connaître le taux de base (formule de Bayes).",
     source: "Thompson et Schumann (1987) nomment ce sophisme.",
     celebre: "Affaire Sally Clark (Royaume-Uni, 1999). Elle est condamnée pour la mort de ses deux bébés, notamment sur la foi d'un expert qui évalue à 1 sur 73 millions la probabilité de deux morts subites du nourrisson dans une même famille. Ce chiffre suppose à tort deux décès indépendants, et il est présenté comme s'il s'agissait de la probabilité de son innocence. La Royal Statistical Society proteste publiquement ; elle est libérée en appel en 2003.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "Los Angeles, juin 1964 : une femme est bousculée dans une ruelle et son sac est volé ; des témoins décrivent une jeune femme blonde à queue-de-cheval et un homme noir, barbu et moustachu, dans une voiture jaune. Au procès, le procureur propose lui-même, sans aucune donnée, une probabilité pour chaque trait, et fait calculer par un enseignant de mathématiques qu'un couple n'a qu'une chance sur 12 millions de les réunir tous. Selon la Cour suprême de Californie, on devait en conclure qu'il n'y avait qu'une chance sur 12 millions que les accusés soient innocents. En 1968, elle annule la condamnation : d'après les chiffres mêmes de l'accusation, il y avait plus de 40 % de chances qu'au moins un autre couple corresponde au signalement.",
     distinction: ["biais:taux-de-base", "La négligence du taux de base est l'erreur générale ; le sophisme du procureur en est la forme judiciaire, qui consiste à inverser une probabilité conditionnelle."],
     lies: ["biais:taux-de-base", "biais:conjonction"]
   },
@@ -203,6 +209,8 @@ const BIAIS = [
     parade: "Avant de conclure à partir d'une moyenne globale, la décomposer par sous-groupes. Chercher les variables qui pourraient influencer à la fois la répartition et le résultat.",
     source: "Edward Simpson (1951). Le phénomène avait été décrit avant lui par Karl Pearson (1899) et George Udny Yule (1903).",
     celebre: "Université de Berkeley, 1973 : 44 % des candidats masculins aux études supérieures sont admis, contre 35 % des candidates. Bickel, Hammel et O'Connell (1975) montrent que, département par département, les femmes ne sont pas désavantagées : elles postulaient davantage aux départements les plus sélectifs.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-5.md
+    celebre2: "En 1986, une étude publiée dans le British Medical Journal compare notamment deux façons d'opérer les calculs rénaux. La chirurgie ouverte réussit mieux pour les calculs de moins de 2 cm (93 % contre 87 %), et mieux aussi pour les plus gros (73 % contre 69 %). Pourtant, tous calculs confondus, la néphrolithotomie percutanée semble meilleure (83 % contre 78 %) : elle avait surtout été employée pour les petits calculs, plus faciles à traiter. En 1994, Julious et Mullee en font un exemple du paradoxe de Simpson.",
     distinction: ["sophismes:correlation", "La corrélation prise pour causalité oublie qu'un facteur commun peut créer un lien apparent ; le paradoxe de Simpson montre qu'un tel facteur peut même inverser le sens d'une comparaison."],
     lies: ["sophismes:correlation", "biais:taux-de-base"]
   },
@@ -321,6 +329,8 @@ const BIAIS = [
     parade: "Se demander : si je partais de zéro, choisirais-je la situation actuelle ? Évaluer l'option par défaut comme n'importe quelle autre.",
     source: "Samuelson et Zeckhauser (1988). Johnson et Goldstein (2003) : le taux de consentement au don d'organes varie de plusieurs dizaines de points entre pays voisins, selon que le consentement est présumé ou doit être donné explicitement.",
     celebre: "Johnson et Goldstein (2003) : en Allemagne, où il faut s'inscrire pour être donneur d'organes, environ 12 % de la population consent. En Autriche, pays voisin où le consentement est présumé, le taux dépasse 99 %. Il s'agit du consentement enregistré, et non du nombre de dons effectifs, qui dépend aussi d'autres facteurs.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "Vers 1990, le New Jersey et la Pennsylvanie proposent aux automobilistes la même option : une assurance moins chère, qui limite le droit de poursuivre en justice. Au New Jersey, c'est l'option par défaut ; en Pennsylvanie, il faut la demander. Environ 80 % des Néo-Jersiais la gardent, contre environ 25 % des Pennsylvaniens qui la choisissent.",
     distinction: ["biais:aversion-perte", "L'aversion à la perte est le mécanisme ; le biais du statu quo en est une manifestation : changer expose à des pertes qui pèsent plus que les gains."],
     lies: ["biais:aversion-perte", "biais:dotation", "biais:omission"]
   },
@@ -590,6 +600,8 @@ const BIAIS = [
     parade: "Chercher activement ce qui réfuterait son hypothèse. Se demander quelle observation ferait changer d'avis, et si on l'a vraiment cherchée.",
     source: "Peter Wason (1960), tâche « 2-4-6 ». Les participants doivent deviner la règle (en fait : « trois nombres croissants »). Ils proposent presque uniquement des suites conformes à leur hypothèse, au lieu de chercher à la réfuter.",
     celebre: "Affaire Brandon Mayfield (2004). Après les attentats de Madrid, le FBI attribue une empreinte digitale à un avocat américain. Trois experts confirment l'identification, jusqu'à ce que la police espagnole identifie le véritable auteur. Le rapport de l'inspection générale du ministère de la Justice (2006) relève que les experts devaient confirmer l'identification d'un collègue plutôt que l'examiner de façon indépendante, et que des détails ambigus ont été interprétés en faveur de cette identification. Les avertissements de la police espagnole n'ont pas suffi à la remettre en cause.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "En octobre 2002, une estimation nationale du renseignement américain conclut que l'Irak poursuit des programmes d'armes de destruction massive. Après l'invasion de 2003, l'Iraq Survey Group ne trouve pas les armes annoncées. En juillet 2004, la commission du Sénat sur le renseignement relève une « présomption collective » qui a conduit les analystes à lire des indices ambigus comme des preuves et à minimiser ceux qui la contredisaient. En 2005, la commission Robb-Silberman écrit que les analystes ont orienté l'analyse « vers la confirmation de leur hypothèse de départ ».",
     distinction: ["biais:croyance-logique", "Le biais de confirmation porte sur la recherche et l'interprétation des informations ; le biais de croyance, sur l'évaluation de la validité d'un raisonnement."],
     lies: ["biais:croyance-logique", "sophismes:cherry-picking", "biais:angle-mort", "biais:raisonnement-motive", "biais:perseverance"]
   },
@@ -665,6 +677,8 @@ const BIAIS = [
     parade: "Identifier ce qui dépend réellement de soi. Se demander si le résultat changerait si quelqu'un d'autre agissait à sa place.",
     source: "Ellen Langer (1975), « The illusion of control ».",
     celebre: "Dans l'expérience de Langer, des participants ayant choisi eux-mêmes leur billet de loterie demandent en moyenne 8,67 $ pour le revendre, contre 1,96 $ pour ceux à qui le billet avait été attribué. Klusowski, Small et Simmons (2021) contestent cette interprétation : l'effet apparaît rarement dans des expériences mieux contrôlées.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "En 1967, le sociologue James Henslin publie ses observations de chauffeurs de taxi de Saint-Louis qui jouent aux dés : ils croient qu'un lancer fort donne un grand nombre et un lancer doux un petit, prennent leur temps, se concentrent et parlent aux dés. Aucun de ces gestes ne change le résultat d'un dé. Ellen Langer cite ces observations en 1975, dans l'article où elle décrit l'illusion de contrôle.",
     distinction: ["biais:erreur-du-joueur", "L'illusion de contrôle porte sur la capacité à influencer le hasard ; l'erreur du joueur, sur les chances supposées d'un tirage d'après les précédents."],
     lies: ["biais:erreur-du-joueur", "biais:optimisme"]
   },
@@ -684,6 +698,8 @@ const BIAIS = [
     parade: "Se demander combien de motifs on aurait trouvés dans des données purement aléatoires. Tester le motif sur de nouvelles données, sans savoir à l'avance ce qu'on doit y trouver.",
     source: "Terme introduit par le psychiatre Klaus Conrad (1958).",
     celebre: "Le « visage sur Mars », photographié par la sonde Viking 1 en 1976 dans la région de Cydonia. Les images à plus haute résolution de Mars Global Surveyor (1998, 2001) montrent une simple butte érodée.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
+    celebre2: "En novembre 2004, une habitante de Floride, Diana Duyser, vend aux enchères sur eBay un sandwich au fromage grillé vieux de dix ans, où elle voit le visage de la Vierge Marie : le casino en ligne GoldenPalace.com l'achète 28 000 dollars. Les psychologues parlent de paréidolie : voir une forme précise et significative dans un stimulus flou ou aléatoire. En 2014, une étude intitulée « Voir Jésus dans un toast » reçoit le prix Ig Nobel de neurosciences : quand on leur dit qu'un visage peut s'y cacher, ses participants en « voient » un dans 34 % d'images de pur bruit.",
     distinction: ["sophismes:tireur-elite", "L'apophénie est la perception spontanée d'un motif ; le sophisme du tireur d'élite fait d'un motif repéré après coup un argument."],
     lies: ["sophismes:tireur-elite", "biais:erreur-du-joueur", "biais:frequence"]
   },
@@ -1098,6 +1114,8 @@ const SOPHISMES = [
       "« Cet écrivain est apprécié par des personnes peu recommandables : ses romans sont forcément douteux. »"],
     parade: "Distinguer l'idée de ceux qui la portent : « Qui d'autre la défend n'est pas la question. Quels sont les arguments contre ? »",
     source: "L'expression « reductio ad Hitlerum » est de Leo Strauss (1951). La « loi de Godwin » (1990) en est une observation humoristique.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-3.md
+    celebre: "Depuis au moins la fin des années 1960, l'industrie du tabac et des groupes qu'elle finance rappellent que l'Allemagne nazie luttait contre le tabac, pour présenter les mesures de santé publique et leurs défenseurs comme « nazis » ou « fascistes ». Au Royaume-Uni, le groupe FOREST, financé par l'industrie, dénonce un « fascisme sanitaire » ; en 1992, des partisans en uniforme SS remercient le ministre de la Santé de « poursuivre le bon travail de ses prédécesseurs de l'Allemagne nazie ». L'historien Robert Proctor, auteur de The Nazi War on Cancer (1999), souligne que les mesures prises par les nazis ne rendent pas pour autant la lutte contre le tabac fasciste.",
     distinction: ["sophismes:ad-hominem", "L'attaque personnelle vise la personne qui défend une idée ; le déshonneur par association vise d'autres personnes, jugées détestables, qui la défendent aussi."],
     lies: ["sophismes:ad-hominem", "sophismes:genetique"]
   },
@@ -1257,6 +1275,8 @@ const SOPHISMES = [
       "Un propriétaire rappelle à son locataire qui conteste une charge : « Le bail se renouvelle l'an prochain, réfléchissez bien. »"],
     parade: "Séparer la question de la vérité de celle des conséquences personnelles : « La menace ne change rien au fond. Quelles sont les raisons ? »",
     source: "Douglas Walton, « Scare Tactics: Arguments that Appeal to Fear and Threats » (2000), qui distingue la menace (ad baculum) de l'appel à la peur. Le latin « baculum » signifie « bâton ».",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-3.md
+    celebre: "En 416 av. J.-C., une flotte athénienne débarque sur l'île de Mélos et somme la cité de se soumettre. Dans le dialogue que reconstitue l'historien Thucydide, qui n'assistait pas aux échanges, les envoyés athéniens écartent la question de la justice : entre puissances inégales, disent-ils, les forts font ce qu'ils peuvent et les faibles subissent ce qu'ils doivent. Les Méliens refusent ; la ville assiégée se rend l'hiver suivant, les hommes adultes sont tués, les femmes et les enfants réduits en esclavage.",
     distinction: ["sophismes:emotion", "L'appel à l'émotion suscite un sentiment pour emporter l'adhésion ; l'appel à la force menace de conséquences celui qui n'adhère pas."],
     lies: ["sophismes:emotion", "sophismes:consequences"]
   },
@@ -1538,6 +1558,8 @@ const SOPHISMES = [
       "Un investisseur sélectionne après coup, dans des années de cours de bourse, les quelques motifs qui ont précédé une hausse, et y voit une méthode infaillible."],
     parade: "Formuler l'hypothèse avant d'examiner les données. Se demander combien de comparaisons ont été faites pour trouver ce résultat.",
     source: "La difficulté est connue des services de santé publique face aux agrégats de cancers : on remarque d'abord les cas, puis on trace autour d'eux la limite de l'agrégat (Connecticut Department of Public Health, note technique « Cancer Clusters »).",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-3.md
+    celebre: "Le 24 mars 2003, aux Pays-Bas, l'infirmière Lucia de Berk est condamnée à la perpétuité pour quatre meurtres et trois tentatives de meurtre de patients ; en appel, en 2004, pour sept meurtres et trois tentatives. Un expert avait estimé à une sur 342 millions la probabilité que tant d'incidents surviennent par hasard pendant ses services. Le statisticien Richard Gill et ses collègues montrent que les incidents avaient été recensés après coup, en partie par des témoins qui savaient qui était soupçonné, et qu'en tenant compte des différences entre infirmières on obtient environ une chance sur 49. Le médecin Ben Goldacre compare l'accusation au tireur qui dessine la cible autour de ses impacts. Lucia de Berk est acquittée le 14 avril 2010.",
     distinction: ["biais:apophenie", "Le sophisme du tireur d'élite fait d'un motif repéré après coup un argument ; l'apophénie désigne la tendance spontanée à percevoir des motifs."],
     lies: ["biais:apophenie", "sophismes:cherry-picking"]
   },
