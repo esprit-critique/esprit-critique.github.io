@@ -1,5 +1,7 @@
 # Situations supplémentaires (casSup), à relire
 
+**Relu par le propriétaire du site le 4 décembre 2026** (relecture déclarée) : plus rien en attente.
+
 Deux situations de plus par fiche, utilisées en priorité pendant les révisions (une sur deux, en alternance).
 Elles sont écrites pour l'exercice : personnages et scènes fictifs. Celles qui évoquent une expérience connue
 le font sans chiffre précis ; leurs chiffres, quand il y en a, sont fictifs. À corriger dans `static/donnees.js` (champ `casSup`).
