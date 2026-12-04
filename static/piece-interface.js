@@ -132,8 +132,10 @@ function pieceFigure(p, verso) {
   const a = axe.d.axe, t = trace.d.trace;
   const haut = 12, bas = 160;
   const y = v => a.inverse ? haut + (bas - haut) * (v - a.min) / (a.max - a.min) : bas - (bas - haut) * (Math.max(a.min, v) - a.min) / (a.max - a.min);
-  // Axe : cinq graduations
-  const sa = svg("svg", { viewBox: "0 0 60 190", class: "pdj-svg-axe", "aria-hidden": "true" });
+  // Axe et tracé sont deux dessins (deux zones touchables) qui doivent partager la même échelle verticale : sans
+  // viewBox, une unité vaut un pixel dans les deux, à 190 px de haut ; seule la largeur du tracé s'étire, en %.
+  // (Avec un viewBox chacun, l'axe étroit et le tracé large grandissaient différemment : graduations décalées.)
+  const sa = svg("svg", { width: 60, height: 190, class: "pdj-svg-axe", "aria-hidden": "true" });
   for (let k = 0; k <= 4; k++) {
     const v = a.min + (a.max - a.min) * k / 4;
     sa.appendChild(svg("line", { x1: 52, y1: y(v), x2: 59, y2: y(v), class: "pdj-trait" }));
@@ -143,16 +145,17 @@ function pieceFigure(p, verso) {
   }
   sa.appendChild(svg("line", { x1: 59, y1: haut, x2: 59, y2: bas, class: "pdj-trait" }));
   // Tracé
-  const st = svg("svg", { viewBox: "0 0 280 190", class: "pdj-svg-trace", "aria-hidden": "true" });
-  const n = t.valeurs.length, pas = 264 / n, x = k => 8 + pas * (k + 0.5);
-  for (let k = 0; k <= 4; k++) st.appendChild(svg("line", { x1: 0, y1: haut + (bas - haut) * k / 4, x2: 280, y2: haut + (bas - haut) * k / 4, class: "pdj-grille" }));
+  const st = svg("svg", { width: "100%", height: 190, class: "pdj-svg-trace", "aria-hidden": "true" });
+  const n = t.valeurs.length, pas = 94 / n, pc = v => v.toFixed(2) + "%", x = k => pc(3 + pas * (k + 0.5));
+  for (let k = 0; k <= 4; k++) st.appendChild(svg("line", { x1: 0, y1: haut + (bas - haut) * k / 4, x2: "100%", y2: haut + (bas - haut) * k / 4, class: "pdj-grille" }));
   if (a.type === "barres") {
     t.valeurs.forEach((v, k) => {
       const y0 = y(a.min), y1 = y(v);
-      st.appendChild(svg("rect", { x: x(k) - pas * 0.3, y: Math.min(y0, y1), width: pas * 0.6, height: Math.abs(y0 - y1), class: "pdj-barre" }));
+      st.appendChild(svg("rect", { x: pc(3 + pas * (k + 0.2)), y: Math.min(y0, y1), width: pc(pas * 0.6), height: Math.abs(y0 - y1), class: "pdj-barre" }));
     });
   } else {
-    st.appendChild(svg("polyline", { points: t.valeurs.map((v, k) => x(k) + "," + y(v)).join(" "), class: "pdj-courbe" }));
+    // Segments et non polyline : une polyline n'accepte pas de pourcentages
+    t.valeurs.slice(1).forEach((v, k) => st.appendChild(svg("line", { x1: x(k), y1: y(t.valeurs[k]), x2: x(k + 1), y2: y(v), class: "pdj-courbe" })));
     t.valeurs.forEach((v, k) => st.appendChild(svg("circle", { cx: x(k), cy: y(v), r: 3, class: "pdj-point" })));
   }
   [0, n - 1].forEach(k => {
@@ -160,7 +163,7 @@ function pieceFigure(p, verso) {
     tx.textContent = String(t.annees[k]);
     st.appendChild(tx);
   });
-  st.appendChild(svg("line", { x1: 0, y1: a.inverse ? haut : bas, x2: 280, y2: a.inverse ? haut : bas, class: "pdj-trait" }));
+  st.appendChild(svg("line", { x1: 0, y1: a.inverse ? haut : bas, x2: "100%", y2: a.inverse ? haut : bas, class: "pdj-trait" }));
   const m = PIECE_MONDES.find(z => z.id === p.monde);
   const enveloppe = (partie, dessin, classe) => {
     if (partie.z) {
