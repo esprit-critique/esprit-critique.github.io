@@ -486,6 +486,8 @@ const BIAIS = [
     parade: "Se méfier de la vivacité d'un souvenir, qui n'est pas une garantie d'exactitude. Recueillir les témoignages tôt, séparément, avec des questions ouvertes.",
     source: "Loftus et Palmer (1974). Après une vidéo d'accident, les participants estiment une vitesse plus élevée si la question emploie « smashed » (percutées) plutôt que « hit » (heurtées). Une semaine après, ils sont plus nombreux à se souvenir d'éclats de verre qui n'existaient pas.",
     celebre: "Loftus et Pickrell (1995) parviennent à implanter chez certains participants le souvenir de s'être perdus dans un centre commercial pendant l'enfance : 6 participants sur 24 finissent par s'en « souvenir » ; une réplication préenregistrée de 2023, sur 123 participants, en trouve 35 %. Aux États-Unis, une identification erronée par un témoin figure dans 69 % des condamnations annulées grâce à l'ADN (Innocence Project).",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
+    celebre2: "Le psychologue Jean Piaget a longtemps « revu » une scène de ses deux ans : dans sa poussette, sur les Champs-Élysées, un homme tente de l'enlever et sa nourrice le défend, griffée au visage. Vers ses quinze ans, ses parents reçoivent une lettre de cette ancienne nourrice, entrée à l'Armée du salut : elle avoue avoir inventé toute l'histoire et s'être fait elle-même les griffures. Piaget en conclut qu'il avait entendu ce récit enfant et l'avait projeté dans sa mémoire. En 2010, une étude publiée dans Psychological Science sur les souvenirs auxquels on ne croit plus cite encore ce cas.",
     distinction: ["biais:retrospectif", "L'effet de désinformation modifie le souvenir des faits eux-mêmes ; le biais rétrospectif, le souvenir de ce que l'on pensait avant de connaître l'issue."],
     lies: ["biais:retrospectif", "biais:cryptomnesie", "biais:perseverance"]
   },
@@ -579,6 +581,8 @@ const BIAIS = [
     parade: "Noter la source des idées au moment où on les rencontre. Avant de revendiquer une idée, vérifier qu'elle n'existe pas déjà.",
     source: "Le terme est proposé par le psychologue Théodore Flournoy vers 1900. Brown et Murphy (1989) reproduisent le phénomène en laboratoire : des participants proposent comme nouvelles des idées entendues quelques minutes plus tôt.",
     celebre: "En 1976, le juge Richard Owen conclut que la chanson « My Sweet Lord » de George Harrison reprend la mélodie de « He's So Fine » des Chiffons (1963). Il estime que Harrison n'a pas copié délibérément, mais inconsciemment, un air qu'il connaissait.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
+    celebre2: "Dans sa thèse de 1902, Carl Gustav Jung remarque qu'un passage d'« Ainsi parlait Zarathoustra » (1883), où des marins descendus à terre « pour tirer des lapins » voient Zarathoustra passer dans les airs vers un volcan, suit de très près le journal de bord d'un navire de 1686, publié par Justinus Kerner dans ses « Feuilles de Prevorst ». Jung interroge la sœur de Nietzsche : son frère avait lu Kerner entre douze et quinze ans, chez leur grand-père, et jamais ensuite. Pour Jung, un détail sans importance, oublié depuis la jeunesse, est revenu presque mot pour mot sans être reconnu comme un souvenir : un cas typique de cryptomnésie.",
     distinction: ["biais:faux-souvenirs", "L'effet de désinformation modifie le contenu d'un souvenir ; la cryptomnésie en efface l'origine, si bien qu'un souvenir est pris pour une création."],
     lies: ["biais:faux-souvenirs", "biais:exposition"]
   },
@@ -1139,6 +1143,8 @@ const SOPHISMES = [
     parade: "Se demander si la personne est compétente dans ce domaine précis, si elle exprime le consensus de sa discipline, et sur quelles preuves elle s'appuie.",
     source: "Nom latin proposé par John Locke (Essai sur l'entendement humain, 1690, livre IV, chapitre 17).",
     celebre: "Linus Pauling, deux fois prix Nobel (chimie en 1954, paix en 1962), promeut à partir des années 1970 de fortes doses de vitamine C contre le rhume, puis contre le cancer. Les essais cliniques n'ont pas confirmé ces effets, mais son prestige a durablement installé l'idée dans le grand public.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-7.md
+    celebre2: "De 1946 à 1952, les publicités des cigarettes Camel affirment : « Plus de médecins fument des Camel que toute autre cigarette », d'après une enquête « nationale » auprès de 113 597 médecins. Les historiens Martha Gardner et Allan Brandt (2006) relèvent que la plupart des médecins semblent avoir été interrogés juste après avoir reçu des cartouches de Camel gratuites. Surtout, la marque que fument les médecins ne dit rien de l'innocuité du tabac : la publicité empruntait leur autorité pour rassurer les fumeurs.",
     distinction: ["biais:autorite", "L'argument d'autorité consiste à croire une affirmation parce qu'une autorité la soutient ; la soumission à l'autorité, à obéir à ses ordres."],
     lies: ["biais:autorite", "biais:halo", "sophismes:popularite"]
   },
@@ -1519,6 +1525,8 @@ const SOPHISMES = [
     parade: "Chercher un facteur commun, envisager la causalité inverse, et demander s'il existe une étude contrôlée (essai randomisé).",
     source: "Tyler Vigen, « Spurious Correlations » (2015) : par exemple, le nombre de films avec Nicolas Cage et le nombre de noyades en piscine aux États-Unis.",
     celebre: "Traitement hormonal de la ménopause : des études observationnelles montraient que les femmes traitées avaient moins de maladies cardiaques. En 2002, l'essai randomisé Women's Health Initiative constate au contraire une légère hausse du risque. Dans les études observationnelles, les femmes qui prenaient le traitement étaient en moyenne plus aisées et en meilleure santé.",
+    // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
+    celebre2: "En 2004, trois chercheurs berlinois publient dans une revue d'épidémiologie une « nouvelle preuve de la théorie de la cigogne ». De 1991 à 1999, à Berlin, les naissances hors de l'hôpital augmentent en même temps que le nombre de couples de cigognes du Brandebourg voisin, avec une corrélation statistiquement significative ; les naissances à l'hôpital, elles, ne suivent pas. L'article se présente lui-même comme une étude de cas humoristique : il montre comment une association statistique due au hasard peut donner à une croyance populaire une apparence de caution scientifique.",
     distinction: ["sophismes:post-hoc", "La corrélation prise pour causalité s'appuie sur une variation conjointe ; le post hoc, sur une simple succession dans le temps."],
     lies: ["sophismes:post-hoc", "biais:simpson", "sophismes:cause-unique"]
   },
