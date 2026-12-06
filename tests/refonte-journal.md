@@ -874,4 +874,9 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - Résultat : 66 cas, tous sourcés (`celebreSource`, `celebre2Source`), 7 fiches à deux cas, 31 fiches sans cas. Les
   23 textes corrigés le sont en français et en anglais ; chaque cas porte en commentaire son lot de vérification.
 - Les 24 sources publiées le 6 décembre ont été relues contre leurs fichiers de propositions : conformes.
-- Point 2 (deuxièmes cas) : lots 8 et 9 rédigés (`tests/propositions-cas-celebres-8.md`, `-9.md`), en contre-vérification.
+- Point 2 (deuxièmes cas), lots 8 et 9 (`tests/propositions-cas-celebres-8.md`, `-9.md`) : 7 cas rédigés, Robbers
+  Cave écarté avant vérification (trop proche du cas Jane Elliott, expérience critiquée), 6 intégrés en `celebre2` avec
+  leur source : manuel de Kahneman (planification), directeurs financiers de Duke (surprécision), appartements de
+  Boston (aversion à la perte), Dell (halo), Shirley Sherrod (citation hors contexte), draft de la NBA (coûts
+  irrécupérables). 13 fiches à deux cas. Écartés en route, repêchables : FMI avant 2008 (pensée de groupe, rapport
+  lu sur la source primaire), théorie des dominos (manuels de Salmon et Damer à lire).

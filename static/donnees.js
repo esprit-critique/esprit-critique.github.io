@@ -306,6 +306,9 @@ const BIAIS = [
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "Pope et Schweitzer (2011), sur plus de 2,5 millions de putts du circuit professionnel américain (PGA) : à distance égale, les golfeurs réussissent leurs putts pour le birdie (gagner un coup) environ 2 points de pourcentage moins souvent que leurs putts pour le par (éviter de perdre un coup).",
     celebreSource: "Pope et Schweitzer, « Is Tiger Woods loss averse? », American Economic Review, 2011",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-8.md
+    celebre2: "Dans les années 1980, les prix des appartements du centre de Boston montent de plus de 150 %, puis chutent de 40 % au début des années 1990. David Genesove et Christopher Mayer (2001) étudient les appartements mis en vente de 1990 à 1997 : les propriétaires qui vendraient à perte par rapport à leur prix d'achat affichent des prix plus élevés, de 25 à 35 % de l'écart entre le prix de vente attendu et ce prix d'achat, et vendent beaucoup moins vite. Le prix payé autrefois sert de point de référence : vendre en dessous serait vécu comme une perte.",
+    celebre2Source: "David Genesove et Christopher Mayer, Quarterly Journal of Economics, 2001",
     distinction: ["biais:dotation", "L'aversion à la perte est le principe général ; l'effet de dotation en est une conséquence, appliquée aux objets que l'on possède."],
     lies: ["biais:dotation", "biais:statu-quo", "biais:couts-irrecuperables", "biais:omission"]
   },
@@ -327,6 +330,9 @@ const BIAIS = [
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources primaires : tests/propositions-cas-celebres.md
     celebre: "Canal Tennessee-Tombigbee, 1981. Le Congrès doit réexaminer le financement de cette voie navigable du sud des États-Unis, autorisée en 1946 et commencée en 1971. Le 4 novembre 1981, le sénateur Jeremiah Denton plaide pour la terminer : « Arrêter un projet dans lequel 1,1 milliard de dollars ont été investis serait gaspiller de façon inadmissible l'argent des contribuables. » Arkes et Blumer (1985) ouvrent leur étude des coûts irrécupérables sur cette phrase : seuls les coûts et les bénéfices à venir devaient décider. Ils admettent que les sénateurs pouvaient avoir d'autres motifs, mais relèvent que c'est cet argument-là qu'ils ont choisi.",
     celebreSource: "Arkes et Blumer, « The psychology of sunk cost », Organizational Behavior and Human Decision Processes, 1985 ; GAO, rapport CED-81-89, 1981",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-9.md
+    celebre2: "Chaque année, les équipes de basket de la NBA choisissent à tour de rôle les jeunes joueurs qui entrent dans la ligue : être choisi tôt coûte à l'équipe un choix précieux et un salaire plus élevé. Barry Staw et Ha Hoang (1995) suivent les joueurs choisis aux deux premiers tours des drafts de 1980 à 1986. À performances égales, les joueurs choisis le plus tôt jouent davantage, restent plus longtemps dans la ligue et sont moins souvent échangés : les équipes s'obstinent à rentabiliser leur investissement. Colin Camerer et Roberto Weber (1999), sur les drafts de 1986 à 1991, retrouvent l'effet, mais plus faible et plus bref.",
+    celebre2Source: "Barry Staw et Ha Hoang, Administrative Science Quarterly, 1995 ; Colin Camerer et Roberto Weber, 1999",
     distinction: ["biais:statu-quo", "Le biais des coûts irrécupérables pousse à persévérer à cause de ce qu'on a déjà investi ; le biais du statu quo, à ne rien changer, même sans investissement passé."],
     lies: ["biais:aversion-perte", "biais:ikea"]
   },
@@ -854,6 +860,9 @@ const BIAIS = [
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Nisbett et Wilson (1977) : des étudiants regardent un enseignant à l'accent belge, filmé soit chaleureux, soit froid. Chaleureux, son apparence et son accent sont jugés attrayants ; froid, irritants. Les participants nient que son attitude ait influencé ces jugements.",
     celebreSource: "Nisbett et Wilson, « The halo effect: Evidence for unconscious alteration of judgments », Journal of Personality and Social Psychology, 1977",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-8.md
+    celebre2: "En février 2005, le magazine Fortune classe Dell première des entreprises les plus admirées des États-Unis. Le 31 janvier 2007, sur fond de résultats en baisse, le fondateur Michael Dell remplace le PDG Kevin Rollins. La presse explique alors l'échec par la complaisance, l'arrogance et le refus de changer. Pour le professeur de stratégie Phil Rosenzweig (2007), c'est un effet de halo : les mêmes pratiques, louées tant que l'entreprise réussissait, sont jugées mauvaises dès que ses résultats baissent ; il relève le même retournement à propos de Cisco après l'éclatement de la bulle internet.",
+    celebre2Source: "Phil Rosenzweig, California Management Review, 2007",
     distinction: ["biais:primaute", "L'effet de halo étend l'impression laissée par une qualité à d'autres qualités ; l'effet de primauté donne plus de poids aux informations reçues en premier."],
     lies: ["sophismes:autorite", "biais:primaute"]
   },
@@ -1042,6 +1051,9 @@ const BIAIS = [
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Flyvbjerg, Holm et Buhl (2002) étudient 258 grands projets d'infrastructures de transport : les coûts sont sous-estimés dans près de 9 cas sur 10, avec un dépassement moyen de 28 %. Les auteurs y voient d'abord une sous-estimation délibérée. Flyvbjerg rattachera ensuite ces écarts à l'erreur de planification, en y ajoutant cette part de calcul.",
     celebreSource: "Flyvbjerg, Holm et Buhl, « Underestimating costs in public works projects: Error or lie? », Journal of the American Planning Association, 2002 ; Flyvbjerg, International Journal of Project Management, 2013",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-8.md
+    celebre2: "En Israël, Daniel Kahneman convainc le ministère de l'Éducation de l'intérêt d'un cours de lycée sur le jugement et la décision, et réunit une petite équipe pour en écrire le manuel. Après environ un an de travail, il demande à chacun combien de temps il faudra pour remettre au ministère un manuscrit achevé : les estimations tournent autour de deux ans, entre un an et demi et deux ans et demi. Interrogé ensuite, le spécialiste des programmes de l'équipe, Seymour Fox, reconnaît que près de 40 % des équipes comparables qu'il a connues n'ont jamais fini, et qu'il n'en connaît aucune qui ait terminé en moins de sept ans. Le livre est achevé huit ans plus tard. Kahneman y voit lui-même une erreur de planification.",
+    celebre2Source: "Daniel Kahneman, « Système 1 / Système 2 » (« Thinking, Fast and Slow »), chapitre 23, 2011",
     distinction: ["biais:optimisme", "L'erreur de planification est une forme d'optimisme appliquée aux délais et aux coûts de nos propres projets ; elle persiste même quand on sait que les projets précédents ont pris du retard. Le biais d'optimisme porte plus largement sur les chances de tout événement, heureux ou malheureux."],
     lies: ["biais:optimisme", "biais:conjonction"]
   },
@@ -1126,6 +1138,9 @@ const BIAIS = [
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Dans l'étude d'Alpert et Raiffa, des étudiants devaient donner des intervalles sûrs à 98 % : la vraie valeur en sortait dans 42 % des cas, au lieu de 2 %. Pour des intervalles sûrs à 90 %, les études trouvent typiquement que la vraie valeur n'est incluse que dans 30 à 60 % des cas (McKenzie, Liersch et Yaniv, 2008).",
     celebreSource: "Alpert et Raiffa, dans Kahneman, Slovic et Tversky (dir.), « Judgment under Uncertainty », Cambridge University Press, 1982 ; McKenzie, Liersch et Yaniv, Organizational Behavior and Human Decision Processes, 2008",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-8.md
+    celebre2: "De juin 2001 à mars 2011, l'université Duke interroge chaque trimestre des cadres financiers d'entreprises américaines, en majorité des directeurs financiers : quel sera le rendement de l'indice S&P 500 sur un an, avec une fourchette dont ils sont sûrs à 80 % ? Sur plus de 13 300 prévisions, le rendement réel tombe dans leur fourchette 36 % du temps seulement. Leurs fourchettes font en moyenne 14,5 points de large ; d'après les rendements passés, une fourchette juste à 80 % en ferait 42. Itzhak Ben-David, John Graham et Campbell Harvey (2013) y voient un excès de précision chez des professionnels, là où les études précédentes portaient surtout sur des étudiants.",
+    celebre2Source: "Ben-David, Graham et Harvey, « Managerial Miscalibration », Quarterly Journal of Economics, 2013",
     distinction: ["biais:dunning-kruger", "L'excès de précision porte sur la largeur des marges d'erreur, chez les débutants comme chez les experts ; l'effet Dunning-Kruger, sur la surestimation de son niveau par les moins compétents."],
     lies: ["biais:dunning-kruger", "biais:planification", "biais:optimisme"]
   }
@@ -1909,6 +1924,9 @@ const SOPHISMES = [
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "Dans « L'Origine des espèces » (1859), Darwin écrit que supposer que l'œil ait pu se former par sélection naturelle « semble, je l'avoue franchement, absurde au plus haut degré ». La phrase est souvent citée seule, alors que Darwin explique aussitôt pourquoi cette difficulté n'est qu'apparente, en décrivant les étapes intermédiaires observées dans la nature.",
     celebreSource: "Charles Darwin, On the Origin of Species, 1859, chapitre 6 ; TalkOrigins Archive, « Quote Mine Project »",
+    // Cas contre-vérifié le 7 décembre 2026 sur ses sources : tests/propositions-cas-celebres-8.md
+    celebre2: "Le 19 juillet 2010, un site conservateur diffuse un extrait d'environ deux minutes et demie d'un discours prononcé en mars par Shirley Sherrod, responsable du ministère américain de l'Agriculture en Géorgie : elle y raconte avoir hésité, en 1986, à aider de toutes ses forces un agriculteur blanc. Accusée de racisme, elle est poussée à démissionner le jour même. La vidéo complète, de 43 minutes, montre la suite : elle avait aidé cet agriculteur à sauver sa ferme, et en avait tiré la leçon que la vraie question oppose ceux qui ont et ceux qui n'ont pas, qu'ils soient noirs, blancs ou hispaniques. Deux jours plus tard, le ministre de l'Agriculture et la Maison-Blanche lui présentent des excuses.",
+    celebre2Source: "Viveca Novak, FactCheck.org, 2010 ; PBS NewsHour, 21 juillet 2010",
     distinction: ["sophismes:cherry-picking", "La cueillette de cerises sélectionne des données parmi d'autres ; la citation hors contexte découpe un propos pour en changer le sens."],
     lies: ["sophismes:cherry-picking", "sophismes:homme-de-paille"]
   },

@@ -214,6 +214,8 @@
     source: "Kahneman and Tversky (1979), prospect theory. Tversky and Kahneman (1992) estimate the loss aversion coefficient at about 2.25.",
     celebre: "Pope and Schweitzer (2011), on more than 2.5 million putts on the US professional tour (PGA): at equal distance, golfers sink about 2 percentage points fewer of their putts for birdie (gaining a stroke) than of their putts for par (avoiding losing a stroke).",
     celebreSource: "Pope and Schweitzer, “Is Tiger Woods loss averse?”, American Economic Review, 2011",
+    celebre2: "In the 1980s, flat prices in downtown Boston rose by more than 150%, then fell by 40% in the early 1990s. David Genesove and Christopher Mayer (2001) studied the flats put up for sale from 1990 to 1997: owners who would sell at a loss relative to their purchase price set higher asking prices, by 25 to 35% of the gap between the expected selling price and that purchase price, and sold much more slowly. The price once paid served as a reference point: selling below it would feel like a loss.",
+    celebre2Source: "David Genesove and Christopher Mayer, Quarterly Journal of Economics, 2001",
     distinction: "Loss aversion is the general principle; the endowment effect is one consequence of it, applied to objects we own."
   },
   "biais:couts-irrecuperables": {
@@ -230,6 +232,8 @@
     source: "Arkes and Blumer (1985). Participants who had paid for two incompatible ski trips ($100 and $50) mostly chose the more expensive one, even knowing they would prefer the cheaper one. The expression “Concorde effect” comes from the continuation of the supersonic airliner programme despite its known unprofitability.",
     celebre: "The Tennessee-Tombigbee Waterway, 1981. Congress is due to review funding for this waterway in the southern United States, authorised in 1946 and begun in 1971. On 4 November 1981, Senator Jeremiah Denton argues for finishing it: “To terminate a project in which $1.1 billion has been invested represents an unconscionable mishandling of taxpayers’ dollars.” Arkes and Blumer (1985) open their study of sunk costs with this sentence: only future costs and benefits should have decided. They grant that the senators may have had other motives, but note that this is the argument they chose.",
     celebreSource: "Arkes and Blumer, “The psychology of sunk cost”, Organizational Behavior and Human Decision Processes, 1985; GAO, report CED-81-89, 1981",
+    celebre2: "Every year, NBA basketball teams take turns choosing the young players entering the league: picking a player early costs a team a valuable pick and a higher salary. Barry Staw and Ha Hoang (1995) followed the players chosen in the first two rounds of the 1980 to 1986 drafts. With performance held equal, the players picked earliest played more, stayed longer in the league and were traded less often: teams persisted in trying to recoup their investment. Colin Camerer and Roberto Weber (1999), using the 1986 to 1991 drafts, found the effect again, but weaker and shorter lived.",
+    celebre2Source: "Barry Staw and Ha Hoang, Administrative Science Quarterly, 1995; Colin Camerer and Roberto Weber, 1999",
     distinction: "The sunk cost fallacy pushes people to persevere because of what they have already invested; status quo bias, to change nothing, even without any past investment."
   },
   "biais:statu-quo": {
@@ -628,6 +632,8 @@
     source: "Edward Thorndike (1920), “A constant error in psychological ratings”. The ratings that officers gave their soldiers on distinct qualities (physique, intelligence, loyalty) were too strongly correlated.",
     celebre: "Nisbett and Wilson (1977): students watch a teacher with a Belgian accent, filmed either warm or cold. When he is warm, his appearance and accent are judged appealing; when cold, irritating. Participants deny that his attitude influenced these judgements.",
     celebreSource: "Nisbett and Wilson, “The halo effect: Evidence for unconscious alteration of judgments”, Journal of Personality and Social Psychology, 1977",
+    celebre2: "In February 2005, Fortune magazine ranked Dell first among America's most admired companies. On 31 January 2007, amid falling results, the founder Michael Dell replaced the chief executive Kevin Rollins. The press then blamed the failure on complacency, arrogance and reluctance to change. For the strategy professor Phil Rosenzweig (2007), this was a halo effect: the same practices, praised while the company was succeeding, were judged poor as soon as its results fell; he noted the same reversal about Cisco after the dotcom bubble burst.",
+    celebre2Source: "Phil Rosenzweig, California Management Review, 2007",
     distinction: "The halo effect extends the impression left by one quality to other qualities; the primacy effect gives more weight to the information received first."
   },
   "biais:faux-consensus": {
@@ -770,6 +776,8 @@
     source: "Kahneman and Tversky (1979). Buehler, Griffin and Ross (1994): students estimate on average that they will finish their dissertation in 34 days; it takes them 56 on average.",
     celebre: "Flyvbjerg, Holm and Buhl (2002) study 258 major transport infrastructure projects: costs are underestimated in nearly 9 cases out of 10, with an average overrun of 28%. The authors see this first as deliberate underestimation. Flyvbjerg later linked these overruns to the planning fallacy, alongside this element of calculation.",
     celebreSource: "Flyvbjerg, Holm and Buhl, “Underestimating costs in public works projects: Error or lie?”, Journal of the American Planning Association, 2002; Flyvbjerg, International Journal of Project Management, 2013",
+    celebre2: "In Israel, Daniel Kahneman persuaded the Ministry of Education of the value of a high-school course on judgement and decision-making, and gathered a small team to write its textbook. After about a year of work, he asked each member how long it would take to submit a finished draft to the Ministry: the estimates centred on two years, between one and a half and two and a half. When asked, the team's curriculum expert, Seymour Fox, admitted that about 40% of the comparable teams he had known never finished, and that he could not think of any that had finished in less than seven years. The book was completed eight years later. Kahneman himself saw it as a case of the planning fallacy.",
+    celebre2Source: "Daniel Kahneman, “Thinking, Fast and Slow”, chapter 23, 2011",
     distinction: "The planning fallacy is a form of optimism applied to the time and cost of our own projects; it persists even when we know that previous projects ran late. Optimism bias concerns, more broadly, the odds of any event, good or bad."
   },
   "biais:autocomplaisance": {
@@ -834,6 +842,8 @@
     source: "Alpert and Raiffa (1969 report, published in 1982). Moore and Healy (2008) distinguish overprecision from overestimation of one’s abilities and the “better than average” effect.",
     celebre: "In Alpert and Raiffa’s study, students had to give 98% confidence intervals: the true value fell outside in 42% of cases, instead of 2%. For 90% intervals, studies typically find that the true value is included in only 30 to 60% of cases (McKenzie, Liersch and Yaniv, 2008).",
     celebreSource: "Alpert and Raiffa, in Kahneman, Slovic and Tversky (eds), “Judgment under Uncertainty”, Cambridge University Press, 1982; McKenzie, Liersch and Yaniv, Organizational Behavior and Human Decision Processes, 2008",
+    celebre2: "From June 2001 to March 2011, Duke University surveyed financial executives of US companies, most of them chief financial officers, every quarter: what would the S&P 500 return over one year, with a range they were 80% sure of? Over more than 13,300 forecasts, the actual return fell within their range only 36% of the time. Their ranges were 14.5 points wide on average; based on past returns, a range right 80% of the time would have been 42 points wide. Itzhak Ben-David, John Graham and Campbell Harvey (2013) saw this as overprecision among professionals, where earlier studies had mostly tested students.",
+    celebre2Source: "Ben-David, Graham and Harvey, “Managerial Miscalibration”, Quarterly Journal of Economics, 2013",
     distinction: "Overprecision concerns the width of margins of error, in beginners and experts alike; the Dunning-Kruger effect, the overestimation of their level by the least competent."
   },
   "sophismes:ad-hominem": {
@@ -1432,6 +1442,8 @@
     source: "The Talk.Origins Archive’s “Quote Mine Project” documents biologists’ words twisted in debates about evolution: short passages stripped of their context, to the point of making them say the opposite of what their authors meant.",
     celebre: "In On the Origin of Species (1859), Darwin writes that supposing the eye could have formed by natural selection “seems, I freely confess, absurd in the highest possible degree”. The sentence is often quoted alone, whereas Darwin immediately explains why this difficulty is only apparent, describing the intermediate stages observed in nature.",
     celebreSource: "Charles Darwin, On the Origin of Species, 1859, chapter 6; TalkOrigins Archive, “Quote Mine Project”",
+    celebre2: "On 19 July 2010, a conservative website posted a clip of about two and a half minutes from a speech given in March by Shirley Sherrod, a US Department of Agriculture official in Georgia: she described hesitating, in 1986, to help a white farmer as fully as she could. Accused of racism, she was pushed to resign the same day. The full 43-minute video showed what followed: she had helped the farmer save his farm, and had drawn the lesson that the real divide is between those who have and those who don't, whether black, white or Hispanic. Two days later, the Secretary of Agriculture and the White House apologised to her.",
+    celebre2Source: "Viveca Novak, FactCheck.org, 2010; PBS NewsHour, 21 July 2010",
     distinction: "Cherry-picking selects data from among others; quoting out of context cuts up a statement to change its meaning."
   },
   "sophismes:continuum": {
