@@ -839,3 +839,22 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   sans note, `migrerResultat` ne fabrique plus de niveau « sur 0 », et la cécité inverse ses deux réponses parmi tous
   les avis nets (texte juste à une ou zéro inversion). Le tableau des niveaux débordait à 390 px dès cinq colonnes :
   cases sans « % » (dit sous le tableau), marges réduites sur téléphone. Le banc donne le contexte d'un texte suspect.
+
+### Cas célèbres : un par fiche, sources dans le guide, cas réel au quiz (6 décembre 2026)
+
+- **Rattrapage du 4 décembre** (absent du journal) : cas célèbres sourcés par lots (`tests/propositions-cas-celebres*.md`,
+  critère « lien publié seulement », contre-vérifiés par `verificateur-sources`) : `celebre` sur 66 fiches, `celebre2`
+  sur 12 ; 7 affirmations « Vrai ou faux » sur des cas célèbres (`tests/propositions-vrai-faux-cas.md`).
+- **Un seul cas par fiche** (décision du propriétaire). Alternance au jour plutôt que tirage : `celebreDuJour()`
+  (`app.js`) prend `celebre2` quand `aujourdHui() + num` est impair. Même cas toute la journée, les deux en deux jours,
+  pas toutes les fiches ensemble, aucune clé nouvelle. Pages statiques et recherche gardent les deux cas.
+- **Sources.** Nouveaux champs `celebreSource` / `celebre2Source` (FR et EN) pour les 24 cas dont la source est notée
+  dans les fichiers de propositions ; affichée sous le cas. Les 54 autres cas (antérieurs au 4 décembre surtout) n'ont
+  aucune source enregistrée dans le dépôt : à sourcer, puis à ajouter.
+- **Guide, « Cas célèbres et leurs sources »** (`#guide/cas`, construit par `app.js`) : les deux cas de chaque fiche
+  sourcée, chacun avec son ancre (`#guide/cas-<type>-<id>[-2]` : deux fiches s'appellent `autorite`).
+- **Recherche** : chaque cas sourcé est un résultat « Fait sourcé », toujours classé après fiches, ateliers et guide
+  (clé `dernier`). Les affirmations du « Vrai ou faux » et les citations n'y sont pas : leur source donnerait la réponse.
+- **Quiz** : la correction cite le cas réel du jour de la notion (« Dans la réalité : »), sans nouveau contenu.
+- Bancs : `test` (cas unique et sa source sur les 90 fiches, alternance, ancres du guide, ordre de la recherche,
+  cas au quiz), Chrome 177/177 et Safari 173/173 à 390 px ; `recherche` 38/38.

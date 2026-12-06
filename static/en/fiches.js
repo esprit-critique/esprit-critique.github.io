@@ -84,6 +84,7 @@
     source: "Tversky and Kahneman (1971), “Belief in the law of small numbers”.",
     celebre: "Monte Carlo Casino, 18 August 1913: black comes up 26 times in a row at roulette. Gamblers lose considerable sums betting on red, persuaded that it “has to” come up.",
     celebre2: "In May 2003, the number 53 stopped coming up in the Italian lottery on the Venice wheel. Convinced it was “due”, players bet more and more, some to the point of ruin; the press reported suicides linked to these debts. 53 finally came up on 9 February 2005, after 182 draws without it. Since the draws were independent, it was no more likely to come up after a long absence.",
+    celebre2Source: "Paddy Agnew, The Irish Times, 26 January 2005; David Robson, “The simple maths error that can lead to bankruptcy”, BBC Worklife, 17 February 2020",
     distinction: "The gambler’s fallacy concerns the odds of a draw (“red has to come up”); the illusion of control concerns the ability to influence that draw (“if I throw the dice myself…”)."
   },
   "biais:regression-moyenne": {
@@ -100,6 +101,7 @@
     source: "Francis Galton (1886), on the height of the children of very tall or very short parents.",
     celebre: "Daniel Kahneman tells how an Israeli Air Force instructor claimed that praise made trainee pilots perform worse and that reprimands made them perform better. It was regression to the mean: after an exceptional flight, the next one is on average worse, whatever the instructor’s reaction.",
     celebre2: "In the United States, legend has it that athletes and teams on the cover of Sports Illustrated then suffer a setback. In 2002, the magazine reviewed its own 2,456 covers: 913 of them, or 37.2%, were followed by a setback, under a broad definition (defeat, slump, injury…). Its executive editor, Peter Carry, put it down to regression to the mean: athletes make the cover at the peak of an exceptional run, and what follows is usually closer to average.",
+    celebre2Source: "Alexander Wolff, “That Old Black Magic”, Sports Illustrated, 21 January 2002",
     distinction: "Post hoc attributes an effect to whatever precedes it; regression to the mean explains why that attribution so often misleads after an extreme result."
   },
   "biais:survivant": {
@@ -131,6 +133,7 @@
     source: "Thompson and Schumann (1987) gave this fallacy its name.",
     celebre: "The Sally Clark case (United Kingdom, 1999). She was convicted of the deaths of her two babies, notably on the word of an expert who put the probability of two cot deaths in the same family at 1 in 73 million. That figure wrongly assumes that the two deaths are independent, and it was presented as if it were the probability of her innocence. The Royal Statistical Society protested publicly; she was freed on appeal in 2003.",
     celebre2: "Los Angeles, June 1964: a woman was pushed down in an alley and her purse was stolen; witnesses described a young blonde woman with a ponytail and a Black man with a beard and moustache, in a yellow car. At the trial, the prosecutor himself proposed a probability for each trait, without any data, and had a mathematics instructor calculate that a couple had only one chance in 12 million of combining them all. According to the Supreme Court of California, the jury was invited to infer that there was only one chance in 12 million that the defendants were innocent. In 1968 it overturned the conviction: by the prosecution’s own figures, there was a more than 40% chance that at least one other couple matched the description.",
+    celebre2Source: "People v. Collins, 68 Cal.2d 319, Supreme Court of California, 1968; Stanford Encyclopedia of Philosophy, “Legal Probabilism”",
     distinction: "Base rate neglect is the general error; the prosecutor’s fallacy is its courtroom form, which consists of inverting a conditional probability."
   },
   "biais:simpson": {
@@ -148,6 +151,7 @@
     source: "Edward Simpson (1951). The phenomenon had been described before him by Karl Pearson (1899) and George Udny Yule (1903).",
     celebre: "University of California, Berkeley, 1973: 44% of male applicants to graduate programmes are admitted, against 35% of female applicants. Bickel, Hammel and O’Connell (1975) show that, department by department, women are not disadvantaged: they applied more to the most selective departments.",
     celebre2: "In 1986, a study published in the British Medical Journal compared, among other things, two ways of operating on kidney stones. Open surgery did better for stones under 2 cm (93% against 87%), and better for larger ones too (73% against 69%). Yet, with all stones combined, percutaneous nephrolithotomy looked better (83% against 78%): it had mostly been used on small stones, which are easier to treat. In 1994, Julious and Mullee used it as an example of Simpson’s paradox.",
+    celebre2Source: "Charig, Webb, Payne and Wickham, BMJ, 1986; Julious and Mullee, “Confounding and Simpson’s paradox”, BMJ, 1994",
     distinction: "Correlation mistaken for causation overlooks that a common factor can create an apparent link; Simpson’s paradox shows that such a factor can even reverse the direction of a comparison."
   },
   "biais:taille-echantillon": {
@@ -223,6 +227,7 @@
     parade: "Consider only the future: from today, which option offers the best ratio of remaining cost to expected benefit?",
     source: "Arkes and Blumer (1985). Participants who had paid for two incompatible ski trips ($100 and $50) mostly chose the more expensive one, even knowing they would prefer the cheaper one. The expression “Concorde effect” comes from the continuation of the supersonic airliner programme despite its known unprofitability.",
     celebre: "The Tennessee-Tombigbee Waterway, 1981. Congress is due to review funding for this waterway in the southern United States, authorised in 1946 and begun in 1971. On 4 November 1981, Senator Jeremiah Denton argues for finishing it: “To terminate a project in which $1.1 billion has been invested represents an unconscionable mishandling of taxpayers’ dollars.” Arkes and Blumer (1985) open their study of sunk costs with this sentence: only future costs and benefits should have decided. They grant that the senators may have had other motives, but note that this is the argument they chose.",
+    celebreSource: "Arkes and Blumer, “The psychology of sunk cost”, Organizational Behavior and Human Decision Processes, 1985; GAO, report CED-81-89, 1981",
     distinction: "The sunk cost fallacy pushes people to persevere because of what they have already invested; status quo bias, to change nothing, even without any past investment."
   },
   "biais:statu-quo": {
@@ -240,6 +245,7 @@
     source: "Samuelson and Zeckhauser (1988). Johnson and Goldstein (2003): the rate of consent to organ donation varies by several dozen points between neighbouring countries, depending on whether consent is presumed or must be given explicitly.",
     celebre: "Johnson and Goldstein (2003): in Germany, where people have to register to be organ donors, about 12% of the population consents. In neighbouring Austria, where consent is presumed, the rate exceeds 99%. This is registered consent, not the number of actual donations, which also depends on other factors.",
     celebre2: "Around 1990, New Jersey and Pennsylvania offered drivers the same option: cheaper insurance that limits the right to sue. In New Jersey it was the default; in Pennsylvania drivers had to ask for it. About 80% of New Jersey drivers kept it, against about 25% of Pennsylvania drivers who chose it.",
+    celebre2Source: "Johnson, Hershey, Meszaros and Kunreuther, Journal of Risk and Uncertainty, 1993, cited by Kunreuther and Pauly, NBER Working Paper 26994, 2020",
     distinction: "Loss aversion is the mechanism; status quo bias is one of its manifestations: changing exposes us to losses that weigh more than the gains."
   },
   "biais:dotation": {
@@ -315,6 +321,7 @@
     parade: "Compare the consequences of both options, acting and not acting, as if both resulted from a decision. Doing nothing is also a choice.",
     source: "Ilana Ritov and Jonathan Baron (1990), “Reluctance to vaccinate: omission bias and ambiguity”. The result is debated: Connolly and Reb (2003) do not find it in their version of the experiment.",
     celebre: "In the 1970s, fears about the safety of the whooping-cough vaccine caused vaccination to drop in several countries, notably the United Kingdom and Japan, where the disease came back. In 1994, David Asch, Jonathan Baron and colleagues surveyed by mail the readers of a magazine that had published articles for and against the vaccine. Respondents who refused to have their child vaccinated were more likely to believe that vaccinating was more dangerous than not vaccinating. But even with the same beliefs about that danger, they also showed more omission bias: harm caused by acting seemed worse to them than harm caused by not acting.",
+    celebreSource: "Asch, Baron, Hershey et al., “Omission bias and pertussis vaccination”, Medical Decision Making, 1994",
     distinction: "Status quo bias is a preference for the current state; omission bias is a judgement that makes a harmful action more blameworthy than a harmful inaction."
   },
   "biais:prevision-affective": {
@@ -344,6 +351,7 @@
     parade: "Write down your forecasts before you know the result. Judge a decision by the information available when it was made, not by its outcome.",
     source: "Baruch Fischhoff (1975), “Hindsight ≠ foresight”. Fischhoff and Beyth (1975) collected participants’ forecasts before Nixon’s trip to China. After the trip, these participants remembered having given probabilities closer to what had actually happened.",
     celebre: "Report of the National Commission on Terrorist Attacks upon the United States (2004), chapter 11, “Foresight—and Hindsight”: its authors warn that they write “with the benefit and the handicap of hindsight”. They quote Roberta Wohlstetter, historian of Pearl Harbor (1962): “After the event, of course, a signal is always crystal clear.” Before it, it was obscure and pregnant with conflicting meanings.",
+    celebreSource: "National Commission on Terrorist Attacks Upon the United States, final report, chapter 11, 2004",
     distinction: "Hindsight bias distorts the memory of what we predicted; the misinformation effect, the memory of what happened."
   },
   "biais:faux-souvenirs": {
@@ -360,6 +368,7 @@
     source: "Loftus and Palmer (1974). After a video of an accident, participants estimate a higher speed if the question uses “smashed” rather than “hit”. A week later, more of them remember broken glass that was not there.",
     celebre: "Loftus and Pickrell (1995) manage to implant in some participants the memory of having been lost in a shopping mall in childhood: 6 participants out of 24 end up “remembering” it; a preregistered replication in 2023, with 123 participants, finds 35%. In the United States, a mistaken identification by a witness features in 69% of convictions overturned thanks to DNA (Innocence Project).",
     celebre2: "The psychologist Jean Piaget long “saw” a scene from when he was two: in his pram on the Champs-Élysées, a man tried to kidnap him and his nurse fought him off, her face scratched. When Piaget was about fifteen, his parents received a letter from the former nurse, who had joined the Salvation Army: she confessed she had made up the whole story and faked the scratches. Piaget concluded that he had heard the story as a child and projected it into his memory. In 2010, a study of memories people no longer believe, published in Psychological Science, still cites the case.",
+    celebre2Source: "Jean Piaget, Play, Dreams and Imitation in Childhood (1945; English translation 1951); Mazzoni, Scoboria and Harvey, “Nonbelieved memories”, Psychological Science, 2010",
     distinction: "The misinformation effect alters the memory of the facts themselves; hindsight bias, the memory of what we thought before the outcome was known."
   },
   "biais:primaute": {
@@ -434,6 +443,7 @@
     source: "The term was proposed by the psychologist Théodore Flournoy around 1900. Brown and Murphy (1989) reproduced the phenomenon in the laboratory: participants put forward as new ideas heard a few minutes earlier.",
     celebre: "In 1976, Judge Richard Owen concluded that George Harrison’s song “My Sweet Lord” reuses the melody of “He’s So Fine” by the Chiffons (1963). He found that Harrison had not copied deliberately, but unconsciously, a tune he knew.",
     celebre2: "In his 1902 dissertation, Carl Gustav Jung noticed that a passage of “Thus Spoke Zarathustra” (1883), in which sailors who have gone ashore “to shoot rabbits” see Zarathustra fly past towards a volcano, closely follows a ship’s log from 1686 published by Justinus Kerner in his “Blätter aus Prevorst”. Jung asked Nietzsche’s sister: her brother had read Kerner between the ages of twelve and fifteen, at their grandfather’s, and never afterwards. For Jung, a trivial detail forgotten since youth had come back almost word for word without being recognised as a memory: a typical case of cryptomnesia.",
+    celebre2Source: "Carl Gustav Jung, On the Psychology and Pathology of So-Called Occult Phenomena, 1902",
     distinction: "The misinformation effect alters the content of a memory; cryptomnesia erases its origin, so that a memory is taken for a creation."
   },
   "biais:confirmation": {
@@ -450,6 +460,7 @@
     source: "Peter Wason (1960), the “2-4-6” task. Participants must guess the rule (in fact: “three increasing numbers”). They propose almost only sequences that fit their hypothesis, instead of trying to refute it.",
     celebre: "The Brandon Mayfield case (2004). After the Madrid bombings, the FBI matched a fingerprint to an American lawyer. Three experts confirmed the identification, until the Spanish police identified the real culprit. The report of the Justice Department’s Inspector General (2006) noted that the examiners had been asked to confirm a colleague’s identification rather than examine it independently, and that ambiguous details were interpreted in favour of that identification. The Spanish police’s warnings were not enough to call it into question.",
     celebre2: "In October 2002, a US National Intelligence Estimate concluded that Iraq was pursuing weapons of mass destruction programmes. After the 2003 invasion, the Iraq Survey Group did not find the weapons that had been announced. In July 2004, the Senate Intelligence Committee pointed to a “collective presumption” that had led analysts to read ambiguous evidence as conclusive and to minimise evidence that contradicted it. In 2005, the Robb–Silberman Commission wrote that analysts had skewed the analysis “toward confirmation of their original hypothesis”.",
+    celebre2Source: "Commission on the Intelligence Capabilities of the United States Regarding Weapons of Mass Destruction, report, 2005; US Senate Select Committee on Intelligence, report of 9 July 2004",
     distinction: "Confirmation bias concerns how information is sought and interpreted; belief bias, how the validity of a line of reasoning is assessed."
   },
   "biais:croyance-logique": {
@@ -510,6 +521,7 @@
     source: "Ellen Langer (1975), “The illusion of control”.",
     celebre: "In Langer’s experiment, participants who had chosen their own lottery ticket asked on average $8.67 to sell it back, against $1.96 for those who had been assigned the ticket. Klusowski, Small and Simmons (2021) dispute this interpretation: the effect rarely appears in better-controlled experiments.",
     celebre2: "In 1967, the sociologist James Henslin published his observations of St. Louis cab drivers playing dice: they believed that a hard throw produces a high number and a soft throw a low one, took their time, concentrated and talked to the dice. None of these gestures changes how a die lands. Ellen Langer cited these observations in 1975, in the paper in which she described the illusion of control.",
+    celebre2Source: "James Henslin, “Craps and Magic”, American Journal of Sociology, 1967; Clark and Wohl, Addiction, 2022",
     distinction: "The illusion of control concerns the ability to influence chance; the gambler’s fallacy, the supposed odds of a draw based on previous ones."
   },
   "biais:apophenie": {
@@ -526,6 +538,7 @@
     source: "Term introduced by the psychiatrist Klaus Conrad (1958).",
     celebre: "The “face on Mars”, photographed by the Viking 1 probe in 1976 in the Cydonia region. Higher-resolution images from Mars Global Surveyor (1998, 2001) show a simple eroded mesa.",
     celebre2: "In November 2004, a Florida woman, Diana Duyser, auctioned on eBay a ten-year-old grilled cheese sandwich in which she saw the face of the Virgin Mary: the online casino GoldenPalace.com bought it for $28,000. Psychologists call this pareidolia: seeing a definite, meaningful shape in a vague or random stimulus. In 2014, a study titled “Seeing Jesus in toast” won the Ig Nobel Prize in Neuroscience: when told that a face might be hidden in them, its participants “saw” one in 34% of images of pure noise.",
+    celebre2Source: "Associated Press, 23 November 2004; Kevin Brooks, “Holy grilled cheese sandwich! What is pareidolia?”, The Conversation, 2013",
     distinction: "Apophenia is the spontaneous perception of a pattern; the Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument."
   },
   "biais:raisonnement-motive": {
@@ -570,6 +583,7 @@
     parade: "Distinguish the cause of an event from a person’s fault. Remember that chance and circumstances play a large part in what happens to each of us.",
     source: "Melvin Lerner and Carolyn Simmons (1966): participants who watch a young woman receive supposed electric shocks judge her more harshly when they cannot make her suffering stop. Melvin Lerner, “The Belief in a Just World” (1980).",
     celebre: "During the Vietnam War, the United States drew lots each year live on the radio to set the order in which young men would be called up. Zick Rubin and Letitia Anne Peplau brought together groups of six 19-year-old men who listened to the draw together, each receiving a good or a bad number. Overall, they reacted more favourably to the losers than to the winners. Among those who believed most strongly in a just world, this sympathy vanished: they rated the winners at least as favourably as the losers, and resented the losers more, although chance alone had picked them.",
+    celebreSource: "Rubin and Peplau, “Belief in a just world and reactions to another’s lot”, Journal of Social Issues, 1973",
     distinction: "The fundamental attribution error explains behaviour by personality; the belief in a just world explains a misfortune by the victim’s fault."
   },
   "biais:attribution": {
@@ -781,6 +795,7 @@
     parade: "Rely on procedures rather than on your own impression of objectivity: criteria fixed in advance, blind evaluation, review by a third party.",
     source: "Pronin, Lin and Ross (2002). Participants rate themselves, on average, as less prone to biases than the average American and than their peers.",
     celebre: "In 2017, Jeff Kukucka, Saul Kassin and colleagues published a survey of 403 forensic science examiners from 21 countries. Most believed they were immune to cognitive bias or could reduce it through willpower alone, and fewer than half supported blind testing, which shields examiners from case information that could sway them. Many acknowledged bias in other fields but not in their own, and in other examiners but not in themselves.",
+    celebreSource: "Kukucka, Kassin, Zapf and Dror, “Cognitive bias and blindness”, Journal of Applied Research in Memory and Cognition, 2017",
     distinction: "The bias blind spot concerns awareness of one’s own biases; the Dunning-Kruger effect, the assessment of one’s competence in a field."
   },
   "biais:surprecision": {
@@ -813,6 +828,7 @@
     parade: "Bring the discussion back to the argument: “Granted. What is wrong with the reasoning itself?”",
     source: "Analysed as early as Aristotle (Sophistical Refutations). Schopenhauer makes it the last stratagem of “The Art of Being Right” (published 1864): when you have no arguments left, become personal.",
     celebre: "In 1962, the biologist Rachel Carson published “Silent Spring”, on the damage done by pesticides such as DDT. Part of the response targeted her person rather than her data: chemical and agricultural trade journals, and then the popular press, portrayed her as a hysterical woman. Because she held no institutional post, she was also dismissed as an amateur who did not understand the science. On 15 May 1963, the report of President Kennedy’s Science Advisory Committee largely backed her conclusions.",
+    celebreSource: "Rachel Carson Center, Environment & Society Portal, “The Personal Attacks on Rachel Carson as a Woman Scientist”",
     distinction: "“You too” is a particular form of personal attack: it targets the contradiction between what the person says and what they do."
   },
   "sophismes:tu-quoque": {
@@ -829,6 +845,7 @@
     parade: "Acknowledge the inconsistency if need be, then separate it from the question: “Perhaps, but that says nothing about whether it is true.”",
     source: "Douglas Walton, “Ad Hominem Arguments” (1998): tu quoque (“you too”) is one of the types of personal attack, which blames opponents for acting against what they argue.",
     celebre: "The Cold War. When Westerners criticised the USSR (Afghanistan, jailed dissidents, censorship), Soviet propaganda answered with a “What about…?”: apartheid South Africa, the Contras in Nicaragua. A Russian joke summed up the tactic: “And you are lynching Negroes.” The reply did not answer the criticism; it turned it back on the critic. In 2008, Edward Lucas made it known in The Economist under the name Westerners gave it: “whataboutism”.",
+    celebreSource: "Edward Lucas, “Whataboutism”, The Economist, 31 January 2008; Tracy Bowell, “Whataboutisms: The Good, the Bad and the Ugly”, Informal Logic, 2023",
     distinction: "The personal attack targets a person’s flaws in general; “you too”, the contradiction between their words and their actions."
   },
   "sophismes:association": {
@@ -845,6 +862,7 @@
     parade: "Separate the idea from those who carry it: “Who else defends it is not the question. What are the arguments against it?”",
     source: "The expression “reductio ad Hitlerum” is Leo Strauss’s (1951). “Godwin’s law” (1990) is a humorous observation of the same tendency.",
     celebre: "Since at least the late 1960s, the tobacco industry and groups it funds have recalled that Nazi Germany fought smoking, in order to portray public health measures and their advocates as “Nazi” or “fascist”. In the United Kingdom, the industry-funded group FOREST denounced “health fascism”; in 1992, supporters dressed in SS uniforms thanked the health secretary for “continuing the good work of his predecessors in Nazi Germany”. The historian Robert Proctor, author of The Nazi War on Cancer (1999), stresses that the Nazis’ measures do not make tobacco control fascist.",
+    celebreSource: "Schneider and Glantz, “‘Nicotine Nazis strike again’”, Tobacco Control, 2008; Bachinger, McKee and Gilmore, Public Health, 2008",
     distinction: "The personal attack targets the person who defends an idea; guilt by association targets other people, considered despicable, who also defend it."
   },
   "sophismes:autorite": {
@@ -863,6 +881,7 @@
     source: "Latin name proposed by John Locke (An Essay Concerning Human Understanding, 1690, Book IV, Chapter 17).",
     celebre: "Linus Pauling, twice a Nobel laureate (chemistry in 1954, peace in 1962), promoted from the 1970s large doses of vitamin C against the common cold, then against cancer. Clinical trials did not confirm these effects, but his prestige lastingly fixed the idea in the public mind.",
     celebre2: "From 1946 to 1952, Camel cigarette advertisements claimed: “More doctors smoke Camels than any other cigarette”, based on a “nationwide” survey of 113,597 doctors. The historians Martha Gardner and Allan Brandt (2006) note that most doctors appear to have been surveyed just after receiving free cartons of Camels. Above all, the brand doctors smoke says nothing about whether tobacco is safe: the advertisements borrowed their authority to reassure smokers.",
+    celebre2Source: "Martha Gardner and Allan Brandt, “‘The doctors’ choice is America’s choice’”, American Journal of Public Health, 2006",
     distinction: "The appeal to authority consists of believing a claim because an authority supports it; obedience to authority, of following its orders."
   },
   "sophismes:popularite": {
@@ -972,6 +991,7 @@
     parade: "Separate the question of truth from that of personal consequences: “The threat changes nothing about the substance. What are the reasons?”",
     source: "Douglas Walton, “Scare Tactics: Arguments that Appeal to Fear and Threats” (2000), which distinguishes threats (ad baculum) from appeals to fear. The Latin “baculum” means “stick”.",
     celebre: "In 416 BC, an Athenian fleet landed on the island of Melos and called on the city to submit. In the dialogue reconstructed by the historian Thucydides, who did not witness the talks, the Athenian envoys set aside the question of justice: between unequal powers, “the strong do what they can and the weak suffer what they must” (Richard Crawley’s translation). The Melians refused; the besieged city surrendered the following winter, its adult men were put to death and its women and children were enslaved.",
+    celebreSource: "Thucydides, History of the Peloponnesian War, V, 84-116; Michael J. Hoppmann, “On the concept argumentum ad baculum”, ISSA Proceedings, 2010",
     distinction: "The appeal to emotion stirs a feeling to win agreement; the appeal to force threatens consequences for whoever does not agree."
   },
   "sophismes:homme-de-paille": {
@@ -1096,6 +1116,7 @@
     parade: "Ask in what precise respect the two situations resemble each other, and whether that resemblance concerns what justifies the conclusion. Look for the important differences.",
     source: "The limits of reasoning by analogy have been discussed since Aristotle. David Hume, in the Dialogues Concerning Natural Religion (1779), criticises the analogy between the universe and a machine.",
     celebre: "In 1965, President Lyndon Johnson and his advisers decide to send combat troops to Vietnam. The political scientist Yuen Foong Khong (“Analogies at War”, 1992) shows from the archives that they reasoned by analogy with the Korean War and with Munich. As early as October 1964, Under Secretary of State George Ball had listed what set Vietnam apart from Korea: no UN mandate, an unstable government in Saigon, no substantial allies. A study published by the CIA (2026) calls it “a vivid but faulty analogy”.",
+    celebreSource: "R. Handy, “Analogical Reasoning in Intelligence Analysis”, Studies in Intelligence, CIA, 2026; Yuen Foong Khong, Analogies at War, 1992",
     distinction: "A false analogy transfers a property from one thing to another; false equivalence asserts that two things are equal when they differ greatly in importance."
   },
   "sophismes:fausse-equivalence": {
@@ -1160,6 +1181,7 @@
     source: "Tyler Vigen, “Spurious Correlations” (2015): for example, the number of films starring Nicolas Cage and the number of swimming-pool drownings in the United States.",
     celebre: "Hormone therapy for the menopause: observational studies showed that treated women had less heart disease. In 2002, the Women’s Health Initiative randomised trial found instead a slight increase in risk. In the observational studies, the women taking the treatment were, on average, better off and in better health.",
     celebre2: "In 2004, three Berlin researchers published “New evidence for the theory of the stork” in an epidemiology journal. From 1991 to 1999, out-of-hospital births in Berlin rose along with the number of stork pairs in neighbouring Brandenburg, a statistically significant correlation; births in hospital did not follow. The article describes itself as a humorous case study: it shows how a coincidental statistical association can lend a popular belief the appearance of scientific endorsement.",
+    celebre2Source: "Höfer, Przyrembel and Verleger, “New evidence for the theory of the stork”, Paediatric and Perinatal Epidemiology, 2004",
     distinction: "Mistaking correlation for causation relies on joint variation; post hoc, on mere succession in time."
   },
   "sophismes:pente-glissante": {
@@ -1192,6 +1214,7 @@
     parade: "State the hypothesis before examining the data. Ask how many comparisons were made to find this result.",
     source: "Public health services know the difficulty with cancer clusters: cases are noticed first, then the cluster’s boundary is drawn around them (Connecticut Department of Public Health, technical brief “Cancer Clusters”).",
     celebre: "On 24 March 2003, in the Netherlands, the nurse Lucia de Berk was sentenced to life for four murders and three attempted murders of patients; on appeal, in 2004, for seven murders and three attempts. An expert had put at one in 342 million the probability that so many incidents would occur by chance during her shifts. The statistician Richard Gill and his colleagues showed that the incidents had been listed after the fact, partly by witnesses who knew who was suspected, and that allowing for differences between nurses gives about one chance in 49. The doctor Ben Goldacre likened the prosecution to a shooter who draws the target around his bullet holes. Lucia de Berk was acquitted on 14 April 2010.",
+    celebreSource: "Ben Goldacre, Bad Science, 2008; Gill, Groeneboom and de Jong, “Elementary statistics on trial”, CHANCE, 2018",
     distinction: "The Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument; apophenia is the spontaneous tendency to perceive patterns."
   },
   "sophismes:cause-unique": {
@@ -1223,6 +1246,7 @@
     parade: "Ask how many cases were observed, how they were chosen, and what broader data say.",
     source: "John Stuart Mill, A System of Logic (1843), Book V, chapter 5, “Fallacies of Generalization”: following Bacon, he criticises induction by simple enumeration, which rests on fewer instances than it should.",
     celebre: "The 1936 US presidential election. The Literary Digest magazine mailed some ten million ballots, received nearly 2.4 million replies and predicted a win for Alf Landon. Franklin Roosevelt carried 46 of the 48 states. Those who replied did not represent the voters: the size of the sample made no difference. Telephone directories and car registration lists were long blamed; Dominic Lusinchi (2012) shows that the error came mostly from those who did not reply, mainly Roosevelt supporters.",
+    celebreSource: "Lusinchi, Social Science History, 2012; Squire, Public Opinion Quarterly, 1988; The Fallacy Files, “Unrepresentative Sample”",
     distinction: "Hasty generalisation concludes from too few cases; cherry-picking, from cases chosen from among others that contradict the conclusion."
   },
   "sophismes:vrai-ecossais": {
