@@ -1,9 +1,13 @@
 # Propositions : deuxièmes cas célèbres (lot 9, champ `celebre2`)
 
+**Bilan de la contre-vérification (7 décembre 2026, agent `verificateur-sources`) : 1 validé (B-couts-irrecuperables,
+NBA, article de Staw et Hoang lu sur le scan), 0 à corriger, 1 rejeté (B-endogroupe, Robbers Cave, écarté par le
+propriétaire : trop proche du cas Jane Elliott de la fiche, expérience critiquée).**
+
 Rédigé le 6 décembre 2026, avec le lot 8 (mêmes règles, mêmes fiches exclues). Lot volontairement court : seuls
 deux cas ont un lien publié lu et des faits vérifiés ; les autres pistes sont listées en fin de fichier.
 
-Contre-vérification : à faire par l'agent `verificateur-sources`.
+Contre-vérification : faite le 7 décembre 2026 (bilan ci-dessus).
 
 ---
 
@@ -52,9 +56,49 @@ Contre-vérification : à faire par l'agent `verificateur-sources`.
   Weber, 1999 / EN : Barry Staw and Ha Hoang, Administrative Science Quarterly, 1995; Colin Camerer and Roberto Weber,
   1999
 
-Contre-vérification : (à remplir)
+Contre-vérification : VALIDÉ. L'article de Staw et Hoang a été lu sur le scan (gwern.net, images CCITT converties
+localement en pages lisibles). Résumé, p. 474 : « Sunk costs were operationalized by the order in which players were
+selected in the college draft. Draft order was then used to predict playing time, being traded, and survival in the
+NBA », « teams granted more playing time to their most highly drafted players and retained them longer, even after
+controlling for players' on-court performance, injuries, trade status, and position played » ; échantillon, p. 478 :
+« all players selected in the first two rounds of the 1980–1986 drafts » (restreint aux 241 joueurs sous contrat ayant
+joué au moins deux ans) ; discussion, p. 487 : « the higher the draft number of a player, the longer was his career in
+the NBA and the less likely he was to be traded to another team, controlling for performance and other variables ».
+« Restent plus longtemps » et « moins souvent échangés » sont donc établis sur la source primaire. Camerer et Weber :
+version Caltech SSWP 1043 relue (« 1980-1986 NBA drafts », « players selected in the 1986-1991 drafts », « evidence of
+escalation persists, although it is weaker both in duration and magnitude », mot-clé « Sunk cost fallacy ») et résumé
+publié sur IDEAS/RePEc (JEBO 39(1), 59-82), concordant. Le résultat discuté est signalé (effet plus faible et plus
+bref). Aucun doublon : « NBA », « draft », « Staw » absents de `static/` (hors noms de variables sans rapport).
 
-## B-endogroupe : la grotte des voleurs
+Source à afficher : FR : Barry Staw et Ha Hoang, Administrative Science Quarterly, 1995 ; Colin Camerer et Roberto
+Weber, 1999 / EN : Barry Staw and Ha Hoang, Administrative Science Quarterly, 1995; Colin Camerer and Roberto Weber,
+1999
+
+---
+
+## Écartés en route (lots 8 et 9)
+
+- B-pensee-groupe : Fonds monétaire international avant la crise de 2008 (rapport du Bureau indépendant d'évaluation,
+  février 2011 : « a high degree of groupthink », source primaire lue). Fiche exclue en cours de route par le
+  coordinateur ; cas prêt pour un lot ultérieur.
+- B-cadrage : « remise en espèces » plutôt que « supplément carte » (Thaler, 1980 ; Kahneman et Tversky, 1984) : doublon
+  d'un `casSup` de la fiche (station-service, remise ou supplément).
+- B-couts-irrecuperables : Concorde : déjà dans la `source` de la fiche.
+- B-dotation : la cave de Richard Rosett (Thaler, 1980) : chiffres différents selon les récits de Thaler (5 et 100 $,
+  20 et 200 $, 10 et 200 $), texte de 1980 non lu, et `casSup` très proche (bouteille de vin gagnée à une tombola).
+- B-autorite : massacre de My Lai (Kelman et Hamilton, « Crimes of Obedience », 1989) : lien publié réel, mais sujet
+  très lourd et faits (procès de Calley) non lus sur une source primaire (Britannica refusée, 403).
+- B-exposition : la tour Eiffel et la protestation des artistes (1887) : aucune source savante trouvée qui la rattache
+  à l'effet de simple exposition.
+- B-planification : écartés de nouveau par principe l'Opéra de Sydney et le Parlement écossais (lots 4 et 6).
+- Réseau très lent pendant la rédaction (téléchargements interrompus) : B-optimisme, B-disponibilite et les sophismes
+  restants n'ont pas pu être cherchés sérieusement ; pistes non vérifiées : enquête de Cooper, Woo et Dunkelberg (1988)
+  sur les chances perçues des créateurs d'entreprise (proche de l'`exemple` de `optimisme`, à éviter) ; « cascades de
+  disponibilité » de Kuran et Sunstein (1999) (Love Canal, Alar : sujets contestés).
+
+### Écarté à la contre-vérification
+
+#### B-endogroupe : la grotte des voleurs
 
 - FR : En juin 1954, deux groupes de garçons de onze ans arrivent séparément dans un camp de vacances près de Robbers
   Cave, dans l'Oklahoma, organisé par le psychologue Muzafer Sherif et son équipe. Chaque groupe se forme sans savoir
@@ -95,26 +139,5 @@ Contre-vérification : (à remplir)
   Experiment », 1961 / EN : Muzafer Sherif et al., “Intergroup Conflict and Cooperation: The Robbers Cave Experiment”,
   1961
 
-Contre-vérification : (à remplir)
-
----
-
-## Écartés en route (lots 8 et 9)
-
-- B-pensee-groupe : Fonds monétaire international avant la crise de 2008 (rapport du Bureau indépendant d'évaluation,
-  février 2011 : « a high degree of groupthink », source primaire lue). Fiche exclue en cours de route par le
-  coordinateur ; cas prêt pour un lot ultérieur.
-- B-cadrage : « remise en espèces » plutôt que « supplément carte » (Thaler, 1980 ; Kahneman et Tversky, 1984) : doublon
-  d'un `casSup` de la fiche (station-service, remise ou supplément).
-- B-couts-irrecuperables : Concorde : déjà dans la `source` de la fiche.
-- B-dotation : la cave de Richard Rosett (Thaler, 1980) : chiffres différents selon les récits de Thaler (5 et 100 $,
-  20 et 200 $, 10 et 200 $), texte de 1980 non lu, et `casSup` très proche (bouteille de vin gagnée à une tombola).
-- B-autorite : massacre de My Lai (Kelman et Hamilton, « Crimes of Obedience », 1989) : lien publié réel, mais sujet
-  très lourd et faits (procès de Calley) non lus sur une source primaire (Britannica refusée, 403).
-- B-exposition : la tour Eiffel et la protestation des artistes (1887) : aucune source savante trouvée qui la rattache
-  à l'effet de simple exposition.
-- B-planification : écartés de nouveau par principe l'Opéra de Sydney et le Parlement écossais (lots 4 et 6).
-- Réseau très lent pendant la rédaction (téléchargements interrompus) : B-optimisme, B-disponibilite et les sophismes
-  restants n'ont pas pu être cherchés sérieusement ; pistes non vérifiées : enquête de Cooper, Woo et Dunkelberg (1988)
-  sur les chances perçues des créateurs d'entreprise (proche de l'`exemple` de `optimisme`, à éviter) ; « cascades de
-  disponibilité » de Kuran et Sunstein (1999) (Love Canal, Alar : sujets contestés).
+Contre-vérification : REJETÉ (décision du propriétaire) : trop proche du cas Jane Elliott de la fiche, expérience
+critiquée. Non contre-vérifié en détail.

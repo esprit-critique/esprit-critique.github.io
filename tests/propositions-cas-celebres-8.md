@@ -1,5 +1,12 @@
 # Propositions : deuxièmes cas célèbres (lot 8, champ `celebre2`)
 
+**Bilan de la contre-vérification (7 décembre 2026, agent `verificateur-sources`) : 0 validé tel quel, 5 à corriger,
+0 rejeté.** Les cinq corrections portent sur la formulation, pas sur le fond : chaque fait clé a été relu sur la source
+primaire (livre via sa copie et l'extrait de McKinsey Quarterly, articles de revue, formulaire 8-K) ou sur des sources
+de référence (PBS, FactCheck.org, CBS). Cas les plus délicats : Kahneman (date de 1976 retirée, non lue sur une source
+sérieuse) et Sherrod (sujet sensible, fait par fait établi ; décision finale au propriétaire). Utiliser les textes
+corrigés des blocs de code.
+
 Rédigé le 6 décembre 2026. Même critère que les lots précédents : **lien publié seulement** (la source rattache
 elle-même l'événement à la notion), faits lus sur la source primaire quand elle était accessible, aucun doublon du
 contenu de la fiche (`exemple`, `celebre`, `source`, `cas`, `casSup`) ni d'un atelier (`VRAI_FAUX`, `PAIRES_CELEBRES`,
@@ -10,7 +17,7 @@ Remarque technique : le réseau était très lent pendant la rédaction ; plusie
 locale (flux FlateDecode), ce qui peut couper des mots en fin de colonne. Les citations ci-dessous ont été relues
 dans le texte extrait.
 
-Contre-vérification : à faire par l'agent `verificateur-sources`.
+Contre-vérification : faite le 7 décembre 2026 (bilan ci-dessus).
 
 ---
 
@@ -52,7 +59,27 @@ Contre-vérification : à faire par l'agent `verificateur-sources`.
 - Source à afficher : FR : Daniel Kahneman, « Système 1 / Système 2 » (« Thinking, Fast and Slow »), chapitre 23,
   2011 / EN : Daniel Kahneman, “Thinking, Fast and Slow”, chapter 23, 2011
 
-Contre-vérification : (à remplir)
+Contre-vérification : À CORRIGER. Lu : la copie du chapitre 23 (gist cité) : réunions « every Friday afternoon for
+about a year », estimations « narrowly centered around two years; the low end was one and a half, the high end two and
+a half years », Fox « About 40% », « I cannot think of any group that finished in less than seven years [...] nor any
+that took more than ten », « The book was eventually completed eight(!) years later », « our initial forecasts of about
+two years [...] exhibited a planning fallacy ». Source indépendante de la copie, lue : McKinsey Quarterly, « Daniel
+Kahneman: Beware the “inside view” » (2011, « an edited excerpt from his new book, Thinking, Fast and Slow »), miroir
+karriere.mckinsey.de : « convinced some officials in the Israeli Ministry of Education », « about a year », mêmes
+estimations, « Seymour Fox, then dean of the Hebrew University's School of Education and an expert in curriculum
+development », « About 40 percent », « less than seven years », « The book was completed eight years later ».
+Corrections : (1) « Vers 1976 » retiré : le livre ne donne pas d'année, et 1976 (Kahneman et Lovallo, 1993) n'a été lu
+que dans une citation sur LessWrong (blog) ; (2) « son premier exemple d'erreur de planification » : « premier » n'est
+pas dans le texte ; (3) Fox parle des équipes qu'il connaît (« I cannot think of any ») : formulation rendue prudente ;
+(4) la question posée portait sur le temps nécessaire pour remettre au ministère un manuscrit achevé.
+
+```
+FR : En Israël, Daniel Kahneman convainc le ministère de l'Éducation de l'intérêt d'un cours de lycée sur le jugement et la décision, et réunit une petite équipe pour en écrire le manuel. Après environ un an de travail, il demande à chacun combien de temps il faudra pour remettre au ministère un manuscrit achevé : les estimations tournent autour de deux ans, entre un an et demi et deux ans et demi. Interrogé ensuite, le spécialiste des programmes de l'équipe, Seymour Fox, reconnaît que près de 40 % des équipes comparables qu'il a connues n'ont jamais fini, et qu'il n'en connaît aucune qui ait terminé en moins de sept ans. Le livre est achevé huit ans plus tard. Kahneman y voit lui-même une erreur de planification.
+EN : In Israel, Daniel Kahneman persuaded the Ministry of Education of the value of a high-school course on judgement and decision-making, and gathered a small team to write its textbook. After about a year of work, he asked each member how long it would take to submit a finished draft to the Ministry: the estimates centred on two years, between one and a half and two and a half. When asked, the team's curriculum expert, Seymour Fox, admitted that about 40% of the comparable teams he had known never finished, and that he could not think of any that had finished in less than seven years. The book was completed eight years later. Kahneman himself saw it as a case of the planning fallacy.
+```
+
+Source à afficher : FR : Daniel Kahneman, « Système 1 / Système 2 » (« Thinking, Fast and Slow »), chapitre 23, 2011 /
+EN : Daniel Kahneman, “Thinking, Fast and Slow”, chapter 23, 2011
 
 ## B-surprecision : les prévisions boursières des directeurs financiers
 
@@ -93,7 +120,27 @@ Contre-vérification : (à remplir)
 - Source à afficher : FR : Ben-David, Graham et Harvey, « Managerial Miscalibration », Quarterly Journal of Economics,
   2013 / EN : Ben-David, Graham and Harvey, “Managerial Miscalibration”, Quarterly Journal of Economics, 2013
 
-Contre-vérification : (à remplir)
+Contre-vérification : À CORRIGER (détails de formulation, faits exacts). Lu : la version NBER (w16215, révision de
+septembre 2013) et, en plus, la version publiée dans le QJE (PDF du site de Campbell Harvey, Duke, P110, pages
+1547-1584) : « From June 2001 to March 2011, we surveyed U.S. CFOs on a quarterly basis », « only 36.3% of the time »
+(36,6 % ailleurs dans le même article : « 36 % » est juste), « more than 13,300 S&P 500 forecasts », « average
+confidence interval across responses is only 14.5% », « the 10th and 90th percentiles are -13.4% and 28.8%
+[...] the confidence interval based on historical returns is 42.2% », « 40 quarterly surveys conducted by Duke
+University », « financial executives, the majority of whom are CFOs ». Lien à la notion : « We use the terms
+miscalibration and overprecision interchangeably ». Sources indépendantes (résultats de recherche) : CEPR/VoxEU,
+« Managers are miscalibrated », et Duke Fuqua Insights, même conclusion. Corrections : les répondants sont « en
+majorité » des directeurs financiers ; l'écart de 42 points est celui entre 10e et 90e centiles, à dire sans
+l'arrondir en « années très mauvaises et très bonnes » ; « et non plus chez des étudiants » laissait croire que les
+étudiants n'en font plus preuve : l'article dit seulement que les études précédentes portaient surtout sur des
+étudiants.
+
+```
+FR : De juin 2001 à mars 2011, l'université Duke interroge chaque trimestre des cadres financiers d'entreprises américaines, en majorité des directeurs financiers : quel sera le rendement de l'indice S&P 500 sur un an, avec une fourchette dont ils sont sûrs à 80 % ? Sur plus de 13 300 prévisions, le rendement réel tombe dans leur fourchette 36 % du temps seulement. Leurs fourchettes font en moyenne 14,5 points de large ; d'après les rendements passés, une fourchette juste à 80 % en ferait 42. Itzhak Ben-David, John Graham et Campbell Harvey (2013) y voient un excès de précision chez des professionnels, là où les études précédentes portaient surtout sur des étudiants.
+EN : From June 2001 to March 2011, Duke University surveyed financial executives of US companies, most of them chief financial officers, every quarter: what would the S&P 500 return over one year, with a range they were 80% sure of? Over more than 13,300 forecasts, the actual return fell within their range only 36% of the time. Their ranges were 14.5 points wide on average; based on past returns, a range right 80% of the time would have been 42 points wide. Itzhak Ben-David, John Graham and Campbell Harvey (2013) saw this as overprecision among professionals, where earlier studies had mostly tested students.
+```
+
+Source à afficher : FR : Ben-David, Graham et Harvey, « Managerial Miscalibration », Quarterly Journal of Economics,
+2013 / EN : Ben-David, Graham and Harvey, “Managerial Miscalibration”, Quarterly Journal of Economics, 2013
 
 ## B-aversion-perte : les appartements de Boston
 
@@ -128,7 +175,27 @@ Contre-vérification : (à remplir)
 - Source à afficher : FR : David Genesove et Christopher Mayer, Quarterly Journal of Economics, 2001 / EN : David
   Genesove and Christopher Mayer, Quarterly Journal of Economics, 2001
 
-Contre-vérification : (à remplir)
+Contre-vérification : À CORRIGER (précision de deux formulations). Lu : le résumé publié (EconPapers, QJE 116(4)) :
+« Data from downtown Boston in the 1990s show that loss aversion determines seller behavior in the housing market »,
+« These findings suggest that sellers are averse to realizing (nominal) losses » ; la version de travail Wharton n° 323
+(PDF ouvert) : « set higher asking prices of 25-35 percent of the difference between the expected selling price of a
+property and their original purchase price », « during the 1980s housing prices rose over 150 percent, then fell by 40
+percent in the early 1990s », « condominiums listed for sale between 1990 and 1997 », « we focus on the previous
+nominal purchase price as the reference point ». La version publiée n'a pas pu être lue en texte (PDF NBER w8143 à
+polices non extractibles) : 150 % et 40 % viennent des auteurs eux-mêmes (version de travail), ce qui suffit pour un
+fait de contexte. Source indépendante : Ross et Zhou, « Loss Aversion in Housing Sales Prices », NBER w28796 (2021),
+page lue : avec une autre méthode, l'aversion à la perte des vendeurs se retrouve (environ 10 points de l'écart de perte
+attendue), et les estimations classiques sont jugées fragiles ; l'effet n'est donc pas démenti. Corrections : « valeur
+attendue du bien » devient « prix de vente attendu » (« expected selling price ») ; « sans rapport avec la valeur
+présente » retiré (glose de l'auteur, absente de l'article).
+
+```
+FR : Dans les années 1980, les prix des appartements du centre de Boston montent de plus de 150 %, puis chutent de 40 % au début des années 1990. David Genesove et Christopher Mayer (2001) étudient les appartements mis en vente de 1990 à 1997 : les propriétaires qui vendraient à perte par rapport à leur prix d'achat affichent des prix plus élevés, de 25 à 35 % de l'écart entre le prix de vente attendu et ce prix d'achat, et vendent beaucoup moins vite. Le prix payé autrefois sert de point de référence : vendre en dessous serait vécu comme une perte.
+EN : In the 1980s, flat prices in downtown Boston rose by more than 150%, then fell by 40% in the early 1990s. David Genesove and Christopher Mayer (2001) studied the flats put up for sale from 1990 to 1997: owners who would sell at a loss relative to their purchase price set higher asking prices, by 25 to 35% of the gap between the expected selling price and that purchase price, and sold much more slowly. The price once paid served as a reference point: selling below it would feel like a loss.
+```
+
+Source à afficher : FR : David Genesove et Christopher Mayer, Quarterly Journal of Economics, 2001 / EN : David
+Genesove and Christopher Mayer, Quarterly Journal of Economics, 2001
 
 ## B-halo : Dell, admirée puis décriée
 
@@ -177,7 +244,27 @@ Contre-vérification : (à remplir)
 - Source à afficher : FR : Phil Rosenzweig, California Management Review, 2007 / EN : Phil Rosenzweig, California
   Management Review, 2007
 
-Contre-vérification : (à remplir)
+Contre-vérification : À CORRIGER (une expression non sourcée). Lu : Rosenzweig (2007), PDF CEBMA ouvert : « In February
+2005, Dell Computer was ranked #1 among the World's Most Admired Companies by Fortune magazine. Just two years later, in
+February 2007, amid slumping performance, Michael Dell removed CEO Kevin Rollins », « complacency, hubris, reluctance to
+change, and poor leadership », « The halo effect helps explain the way that Dell's performance was described [...] »,
+« Cisco really had not changed much—a decline in performance led people to see the company differently », auteur
+« Professor of Strategy and International Management at IMD ». Sources indépendantes : NBC News/AP, « Dell No. 1 on
+Fortune ‘most admired’ list » (22 février 2005, page lue : liste des entreprises « in the United States », Dell
+déloge Wal-Mart) ; CNN Money, 21 février 2005 (résultat de recherche, concordant) : le texte a raison de dire « des
+États-Unis » contre la formule de Rosenzweig ; formulaire 8-K de Dell (SEC, page lue) : 31 janvier 2007, « Michael
+Dell will assume the duties of Chief Executive Officer, effective immediately », « Mr. Rollins has resigned ».
+Correction : « après deux ans de résultats en recul » n'est pas dans la source (Rosenzweig : « amid slumping
+performance », et parle d'un recul surtout relatif, face à HP et Lenovo, de 2005 à début 2007) : remplacé par « sur
+fond de résultats en baisse ». Réserve gardée : l'effet est appliqué à une entreprise, par la voix de l'auteur.
+
+```
+FR : En février 2005, le magazine Fortune classe Dell première des entreprises les plus admirées des États-Unis. Le 31 janvier 2007, sur fond de résultats en baisse, le fondateur Michael Dell remplace le PDG Kevin Rollins. La presse explique alors l'échec par la complaisance, l'arrogance et le refus de changer. Pour le professeur de stratégie Phil Rosenzweig (2007), c'est un effet de halo : les mêmes pratiques, louées tant que l'entreprise réussissait, sont jugées mauvaises dès que ses résultats baissent ; il relève le même retournement à propos de Cisco après l'éclatement de la bulle internet.
+EN : In February 2005, Fortune magazine ranked Dell first among America's most admired companies. On 31 January 2007, amid falling results, the founder Michael Dell replaced the chief executive Kevin Rollins. The press then blamed the failure on complacency, arrogance and reluctance to change. For the strategy professor Phil Rosenzweig (2007), this was a halo effect: the same practices, praised while the company was succeeding, were judged poor as soon as its results fell; he noted the same reversal about Cisco after the dotcom bubble burst.
+```
+
+Source à afficher : FR : Phil Rosenzweig, California Management Review, 2007 / EN : Phil Rosenzweig, California
+Management Review, 2007
 
 ## S-hors-contexte : le discours de Shirley Sherrod
 
@@ -224,4 +311,28 @@ Contre-vérification : (à remplir)
 - Source à afficher : FR : Viveca Novak, FactCheck.org, 2010 ; PBS NewsHour, 21 juillet 2010 / EN : Viveca Novak,
   FactCheck.org, 2010; PBS NewsHour, 21 July 2010
 
-Contre-vérification : (à remplir)
+Contre-vérification : À CORRIGER (une phrase résumée trop librement). Lu : FactCheck.org (Novak, 21 juillet 2010) :
+« Her story shows the harm that can result from taking something out of context — or acting before all the facts are
+in », discours du 27 mars, extrait mis en ligne par le site d'Andrew Breitbart, aide à Roger Spooner pour sauver sa
+ferme (« She helped us save our farm », Eloise Spooner sur CNN), Vilsack : « This was my decision, and I made it in
+haste », poste de directrice du développement rural du ministère en Géorgie, faits « 24 years ago » ; PBS NewsHour
+(21 juillet 2010) : « BigGovernment.com », « 1986 », « two-and-a-half minute clip », « her entire 43-minute speech »,
+Robert Gibbs : « Ms. Sherrod is owed an apology. I would do so, certainly, on behalf of this administration »,
+Vilsack : « my personal and profound apologies ». « Le jour même » : CBS News (« Shirley Sherrod: White House Forced My
+Resignation », page lue : appelée lundi, démission envoyée depuis son BlackBerry ; le lundi est le 19 juillet 2010),
+concordant avec Pew Research Center (chronologie du 26 juillet 2010, résultat de recherche : extrait mis en ligne le
+19 juillet à 8 h 18, démission annoncée le soir même par CNN) et Wikipédia (« Firing of Shirley Sherrod », qui cite le
+New York Times, CBS et CNN). Chaque fait du texte est établi par une source de référence ; Breitbart lui-même a admis,
+selon Newsweek (cité par Wikipédia), que l'extrait sortait ses propos de leur contexte. Correction : « il s'agit des
+pauvres, quelle que soit leur couleur » n'est pas ce qu'elle dit ; PBS cite : « it's really about those who have vs.
+those who don't [...] they could be black; they could be white; they could be Hispanic ». Le texte reste neutre
+(aucun jugement sur les acteurs, seulement les faits et les excuses officielles). Le propriétaire garde la décision
+finale sur ce sujet sensible.
+
+```
+FR : Le 19 juillet 2010, un site conservateur diffuse un extrait d'environ deux minutes et demie d'un discours prononcé en mars par Shirley Sherrod, responsable du ministère américain de l'Agriculture en Géorgie : elle y raconte avoir hésité, en 1986, à aider de toutes ses forces un agriculteur blanc. Accusée de racisme, elle est poussée à démissionner le jour même. La vidéo complète, de 43 minutes, montre la suite : elle avait aidé cet agriculteur à sauver sa ferme, et en avait tiré la leçon que la vraie question oppose ceux qui ont et ceux qui n'ont pas, qu'ils soient noirs, blancs ou hispaniques. Deux jours plus tard, le ministre de l'Agriculture et la Maison-Blanche lui présentent des excuses.
+EN : On 19 July 2010, a conservative website posted a clip of about two and a half minutes from a speech given in March by Shirley Sherrod, a US Department of Agriculture official in Georgia: she described hesitating, in 1986, to help a white farmer as fully as she could. Accused of racism, she was pushed to resign the same day. The full 43-minute video showed what followed: she had helped the farmer save his farm, and had drawn the lesson that the real divide is between those who have and those who don't, whether black, white or Hispanic. Two days later, the Secretary of Agriculture and the White House apologised to her.
+```
+
+Source à afficher : FR : Viveca Novak, FactCheck.org, 2010 ; PBS NewsHour, 21 juillet 2010 / EN : Viveca Novak,
+FactCheck.org, 2010; PBS NewsHour, 21 July 2010
