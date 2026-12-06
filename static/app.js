@@ -546,6 +546,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
       el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : {0}.", q.fiche.nom) : T("Réponse attendue : {0}.", q.fiche.nom)),
       el("p", null, q.fiche.definition)
     );
+    retour.appendChild(casReelQuiz(q.fiche));
     if (!juste) retour.appendChild(el("p", "source", T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
     if (q.voisine) {
@@ -567,6 +568,16 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
   }
 
   if (reponseDejaDonnee) corriger(reponseDejaDonnee);
+}
+
+// Après la correction, le cas réel du jour de la notion (celebreDuJour) : la situation inventée trouve son pendant
+// dans l'histoire. Fragment vide pour une fiche sans cas.
+function casReelQuiz(fiche) {
+  const [texte] = celebreDuJour(fiche);
+  if (!texte) return document.createDocumentFragment();
+  const p = el("p", "cas-reel");
+  p.append(el("strong", null, "Dans la réalité : "), texteNoeud(texte));
+  return p;
 }
 
 // ===================== Trouver l'indice =====================
@@ -779,6 +790,7 @@ function rendreQuestionLibre(carte, q, reponseDejaDonnee, surReponse, actions) {
       el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : {0}.", q.fiche.nom) : T("Réponse attendue : {0}.", q.fiche.nom)),
       el("p", null, q.fiche.definition)
     );
+    retour.appendChild(casReelQuiz(q.fiche));
     if (!juste) retour.appendChild(el("p", "source", reponse.definition
       ? T("Votre réponse, « {0} », désigne autre chose : {1}", reponse.nom, reponse.definition)
       : T("« {0} » ne correspond à aucune fiche. Les noms anglais et les autres appellations sont aussi acceptés.", reponse.nom)));
@@ -1457,6 +1469,22 @@ function schemaArgument(lignes) {
 }
 
 // Une section de fiche : un intertitre h3 (facultatif) et son contenu ; rien si le contenu est vide
+// Un seul cas célèbre par fiche, pour ne pas la surcharger : celebre et celebre2 alternent d'un jour à l'autre,
+// décalés par le numéro de la fiche pour qu'elles ne changent pas toutes ensemble. Le même cas toute la journée (on le
+// retrouve en revenant), et les deux vus en deux jours, ce qu'un tirage au hasard ne garantit pas. Rend [texte, source].
+function celebreDuJour(fiche) {
+  return fiche.celebre2 && (aujourdHui() + fiche.num) % 2 ? [fiche.celebre2, fiche.celebre2Source] : [fiche.celebre, fiche.celebreSource];
+}
+
+// Le cas du jour, suivi de sa source quand elle est enregistrée (null sans cas : creerSection n'affiche rien)
+function blocCelebre(fiche) {
+  const [texte, source] = celebreDuJour(fiche);
+  if (!texte || !source) return texte || null;
+  const bloc = el("div");
+  bloc.append(el("p", "celebre", texte), el("p", "source", T("Source : {0}.", source)));
+  return bloc;
+}
+
 function creerSection(titre, contenu, classe) {
   if (!contenu) return null;
   const s = el("div", "section");
@@ -1531,11 +1559,7 @@ function afficherFiche(type, fiche) {
     illustration = creerSection("Illustration", figure);
   }
   ajouterGroupe(carte, null, [creerSection("Schéma de l'argument", fiche.forme && schemaArgument(fiche.forme)), illustration, creerSection(conf.titreMecanisme, fiche.mecanisme)]);
-  // Un ou deux cas réels (celebre, puis celebre2) : un titre au pluriel quand il y en a deux
-  const celebres = [fiche.celebre, fiche.celebre2].filter(Boolean);
-  const blocCelebres = celebres.length > 1 ? el("div") : celebres[0];
-  if (celebres.length > 1) celebres.forEach(c => blocCelebres.appendChild(el("p", "celebre", c)));
-  ajouterGroupe(carte, "En pratique", [creerSection("Exemple", fiche.exemple, "encadre"), creerSection(celebres.length > 1 ? "Cas célèbres" : "Cas célèbre", blocCelebres, "celebre")]);
+  ajouterGroupe(carte, "En pratique", [creerSection("Exemple", fiche.exemple, "encadre"), creerSection("Cas célèbre", blocCelebre(fiche), "celebre")]);
   let distinction = null;
   if (fiche.distinction) {
     const [cible, texte] = fiche.distinction;
@@ -2623,6 +2647,37 @@ function transitionDeVue(majDom) {
 
 // Article du guide « Lire une pièce » (piece-interface.js) : seulement quand la pièce du jour est publiée
 if (PIECE_VISIBLE) pieceArticleGuide();
+// Guide, « Cas célèbres et leurs sources » : les deux cas de chaque fiche (elle n'en montre qu'un par jour), avec leur
+// source vérifiée. Un cas sans source enregistrée n'y figure pas. Chaque cas a son ancre (#guide/cas-<type>-<id>[-2]),
+// où mène la recherche (recherche.js, dernier groupe de résultats).
+function casSources() {
+  const liste = [];
+  Object.entries(TYPES).forEach(([type, conf]) => conf.fiches.forEach(f => [["celebre", ""], ["celebre2", "-2"]].forEach(([champ, suffixe]) => {
+    if (f[champ] && f[champ + "Source"]) liste.push({ type, fiche: f, texte: f[champ], source: f[champ + "Source"], ancre: "cas-" + type + "-" + f.id + suffixe });
+  })));
+  return liste;
+}
+(function articleCasCelebres() {
+  const sommaire = document.querySelector("#vue-guide .sommaire"), avant = $("g-lexique");
+  if (!sommaire || !avant) return;
+  const li = el("li");
+  li.appendChild(lienVers("#guide/cas", "Cas célèbres et leurs sources"));
+  const ref = sommaire.querySelector('a[href="#guide/lexique"]');
+  if (ref) ref.parentNode.before(li); else sommaire.appendChild(li);
+  const art = el("article", "carte");
+  art.id = "g-cas";
+  art.append(el("h2", null, "Cas célèbres et leurs sources"),
+    el("p", null, "Les cas réels des fiches, avec la source qui les rattache à la notion. Une fiche qui en a deux n'en montre qu'un par jour : les voici tous les deux."));
+  casSources().forEach(c => {
+    const bloc = el("div", "cas-source");
+    bloc.id = "g-" + c.ancre;
+    const titre = el("h3");
+    titre.appendChild(lienVers("#" + c.type + "/" + c.fiche.id, c.fiche.nom));
+    bloc.append(titre, el("p", null, c.texte), el("p", "source", T("Source : {0}.", c.source)));
+    art.appendChild(bloc);
+  });
+  avant.before(art);
+})();
 // Ce que contient le site, en tête du guide (la phrase était sous la salutation de l'accueil) ; chiffres à jour
 function phraseDuSite() {
   return T("{0} biais et {1} sophismes, un quiz qui revient sur vos erreurs, et {2} ateliers en {3} thèmes, des chiffres du monde à la vérification d'une information.", BIAIS.length, SOPHISMES.length, tousLesAteliers().length, THEMES_ATELIERS.length);

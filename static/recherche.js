@@ -1,8 +1,8 @@
-// recherche.js : recherche dans tout le site (fiches, ateliers, expériences de pensée, guide, lexique).
+// recherche.js : recherche dans tout le site (fiches, ateliers, expériences de pensée, guide, lexique, faits sourcés).
 // Dans l'en-tête, sur toutes les pages. Tolérante aux accents, à la casse et à l'ordre des mots ; « B 10 » ou « s7 »
 // ouvre une fiche par son numéro. Au clavier : flèches pour parcourir, Entrée pour ouvrir, Échap pour fermer.
 // Sur la liste des fiches, la même barre filtre la liste (app.js, rechercheDansFiches) et n'ouvre pas de menu.
-// Dépend de app.js (normaliser, rechercheDansFiches, TYPES, rechercheNumero, texteRecherche, el, lienVers) et de ateliers.js (tousLesAteliers).
+// Dépend de app.js (normaliser, casSources, rechercheDansFiches, TYPES, rechercheNumero, texteRecherche, el, lienVers) et de ateliers.js (tousLesAteliers).
 
 const RECHERCHE = { index: null, resultats: [], actif: -1 };
 const RECHERCHE_MAX = 12;   // résultats affichés au plus ; le reste est signalé
@@ -44,7 +44,8 @@ function indexRecherche() {
     });
   });
   // Guide : chaque section, et chaque terme du lexique
-  document.querySelectorAll("#vue-guide article.carte[id^='g-']").forEach(article => {
+  // (l'article des cas célèbres est indexé cas par cas, plus bas)
+  document.querySelectorAll("#vue-guide article.carte[id^='g-']:not(#g-cas)").forEach(article => {
     const adresse = "#guide/" + article.id.slice(2);
     const titre = article.querySelector("h2").textContent;
     entrees.push({ genre: T("Guide"), titre, adresse, texte: comparable(article.textContent), extrait: extrait(article.querySelector("p") ? article.querySelector("p").textContent : "") });
@@ -55,6 +56,12 @@ function indexRecherche() {
       entrees.push({ genre: T("Lexique"), titre: dt.textContent, adresse, texte: comparable(dt.textContent + " " + definition), extrait: extrait(definition) });
     });
   });
+  // Faits sourcés : chaque cas célèbre et sa source (guide, « Cas célèbres et leurs sources »). Toujours après les
+  // fiches, les ateliers et le guide (chercher : clé « dernier »), car la fiche qui le cite vient d'abord
+  casSources().forEach(c => entrees.push({
+    genre: T("Fait sourcé"), titre: c.fiche.nom, adresse: "#guide/" + c.ancre, dernier: true,
+    texte: comparable([c.texte, c.source].join(" ")), extrait: extrait(c.texte)
+  }));
   RECHERCHE.index = entrees;
   return entrees;
 }
@@ -88,7 +95,7 @@ function chercher(requete) {
     }
     if (note > 0) notes.push({ e, note, rang });
   });
-  return notes.sort((a, b) => b.note - a.note || a.rang - b.rang).map(n => n.e);
+  return notes.sort((a, b) => !!a.e.dernier - !!b.e.dernier || b.note - a.note || a.rang - b.rang).map(n => n.e);
 }
 
 function ouvrirListe(ouvrir) {

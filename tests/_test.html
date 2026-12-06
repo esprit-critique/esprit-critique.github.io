@@ -147,6 +147,7 @@ f.onload = async () => {
     ok("certitude : demandée avant la correction", !!vue().querySelector(".certitude") && !vue().querySelector(".retour-quiz"));
     touche("7");
     ok("clavier : touche 2 puis 7 (Sûr) répond", !!vue().querySelector(".retour-quiz") && !vue().querySelector(".certitude"));
+    ok("quiz : la correction cite le cas réel du jour de la notion", !!w.eval("quiz.serie[0].fiche.celebre") === !!vue().querySelector(".retour-quiz .cas-reel"));
     touche("Enter");
     ok("clavier : Entrée passe à la question 2", vue().querySelector(".quiz-entete").textContent.includes("Question 2 / 10"));
     for (let i = 1; i < 10; i++) {
@@ -434,7 +435,13 @@ f.onload = async () => {
       const carte = vue().querySelector("article.carte");
       const texte = sansEspaces(carte.textContent);
       const contient = (nom, valeur) => { if (valeur && !texte.toLowerCase().includes(sansEspaces(Array.isArray(valeur) ? valeur.join(" ") : valeur).toLowerCase())) manques.push(cle + " : " + nom); };
-      ["definition", "forme", "mecanisme", "exemple", "celebre", "celebre2", "parade", "source"].forEach(c => contient(c, fiche[c]));
+      ["definition", "forme", "mecanisme", "exemple", "parade", "source"].forEach(c => contient(c, fiche[c]));
+      // Un seul cas célèbre, celui du jour (celebreDuJour), avec sa source ; l'autre n'est pas affiché
+      const [casJour, sourceJour] = w.eval("celebreDuJour")(fiche);
+      contient("cas du jour", casJour); contient("source du cas", sourceJour);
+      const autreCas = casJour === fiche.celebre ? fiche.celebre2 : fiche.celebre;
+      if (autreCas && texte.includes(sansEspaces(autreCas))) manques.push(cle + " : deux cas affichés");
+      if (fiche.celebre2 && carte.querySelectorAll("p.celebre").length !== 1) manques.push(cle + " : nombre de cas");
       if (fiche.distinction) { contient("distinction", fiche.distinction[1]); const v = w.eval("INDEX").get(fiche.distinction[0]); if (v && !carte.querySelector('a[href="#' + v.type + "/" + v.fiche.id + '"]')) manques.push(cle + " : lien de distinction"); }
       if (w.eval("SCHEMAS")[cle] && !carte.querySelector("figure.schema svg")) manques.push(cle + " : illustration");
       if (w.eval("entrainementFiche")(type, fiche) && !carte.querySelector(".entrainement .exercice")) manques.push(cle + " : exercices");
@@ -455,6 +462,23 @@ f.onload = async () => {
     }
     ok("fiches : hiérarchie des titres juste sur les 90 (h1, h2, h3 sans saut)", hierarchie.length === 0, hierarchie.slice(0, 6).join(" | "));
     ok("fiches : sur les 90, chaque champ rempli apparaît sur la page", manques.length === 0, manques.slice(0, 8).join(" | "));
+    // ---------- Cas célèbres : alternance au jour, guide des sources, recherche (faits sourcés en dernier) ----------
+    const alternance = w.eval(`(() => {
+      const f = BIAIS.find(x => x.celebre2), a = aujourdHui, j = a(), vus = [];
+      for (const d of [j, j, j + 1]) { aujourdHui = () => d; vus.push(celebreDuJour(f)[0]); }
+      aujourdHui = a;
+      return vus[0] === vus[1] && vus[1] !== vus[2] && [f.celebre, f.celebre2].every(c => vus.includes(c));
+    })()`);
+    ok("cas célèbres : le même toute la journée, l'autre le lendemain", alternance === true);
+    const nbSources = w.eval("casSources().length");
+    ok("cas célèbres : chaque cas sourcé a son ancre dans le guide", nbSources >= 24 && w.document.querySelectorAll("#g-cas .cas-source").length === nbSources && !!w.document.querySelector('#vue-guide .sommaire a[href="#guide/cas"]'));
+    const trouves = w.eval("chercher('Sports Illustrated').map(e => e.genre + '|' + e.adresse)");
+    ok("recherche : un fait sourcé est trouvé, après la fiche qui le cite", trouves[0] === "Biais|#biais/regression-moyenne" && trouves[trouves.length - 1] === "Fait sourcé|#guide/cas-biais-regression-moyenne-2", trouves.join(", "));
+    await aller("guide/cas-biais-regression-moyenne-2");
+    // Le défilement vers l'ancre attend une image (requestAnimationFrame) : jusqu'à une seconde sur une machine lente
+    const casVise = w.document.getElementById("g-cas-biais-regression-moyenne-2");
+    for (let i = 0; i < 10 && casVise.getBoundingClientRect().top >= w.innerHeight; i++) await pause(100);
+    ok("recherche : le fait sourcé ouvre le guide sur son cas", casVise.getBoundingClientRect().top < w.innerHeight, "haut : " + Math.round(casVise.getBoundingClientRect().top) + ", fenêtre : " + w.innerHeight);
 
     // ---------- Ouverture de l'accueil ----------
     const sauveActivite = w.localStorage.getItem("activite"), sauveResultats = w.localStorage.getItem("resultatsAteliers");
