@@ -190,3 +190,7 @@ Rien n'en est affiché ; l'atelier s'en passe.
   évitement des cases des bouts parmi quatre cases en ligne, non vu dans une source lue (les extraits disent seulement
   que la case centrale distinctive est la plus choisie). À lire : le chapitre, ou Crawford et Iriberri, *American
   Economic Review*, 2007.
+- Monte-Carlo, 18 août 1913 (le noir sort 26 fois de suite à la roulette) : retiré le 6 décembre 2026 de la fiche
+  `erreur-du-joueur` et du problème `monte-carlo` (static/experiences.js). Aucune source de 1913 trouvée ; tout remonte
+  à Huff et Geis, How to Take a Chance (1959), non lu (tests/propositions-sources-cas-1.md). À lire : ce livre, ou la
+  presse de 1913.

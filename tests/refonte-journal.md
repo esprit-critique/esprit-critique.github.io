@@ -858,3 +858,20 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - **Quiz** : la correction cite le cas réel du jour de la notion (« Dans la réalité : »), sans nouveau contenu.
 - Bancs : `test` (cas unique et sa source sur les 90 fiches, alternance, ancres du guide, ordre de la recherche,
   cas au quiz), Chrome 177/177 et Safari 173/173 à 390 px ; `recherche` 38/38.
+
+### Sources des 54 cas célèbres sans source (7 décembre 2026)
+
+- Les 54 cas publiés sans source (surtout de la première version) ont été proposés avec une source de mémoire
+  (`tests/propositions-sources-cas-1.md` à `-5.md`), puis contre-vérifiés par cinq agents `verificateur-sources`
+  (faits du texte, lien publié, doublons, source à afficher) : 26 VALIDÉ, 23 À CORRIGER, 5 REJETÉ.
+- Retirés (12) : les 5 rejetés (Monte-Carlo 1913 sans source d'époque, Challenger doublon du Vrai ou faux et lien
+  contesté, Kekulé, Bush « with us or with the terrorists » proche de l'exemple, théorie des dominos), et au nom de la
+  qualité Forer (sources discordantes), The Economist d'Ariely (livre grand public non lu), ainsi que les cas qui
+  doublaient un atelier ou le champ `source` : Johnson et Goldstein, Sally Clark, Berkeley, instructeurs de vol,
+  Casscells. Quand la fiche avait un `celebre2` vérifié, il devient son cas unique (erreur du joueur, statu quo,
+  procureur, Simpson, régression).
+- Monte-Carlo retiré aussi du problème `monte-carlo` (`resultat` devenu facultatif) ; noté dans `tests/a-verifier.md`.
+- Résultat : 66 cas, tous sourcés (`celebreSource`, `celebre2Source`), 7 fiches à deux cas, 31 fiches sans cas. Les
+  23 textes corrigés le sont en français et en anglais ; chaque cas porte en commentaire son lot de vérification.
+- Les 24 sources publiées le 6 décembre ont été relues contre leurs fichiers de propositions : conformes.
+- Point 2 (deuxièmes cas) : lots 8 et 9 rédigés (`tests/propositions-cas-celebres-8.md`, `-9.md`), en contre-vérification.

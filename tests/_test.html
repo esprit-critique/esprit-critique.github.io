@@ -473,10 +473,10 @@ f.onload = async () => {
     const nbSources = w.eval("casSources().length");
     ok("cas célèbres : chaque cas sourcé a son ancre dans le guide", nbSources >= 24 && w.document.querySelectorAll("#g-cas .cas-source").length === nbSources && !!w.document.querySelector('#vue-guide .sommaire a[href="#guide/cas"]'));
     const trouves = w.eval("chercher('Sports Illustrated').map(e => e.genre + '|' + e.adresse)");
-    ok("recherche : un fait sourcé est trouvé, après la fiche qui le cite", trouves[0] === "Biais|#biais/regression-moyenne" && trouves[trouves.length - 1] === "Fait sourcé|#guide/cas-biais-regression-moyenne-2", trouves.join(", "));
-    await aller("guide/cas-biais-regression-moyenne-2");
+    ok("recherche : un fait sourcé est trouvé, après la fiche qui le cite", trouves[0] === "Biais|#biais/regression-moyenne" && trouves[trouves.length - 1] === "Fait sourcé|#guide/cas-biais-regression-moyenne", trouves.join(", "));
+    await aller("guide/cas-biais-regression-moyenne");
     // Le défilement vers l'ancre attend une image (requestAnimationFrame) : jusqu'à une seconde sur une machine lente
-    const casVise = w.document.getElementById("g-cas-biais-regression-moyenne-2");
+    const casVise = w.document.getElementById("g-cas-biais-regression-moyenne");
     for (let i = 0; i < 10 && casVise.getBoundingClientRect().top >= w.innerHeight; i++) await pause(100);
     ok("recherche : le fait sourcé ouvre le guide sur son cas", casVise.getBoundingClientRect().top < w.innerHeight, "haut : " + Math.round(casVise.getBoundingClientRect().top) + ", fenêtre : " + w.innerHeight);
 

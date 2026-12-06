@@ -72,7 +72,9 @@ const BIAIS = [
       "Interrogé sur le métier le plus dangereux, Paul cite policier, parce qu'il en voit chaque soir dans les séries, sans penser aux bûcherons ni aux marins pêcheurs."],
     parade: "Distinguer les exemples marquants des données. Se demander quelle est la fréquence de base de l'événement, et pourquoi certains cas sont plus faciles à rappeler que d'autres.",
     source: "Tversky et Kahneman (1973). Les participants jugeaient plus fréquents les mots commençant par certaines consonnes (K, R) que ceux où elles sont en troisième position, alors que c'est l'inverse : les premiers sont simplement plus faciles à chercher en mémoire.",
-    celebre: "Après les attentats du 11 septembre 2001, de nombreux Américains ont remplacé l'avion par la voiture. Gerd Gigerenzer (2006) estime à environ 1 600 le nombre de morts supplémentaires sur les routes dans les douze mois suivants. L'explication est discutée : Su et al. (2009) observent la hausse surtout dans le Nord-Est, près des lieux des attentats, et l'attribuent au stress plutôt qu'au report de l'avion vers la voiture.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "Après les attentats du 11 septembre 2001, de nombreux Américains ont remplacé l'avion par la voiture. Gerd Gigerenzer (2006) estime à environ 1 600 le nombre de morts supplémentaires sur les routes dans les douze mois suivants. L'explication est discutée : sur les trois derniers mois de 2001, Su et al. (2009) ne trouvent de hausse significative que dans le Nord-Est, près des lieux des attentats, et l'attribuent au stress plutôt qu'au report de l'avion vers la voiture.",
+    celebreSource: "Gerd Gigerenzer, « Out of the frying pan into the fire », Risk Analysis, 2006 ; Su et al., Psychological Science, 2009 ; David G. Myers, « Do we fear the right things? », APS Observer, 2001",
     distinction: ["biais:verite-illusoire", "La disponibilité porte sur la fréquence que l'on attribue à un événement ; la vérité illusoire, sur la crédibilité que l'on accorde à une affirmation répétée."],
     lies: ["biais:taux-de-base", "biais:negativite", "biais:verite-illusoire", "biais:frequence"]
   },
@@ -91,7 +93,6 @@ const BIAIS = [
       "Un homme calme, qui aime lire et ranger, est-il plutôt bibliothécaire ou agriculteur ? Lucie répond « bibliothécaire » sans tenir compte du fait que les agriculteurs sont bien plus nombreux que les bibliothécaires."],
     parade: "Raisonner en fréquences naturelles (« sur 1 000 cas… ») plutôt qu'en pourcentages. Toujours demander : quelle est la proportion initiale ?",
     source: "Kahneman et Tversky (1973) ; problème des taxis (Tversky et Kahneman, 1982). 85 % des taxis sont verts et 15 % bleus. Un témoin fiable à 80 % dit avoir vu un taxi bleu. La réponse typique est 80 %, la réponse correcte environ 41 %.",
-    celebre: "Casscells, Schoenberger et Graboys (1978) posent la question à 60 médecins et étudiants de la Harvard Medical School : maladie de prévalence 1/1 000, test avec 5 % de faux positifs ; quelle est la probabilité qu'un patient testé positif soit malade ? Près de la moitié répondent 95 %. Environ 18 % seulement donnent la bonne réponse, environ 2 %.",
     distinction: ["biais:procureur", "Le sophisme du procureur est un cas particulier de négligence du taux de base : il inverse une probabilité conditionnelle, en prenant P(indice | innocent) pour P(innocent | indice)."],
     lies: ["biais:procureur", "biais:conjonction", "biais:disponibilite"]
   },
@@ -110,7 +111,9 @@ const BIAIS = [
       "Après avoir lu le portrait d'une militante écologiste, des lecteurs jugent plus probable qu'elle soit « institutrice et membre d'une association de protection de la nature » que simplement « institutrice »."],
     parade: "Se rappeler que chaque condition ajoutée ne peut que réduire la probabilité. Se méfier des scénarios très détaillés, d'autant plus convaincants qu'ils sont précis.",
     source: "Tversky et Kahneman (1983). Environ 85 % des participants ont classé la conjonction comme plus probable que l'un de ses termes.",
-    celebre: "Tversky et Kahneman (1983) soumettent deux scénarios à des experts en prévision. Une « rupture complète des relations diplomatiques entre les États-Unis et l'URSS en 1983 » est jugée moins probable qu'une « invasion de la Pologne par l'URSS, suivie d'une rupture complète des relations diplomatiques ».",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "Tversky et Kahneman (1983) interrogent 115 participants d'un congrès international de prévision, en juillet 1982. Un groupe évalue la probabilité d'une « suspension complète des relations diplomatiques entre les États-Unis et l'Union soviétique » en 1983 ; un autre, celle d'une « invasion de la Pologne par la Russie et [d']une suspension complète des relations diplomatiques » la même année. Le second groupe donne une probabilité nettement plus élevée, alors que ce double événement ne peut pas être plus probable que la suspension seule.",
+    celebreSource: "Tversky et Kahneman, « Extensional versus intuitive reasoning », Psychological Review, 1983",
     distinction: ["biais:taux-de-base", "La négligence du taux de base ignore la fréquence initiale d'un phénomène ; l'erreur de conjonction juge un scénario détaillé plus probable que le scénario plus général qui l'englobe."],
     lies: ["biais:taux-de-base", "biais:planification"]
   },
@@ -129,10 +132,9 @@ const BIAIS = [
       "Une habituée du loto évite les numéros sortis la semaine précédente, convaincue qu'ils ont « moins de chances » de ressortir."],
     parade: "Vérifier si les événements sont réellement indépendants. Si c'est le cas, l'historique n'apporte aucune information sur le prochain tirage.",
     source: "Tversky et Kahneman (1971), « Belief in the law of small numbers ».",
-    celebre: "Casino de Monte-Carlo, 18 août 1913 : le noir sort 26 fois de suite à la roulette. Des joueurs perdent des sommes considérables en misant sur le rouge, persuadés qu'il « doit » sortir.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
-    celebre2: "En mai 2003, le numéro 53 cesse de sortir au loto italien sur la roue de Venise. Convaincus qu'il « doit » sortir, des joueurs misent de plus en plus, certains jusqu'à la ruine ; la presse rapporte des suicides liés à ces dettes. Le 53 sort enfin le 9 février 2005, après 182 tirages sans lui. Les tirages étant indépendants, il n'avait pas plus de chances de sortir après une longue absence.",
-    celebre2Source: "Paddy Agnew, The Irish Times, 26 janvier 2005 ; David Robson, « The simple maths error that can lead to bankruptcy », BBC Worklife, 17 février 2020",
+    celebre: "En mai 2003, le numéro 53 cesse de sortir au loto italien sur la roue de Venise. Convaincus qu'il « doit » sortir, des joueurs misent de plus en plus, certains jusqu'à la ruine ; la presse rapporte des suicides liés à ces dettes. Le 53 sort enfin le 9 février 2005, après 182 tirages sans lui. Les tirages étant indépendants, il n'avait pas plus de chances de sortir après une longue absence.",
+    celebreSource: "Paddy Agnew, The Irish Times, 26 janvier 2005 ; David Robson, « The simple maths error that can lead to bankruptcy », BBC Worklife, 17 février 2020",
     distinction: ["biais:illusion-controle", "L'erreur du joueur porte sur les chances d'un tirage (« le rouge doit sortir ») ; l'illusion de contrôle, sur la capacité à influencer ce tirage (« si je lance moi-même les dés… »)."],
     lies: ["biais:illusion-controle", "biais:regression-moyenne", "biais:apophenie", "biais:taille-echantillon"]
   },
@@ -151,10 +153,9 @@ const BIAIS = [
       "Les élèves qui ont eu les pires notes au premier contrôle suivent un soutien ; au second contrôle, leurs notes remontent, et le professeur y voit la preuve de l'efficacité du soutien, sans groupe de comparaison."],
     parade: "Avant d'attribuer une amélioration ou une dégradation à une intervention, se demander si le point de départ était extrême. Comparer à un groupe témoin qui n'a pas reçu l'intervention.",
     source: "Francis Galton (1886), à propos de la taille des enfants de parents très grands ou très petits.",
-    celebre: "Daniel Kahneman raconte qu'un instructeur de l'armée de l'air israélienne lui affirma que les félicitations dégradaient les performances des élèves pilotes et que les réprimandes les amélioraient. Il s'agissait d'une régression vers la moyenne : après un vol exceptionnel, le suivant est en moyenne moins bon, quelle que soit la réaction de l'instructeur.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
-    celebre2: "Aux États-Unis, une légende veut que les sportifs et les équipes en couverture du magazine Sports Illustrated connaissent ensuite un revers. En 2002, le magazine examine lui-même ses 2 456 couvertures : 913, soit 37,2 %, ont été suivies d'un revers, selon une définition large (défaite, baisse de forme, blessure…). Son rédacteur en chef exécutif, Peter Carry, y voit une régression vers la moyenne : on fait la couverture au sommet d'une période exceptionnelle, et la suite est le plus souvent plus proche de la moyenne.",
-    celebre2Source: "Alexander Wolff, « That Old Black Magic », Sports Illustrated, 21 janvier 2002",
+    celebre: "Aux États-Unis, une légende veut que les sportifs et les équipes en couverture du magazine Sports Illustrated connaissent ensuite un revers. En 2002, le magazine examine lui-même ses 2 456 couvertures : 913, soit 37,2 %, ont été suivies d'un revers, selon une définition large (défaite, baisse de forme, blessure…). Son rédacteur en chef exécutif, Peter Carry, y voit une régression vers la moyenne : on fait la couverture au sommet d'une période exceptionnelle, et la suite est le plus souvent plus proche de la moyenne.",
+    celebreSource: "Alexander Wolff, « That Old Black Magic », Sports Illustrated, 21 janvier 2002",
     distinction: ["sophismes:post-hoc", "Le post hoc attribue un effet à ce qui le précède ; la régression vers la moyenne explique pourquoi cette attribution trompe si souvent après un résultat extrême."],
     lies: ["sophismes:post-hoc", "biais:erreur-du-joueur", "biais:taille-echantillon"]
   },
@@ -173,7 +174,9 @@ const BIAIS = [
       "Un site de conseils ne publie que les témoignages de créateurs d'entreprise qui ont réussi en quittant tout du jour au lendemain, et recommande d'en faire autant."],
     parade: "Se demander : qu'est-il arrivé aux cas que je ne vois pas ? Quel filtre a produit l'échantillon que j'observe ?",
     source: "Abraham Wald, Statistical Research Group de l'université Columbia (1943).",
-    celebre: "Pendant la Seconde Guerre mondiale, plutôt que de blinder les zones criblées d'impacts sur les avions revenus de mission, Abraham Wald recommande de blinder celles qui n'en portent pas : les avions touchés à ces endroits ne sont pas revenus. Le même biais touche les bases de données de fonds d'investissement, d'où disparaissent les fonds fermés pour mauvaises performances (Elton, Gruber et Blake, 1996).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "Pendant la Seconde Guerre mondiale, Abraham Wald met au point une méthode pour estimer la vulnérabilité des avions à partir des seuls impacts relevés sur ceux qui reviennent de mission : un avion touché à un endroit vital ne rentre pas, et ses impacts manquent à l'échantillon. La version populaire, où il conseille de blinder les zones sans impact, est embellie. Le même biais touche les bases de données de fonds d'investissement, d'où disparaissent, le plus souvent par fusion, les fonds aux mauvaises performances (Elton, Gruber et Blake, 1996).",
+    celebreSource: "Mangel et Samaniego, « Abraham Wald's work on aircraft survivability », Journal of the American Statistical Association, 1984 ; Bill Casselman, « The Legend of Abraham Wald », American Mathematical Society, 2016 ; Elton, Gruber et Blake, Review of Financial Studies, 1996",
     distinction: ["sophismes:cherry-picking", "Dans le biais du survivant, c'est la réalité qui a filtré les données : seuls les survivants restent visibles. Dans la cueillette de cerises, c'est la personne qui argumente qui les choisit."],
     lies: ["sophismes:cherry-picking", "sophismes:generalisation-hative"]
   },
@@ -192,10 +195,9 @@ const BIAIS = [
       "Le témoin d'un délit en voiture a retenu deux lettres de la plaque, que partage une voiture sur mille. Un avocat de la partie civile affirme que l'accusé, propriétaire d'une telle voiture, est donc coupable à 99,9 %, dans une ville qui compte plusieurs centaines de milliers de voitures."],
     parade: "Distinguer deux questions : « Quelle est la probabilité de cet indice si la personne est innocente ? » et « Quelle est la probabilité qu'elle soit innocente, étant donné cet indice ? ». Pour passer de l'une à l'autre, il faut connaître le taux de base (formule de Bayes).",
     source: "Thompson et Schumann (1987) nomment ce sophisme.",
-    celebre: "Affaire Sally Clark (Royaume-Uni, 1999). Elle est condamnée pour la mort de ses deux bébés, notamment sur la foi d'un expert qui évalue à 1 sur 73 millions la probabilité de deux morts subites du nourrisson dans une même famille. Ce chiffre suppose à tort deux décès indépendants, et il est présenté comme s'il s'agissait de la probabilité de son innocence. La Royal Statistical Society proteste publiquement ; elle est libérée en appel en 2003.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
-    celebre2: "Los Angeles, juin 1964 : une femme est bousculée dans une ruelle et son sac est volé ; des témoins décrivent une jeune femme blonde à queue-de-cheval et un homme noir, barbu et moustachu, dans une voiture jaune. Au procès, le procureur propose lui-même, sans aucune donnée, une probabilité pour chaque trait, et fait calculer par un enseignant de mathématiques qu'un couple n'a qu'une chance sur 12 millions de les réunir tous. Selon la Cour suprême de Californie, on devait en conclure qu'il n'y avait qu'une chance sur 12 millions que les accusés soient innocents. En 1968, elle annule la condamnation : d'après les chiffres mêmes de l'accusation, il y avait plus de 40 % de chances qu'au moins un autre couple corresponde au signalement.",
-    celebre2Source: "People v. Collins, 68 Cal.2d 319, Cour suprême de Californie, 1968 ; Stanford Encyclopedia of Philosophy, « Legal Probabilism »",
+    celebre: "Los Angeles, juin 1964 : une femme est bousculée dans une ruelle et son sac est volé ; des témoins décrivent une jeune femme blonde à queue-de-cheval et un homme noir, barbu et moustachu, dans une voiture jaune. Au procès, le procureur propose lui-même, sans aucune donnée, une probabilité pour chaque trait, et fait calculer par un enseignant de mathématiques qu'un couple n'a qu'une chance sur 12 millions de les réunir tous. Selon la Cour suprême de Californie, on devait en conclure qu'il n'y avait qu'une chance sur 12 millions que les accusés soient innocents. En 1968, elle annule la condamnation : d'après les chiffres mêmes de l'accusation, il y avait plus de 40 % de chances qu'au moins un autre couple corresponde au signalement.",
+    celebreSource: "People v. Collins, 68 Cal.2d 319, Cour suprême de Californie, 1968 ; Stanford Encyclopedia of Philosophy, « Legal Probabilism »",
     distinction: ["biais:taux-de-base", "La négligence du taux de base est l'erreur générale ; le sophisme du procureur en est la forme judiciaire, qui consiste à inverser une probabilité conditionnelle."],
     lies: ["biais:taux-de-base", "biais:conjonction"]
   },
@@ -215,10 +217,9 @@ const BIAIS = [
       "Le taux de réussite global d'une université est plus faible pour les candidates que pour les candidats. Mais, filière par filière, les candidates réussissent aussi bien ou mieux : elles postulent surtout dans les filières les plus sélectives."],
     parade: "Avant de conclure à partir d'une moyenne globale, la décomposer par sous-groupes. Chercher les variables qui pourraient influencer à la fois la répartition et le résultat.",
     source: "Edward Simpson (1951). Le phénomène avait été décrit avant lui par Karl Pearson (1899) et George Udny Yule (1903).",
-    celebre: "Université de Berkeley, 1973 : 44 % des candidats masculins aux études supérieures sont admis, contre 35 % des candidates. Bickel, Hammel et O'Connell (1975) montrent que, département par département, les femmes ne sont pas désavantagées : elles postulaient davantage aux départements les plus sélectifs.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-5.md
-    celebre2: "En 1986, une étude publiée dans le British Medical Journal compare notamment deux façons d'opérer les calculs rénaux. La chirurgie ouverte réussit mieux pour les calculs de moins de 2 cm (93 % contre 87 %), et mieux aussi pour les plus gros (73 % contre 69 %). Pourtant, tous calculs confondus, la néphrolithotomie percutanée semble meilleure (83 % contre 78 %) : elle avait surtout été employée pour les petits calculs, plus faciles à traiter. En 1994, Julious et Mullee en font un exemple du paradoxe de Simpson.",
-    celebre2Source: "Charig, Webb, Payne et Wickham, BMJ, 1986 ; Julious et Mullee, « Confounding and Simpson's paradox », BMJ, 1994",
+    celebre: "En 1986, une étude publiée dans le British Medical Journal compare notamment deux façons d'opérer les calculs rénaux. La chirurgie ouverte réussit mieux pour les calculs de moins de 2 cm (93 % contre 87 %), et mieux aussi pour les plus gros (73 % contre 69 %). Pourtant, tous calculs confondus, la néphrolithotomie percutanée semble meilleure (83 % contre 78 %) : elle avait surtout été employée pour les petits calculs, plus faciles à traiter. En 1994, Julious et Mullee en font un exemple du paradoxe de Simpson.",
+    celebreSource: "Charig, Webb, Payne et Wickham, BMJ, 1986 ; Julious et Mullee, « Confounding and Simpson's paradox », BMJ, 1994",
     distinction: ["sophismes:correlation", "La corrélation prise pour causalité oublie qu'un facteur commun peut créer un lien apparent ; le paradoxe de Simpson montre qu'un tel facteur peut même inverser le sens d'une comparaison."],
     lies: ["sophismes:correlation", "biais:taux-de-base"]
   },
@@ -237,7 +238,9 @@ const BIAIS = [
       "Les communes où le taux d'une maladie rare est le plus élevé sont presque toutes de très petits villages ; un journal y cherche une cause locale, sans remarquer que les taux les plus bas se trouvent aussi dans de très petits villages."],
     parade: "Toujours demander : sur combien de cas ? Se méfier des classements où figurent de petites entités, en tête comme en queue.",
     source: "Kahneman et Tversky (1972), problème des maternités : 56 % des participants répondent « à peu près autant », alors que la petite maternité en comptera nettement plus. Tversky et Kahneman (1971), « Belief in the law of small numbers ».",
-    celebre: "Dans les années 2000, la fondation Gates a consacré plus d'un milliard de dollars à la création de petits lycées, en partie parce que les petites écoles figuraient en nombre parmi les plus performantes. Le statisticien Howard Wainer a souligné qu'elles figuraient aussi en nombre parmi les moins performantes : avec peu d'élèves, les moyennes varient davantage. En 2008, la fondation a qualifié les résultats de décevants.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "Dans les années 2000, la fondation Gates a consacré plus d'un milliard de dollars à la création de petits lycées, en partie parce que les petites écoles figuraient en nombre parmi les plus performantes. Le statisticien Howard Wainer a souligné qu'elles figuraient aussi en nombre parmi les moins performantes : avec peu d'élèves, les moyennes varient davantage. En 2008, Bill Gates a qualifié les résultats de décevants.",
+    celebreSource: "Wainer et Zwerling, Phi Delta Kappan, 2006, cités par Keith Humphreys, Washington Monthly, 2013 ; Caroline Preston, The Chronicle of Philanthropy, 2012",
     distinction: ["sophismes:generalisation-hative", "La généralisation hâtive est un raisonnement explicite à partir de quelques cas ; la négligence de la taille de l'échantillon est une erreur d'intuition qui touche aussi des données chiffrées."],
     lies: ["biais:regression-moyenne", "sophismes:generalisation-hative", "biais:erreur-du-joueur"]
   },
@@ -258,7 +261,9 @@ const BIAIS = [
       "On demande à des participants les deux derniers chiffres de leur numéro de téléphone, puis le prix qu'ils paieraient pour une bouteille de vin. Ceux dont les chiffres sont élevés proposent des prix nettement plus élevés."],
     parade: "Se faire une estimation indépendante avant de connaître le chiffre proposé. Se demander si la valeur de départ a une justification.",
     source: "Tversky et Kahneman (1974). Une roue truquée s'arrête sur 10 ou sur 65. On demande ensuite aux participants d'estimer le pourcentage de pays africains à l'ONU : les estimations médianes sont de 25 % dans le premier groupe et 45 % dans le second.",
-    celebre: "Englich, Mussweiler et Strack (2006) : des juges allemands expérimentés lisent le dossier d'une voleuse à l'étalage, puis lancent des dés truqués qui donnent 3 ou 9. Selon le compte rendu de Daniel Kahneman (2011), ceux qui ont obtenu 9 proposent en moyenne 8 mois de prison, ceux qui ont obtenu 3 en proposent 5.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "Englich, Mussweiler et Strack (2006) montrent que des magistrats expérimentés se laissent influencer par une peine requise tirée aux dés. Daniel Kahneman (2011) raconte l'expérience : des juges allemands lisent le dossier d'une voleuse à l'étalage, puis lancent des dés truqués qui donnent 3 ou 9. Ceux qui ont obtenu 9 proposent en moyenne 8 mois de prison, ceux qui ont obtenu 3 en proposent 5.",
+    celebreSource: "Englich, Mussweiler et Strack, « Playing dice with criminal sentences », Personality and Social Psychology Bulletin, 2006 ; Daniel Kahneman, Système 1 / Système 2 (Thinking, Fast and Slow), 2011",
     distinction: ["biais:cadrage", "L'ancrage est l'influence d'un nombre présenté avant une estimation ; le cadrage, celle de la formulation (gain ou perte, survie ou mortalité) d'une même information."],
     lies: ["biais:cadrage", "biais:leurre"]
   },
@@ -277,7 +282,9 @@ const BIAIS = [
       "Une mairie présente un projet comme « préservant 200 emplois sur 600 » ; une autre présentation dit « supprimant 400 emplois sur 600 ». Les habitants approuvent bien plus la première."],
     parade: "Reformuler l'information dans le cadre opposé (gains ↔ pertes, réussite ↔ échec) et vérifier que la préférence ne change pas.",
     source: "Tversky et Kahneman (1981), problème de la « maladie asiatique » (600 personnes menacées). 72 % choisissent l'option certaine quand elle est formulée en vies sauvées. 78 % choisissent l'option risquée quand le même choix est formulé en décès.",
-    celebre: "McNeil, Pauker, Sox et Tversky (1982) : pour un cancer du poumon, le choix entre chirurgie et radiothérapie change selon que les résultats sont présentés en taux de survie ou en taux de mortalité. L'effet s'observe chez les patients, mais aussi chez les médecins.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-1.md
+    celebre: "McNeil, Pauker, Sox et Tversky (1982) demandent à des patients atteints d'autres maladies, à des étudiants et à des médecins d'imaginer qu'ils ont un cancer du poumon et de choisir entre chirurgie et radiothérapie. La chirurgie est nettement plus souvent choisie quand les résultats sont présentés en probabilité de survie plutôt qu'en probabilité de décès. L'effet s'observe dans les trois groupes, médecins compris.",
+    celebreSource: "McNeil, Pauker, Sox et Tversky, « On the elicitation of preferences for alternative therapies », New England Journal of Medicine, 1982",
     distinction: ["biais:ancrage", "Le cadrage tient à la formulation d'une information identique ; l'ancrage, à un nombre de départ qui oriente une estimation."],
     lies: ["biais:aversion-perte", "biais:ancrage"]
   },
@@ -296,7 +303,9 @@ const BIAIS = [
       "Lucas refuse de changer d'opérateur pour une offre moins chère, de peur de perdre ses avantages actuels, qu'il juge pourtant mineurs quand on lui demande de les citer."],
     parade: "Évaluer chaque option selon sa situation finale, et non par rapport à un point de référence. Se demander : si je n'avais rien aujourd'hui, choisirais-je d'acheter cette position ?",
     source: "Kahneman et Tversky (1979), théorie des perspectives. Tversky et Kahneman (1992) estiment le coefficient d'aversion à la perte à environ 2,25.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "Pope et Schweitzer (2011), sur plus de 2,5 millions de putts du circuit professionnel américain (PGA) : à distance égale, les golfeurs réussissent leurs putts pour le birdie (gagner un coup) environ 2 points de pourcentage moins souvent que leurs putts pour le par (éviter de perdre un coup).",
+    celebreSource: "Pope et Schweitzer, « Is Tiger Woods loss averse? », American Economic Review, 2011",
     distinction: ["biais:dotation", "L'aversion à la perte est le principe général ; l'effet de dotation en est une conséquence, appliquée aux objets que l'on possède."],
     lies: ["biais:dotation", "biais:statu-quo", "biais:couts-irrecuperables", "biais:omission"]
   },
@@ -337,10 +346,9 @@ const BIAIS = [
       "Une cantine sert par défaut une salade en accompagnement, les frites étant disponibles sur demande : la plupart des élèves gardent la salade. Quand l'ordre est inversé, la plupart gardent les frites."],
     parade: "Se demander : si je partais de zéro, choisirais-je la situation actuelle ? Évaluer l'option par défaut comme n'importe quelle autre.",
     source: "Samuelson et Zeckhauser (1988). Johnson et Goldstein (2003) : le taux de consentement au don d'organes varie de plusieurs dizaines de points entre pays voisins, selon que le consentement est présumé ou doit être donné explicitement.",
-    celebre: "Johnson et Goldstein (2003) : en Allemagne, où il faut s'inscrire pour être donneur d'organes, environ 12 % de la population consent. En Autriche, pays voisin où le consentement est présumé, le taux dépasse 99 %. Il s'agit du consentement enregistré, et non du nombre de dons effectifs, qui dépend aussi d'autres facteurs.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
-    celebre2: "Vers 1990, le New Jersey et la Pennsylvanie proposent aux automobilistes la même option : une assurance moins chère, qui limite le droit de poursuivre en justice. Au New Jersey, c'est l'option par défaut ; en Pennsylvanie, il faut la demander. Environ 80 % des Néo-Jersiais la gardent, contre environ 25 % des Pennsylvaniens qui la choisissent.",
-    celebre2Source: "Johnson, Hershey, Meszaros et Kunreuther, Journal of Risk and Uncertainty, 1993, cités par Kunreuther et Pauly, NBER Working Paper 26994, 2020",
+    celebre: "Vers 1990, le New Jersey et la Pennsylvanie proposent aux automobilistes la même option : une assurance moins chère, qui limite le droit de poursuivre en justice. Au New Jersey, c'est l'option par défaut ; en Pennsylvanie, il faut la demander. Environ 80 % des Néo-Jersiais la gardent, contre environ 25 % des Pennsylvaniens qui la choisissent.",
+    celebreSource: "Johnson, Hershey, Meszaros et Kunreuther, Journal of Risk and Uncertainty, 1993, cités par Kunreuther et Pauly, NBER Working Paper 26994, 2020",
     distinction: ["biais:aversion-perte", "L'aversion à la perte est le mécanisme ; le biais du statu quo en est une manifestation : changer expose à des pertes qui pèsent plus que les gains."],
     lies: ["biais:aversion-perte", "biais:dotation", "biais:omission"]
   },
@@ -359,7 +367,9 @@ const BIAIS = [
       "Sophie refuse de vendre sa vieille voiture au prix du marché, qu'elle juge « ridicule », alors qu'elle n'en paierait jamais autant pour une voiture équivalente."],
     parade: "Se demander combien on paierait pour acquérir l'objet si on ne le possédait pas. Ce montant est une meilleure estimation de sa valeur.",
     source: "Kahneman, Knetsch et Thaler (1990). Des étudiants à qui l'on donne une tasse en demandent en médiane environ deux fois plus que ce que d'autres étudiants sont prêts à payer pour la même tasse.",
-    celebre: "Jack Knetsch (1989) donne à un groupe une tasse et à un autre une barre chocolatée, puis propose à chacun d'échanger. 89 % gardent la tasse et 90 % gardent le chocolat, alors qu'un troisième groupe, libre de choisir, se partage à peu près également. Plott et Zeiler (2005) ont montré que l'ampleur de l'effet dépend fortement de la procédure.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
+    celebre: "Jack Knetsch (1989) donne à un groupe une tasse et à un autre une barre chocolatée, puis propose à chacun d'échanger. 89 % gardent la tasse et 90 % gardent le chocolat, alors que dans un troisième groupe, libre de choisir, 56 % prennent la tasse. Le résultat est discuté : Plott et Zeiler (2007) font disparaître cette asymétrie en modifiant la procédure.",
+    celebreSource: "Knetsch, « The endowment effect and evidence of nonreversible indifference curves », American Economic Review, 1989 ; Plott et Zeiler, American Economic Review, 2007",
     distinction: ["biais:ikea", "L'effet de dotation naît de la simple possession ; l'effet IKEA, de l'effort investi pour fabriquer ou assembler."],
     lies: ["biais:aversion-perte", "biais:ikea"]
   },
@@ -378,7 +388,6 @@ const BIAIS = [
       "Un journal propose un abonnement numérique à 60 €, un abonnement papier à 120 € et un abonnement « papier + numérique » à 120 €. Presque tous les abonnés choisissent la formule combinée."],
     parade: "Retirer mentalement l'option que personne ne choisira et vérifier que le choix reste le même. Partir de ses besoins plutôt que de la comparaison entre les offres.",
     source: "Huber, Payne et Puto (1982).",
-    celebre: "Dan Ariely (2008) rapporte une offre d'abonnement de The Economist : web 59 $, papier 125 $, web + papier 125 $. Avec ces trois options, 84 % de ses étudiants choisissent web + papier. Sans l'option papier seul, que personne ne prend, ils ne sont plus que 32 %.",
     distinction: ["biais:ancrage", "L'effet de leurre agit par comparaison avec une option ajoutée ; l'ancrage, par un nombre de départ qui oriente une estimation."],
     lies: ["biais:ancrage", "biais:cadrage"]
   },
@@ -397,7 +406,9 @@ const BIAIS = [
       "Après avoir tricoté elle-même une écharpe irrégulière, Margot la trouve plus belle que celles du magasin, qu'une amie juge pourtant bien mieux faites."],
     parade: "Faire évaluer son travail par une personne extérieure. Distinguer son attachement à un objet de sa valeur pour les autres.",
     source: "Norton, Mochon et Ariely (2012).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "Dans l'étude de Norton, Mochon et Ariely (2012), les participants qui ont monté eux-mêmes une boîte de rangement IKEA sont prêts à la payer environ 63 % plus cher que ceux à qui on la présente déjà montée.",
+    celebreSource: "Norton, Mochon et Ariely, « The IKEA effect: When labor leads to love », Journal of Consumer Psychology, 2012",
     distinction: ["biais:dotation", "L'effet IKEA vient du travail investi ; l'effet de dotation apparaît même pour un objet simplement reçu."],
     lies: ["biais:dotation", "biais:couts-irrecuperables"]
   },
@@ -416,7 +427,9 @@ const BIAIS = [
       "Une entreprise récompense un trader dont un placement très risqué a rapporté gros, alors qu'elle avait sanctionné l'année précédente un collègue dont le même type de placement avait échoué."],
     parade: "Séparer la décision de son résultat : qu'aurait-il fallu décider, avec les informations disponibles à ce moment-là ? Évaluer les décisions sur un grand nombre de cas, pas sur un seul.",
     source: "Jonathan Baron et John Hershey (1988) : des participants jugent une même décision médicale meilleure quand on leur dit qu'elle a bien tourné que quand elle a mal tourné.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "Super Bowl, février 2015 : à 26 secondes de la fin, Seattle, à un yard de l'en-but adverse, tente une passe, interceptée par Malcolm Butler. L'entraîneur Pete Carroll est accusé d'avoir pris l'une des pires décisions de l'histoire du football américain ; plusieurs analystes ont pourtant défendu ce choix. La joueuse de poker Annie Duke en a fait l'exemple d'ouverture de son livre « Thinking in Bets » (2018).",
+    celebreSource: "Annie Duke, Thinking in Bets, chapitre 1, Portfolio, 2018",
     distinction: ["biais:retrospectif", "Le biais rétrospectif fait croire que le résultat était prévisible ; le biais du résultat fait juger la décision bonne ou mauvaise selon ce résultat. Les deux vont souvent ensemble."],
     lies: ["biais:retrospectif", "biais:autocomplaisance"]
   },
@@ -497,7 +510,9 @@ const BIAIS = [
       "À force d'entendre ses parents raconter qu'il s'était perdu dans un supermarché à quatre ans, Simon finit par « se souvenir » de détails précis de cet épisode, qui n'a jamais eu lieu."],
     parade: "Se méfier de la vivacité d'un souvenir, qui n'est pas une garantie d'exactitude. Recueillir les témoignages tôt, séparément, avec des questions ouvertes.",
     source: "Loftus et Palmer (1974). Après une vidéo d'accident, les participants estiment une vitesse plus élevée si la question emploie « smashed » (percutées) plutôt que « hit » (heurtées). Une semaine après, ils sont plus nombreux à se souvenir d'éclats de verre qui n'existaient pas.",
-    celebre: "Loftus et Pickrell (1995) parviennent à implanter chez certains participants le souvenir de s'être perdus dans un centre commercial pendant l'enfance : 6 participants sur 24 finissent par s'en « souvenir » ; une réplication préenregistrée de 2023, sur 123 participants, en trouve 35 %. Aux États-Unis, une identification erronée par un témoin figure dans 69 % des condamnations annulées grâce à l'ADN (Innocence Project).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
+    celebre: "Loftus et Pickrell (1995) parviennent à implanter chez certains participants le souvenir de s'être perdus dans un centre commercial pendant l'enfance, par un récit attribué à un proche : 6 participants sur 24 finissent par s'en « souvenir », au moins en partie. Une réplication préenregistrée de 2023, sur 123 participants, en compte 35 %, un chiffre contesté par une réanalyse des mêmes données, qui ne retient que cinq faux souvenirs.",
+    celebreSource: "Loftus et Pickrell, « The formation of false memories », Psychiatric Annals, 1995 ; Murphy et al., Memory, 2023 ; Andrews et Brewin, Scientific American, 2025",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
     celebre2: "Le psychologue Jean Piaget a longtemps « revu » une scène de ses deux ans : dans sa poussette, sur les Champs-Élysées, un homme tente de l'enlever et sa nourrice le défend, griffée au visage. Vers ses quinze ans, ses parents reçoivent une lettre de cette ancienne nourrice, entrée à l'Armée du salut : elle avoue avoir inventé toute l'histoire et s'être fait elle-même les griffures. Piaget en conclut qu'il avait entendu ce récit enfant et l'avait projeté dans sa mémoire. En 2010, une étude publiée dans Psychological Science sur les souvenirs auxquels on ne croit plus cite encore ce cas.",
     celebre2Source: "Jean Piaget, La Formation du symbole chez l'enfant, 1945 ; Mazzoni, Scoboria et Harvey, « Nonbelieved memories », Psychological Science, 2010",
@@ -537,7 +552,9 @@ const BIAIS = [
       "Après une journée de vacances agréable gâchée en fin d'après-midi par une dispute de dix minutes, Marc décrit la journée comme « ratée »."],
     parade: "Faire le bilan de l'ensemble des informations, et pas seulement des plus marquantes. Se demander si un élément négatif est réellement plus important, ou seulement plus saillant.",
     source: "Baumeister, Bratslavsky, Finkenauer et Vohs (2001), « Bad is stronger than good » ; Rozin et Royzman (2001).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "Robertson et al. (2023), sur environ 105 000 variantes de titres testées par le site Upworthy : pour un titre de longueur moyenne, chaque mot négatif supplémentaire augmente le taux de clic d'environ 2,3 % (en valeur relative). Les mots positifs ont l'effet inverse.",
+    celebreSource: "Robertson, Pröllochs et al., « Negativity drives online news consumption », Nature Human Behaviour, 2023",
     distinction: ["biais:disponibilite", "Le biais de négativité concerne le poids accordé aux informations négatives ; l'heuristique de disponibilité, la fréquence que l'on estime d'après la facilité de rappel."],
     lies: ["biais:disponibilite", "biais:aversion-perte"]
   },
@@ -556,7 +573,9 @@ const BIAIS = [
       "Un repas de mariage long et ennuyeux se termine par un dessert spectaculaire et un discours émouvant. Plusieurs invités le décrivent ensuite comme « une soirée magnifique »."],
     parade: "Évaluer une expérience à partir de notes prises pendant son déroulement, et pas seulement de son souvenir. À l'inverse, soigner la fin d'une expérience que l'on fait vivre aux autres.",
     source: "Kahneman, Fredrickson, Schreiber et Redelmeier (1993), « When more pain is preferred to less ».",
-    celebre: "Redelmeier, Katz et Kahneman (2003) : des patients dont la coloscopie se termine par quelques minutes supplémentaires, moins inconfortables, gardent un souvenir moins pénible de l'examen, alors qu'ils ont subi plus d'inconfort au total.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
+    celebre: "Redelmeier, Katz et Kahneman (2003) tirent au sort 682 patients : pour la moitié, la coloscopie se prolonge jusqu'à trois minutes, l'instrument immobile, une fin moins douloureuse. Ces patients gardent un souvenir un peu moins pénible de l'examen, alors qu'il a duré plus longtemps.",
+    celebreSource: "Redelmeier, Katz et Kahneman, « Memories of colonoscopy: a randomized trial », Pain, 2003",
     distinction: ["biais:primaute", "L'effet de primauté donne plus de poids aux premières informations reçues ; la règle du pic et de la fin, au moment le plus intense et aux derniers instants d'une expérience vécue."],
     lies: ["biais:prevision-affective", "biais:primaute"]
   },
@@ -593,7 +612,9 @@ const BIAIS = [
       "Une étudiante est fière d'une formule qu'elle croit avoir trouvée seule pour son mémoire ; son directeur lui montre qu'elle figure mot pour mot dans un article qu'elle avait annoté un an plus tôt."],
     parade: "Noter la source des idées au moment où on les rencontre. Avant de revendiquer une idée, vérifier qu'elle n'existe pas déjà.",
     source: "Le terme est proposé par le psychologue Théodore Flournoy vers 1900. Brown et Murphy (1989) reproduisent le phénomène en laboratoire : des participants proposent comme nouvelles des idées entendues quelques minutes plus tôt.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
     celebre: "En 1976, le juge Richard Owen conclut que la chanson « My Sweet Lord » de George Harrison reprend la mélodie de « He's So Fine » des Chiffons (1963). Il estime que Harrison n'a pas copié délibérément, mais inconsciemment, un air qu'il connaissait.",
+    celebreSource: "Bright Tunes Music Corp. v. Harrisongs Music, tribunal fédéral de New York, 1976 ; Brown et Murphy, « Cryptomnesia: Delineating inadvertent plagiarism », Journal of Experimental Psychology, 1989",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
     celebre2: "Dans sa thèse de 1902, Carl Gustav Jung remarque qu'un passage d'« Ainsi parlait Zarathoustra » (1883), où des marins descendus à terre « pour tirer des lapins » voient Zarathoustra passer dans les airs vers un volcan, suit de très près le journal de bord d'un navire de 1686, publié par Justinus Kerner dans ses « Feuilles de Prevorst ». Jung interroge la sœur de Nietzsche : son frère avait lu Kerner entre douze et quinze ans, chez leur grand-père, et jamais ensuite. Pour Jung, un détail sans importance, oublié depuis la jeunesse, est revenu presque mot pour mot sans être reconnu comme un souvenir : un cas typique de cryptomnésie.",
     celebre2Source: "Carl Gustav Jung, Zur Psychologie und Pathologie sogenannter occulter Phänomene, 1902",
@@ -617,7 +638,9 @@ const BIAIS = [
       "Pour savoir si un placement est bon, Laure cherche en ligne « pourquoi ce placement est un bon choix », et jamais « risques de ce placement »."],
     parade: "Chercher activement ce qui réfuterait son hypothèse. Se demander quelle observation ferait changer d'avis, et si on l'a vraiment cherchée.",
     source: "Peter Wason (1960), tâche « 2-4-6 ». Les participants doivent deviner la règle (en fait : « trois nombres croissants »). Ils proposent presque uniquement des suites conformes à leur hypothèse, au lieu de chercher à la réfuter.",
-    celebre: "Affaire Brandon Mayfield (2004). Après les attentats de Madrid, le FBI attribue une empreinte digitale à un avocat américain. Trois experts confirment l'identification, jusqu'à ce que la police espagnole identifie le véritable auteur. Le rapport de l'inspection générale du ministère de la Justice (2006) relève que les experts devaient confirmer l'identification d'un collègue plutôt que l'examiner de façon indépendante, et que des détails ambigus ont été interprétés en faveur de cette identification. Les avertissements de la police espagnole n'ont pas suffi à la remettre en cause.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
+    celebre: "Affaire Brandon Mayfield (2004). Après les attentats de Madrid, le FBI attribue une empreinte digitale à un avocat américain. Deux examinateurs du FBI, puis un expert désigné par le tribunal, confirment l'identification, jusqu'à ce que la police espagnole identifie le véritable auteur. En 2006, l'inspection générale du ministère de la Justice relève que des détails ambigus de l'empreinte ont été réinterprétés à partir des empreintes du suspect, et que l'excès de confiance du laboratoire l'a empêché de prendre au sérieux le rapport négatif de la police espagnole.",
+    celebreSource: "Inspection générale du ministère de la Justice des États-Unis, « A Review of the FBI's Handling of the Brandon Mayfield Case », 2006",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
     celebre2: "En octobre 2002, une estimation nationale du renseignement américain conclut que l'Irak poursuit des programmes d'armes de destruction massive. Après l'invasion de 2003, l'Iraq Survey Group ne trouve pas les armes annoncées. En juillet 2004, la commission du Sénat sur le renseignement relève une « présomption collective » qui a conduit les analystes à lire des indices ambigus comme des preuves et à minimiser ceux qui la contredisaient. En 2005, la commission Robb-Silberman écrit que les analystes ont orienté l'analyse « vers la confirmation de leur hypothèse de départ ».",
     celebre2Source: "Commission sur les capacités du renseignement américain en matière d'armes de destruction massive, rapport, 2005 ; commission du renseignement du Sénat américain, rapport du 9 juillet 2004",
@@ -657,7 +680,9 @@ const BIAIS = [
       "Un collègue répète à chaque pause que « les pieds froids font attraper la grippe ». Au bout de quelques semaines, Hélène le cite elle-même comme un fait, sans savoir d'où il vient ni l'avoir jamais vérifié."],
     parade: "Distinguer « j'ai déjà entendu cela » de « j'ai une raison de le croire ». Chercher la source originale d'une affirmation familière.",
     source: "Hasher, Goldstein et Toppino (1977). Des affirmations présentées plusieurs fois, à quelques semaines d'intervalle, sont jugées plus vraies que des affirmations nouvelles.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Fazio, Brashier, Payne et Marsh (2015) : la répétition rend plus crédible l'affirmation « Le sari est la jupe plissée portée par les Écossais », y compris chez des participants qui savent par ailleurs qu'il s'agit du kilt.",
+    celebreSource: "Fazio, Brashier, Payne et Marsh, « Knowledge does not protect against illusory truth », Journal of Experimental Psychology: General, 2015",
     distinction: ["biais:exposition", "La répétition d'une affirmation la rend plus crédible ; la simple exposition à un stimulus le rend plus agréable."],
     lies: ["biais:exposition", "sophismes:popularite"]
   },
@@ -676,7 +701,6 @@ const BIAIS = [
       "Un professeur distribue à toute sa classe le même « profil de personnalité », présenté comme personnalisé. Presque tous les élèves le jugent très ressemblant."],
     parade: "Se demander si la description serait aussi juste pour une autre personne. Exiger des prédictions précises et vérifiables.",
     source: "Bertram Forer (1949). Le nom « effet Barnum » est proposé par Paul Meehl (1956).",
-    celebre: "En 1948, Bertram Forer remet à ses 39 étudiants un « profil personnalisé », en réalité identique pour tous et tiré d'un livre d'astrologie. La note moyenne de justesse qu'ils lui attribuent est de 4,26 sur 5.",
     distinction: ["biais:confirmation", "L'effet Barnum tient au caractère vague d'une description, qui convient à presque tout le monde ; le biais de confirmation, à la manière dont on sélectionne les informations favorables."],
     lies: ["biais:confirmation"]
   },
@@ -695,7 +719,9 @@ const BIAIS = [
       "Au bureau, Sabrina insiste pour choisir elle-même son billet de tombola ; un collègue lui propose de l'échanger contre un autre, elle refuse, persuadée que le sien a plus de chances."],
     parade: "Identifier ce qui dépend réellement de soi. Se demander si le résultat changerait si quelqu'un d'autre agissait à sa place.",
     source: "Ellen Langer (1975), « The illusion of control ».",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Dans l'expérience de Langer, des participants ayant choisi eux-mêmes leur billet de loterie demandent en moyenne 8,67 $ pour le revendre, contre 1,96 $ pour ceux à qui le billet avait été attribué. Klusowski, Small et Simmons (2021) contestent cette interprétation : l'effet apparaît rarement dans des expériences mieux contrôlées.",
+    celebreSource: "Langer, « The illusion of control », Journal of Personality and Social Psychology, 1975 ; Klusowski, Small et Simmons, Psychological Science, 2021",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
     celebre2: "En 1967, le sociologue James Henslin publie ses observations de chauffeurs de taxi de Saint-Louis qui jouent aux dés : ils croient qu'un lancer fort donne un grand nombre et un lancer doux un petit, prennent leur temps, se concentrent et parlent aux dés. Aucun de ces gestes ne change le résultat d'un dé. Ellen Langer cite ces observations en 1975, dans l'article où elle décrit l'illusion de contrôle.",
     celebre2Source: "James Henslin, « Craps and Magic », American Journal of Sociology, 1967 ; Clark et Wohl, Addiction, 2022",
@@ -717,7 +743,9 @@ const BIAIS = [
       "Un joueur note depuis des mois les résultats de la roulette d'un casino en ligne et pense avoir découvert une « séquence » qui revient, alors que les tirages sont indépendants."],
     parade: "Se demander combien de motifs on aurait trouvés dans des données purement aléatoires. Tester le motif sur de nouvelles données, sans savoir à l'avance ce qu'on doit y trouver.",
     source: "Terme introduit par le psychiatre Klaus Conrad (1958).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Le « visage sur Mars », photographié par la sonde Viking 1 en 1976 dans la région de Cydonia. Les images à plus haute résolution de Mars Global Surveyor (1998, 2001) montrent une simple butte érodée.",
+    celebreSource: "NASA/JPL, images de Mars Global Surveyor, 1998 et 2001 ; Phil Plait, « The Face on Mars and Other Cases of Cosmic Pareidolia », Scientific American, 2024",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-4.md
     celebre2: "En novembre 2004, une habitante de Floride, Diana Duyser, vend aux enchères sur eBay un sandwich au fromage grillé vieux de dix ans, où elle voit le visage de la Vierge Marie : le casino en ligne GoldenPalace.com l'achète 28 000 dollars. Les psychologues parlent de paréidolie : voir une forme précise et significative dans un stimulus flou ou aléatoire. En 2014, une étude intitulée « Voir Jésus dans un toast » reçoit le prix Ig Nobel de neurosciences : quand on leur dit qu'un visage peut s'y cacher, ses participants en « voient » un dans 34 % d'images de pur bruit.",
     celebre2Source: "Associated Press, 23 novembre 2004 ; Kevin Brooks, « Holy grilled cheese sandwich! What is pareidolia? », The Conversation, 2013",
@@ -739,7 +767,9 @@ const BIAIS = [
       "Quand un sondage est favorable à son candidat, Annie le partage ; quand il est défavorable, elle s'intéresse soudain à la taille de l'échantillon et à la méthode."],
     parade: "Appliquer le même niveau d'exigence aux arguments, quelle que soit leur conclusion. Se demander : jugerais-je cette étude de la même façon si elle aboutissait au résultat inverse ?",
     source: "Ziva Kunda (1990), « The case for motivated reasoning ». Hastorf et Cantril (1954), « They saw a game » : après un match houleux entre Princeton et Dartmouth, 86 % des étudiants de Princeton attribuent le début des brutalités à Dartmouth, contre 36 % des étudiants de Dartmouth.",
-    celebre: "Kahan, Peters, Dawson et Slovic (2017) : les participants les plus à l'aise avec les chiffres interprètent mieux un tableau de résultats sur une crème contre les irritations cutanées. Quand les mêmes chiffres portent sur l'interdiction du port d'armes, leurs réponses se polarisent selon leurs opinions politiques, et l'écart est le plus grand chez les plus compétents en calcul.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
+    celebre: "Kahan, Peters, Dawson et Slovic (2017) : les participants les plus à l'aise avec les chiffres interprètent mieux un tableau de résultats sur une crème contre les irritations cutanées. Quand les mêmes chiffres portent sur l'interdiction du port d'armes, leurs réponses se polarisent selon leurs opinions politiques, et l'écart est le plus grand chez les plus compétents en calcul. Une réplication européenne (Connor et al., 2020) retrouve l'effet, mais pas ce creusement de l'écart chez les plus compétents.",
+    celebreSource: "Kahan, Peters, Dawson et Slovic, « Motivated numeracy and enlightened self-government », Behavioural Public Policy, 2017 ; Connor, Sullivan, Alfano et Tintarev, Behavioural Public Policy, 2020",
     distinction: ["biais:confirmation", "Le biais de confirmation peut être involontaire et porter sur n'importe quelle hypothèse ; le raisonnement motivé est guidé par le désir d'aboutir à une conclusion qui nous importe."],
     lies: ["biais:confirmation", "biais:perseverance", "biais:endogroupe", "biais:angle-mort"]
   },
@@ -799,7 +829,9 @@ const BIAIS = [
       "Des lecteurs savent que l'auteur d'une dissertation a dû y défendre une position imposée. Ils estiment pourtant que le texte reflète ses opinions personnelles."],
     parade: "Avant de conclure sur le caractère de quelqu'un, se demander quelles contraintes de la situation pourraient expliquer son comportement.",
     source: "Jones et Harris (1967) : des participants attribuent à l'auteur d'un texte favorable à Fidel Castro une opinion pro-Castro, même en sachant que la position lui avait été imposée. Lee Ross (1977) donne au phénomène son nom actuel.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Ross, Amabile et Steinmetz (1977) : des participants tirés au sort jouent le rôle de questionneur, qui invente des questions difficiles, ou de candidat. Candidats et observateurs jugent ensuite le questionneur plus cultivé, sans tenir compte de l'avantage que lui donnait son rôle.",
+    celebreSource: "Ross, Amabile et Steinmetz, Journal of Personality and Social Psychology, 1977",
     distinction: ["biais:autocomplaisance", "L'erreur fondamentale d'attribution concerne l'explication du comportement des autres ; le biais d'autocomplaisance, celle de nos propres succès et échecs."],
     lies: ["biais:autocomplaisance", "biais:monde-juste"]
   },
@@ -819,7 +851,9 @@ const BIAIS = [
       "Un restaurant au décor soigné voit ses plats jugés meilleurs que ceux d'un restaurant ordinaire, alors qu'un test à l'aveugle les classe à égalité."],
     parade: "Évaluer chaque critère séparément, avec des éléments observables. Dans la mesure du possible, masquer les informations non pertinentes (CV anonyme, copies anonymes).",
     source: "Edward Thorndike (1920), « A constant error in psychological ratings ». Les notes données par des officiers à leurs soldats sur des qualités distinctes (physique, intelligence, loyauté) étaient trop fortement corrélées.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Nisbett et Wilson (1977) : des étudiants regardent un enseignant à l'accent belge, filmé soit chaleureux, soit froid. Chaleureux, son apparence et son accent sont jugés attrayants ; froid, irritants. Les participants nient que son attitude ait influencé ces jugements.",
+    celebreSource: "Nisbett et Wilson, « The halo effect: Evidence for unconscious alteration of judgments », Journal of Personality and Social Psychology, 1977",
     distinction: ["biais:primaute", "L'effet de halo étend l'impression laissée par une qualité à d'autres qualités ; l'effet de primauté donne plus de poids aux informations reçues en premier."],
     lies: ["sophismes:autorite", "biais:primaute"]
   },
@@ -838,7 +872,9 @@ const BIAIS = [
       "Végétarienne depuis l'adolescence, Camille est persuadée que la plupart des gens de son âge mangent peu de viande, et s'étonne de la carte du restaurant d'entreprise."],
     parade: "Remplacer l'intuition par une mesure : sondage, test utilisateur, données. Se demander si son entourage est représentatif.",
     source: "Ross, Greene et House (1977).",
-    celebre: "Ross, Greene et House (1977) demandent à des étudiants de se promener sur le campus avec une pancarte publicitaire. Ceux qui acceptent estiment qu'une majorité d'étudiants accepterait aussi ; ceux qui refusent, qu'une majorité refuserait.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
+    celebre: "Ross, Greene et House (1977) demandent à des étudiants de se promener une demi-heure sur le campus avec une grande pancarte-sandwich. Ceux qui acceptent estiment qu'une majorité d'étudiants accepterait aussi ; ceux qui refusent, qu'une majorité refuserait.",
+    celebreSource: "Ross, Greene et House, « The false consensus effect », Journal of Experimental Social Psychology, 1977",
     distinction: ["biais:malediction-savoir", "Le faux consensus porte sur les opinions et les goûts que l'on prête aux autres ; la malédiction du savoir, sur les connaissances que l'on suppose partagées."],
     lies: ["biais:malediction-savoir", "biais:conformisme"]
   },
@@ -857,7 +893,9 @@ const BIAIS = [
       "Au restaurant, Thomas comptait commander un poisson. Ses trois amis prennent tous une pizza ; il en prend une aussi."],
     parade: "Formuler son avis avant de connaître celui des autres. Dans un groupe, un seul contradicteur suffit à réduire fortement la pression : il faut oser être celui-là.",
     source: "Solomon Asch (1951, 1956).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
     celebre: "Dans les expériences d'Asch, un participant doit dire laquelle de trois lignes a la même longueur qu'une ligne de référence, après plusieurs complices qui donnent tous la même réponse fausse. Environ trois quarts des participants se conforment au moins une fois à cette réponse manifestement fausse. La conformité chute nettement dès qu'un seul autre participant donne la bonne réponse.",
+    celebreSource: "Asch, « Opinions and Social Pressure », Scientific American, 1955",
     distinction: ["biais:pensee-groupe", "Le conformisme est individuel : une personne s'aligne sur l'avis d'un groupe. La pensée de groupe est collective : un groupe entier décide mal, faute d'examen critique."],
     lies: ["biais:pensee-groupe", "sophismes:popularite", "biais:endogroupe"]
   },
@@ -876,7 +914,6 @@ const BIAIS = [
       "Une équipe de direction très unie valide un plan de rachat en une heure ; personne ne demande d'avis extérieur, et un membre qui doute garde ses réserves pour lui."],
     parade: "Désigner un « avocat du diable », recueillir les avis de façon anonyme, faire parler le responsable en dernier, consulter des experts extérieurs.",
     source: "Irving Janis (1972), « Victims of Groupthink ». Analyse notamment du débarquement de la baie des Cochons (1961), décidé par l'administration Kennedy malgré des doutes que plusieurs participants avaient tus en réunion.",
-    celebre: "Challenger (1986). La veille du lancement, les ingénieurs de Morton Thiokol, dont Roger Boisjoly, recommandent de ne pas lancer par grand froid, à cause des joints toriques. Sous la pression de la NASA, la direction de l'entreprise revient sur cet avis. La navette se désintègre 73 secondes après le décollage.",
     distinction: ["biais:conformisme", "La pensée de groupe est un échec collectif de délibération ; le conformisme, l'alignement d'une personne sur l'avis majoritaire."],
     lies: ["biais:conformisme", "biais:autorite"]
   },
@@ -895,7 +932,9 @@ const BIAIS = [
       "Lors d'un exercice, une infirmière reçoit par téléphone l'ordre d'administrer un médicament à une dose excessive de la part d'un « médecin » qu'elle ne connaît pas ; elle s'apprête à le faire sans vérifier."],
     parade: "Distinguer la légitimité d'une personne de la légitimité d'une demande. Mettre en place des procédures qui autorisent explicitement à interrompre une action dangereuse, quel que soit le rang.",
     source: "Stanley Milgram (1963). 65 % des participants ont administré ce qu'ils croyaient être des chocs électriques jusqu'à 450 volts à un autre participant, sur l'ordre d'un expérimentateur.",
-    celebre: "Hofling et al. (1966) : un faux médecin ordonne par téléphone à des infirmières de nuit d'administrer 20 mg d'un médicament fictif, l'« Astroten », dont l'étiquette indique une dose maximale de 10 mg. 21 infirmières sur 22 s'apprêtent à le faire avant d'être arrêtées. Une réplication dans des conditions plus réalistes (Rank et Jacobson, 1977) n'en compte que 2 sur 18.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-3.md
+    celebre: "Hofling et al. (1966) : un médecin inconnu ordonne par téléphone à des infirmières de nuit d'administrer une dose excessive d'un médicament qu'elles ne connaissent pas. Toutes sauf une s'apprêtent à le faire avant d'être arrêtées. Une tentative de réplication (Rank et Jacobson, 1977) ne retrouve pas ce résultat.",
+    celebreSource: "Hofling et al., « An experimental study in nurse-physician relationships », Journal of Nervous and Mental Disease, 1966 ; Rank et Jacobson, Journal of Health and Social Behavior, 1977",
     distinction: ["sophismes:autorite", "La soumission à l'autorité consiste à obéir à des ordres ; l'argument d'autorité, à croire une affirmation parce qu'une autorité la soutient."],
     lies: ["sophismes:autorite", "biais:conformisme"]
   },
@@ -914,7 +953,9 @@ const BIAIS = [
       "Des participants voient défiler des caractères chinois dont ils ignorent le sens, certains plusieurs fois. Ils jugent ensuite plus agréables ceux qu'ils ont vus le plus souvent."],
     parade: "Se demander si une préférence repose sur des critères ou seulement sur la familiarité. Comparer les options sur des éléments objectifs.",
     source: "Robert Zajonc (1968). Des idéogrammes chinois et des mots inventés sont jugés plus positivement par des participants qui ne les comprennent pas, à mesure qu'ils les ont vus plus souvent.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Mita, Dermer et Knight (1977) : on montre à des personnes une photo d'elles-mêmes et la même photo inversée. Elles préfèrent l'image en miroir, celle qu'elles voient chaque jour, alors que leurs amis préfèrent la photo normale.",
+    celebreSource: "Mita, Dermer et Knight, « Reversed facial images and the mere-exposure hypothesis », Journal of Personality and Social Psychology, 1977",
     distinction: ["biais:verite-illusoire", "L'effet de simple exposition porte sur ce que l'on aime ; l'effet de vérité illusoire, sur ce que l'on croit vrai."],
     lies: ["biais:verite-illusoire", "biais:cryptomnesie"]
   },
@@ -933,7 +974,9 @@ const BIAIS = [
       "Un randonneur habitué au sentier écrit simplement à ses amis : « Tournez après le vieux chêne. » Ne sachant pas lequel des chênes est « le vieux », ils se perdent."],
     parade: "Faire relire ou tester par un débutant. Expliciter les étapes « évidentes » et définir chaque terme.",
     source: "Camerer, Loewenstein et Weber (1989) introduisent l'expression en économie.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Elizabeth Newton (1990) : des participants tapotent sur une table le rythme d'une chanson connue et estiment que l'auditeur la reconnaîtra une fois sur deux. En réalité, moins de 3 % des airs sont reconnus : celui qui tapote entend la mélodie dans sa tête, l'auditeur n'entend que des coups.",
+    celebreSource: "Elizabeth L. Newton, « The rocky road from actions to intentions », thèse, Stanford University, 1990 ; Chip et Dan Heath, « The Curse of Knowledge », Harvard Business Review, 2006",
     distinction: ["biais:faux-consensus", "La malédiction du savoir porte sur ce que les autres savent ; le faux consensus, sur ce qu'ils pensent ou préfèrent."],
     lies: ["biais:faux-consensus", "biais:retrospectif"]
   },
@@ -952,7 +995,9 @@ const BIAIS = [
       "Dans une entreprise, les salariés d'un étage jugent ceux de l'étage d'au-dessus « moins impliqués », sans pouvoir citer un seul exemple."],
     parade: "Évaluer à l'aveugle quand c'est possible. Se demander si l'on jugerait de la même façon une personne d'un autre groupe qui aurait fait exactement la même chose.",
     source: "Henri Tajfel, Michael Billig, Robert Bundy et Claude Flament (1971), paradigme des groupes minimaux : des adolescents de Bristol, répartis en deux groupes selon leur prétendue préférence pour Klee ou pour Kandinsky, attribuent davantage de récompenses aux membres de leur groupe, au point de sacrifier une partie du gain total pour creuser l'écart avec l'autre groupe.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "En avril 1968, au lendemain de l'assassinat de Martin Luther King, l'institutrice Jane Elliott divise sa classe de Riceville, dans l'Iowa, selon la couleur des yeux et déclare un groupe supérieur. En une journée, dénigrement et favoritisme apparaissent entre les élèves. Il s'agit d'une démonstration en classe, non d'une expérience contrôlée.",
+    celebreSource: "PBS Frontline, « A Class Divided », 1985 ; Maykel Verkuyten, « Group Identity and Ingroup Bias », Human Development, 2021",
     distinction: ["biais:faux-consensus", "Le faux consensus consiste à croire que les autres pensent comme nous ; le favoritisme envers son groupe, à juger plus favorablement ceux qui appartiennent au même groupe que nous."],
     lies: ["biais:raisonnement-motive", "biais:conformisme", "sophismes:association"]
   },
@@ -973,7 +1018,9 @@ const BIAIS = [
       "Lors d'un concours de grammaire, la plupart des candidats qui ont fait le plus de fautes se croyaient au-dessus de la moyenne."],
     parade: "Se confronter à des retours externes et à des évaluations objectives. Considérer que la sensation de maîtrise n'est pas une mesure de la compétence.",
     source: "Kruger et Dunning (1999). Les participants du quartile inférieur (vers le 12e centile) s'estimaient en moyenne au-dessus du 60e centile. Nuance : une partie de l'effet s'explique par des artefacts statistiques (régression vers la moyenne, effet « meilleur que la moyenne »). L'ampleur de l'effet reste discutée.",
-    celebre: "En 1995, à Pittsburgh, McArthur Wheeler braque deux banques à visage découvert, persuadé que le jus de citron dont il s'est enduit le visage le rend invisible aux caméras. Ce fait divers a inspiré l'étude de Dunning et Kruger.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
+    celebre: "En 1995, à Pittsburgh, McArthur Wheeler braque deux banques à visage découvert, persuadé que le jus de citron dont il s'est enduit le visage le rend invisible aux caméras. Kruger et Dunning ouvrent sur ce fait divers l'article de 1999 qui décrit l'effet.",
+    celebreSource: "Kruger et Dunning, « Unskilled and unaware of it », Journal of Personality and Social Psychology, 1999",
     distinction: ["biais:surprecision", "L'effet Dunning-Kruger relie la surestimation de soi au manque de compétence ; l'excès de précision touche aussi les experts, dont les marges d'erreur sont trop étroites."],
     lies: ["biais:optimisme", "biais:angle-mort"]
   },
@@ -992,7 +1039,9 @@ const BIAIS = [
       "Une commune annonce l'ouverture de la nouvelle médiathèque pour la rentrée, sans tenir compte du fait que tous ses chantiers récents ont pris un an de retard."],
     parade: "Partir des durées réelles de projets comparables (« prévision par classe de référence »), puis ajuster. Ajouter une marge explicite.",
     source: "Kahneman et Tversky (1979). Buehler, Griffin et Ross (1994) : des étudiants estiment en moyenne terminer leur mémoire en 34 jours ; ils en mettent en moyenne 56.",
-    celebre: "Flyvbjerg, Holm et Buhl (2002) étudient 258 grands projets d'infrastructures de transport : les coûts sont sous-estimés dans près de 9 cas sur 10, avec un dépassement moyen de 28 %. L'aéroport de Berlin-Brandebourg, prévu pour 2011, a ouvert en 2020.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
+    celebre: "Flyvbjerg, Holm et Buhl (2002) étudient 258 grands projets d'infrastructures de transport : les coûts sont sous-estimés dans près de 9 cas sur 10, avec un dépassement moyen de 28 %. Les auteurs y voient d'abord une sous-estimation délibérée. Flyvbjerg rattachera ensuite ces écarts à l'erreur de planification, en y ajoutant cette part de calcul.",
+    celebreSource: "Flyvbjerg, Holm et Buhl, « Underestimating costs in public works projects: Error or lie? », Journal of the American Planning Association, 2002 ; Flyvbjerg, International Journal of Project Management, 2013",
     distinction: ["biais:optimisme", "L'erreur de planification est une forme d'optimisme appliquée aux délais et aux coûts de nos propres projets ; elle persiste même quand on sait que les projets précédents ont pris du retard. Le biais d'optimisme porte plus largement sur les chances de tout événement, heureux ou malheureux."],
     lies: ["biais:optimisme", "biais:conjonction"]
   },
@@ -1011,7 +1060,9 @@ const BIAIS = [
       "Quand ses élèves réussissent l'examen, un professeur y voit la qualité de son enseignement ; quand ils échouent, il met en cause leur manque de travail."],
     parade: "Appliquer le même type d'explication aux succès et aux échecs. Se demander quelle part revient au hasard ou au contexte dans les deux cas.",
     source: "Miller et Ross (1975), synthèse des travaux sur les attributions de réussite et d'échec.",
-    celebre: "Bettman et Weitz (1983), sur les lettres aux actionnaires des rapports annuels : les bons résultats y sont attribués surtout à des facteurs internes (stratégie, équipes), les mauvais à des facteurs externes (conjoncture, météo, réglementation).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
+    celebre: "Bettman et Weitz (1983) analysent les lettres aux actionnaires de 181 rapports annuels publiés en 1972 et 1974 : les mauvais résultats y sont attribués, davantage que les bons, à des causes extérieures, passagères et hors du contrôle de la direction. C'est le même schéma d'autocomplaisance que chez les individus.",
+    celebreSource: "Bettman et Weitz, « Attributions in the board room », Administrative Science Quarterly, 1983",
     distinction: ["biais:attribution", "Le biais d'autocomplaisance explique nos propres succès et échecs de façon flatteuse ; l'erreur fondamentale d'attribution explique le comportement des autres par leur personnalité."],
     lies: ["biais:attribution", "biais:optimisme", "biais:resultat", "biais:monde-juste"]
   },
@@ -1030,7 +1081,9 @@ const BIAIS = [
       "Avant un long voyage en voiture, Gaspard ne vérifie pas ses pneus : « Il ne m'est jamais rien arrivé. »"],
     parade: "Raisonner à partir des statistiques de la population générale, puis justifier par des faits précis tout écart à son propre avantage.",
     source: "Neil Weinstein (1980). Des étudiants estiment leurs propres chances de vivre divers événements négatifs inférieures à celles de leurs camarades, et leurs chances d'événements positifs supérieures.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Ola Svenson (1981) : 93 % d'un échantillon d'étudiants américains et 69 % d'un échantillon suédois s'estiment plus habiles au volant que le conducteur médian. Par définition, la moitié seulement peut l'être. Le résultat a été répliqué par Koppel et al. (Meta-Psychology, 2023), dans une étude préenregistrée sur 1 203 participants. Ce résultat illustre l'effet « meilleur que la moyenne », voisin du biais d'optimisme : on y surestime ses capacités, et non ses chances face aux événements à venir.",
+    celebreSource: "Svenson, « Are we all less risky and more skillful than our fellow drivers? », Acta Psychologica, 1981 ; Koppel et al., Meta-Psychology, 2023",
     distinction: ["biais:surprecision", "Le biais d'optimisme fausse l'estimation de ses chances face aux événements à venir, heureux ou malheureux ; l'excès de précision surestime la justesse de ses propres estimations."],
     lies: ["biais:planification", "biais:dunning-kruger", "biais:prevision-affective"]
   },
@@ -1070,7 +1123,9 @@ const BIAIS = [
       "Une équipe estime « à coup sûr » entre 9 500 et 10 500 le nombre de visiteurs d'un salon ; il en vient 6 000."],
     parade: "Élargir délibérément ses fourchettes. Estimer séparément la borne basse (« je suis presque certain que c'est au moins… ») et la borne haute. Noter ses prévisions pour mesurer son propre étalonnage.",
     source: "Alpert et Raiffa (rapport de 1969, publié en 1982). Moore et Healy (2008) distinguent l'excès de précision de la surestimation de ses capacités et de l'effet « meilleur que la moyenne ».",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "Dans l'étude d'Alpert et Raiffa, des étudiants devaient donner des intervalles sûrs à 98 % : la vraie valeur en sortait dans 42 % des cas, au lieu de 2 %. Pour des intervalles sûrs à 90 %, les études trouvent typiquement que la vraie valeur n'est incluse que dans 30 à 60 % des cas (McKenzie, Liersch et Yaniv, 2008).",
+    celebreSource: "Alpert et Raiffa, dans Kahneman, Slovic et Tversky (dir.), « Judgment under Uncertainty », Cambridge University Press, 1982 ; McKenzie, Liersch et Yaniv, Organizational Behavior and Human Decision Processes, 2008",
     distinction: ["biais:dunning-kruger", "L'excès de précision porte sur la largeur des marges d'erreur, chez les débutants comme chez les experts ; l'effet Dunning-Kruger, sur la surestimation de son niveau par les moins compétents."],
     lies: ["biais:dunning-kruger", "biais:planification", "biais:optimisme"]
   }
@@ -1164,7 +1219,9 @@ const SOPHISMES = [
       "« Un célèbre physicien a affirmé que cette méthode de méditation guérit l'anxiété : c'est donc prouvé. »"],
     parade: "Se demander si la personne est compétente dans ce domaine précis, si elle exprime le consensus de sa discipline, et sur quelles preuves elle s'appuie.",
     source: "Nom latin proposé par John Locke (Essai sur l'entendement humain, 1690, livre IV, chapitre 17).",
-    celebre: "Linus Pauling, deux fois prix Nobel (chimie en 1954, paix en 1962), promeut à partir des années 1970 de fortes doses de vitamine C contre le rhume, puis contre le cancer. Les essais cliniques n'ont pas confirmé ces effets, mais son prestige a durablement installé l'idée dans le grand public.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
+    celebre: "Linus Pauling, deux fois prix Nobel (chimie en 1954, paix en 1962), promeut à partir de 1970 de fortes doses de vitamine C contre le rhume, puis contre le cancer : la médecine n'est pas son domaine. Les essais n'ont pas confirmé les effets annoncés ; contre le cancer, deux essais de la Mayo Clinic n'ont trouvé aucun bénéfice. Son prestige a pourtant durablement installé l'idée dans le grand public.",
+    celebreSource: "Harry Collins et Trevor Pinch, « Dr. Golem », University of Chicago Press, 2005 ; Joe Schwarcz, université McGill, 2024",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-7.md
     celebre2: "De 1946 à 1952, les publicités des cigarettes Camel affirment : « Plus de médecins fument des Camel que toute autre cigarette », d'après une enquête « nationale » auprès de 113 597 médecins. Les historiens Martha Gardner et Allan Brandt (2006) relèvent que la plupart des médecins semblent avoir été interrogés juste après avoir reçu des cartouches de Camel gratuites. Surtout, la marque que fument les médecins ne dit rien de l'innocuité du tabac : la publicité empruntait leur autorité pour rassurer les fumeurs.",
     celebre2Source: "Martha Gardner et Allan Brandt, « “The doctors' choice is America's choice” », American Journal of Public Health, 2006",
@@ -1206,7 +1263,9 @@ const SOPHISMES = [
       "« Le bizutage existe dans cette école depuis sa fondation : c'est une coutume, il n'y a pas lieu de l'interdire. »"],
     parade: "Demander quelles sont les raisons, en dehors de l'ancienneté, qui justifient la pratique.",
     source: "Jeremy Bentham, « The Book of Fallacies » (1824), première partie, chapitre 2 : « La sagesse de nos ancêtres, ou l'argument chinois ».",
-    celebre: "La saignée est pratiquée en médecine pendant plus de deux millénaires. En décembre 1799, George Washington, atteint d'une grave infection de la gorge, est saigné à quatre reprises en une douzaine d'heures. Les estimations du volume prélevé vont de 2,4 à 3,7 litres, soit 40 % ou plus de son sang. Il meurt le soir même.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
+    celebre: "La saignée est pratiquée en médecine pendant plus de deux millénaires, justifiée par la théorie des humeurs et par son ancienneté même. En décembre 1799, George Washington, atteint d'une grave infection de la gorge, est saigné à quatre reprises en une douzaine d'heures : au moins 2,4 litres, soit 40 % ou plus de son sang. Il meurt le soir même.",
+    celebreSource: "Harriet Hall, « Popular Medical Fallacies », Skeptic, 2008 ; Howard Markel, PBS NewsHour, 2014",
     distinction: ["sophismes:nature", "L'appel à la tradition invoque l'ancienneté d'une pratique ; l'appel à la nature, son caractère naturel."],
     lies: ["biais:statu-quo", "sophismes:nature"]
   },
@@ -1245,7 +1304,9 @@ const SOPHISMES = [
       "« Pensez à toutes ces familles qui vont souffrir ! » s'exclame un député, sans répondre à l'objection précise qu'on lui oppose sur le coût de sa proposition."],
     parade: "Reconnaître l'émotion, puis revenir à la question : « Je comprends, mais quelles sont les raisons de penser que c'est vrai ? »",
     source: "Aristote distingue dans la Rhétorique (livre I, chapitre 2) le pathos (émotion), l'ethos (crédibilité de l'orateur) et le logos (raisonnement).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-4.md
     celebre: "« Daisy » (1964), spot de campagne de Lyndon Johnson : une fillette effeuille une marguerite, puis un compte à rebours s'achève sur une explosion nucléaire. Le spot ne contient aucun argument sur le programme de son adversaire ; il suggère seulement le danger.",
+    celebreSource: "Museum of the Moving Image, « The Living Room Candidate », spot « Peace, Little Girl (Daisy) », 1964 ; TIME, 2014",
     distinction: ["sophismes:consequences", "L'appel à l'émotion suscite un sentiment à la place des raisons ; l'appel aux conséquences juge une affirmation vraie ou fausse selon que ses effets seraient souhaitables."],
     lies: ["sophismes:consequences", "sophismes:ad-baculum"]
   },
@@ -1284,7 +1345,6 @@ const SOPHISMES = [
       "« Cette règle de grammaire vient du latin, une langue morte : elle n'a plus lieu d'être. »"],
     parade: "Séparer l'histoire d'une idée de sa justification : « Son origine ne dit pas si elle est vraie. Qu'est-ce qui permet d'en juger aujourd'hui ? »",
     source: "Hans Reichenbach (1938) distingue le contexte de découverte d'une idée de son contexte de justification.",
-    celebre: "August Kekulé a raconté avoir trouvé la structure en anneau du benzène (1865) en rêvant d'un serpent qui se mord la queue. Cette origine onirique ne retire rien à la validité de la structure, établie par d'autres moyens.",
     distinction: ["sophismes:ad-hominem", "L'attaque personnelle vise la personne qui défend une idée ; le sophisme génétique, l'origine historique de cette idée."],
     lies: ["sophismes:ad-hominem", "sophismes:association"]
   },
@@ -1347,7 +1407,9 @@ const SOPHISMES = [
       "Accusé d'avoir dépassé son budget, un organisateur de festival répond longuement sur le succès des concerts de l'année précédente."],
     parade: "Revenir explicitement à la question : « C'est un autre sujet. Sur la question posée, quelle est votre réponse ? »",
     source: "L'expression anglaise viendrait d'une anecdote du journaliste William Cobbett (1807) : un hareng fumé traîné sur le sol pour détourner des chiens d'une piste.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "La « défense Chewbacca » de la série South Park (1998), parodie de la plaidoirie de Johnnie Cochran au procès d'O. J. Simpson : l'avocat fait remarquer que Chewbacca vit sur Endor, ce qui « n'a aucun sens », et en conclut qu'il faut acquitter.",
+    celebreSource: "Robert Arp, « The Chewbacca Defense: A South Park Logic Lesson », dans Irwin et Johnson (dir.), Introducing Philosophy through Pop Culture, Wiley-Blackwell, 2010",
     distinction: ["sophismes:homme-de-paille", "La diversion change de sujet ; l'homme de paille reste sur le sujet, mais déforme la position adverse."],
     lies: ["sophismes:homme-de-paille", "sophismes:brandolini"]
   },
@@ -1426,7 +1488,6 @@ const SOPHISMES = [
       "« Soit on ferme complètement la piscine municipale, soit on augmente les impôts de tout le monde. » Ni des tarifs adaptés ni des horaires réduits ne sont envisagés."],
     parade: "Chercher les options intermédiaires ou différentes : « Pourquoi seulement ces deux possibilités ? »",
     source: "Décrit dans la tradition logique classique.",
-    celebre: "George W. Bush, discours du 20 septembre 2001 devant le Congrès : « Either you are with us, or you are with the terrorists » (« Soit vous êtes avec nous, soit vous êtes avec les terroristes »).",
     distinction: ["sophismes:juste-milieu", "Le faux dilemme réduit artificiellement les options à deux ; le juste milieu suppose que la vérité se trouve à mi-chemin entre deux positions."],
     lies: ["sophismes:juste-milieu", "sophismes:nirvana"]
   },
@@ -1488,7 +1549,9 @@ const SOPHISMES = [
       "« Ce journal a déjà fait une erreur de date, cet autre a inventé une interview entière : aucun des deux n'est fiable, ils se valent. »"],
     parade: "Comparer l'ampleur et les preuves, pas seulement la catégorie : « Les deux sont-ils comparables en gravité, en fréquence, en solidité ? »",
     source: "Étudié dans le traitement médiatique des sciences sous le nom de « false balance ». Maxwell et Jules Boykoff, « Balance as bias » (Global Environmental Change, 2004) : dans la grande presse américaine de 1988 à 2002, la recherche de l'équilibre a éloigné le discours public du consensus scientifique sur le réchauffement.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "En 2011, un rapport commandé par le BBC Trust au généticien Steve Jones reproche à la BBC d'avoir accordé une attention excessive à des opinions marginales dans sa couverture scientifique, notamment sur le climat, au nom d'une application trop rigide de l'impartialité.",
+    celebreSource: "BBC Trust, « Review of impartiality and accuracy of the BBC's coverage of science », rapport de Steve Jones, juillet 2011",
     distinction: ["sophismes:juste-milieu", "Le juste milieu conclut que la vérité se trouve entre deux positions ; la fausse équivalence affirme que deux positions ou deux faits se valent."],
     lies: ["sophismes:juste-milieu", "sophismes:fausse-analogie", "sophismes:tu-quoque"]
   },
@@ -1529,7 +1592,9 @@ const SOPHISMES = [
       "« Le nouveau maire est arrivé en mars, et le chômage a baissé en avril : c'est grâce à lui. »"],
     parade: "Se demander ce qui se serait passé sans A. Seule une comparaison avec un groupe témoin permet de conclure à un effet.",
     source: "Aristote, Rhétorique (livre II, chapitre 24) : « prendre pour cause ce qui n'est pas la cause », parce qu'une chose s'est produite en même temps ou après une autre. Son exemple : Démade accusait la politique de Démosthène de tous les maux, parce que la guerre l'avait suivie.",
-    celebre: "En 1998, Andrew Wakefield publie dans The Lancet une étude sur 12 enfants qui suggère un lien entre le vaccin ROR et l'autisme, en s'appuyant notamment sur l'apparition des symptômes après la vaccination. Or les premiers signes de l'autisme apparaissent souvent à l'âge où ce vaccin est administré. L'article est retiré en 2010, et de vastes études n'ont trouvé aucun lien.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
+    celebre: "En 1998, Andrew Wakefield publie dans The Lancet une étude sur 12 enfants qui suggère un lien entre le vaccin ROR et l'autisme : pour huit d'entre eux, les parents dataient les premiers troubles de la vaccination. Or ce vaccin est donné à l'âge où les premiers signes de l'autisme deviennent visibles : que des symptômes apparaissent peu après l'injection était attendu, même sans aucun lien. L'article a été retiré en 2010.",
+    celebreSource: "Wakefield et al., The Lancet, 1998 (article retiré en 2010) ; Children's Hospital of Philadelphia, Vaccine Education Center, « Vaccines and Autism »",
     distinction: ["sophismes:correlation", "Le post hoc s'appuie sur une succession dans le temps (A puis B) ; la corrélation prise pour causalité, sur une variation conjointe (A et B ensemble)."],
     lies: ["sophismes:correlation", "biais:regression-moyenne", "sophismes:cause-unique"]
   },
@@ -1549,7 +1614,9 @@ const SOPHISMES = [
       "« Les quartiers où il y a le plus de pompiers sont ceux où il y a le plus d'incendies : les pompiers provoquent des incendies. »"],
     parade: "Chercher un facteur commun, envisager la causalité inverse, et demander s'il existe une étude contrôlée (essai randomisé).",
     source: "Tyler Vigen, « Spurious Correlations » (2015) : par exemple, le nombre de films avec Nicolas Cage et le nombre de noyades en piscine aux États-Unis.",
-    celebre: "Traitement hormonal de la ménopause : des études observationnelles montraient que les femmes traitées avaient moins de maladies cardiaques. En 2002, l'essai randomisé Women's Health Initiative constate au contraire une légère hausse du risque. Dans les études observationnelles, les femmes qui prenaient le traitement étaient en moyenne plus aisées et en meilleure santé.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
+    celebre: "Traitement hormonal de la ménopause : des études observationnelles montraient que les femmes traitées avaient moins de maladies cardiaques. En 2002, l'essai randomisé Women's Health Initiative (œstrogènes et progestatif) constate au contraire une légère hausse du risque. Une explication avancée : dans les études observationnelles, les femmes qui prenaient le traitement étaient en moyenne plus aisées et en meilleure santé que les autres.",
+    celebreSource: "Writing Group for the WHI Investigators, JAMA, 2002 ; Lawlor, Davey Smith et Ebrahim, International Journal of Epidemiology, 2004",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-6.md
     celebre2: "En 2004, trois chercheurs berlinois publient dans une revue d'épidémiologie une « nouvelle preuve de la théorie de la cigogne ». De 1991 à 1999, à Berlin, les naissances hors de l'hôpital augmentent en même temps que le nombre de couples de cigognes du Brandebourg voisin, avec une corrélation statistiquement significative ; les naissances à l'hôpital, elles, ne suivent pas. L'article se présente lui-même comme une étude de cas humoristique : il montre comment une association statistique due au hasard peut donner à une croyance populaire une apparence de caution scientifique.",
     celebre2Source: "Höfer, Przyrembel et Verleger, « New evidence for the theory of the stork », Paediatric and Perinatal Epidemiology, 2004",
@@ -1572,7 +1639,6 @@ const SOPHISMES = [
       "« Si on autorise les terrasses à rester ouvertes jusqu'à minuit, ce sera bientôt le bruit toute la nuit, puis les bagarres, et le quartier deviendra invivable. »"],
     parade: "Demander de justifier chaque lien de la chaîne : « Pourquoi B découlerait-il nécessairement de A ? »",
     source: "Douglas Walton, « Slippery Slope Arguments » (1992) : tous les arguments de ce type ne sont pas fallacieux ; ils sont légitimes quand chaque étape est étayée.",
-    celebre: "La « théorie des dominos », énoncée par le président Eisenhower le 7 avril 1954 : si l'Indochine passait sous contrôle communiste, toute l'Asie du Sud-Est suivrait. Elle a servi à justifier l'engagement américain au Vietnam.",
     distinction: ["sophismes:consequences", "La pente glissante annonce une chaîne d'étapes non démontrées ; l'appel aux conséquences rejette une affirmation à cause de ses conséquences, sans chaîne intermédiaire."],
     lies: ["biais:conjonction", "sophismes:consequences", "sophismes:continuum"]
   },
@@ -1695,7 +1761,9 @@ const SOPHISMES = [
       "Pour démontrer que l'hiver a été doux, un chroniqueur ne cite que les trois journées les plus chaudes de la saison."],
     parade: "Demander l'ensemble des données, la période complète, et la façon dont la sélection a été faite. Préférer les méta-analyses aux études isolées.",
     source: "Le biais de publication, par lequel les résultats positifs sont plus souvent publiés que les résultats nuls, en est une forme institutionnelle : Robert Rosenthal l'a nommé « problème du tiroir » (« The file drawer problem », Psychological Bulletin, 1979).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "Des opposants à la thèse du réchauffement climatique ont longtemps affirmé que le climat ne se réchauffait plus « depuis 1998 ». Cette année avait été exceptionnellement chaude à cause d'un fort épisode El Niño : la prendre comme point de départ masquait la tendance de long terme.",
+    celebreSource: "Easterling et Wehner, « Is the climate warming or cooling? », Geophysical Research Letters, 2009",
     distinction: ["sophismes:generalisation-hative", "La cueillette de cerises écarte les données défavorables ; la généralisation hâtive conclut à partir de trop peu de données."],
     lies: ["sophismes:generalisation-hative", "biais:survivant", "biais:confirmation", "sophismes:hors-contexte"]
   },
@@ -1775,7 +1843,9 @@ const SOPHISMES = [
       "« Les médecins n'ont pas expliqué toutes les guérisons survenues dans ce sanctuaire : elles sont donc miraculeuses. »"],
     parade: "Rappeler que la preuve incombe à celui qui affirme. Bertrand Russell : on ne peut pas prouver qu'aucune théière ne tourne autour du Soleil, mais ce n'est pas une raison de croire qu'il y en a une.",
     source: "Nom latin proposé par John Locke (Essai sur l'entendement humain, 1690, livre IV, chapitre 17), pour qui l'argument consiste à exiger de l'adversaire qu'il admette la preuve avancée ou en fournisse une meilleure. Bertrand Russell, « théière céleste » (1952).",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "Joseph McCarthy (1950), à propos d'une personne de sa liste de communistes présumés : « Je n'ai pas beaucoup d'informations, sauf la déclaration générale de l'agence selon laquelle rien dans les dossiers ne réfute ses liens avec le communisme. »",
+    celebreSource: "Richard Rovere, Senator Joe McCarthy, 1959 ; Douglas Walton, « The appeal to ignorance, or argumentum ad ignorantiam », Argumentation, 1999",
     distinction: ["sophismes:poteaux", "L'appel à l'ignorance tient une affirmation pour vraie faute de preuve contraire ; le déplacement des poteaux rejette les preuves apportées en changeant d'exigence."],
     lies: ["sophismes:poteaux"]
   },
@@ -1836,7 +1906,9 @@ const SOPHISMES = [
       "Un militant diffuse la phrase d'un médecin « Ce vaccin a des effets secondaires », sans la suite : « … rares et bénins, comme tous les vaccins. »"],
     parade: "Remonter à la source complète et lire ce qui précède et ce qui suit. Se demander si l'auteur souscrirait à l'interprétation proposée.",
     source: "Le « Quote Mine Project » de l'archive TalkOrigins recense des citations de biologistes détournées dans les débats sur l'évolution : de courts passages dont le contexte est omis, au point de leur faire dire l'inverse de ce que voulaient leurs auteurs.",
+    // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-5.md
     celebre: "Dans « L'Origine des espèces » (1859), Darwin écrit que supposer que l'œil ait pu se former par sélection naturelle « semble, je l'avoue franchement, absurde au plus haut degré ». La phrase est souvent citée seule, alors que Darwin explique aussitôt pourquoi cette difficulté n'est qu'apparente, en décrivant les étapes intermédiaires observées dans la nature.",
+    celebreSource: "Charles Darwin, On the Origin of Species, 1859, chapitre 6 ; TalkOrigins Archive, « Quote Mine Project »",
     distinction: ["sophismes:cherry-picking", "La cueillette de cerises sélectionne des données parmi d'autres ; la citation hors contexte découpe un propos pour en changer le sens."],
     lies: ["sophismes:cherry-picking", "sophismes:homme-de-paille"]
   },

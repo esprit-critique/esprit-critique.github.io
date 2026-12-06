@@ -267,7 +267,6 @@ const PROBLEMES = [
   { id: "monte-carlo", niveau: 1, titre: "Après cinq « pile »", type: "choix",
     enonce: "Une pièce équilibrée vient de tomber cinq fois de suite sur « pile ». Au prochain lancer :",
     options: ["« Face » est plus probable, après une telle série", "« Pile » est plus probable", "Les deux sont également probables"], juste: 2,
-    resultat: "Le 18 août 1913, au casino de Monte-Carlo, la bille est tombée 26 fois de suite sur le noir. Des joueurs ont perdu des millions de francs en misant sur le rouge, persuadés qu'il « devait » sortir.",
     explication: "La pièce n'a pas de mémoire : chaque lancer est indépendant. Une série de cinq « pile » avait une chance sur 32 de se produire ; une fois qu'elle s'est produite, le lancer suivant reste à une chance sur deux.",
     liens: [["#biais/erreur-du-joueur", "Erreur du joueur"]] },
   { id: "instructeurs", niveau: 1, titre: "Les instructeurs de vol", type: "choix",
@@ -999,7 +998,8 @@ const EXPERIENCES = [
         const conclure = (juste, retour, verdictTexte) => {
           retour.insertBefore(el("p", "verdict " + (juste === null ? "" : juste ? "juste" : "faux"), verdictTexte), retour.firstChild);
           retour.appendChild(paragraphe(p.explication));
-          retour.appendChild(paragraphe(p.resultat, "source"));
+          // Facultatif : un résultat sans source vérifiée n'est pas affiché (monte-carlo, tests/a-verifier.md)
+          if (p.resultat) retour.appendChild(paragraphe(p.resultat, "source"));
           if (p.simulation === "maternites") retour.appendChild(simulationMaternites());
           if (p.liens) {
             const l = el("div", "voir-aussi");
