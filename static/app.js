@@ -390,6 +390,31 @@ function clesAReviser() {
     .sort((a, b) => memoire[a].d - memoire[b].d || memoire[a].b - memoire[b].b);
 }
 
+// Révision avec moins de dix notions dues : la série est complétée, pour qu'il y ait toujours de quoi réviser. Moitié
+// des notions déjà vues, les moins solides d'abord (petite boîte, révision la plus proche), moitié jamais vues au quiz,
+// fiches déjà lues d'abord. Répondre juste avant l'heure compte sans faire avancer la notion (noterReponse), et une
+// notion nouvelle entre dans la mémoire comme au quiz ordinaire.
+function complementRevision(dues, n) {
+  if (n <= 0) return [];
+  const prises = new Set(dues), lues = new Set(lire("fichesLues", []) || []);
+  const vues = Object.keys(memoire).filter(c => INDEX.has(c) && !prises.has(c))
+    .sort((a, b) => memoire[a].b - memoire[b].b || memoire[a].d - memoire[b].d);
+  const nouvelles = melanger([...INDEX.keys()].filter(c => !memoire[c])).sort((a, b) => lues.has(b) - lues.has(a));
+  const moitie = Math.ceil(n / 2);
+  const pris = [...vues.slice(0, moitie), ...nouvelles.slice(0, n - moitie)];
+  // Une des deux réserves trop courte : l'autre comble
+  const reste = [...vues.slice(moitie), ...nouvelles.slice(n - moitie)];
+  return melanger([...pris, ...reste.slice(0, n - pris.length)]);
+}
+
+// En révision, une question du complément le dit, avant la réponse (une notion due n'a pas d'étiquette)
+function etiquetteRevision(q) {
+  if (quiz.mode !== "reviser" || q.reponse) return null;
+  const m = memoire[cleFiche(q.type, q.fiche)];
+  if (m && m.d <= aujourdHui()) return null;
+  return el("span", "etiquette", m ? "Pour consolider" : "Nouvelle notion");
+}
+
 function prochaineRevision() {
   const jours = Object.keys(memoire).filter(c => INDEX.has(c)).map(c => memoire[c].d);
   return jours.length ? Math.min(...jours) : null;
@@ -1863,7 +1888,8 @@ function nouvelleSerie() {
     return;
   }
   if (quiz.mode === "reviser") {
-    choisies = clesAReviser().slice(0, TAILLE_SERIE).map(c => INDEX.get(c));
+    const dues = clesAReviser().slice(0, TAILLE_SERIE);
+    choisies = [...dues, ...complementRevision(dues, TAILLE_SERIE - dues.length)].map(c => INDEX.get(c));
   } else {
     // Priorité aux notions jamais vues ou mal mémorisées, avec une part de hasard
     choisies = [...INDEX.values()]
@@ -1978,6 +2004,8 @@ function afficherQuiz() {
   // Référence gardée : en séance, « S'arrêter ici » vient après le compteur, qui n'est donc plus le dernier enfant
   const compteur = el("span", "compteur-bonnes", pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses"));
   entete.append(el("span", null, T("Question {0} / {1}", quiz.index + 1, quiz.serie.length)), compteur);
+  const etiquette = etiquetteRevision(q);
+  if (etiquette) entete.appendChild(etiquette);
   const jauge = el("div", "jauge");
   const rempli = el("div");
   rempli.style.width = (100 * quiz.index / quiz.serie.length) + "%";
@@ -2324,6 +2352,10 @@ function afficherPage() {
   document.title = (titre ? T(titre) + " · " : "") + "Esprit critique";
   const autreVue = precedent.vue !== null && (precedent.vue !== vue || precedent.id !== id);
   precedent = { vue, id, titre };
+  // Retour arrière (ou avant) vers une page déjà vue : la position notée dans son entrée d'historique (noterPosition).
+  // Pas dans les jeux, le quiz ni la pièce, qui se redessinent à neuf et n'ont plus la même hauteur.
+  const memoire = history.state && history.state.defilement;
+  if (defilement === 0 && !reprise && typeof memoire === "number" && memoire > 0 && VUES_POSITION_GARDEE.includes(vue)) defilement = memoire;
   if (defilement !== null) window.scrollTo(0, defilement);
   // Nouvelle vue : le focus va à son titre, que le lecteur d'écran lit (recommandation courante pour une application
   // d'une page : BBC GEL, Lighthouse). Avant, il restait sur l'onglet actionné ou tombait sur BODY. Pas au premier
@@ -2340,13 +2372,15 @@ function afficherPage() {
 // Lien d'évitement : le focus passe au contenu, sans toucher à l'adresse (« #contenu » n'est pas une page)
 document.querySelector(".lien-evitement").addEventListener("click", e => { e.preventDefault(); $("contenu").focus(); });
 
-// Position sur l'accueil, gardée dans son entrée d'historique : tout clic sur l'accueil (lien vers une fiche, bouton
-// qui change de page) la note avant de partir, et le bouton Retour la retrouve au lieu de remonter en haut. L'onglet
-// « Accueil » crée une entrée neuve, sans position : il ramène en haut, comme on l'attend d'un onglet.
-document.addEventListener("click", () => {
+// Position dans la page, gardée dans son entrée d'historique : tout clic (lien, bouton qui change de page) la note avant
+// de partir, comme l'ouverture d'un résultat de recherche au clavier (recherche.js), et le bouton Retour la retrouve au
+// lieu de remonter en haut. Un onglet crée une entrée neuve, sans position : il ramène en haut, comme on l'attend.
+const VUES_POSITION_GARDEE = ["accueil", "biais", "sophismes", "guide", "ateliers", "parcours", "profil", "cartes"];
+function noterPosition() {
   // Safari limite le nombre d'appels à replaceState (une centaine en 30 s) et lève alors une erreur : sans conséquence
-  if (precedent.vue === "accueil") try { history.replaceState({ ...(history.state || {}), defilement: Math.round(window.scrollY) }, ""); } catch (e) { /* position non notée */ }
-}, true);
+  if (VUES_POSITION_GARDEE.includes(precedent.vue)) try { history.replaceState({ ...(history.state || {}), defilement: Math.round(window.scrollY) }, ""); } catch (e) { /* position non notée */ }
+}
+document.addEventListener("click", noterPosition, true);
 
 // En-tête collant (ordinateur) : sa hauteur, pour que le défilement vers un élément qui reçoit le focus (ou une ancre)
 // s'arrête dessous (scroll-padding-top, style.css). 0 quand il défile avec la page (téléphone, fenêtre basse).

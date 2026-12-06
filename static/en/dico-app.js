@@ -38,6 +38,8 @@ EN_AJOUTER([
   ["Une pause de quelques minutes ?", "A break of a few minutes?"],
   ["Esprit critique : {0} à réviser", "Esprit critique: {0} to review"],
   ["Révisions du quiz : {0}", "Quiz reviews: {0}"],
+  ["Pour consolider", "To consolidate"],
+  ["Nouvelle notion", "New concept"],
   ["Votre certitude ?", "How sure are you?"],
   ["Bonne réponse : {0}.", "Correct answer: {0}."],
   ["Réponse attendue : {0}.", "Expected answer: {0}."],
