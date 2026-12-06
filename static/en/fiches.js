@@ -37,7 +37,8 @@
       "Asked which job is the most dangerous, Paul says police officer, because he sees them every evening in TV series, without thinking of lumberjacks or deep-sea fishermen."],
     parade: "Separate striking examples from data. Ask what the event’s base frequency is, and why some cases are easier to recall than others.",
     source: "Tversky and Kahneman (1973). Participants judged words beginning with certain consonants (K, R) to be more frequent than words with those letters in third position, when the opposite is true: the former are simply easier to search for in memory.",
-    celebre: "After the attacks of 11 September 2001, many Americans swapped flying for driving. Gerd Gigerenzer (2006) estimates that this caused about 1,600 additional road deaths in the following twelve months. The explanation is disputed: Su et al. (2009) find the rise mainly in the Northeast, near the attack sites, and attribute it to stress rather than to people switching from planes to cars.",
+    celebre: "After the attacks of 11 September 2001, many Americans swapped flying for driving. Gerd Gigerenzer (2006) estimates that this caused about 1,600 additional road deaths in the following twelve months. The explanation is disputed: looking at the last three months of 2001, Su et al. (2009) find a significant rise only in the Northeast, near the attack sites, and attribute it to stress rather than to people switching from planes to cars.",
+    celebreSource: "Gerd Gigerenzer, “Out of the frying pan into the fire”, Risk Analysis, 2006; Su et al., Psychological Science, 2009; David G. Myers, “Do we fear the right things?”, APS Observer, 2001",
     distinction: "Availability concerns the frequency we attribute to an event; the illusory truth effect concerns the credibility we give to a repeated claim."
   },
   "biais:taux-de-base": {
@@ -52,7 +53,6 @@
       "A calm man who likes reading and tidiness: is he more likely a librarian or a farmer? Lucie answers “librarian” without taking into account that farmers vastly outnumber librarians."],
     parade: "Reason in natural frequencies (“out of 1,000 cases…”) rather than percentages. Always ask: what is the starting proportion?",
     source: "Kahneman and Tversky (1973); the taxi problem (Tversky and Kahneman, 1982). 85% of taxis are green and 15% blue. A witness who is 80% reliable says they saw a blue taxi. The typical answer is 80%; the correct answer is about 41%.",
-    celebre: "Casscells, Schoenberger and Graboys (1978) put a question to 60 doctors and students at Harvard Medical School: a disease with a prevalence of 1 in 1,000, a test with 5% false positives; what is the probability that a patient who tests positive is ill? Nearly half answer 95%. Only about 18% give the right answer, about 2%.",
     distinction: "The prosecutor’s fallacy is a special case of base rate neglect: it inverts a conditional probability, taking P(evidence | innocent) for P(innocent | evidence)."
   },
   "biais:conjonction": {
@@ -67,7 +67,8 @@
       "After reading a portrait of an environmental activist, readers judge it more likely that she is “a primary school teacher and a member of a nature conservation society” than simply “a primary school teacher”."],
     parade: "Remember that every condition added can only reduce the probability. Be wary of highly detailed scenarios: the more precise they are, the more convincing they feel.",
     source: "Tversky and Kahneman (1983). About 85% of participants ranked the conjunction as more probable than one of its terms.",
-    celebre: "Tversky and Kahneman (1983) gave two scenarios to forecasting experts. A “complete breakdown of diplomatic relations between the United States and the USSR in 1983” was judged less probable than a “Soviet invasion of Poland, followed by a complete breakdown of diplomatic relations between the United States and the USSR”.",
+    celebre: "Tversky and Kahneman (1983) questioned 115 participants at an international forecasting congress in July 1982. One group rated the probability of “a complete suspension of diplomatic relations between the USA and the Soviet Union” in 1983; another, that of “a Russian invasion of Poland, and a complete suspension of diplomatic relations” in the same year. The second group gave a markedly higher probability, although this double event cannot be more probable than the suspension alone.",
+    celebreSource: "Tversky and Kahneman, “Extensional versus intuitive reasoning”, Psychological Review, 1983",
     distinction: "Base rate neglect ignores how common a phenomenon is to begin with; the conjunction fallacy judges a detailed scenario more probable than the more general scenario that contains it."
   },
   "biais:erreur-du-joueur": {
@@ -82,9 +83,8 @@
       "A lottery player avoids the numbers drawn the previous week, convinced they have a “lower chance” of coming up again."],
     parade: "Check whether the events are really independent. If they are, the history tells you nothing about the next draw.",
     source: "Tversky and Kahneman (1971), “Belief in the law of small numbers”.",
-    celebre: "Monte Carlo Casino, 18 August 1913: black comes up 26 times in a row at roulette. Gamblers lose considerable sums betting on red, persuaded that it “has to” come up.",
-    celebre2: "In May 2003, the number 53 stopped coming up in the Italian lottery on the Venice wheel. Convinced it was “due”, players bet more and more, some to the point of ruin; the press reported suicides linked to these debts. 53 finally came up on 9 February 2005, after 182 draws without it. Since the draws were independent, it was no more likely to come up after a long absence.",
-    celebre2Source: "Paddy Agnew, The Irish Times, 26 January 2005; David Robson, “The simple maths error that can lead to bankruptcy”, BBC Worklife, 17 February 2020",
+    celebre: "In May 2003, the number 53 stopped coming up in the Italian lottery on the Venice wheel. Convinced it was “due”, players bet more and more, some to the point of ruin; the press reported suicides linked to these debts. 53 finally came up on 9 February 2005, after 182 draws without it. Since the draws were independent, it was no more likely to come up after a long absence.",
+    celebreSource: "Paddy Agnew, The Irish Times, 26 January 2005; David Robson, “The simple maths error that can lead to bankruptcy”, BBC Worklife, 17 February 2020",
     distinction: "The gambler’s fallacy concerns the odds of a draw (“red has to come up”); the illusion of control concerns the ability to influence that draw (“if I throw the dice myself…”)."
   },
   "biais:regression-moyenne": {
@@ -99,9 +99,8 @@
       "The pupils who got the worst marks on the first test get extra support; on the second test their marks go up, and the teacher sees this as proof that the support works, with no comparison group."],
     parade: "Before attributing an improvement or a decline to an intervention, ask whether the starting point was extreme. Compare with a control group that did not receive the intervention.",
     source: "Francis Galton (1886), on the height of the children of very tall or very short parents.",
-    celebre: "Daniel Kahneman tells how an Israeli Air Force instructor claimed that praise made trainee pilots perform worse and that reprimands made them perform better. It was regression to the mean: after an exceptional flight, the next one is on average worse, whatever the instructor’s reaction.",
-    celebre2: "In the United States, legend has it that athletes and teams on the cover of Sports Illustrated then suffer a setback. In 2002, the magazine reviewed its own 2,456 covers: 913 of them, or 37.2%, were followed by a setback, under a broad definition (defeat, slump, injury…). Its executive editor, Peter Carry, put it down to regression to the mean: athletes make the cover at the peak of an exceptional run, and what follows is usually closer to average.",
-    celebre2Source: "Alexander Wolff, “That Old Black Magic”, Sports Illustrated, 21 January 2002",
+    celebre: "In the United States, legend has it that athletes and teams on the cover of Sports Illustrated then suffer a setback. In 2002, the magazine reviewed its own 2,456 covers: 913 of them, or 37.2%, were followed by a setback, under a broad definition (defeat, slump, injury…). Its executive editor, Peter Carry, put it down to regression to the mean: athletes make the cover at the peak of an exceptional run, and what follows is usually closer to average.",
+    celebreSource: "Alexander Wolff, “That Old Black Magic”, Sports Illustrated, 21 January 2002",
     distinction: "Post hoc attributes an effect to whatever precedes it; regression to the mean explains why that attribution so often misleads after an extreme result."
   },
   "biais:survivant": {
@@ -116,7 +115,8 @@
       "An advice website publishes only the stories of entrepreneurs who succeeded after quitting everything overnight, and recommends doing the same."],
     parade: "Ask yourself: what happened to the cases I don’t see? What filter produced the sample I am looking at?",
     source: "Abraham Wald, Statistical Research Group at Columbia University (1943).",
-    celebre: "During the Second World War, rather than armouring the areas riddled with hits on aircraft returning from missions, Abraham Wald recommended armouring the areas with none: planes hit there did not come back. The same bias affects databases of investment funds, from which funds closed for poor performance disappear (Elton, Gruber and Blake, 1996).",
+    celebre: "During the Second World War, Abraham Wald devised a method for estimating the vulnerability of aircraft from the hits found only on those returning from missions: a plane hit in a vital spot does not come back, so its hits are missing from the sample. The popular version, in which he advised armouring the areas with no hits, is embellished. The same bias affects databases of investment funds, from which poorly performing funds disappear, most often through mergers (Elton, Gruber and Blake, 1996).",
+    celebreSource: "Mangel and Samaniego, “Abraham Wald’s work on aircraft survivability”, Journal of the American Statistical Association, 1984; Bill Casselman, “The Legend of Abraham Wald”, American Mathematical Society, 2016; Elton, Gruber and Blake, Review of Financial Studies, 1996",
     distinction: "In survivorship bias, it is reality that has filtered the data: only the survivors remain visible. In cherry-picking, it is the person arguing who chooses them."
   },
   "biais:procureur": {
@@ -131,9 +131,8 @@
       "The witness to a hit-and-run remembered two letters of the licence plate, which one car in a thousand shares. The victim’s lawyer claims that the defendant, who owns such a car, is therefore 99.9% guilty, in a city with several hundred thousand cars."],
     parade: "Separate two questions: “What is the probability of this evidence if the person is innocent?” and “What is the probability that they are innocent, given this evidence?” To get from one to the other, you need the base rate (Bayes’ formula).",
     source: "Thompson and Schumann (1987) gave this fallacy its name.",
-    celebre: "The Sally Clark case (United Kingdom, 1999). She was convicted of the deaths of her two babies, notably on the word of an expert who put the probability of two cot deaths in the same family at 1 in 73 million. That figure wrongly assumes that the two deaths are independent, and it was presented as if it were the probability of her innocence. The Royal Statistical Society protested publicly; she was freed on appeal in 2003.",
-    celebre2: "Los Angeles, June 1964: a woman was pushed down in an alley and her purse was stolen; witnesses described a young blonde woman with a ponytail and a Black man with a beard and moustache, in a yellow car. At the trial, the prosecutor himself proposed a probability for each trait, without any data, and had a mathematics instructor calculate that a couple had only one chance in 12 million of combining them all. According to the Supreme Court of California, the jury was invited to infer that there was only one chance in 12 million that the defendants were innocent. In 1968 it overturned the conviction: by the prosecution’s own figures, there was a more than 40% chance that at least one other couple matched the description.",
-    celebre2Source: "People v. Collins, 68 Cal.2d 319, Supreme Court of California, 1968; Stanford Encyclopedia of Philosophy, “Legal Probabilism”",
+    celebre: "Los Angeles, June 1964: a woman was pushed down in an alley and her purse was stolen; witnesses described a young blonde woman with a ponytail and a Black man with a beard and moustache, in a yellow car. At the trial, the prosecutor himself proposed a probability for each trait, without any data, and had a mathematics instructor calculate that a couple had only one chance in 12 million of combining them all. According to the Supreme Court of California, the jury was invited to infer that there was only one chance in 12 million that the defendants were innocent. In 1968 it overturned the conviction: by the prosecution’s own figures, there was a more than 40% chance that at least one other couple matched the description.",
+    celebreSource: "People v. Collins, 68 Cal.2d 319, Supreme Court of California, 1968; Stanford Encyclopedia of Philosophy, “Legal Probabilism”",
     distinction: "Base rate neglect is the general error; the prosecutor’s fallacy is its courtroom form, which consists of inverting a conditional probability."
   },
   "biais:simpson": {
@@ -149,9 +148,8 @@
       "A university’s overall success rate is lower for female applicants than for male ones. But, programme by programme, women do as well or better: they mostly apply to the most selective programmes."],
     parade: "Before drawing a conclusion from an overall average, break it down by subgroup. Look for variables that could influence both the distribution and the outcome.",
     source: "Edward Simpson (1951). The phenomenon had been described before him by Karl Pearson (1899) and George Udny Yule (1903).",
-    celebre: "University of California, Berkeley, 1973: 44% of male applicants to graduate programmes are admitted, against 35% of female applicants. Bickel, Hammel and O’Connell (1975) show that, department by department, women are not disadvantaged: they applied more to the most selective departments.",
-    celebre2: "In 1986, a study published in the British Medical Journal compared, among other things, two ways of operating on kidney stones. Open surgery did better for stones under 2 cm (93% against 87%), and better for larger ones too (73% against 69%). Yet, with all stones combined, percutaneous nephrolithotomy looked better (83% against 78%): it had mostly been used on small stones, which are easier to treat. In 1994, Julious and Mullee used it as an example of Simpson’s paradox.",
-    celebre2Source: "Charig, Webb, Payne and Wickham, BMJ, 1986; Julious and Mullee, “Confounding and Simpson’s paradox”, BMJ, 1994",
+    celebre: "In 1986, a study published in the British Medical Journal compared, among other things, two ways of operating on kidney stones. Open surgery did better for stones under 2 cm (93% against 87%), and better for larger ones too (73% against 69%). Yet, with all stones combined, percutaneous nephrolithotomy looked better (83% against 78%): it had mostly been used on small stones, which are easier to treat. In 1994, Julious and Mullee used it as an example of Simpson’s paradox.",
+    celebreSource: "Charig, Webb, Payne and Wickham, BMJ, 1986; Julious and Mullee, “Confounding and Simpson’s paradox”, BMJ, 1994",
     distinction: "Correlation mistaken for causation overlooks that a common factor can create an apparent link; Simpson’s paradox shows that such a factor can even reverse the direction of a comparison."
   },
   "biais:taille-echantillon": {
@@ -166,7 +164,8 @@
       "The towns with the highest rate of a rare disease are almost all tiny villages; a newspaper looks for a local cause, without noticing that the lowest rates are also found in tiny villages."],
     parade: "Always ask: out of how many cases? Be wary of rankings that include small entities, at the top as well as at the bottom.",
     source: "Kahneman and Tversky (1972), the maternity ward problem: 56% of participants answer “about the same”, when the small ward will have markedly more such days. Tversky and Kahneman (1971), “Belief in the law of small numbers”.",
-    celebre: "In the 2000s, the Gates Foundation devoted more than a billion dollars to creating small high schools, partly because small schools were over-represented among the best performers. The statistician Howard Wainer pointed out that they were also over-represented among the worst: with few pupils, averages vary more. In 2008, the foundation described the results as disappointing.",
+    celebre: "In the 2000s, the Gates Foundation devoted more than a billion dollars to creating small high schools, partly because small schools were over-represented among the best performers. The statistician Howard Wainer pointed out that they were also over-represented among the worst: with few pupils, averages vary more. In 2008, Bill Gates described the results as disappointing.",
+    celebreSource: "Wainer and Zwerling, Phi Delta Kappan, 2006, cited by Keith Humphreys, Washington Monthly, 2013; Caroline Preston, The Chronicle of Philanthropy, 2012",
     distinction: "Hasty generalisation is an explicit line of reasoning from a few cases; insensitivity to sample size is an error of intuition that also affects numerical data."
   },
   "biais:ancrage": {
@@ -181,7 +180,8 @@
       "Participants are asked for the last two digits of their phone number, then the price they would pay for a bottle of wine. Those with high digits bid markedly higher prices."],
     parade: "Make an independent estimate before learning the proposed figure. Ask whether the starting value has any justification.",
     source: "Tversky and Kahneman (1974). A rigged wheel stops on 10 or 65. Participants are then asked to estimate the percentage of African countries in the UN: the median estimates are 25% in the first group and 45% in the second.",
-    celebre: "Englich, Mussweiler and Strack (2006): experienced German judges read the file of a shoplifter, then roll loaded dice that land on 3 or 9. According to Daniel Kahneman’s account (2011), those who rolled 9 propose 8 months in prison on average, those who rolled 3 propose 5.",
+    celebre: "Englich, Mussweiler and Strack (2006) show that experienced legal professionals are swayed by a sentencing demand determined by a roll of the dice. Daniel Kahneman (2011) describes the experiment: German judges read the file of a shoplifter, then roll loaded dice that land on 3 or 9. Those who rolled 9 propose 8 months in prison on average, those who rolled 3 propose 5.",
+    celebreSource: "Englich, Mussweiler and Strack, “Playing dice with criminal sentences”, Personality and Social Psychology Bulletin, 2006; Daniel Kahneman, Thinking, Fast and Slow, 2011",
     distinction: "Anchoring is the influence of a number presented before an estimate; framing is the influence of how the same information is worded (gain or loss, survival or mortality)."
   },
   "biais:cadrage": {
@@ -196,7 +196,8 @@
       "A town hall presents a project as “saving 200 jobs out of 600”; another presentation says “cutting 400 jobs out of 600”. Residents approve of the first far more."],
     parade: "Restate the information in the opposite frame (gains ↔ losses, success ↔ failure) and check that your preference does not change.",
     source: "Tversky and Kahneman (1981), the “Asian disease” problem (600 people at risk). 72% choose the certain option when it is worded in terms of lives saved. 78% choose the risky option when the same choice is worded in terms of deaths.",
-    celebre: "McNeil, Pauker, Sox and Tversky (1982): for lung cancer, the choice between surgery and radiotherapy changes depending on whether outcomes are presented as survival rates or mortality rates. The effect shows up in patients, but also in doctors.",
+    celebre: "McNeil, Pauker, Sox and Tversky (1982) asked patients with other illnesses, students and doctors to imagine that they had lung cancer and to choose between surgery and radiotherapy. Surgery was chosen markedly more often when outcomes were presented as the probability of surviving rather than of dying. The effect appeared in all three groups, doctors included.",
+    celebreSource: "McNeil, Pauker, Sox and Tversky, “On the elicitation of preferences for alternative therapies”, New England Journal of Medicine, 1982",
     distinction: "Framing comes from the wording of identical information; anchoring, from a starting number that steers an estimate."
   },
   "biais:aversion-perte": {
@@ -212,6 +213,7 @@
     parade: "Evaluate each option by its end result, not relative to a reference point. Ask yourself: if I had nothing today, would I choose to buy this position?",
     source: "Kahneman and Tversky (1979), prospect theory. Tversky and Kahneman (1992) estimate the loss aversion coefficient at about 2.25.",
     celebre: "Pope and Schweitzer (2011), on more than 2.5 million putts on the US professional tour (PGA): at equal distance, golfers sink about 2 percentage points fewer of their putts for birdie (gaining a stroke) than of their putts for par (avoiding losing a stroke).",
+    celebreSource: "Pope and Schweitzer, “Is Tiger Woods loss averse?”, American Economic Review, 2011",
     distinction: "Loss aversion is the general principle; the endowment effect is one consequence of it, applied to objects we own."
   },
   "biais:couts-irrecuperables": {
@@ -243,9 +245,8 @@
       "A canteen serves a side salad by default, with chips available on request: most pupils keep the salad. When the order is reversed, most keep the chips."],
     parade: "Ask yourself: if I were starting from scratch, would I choose the current situation? Assess the default option like any other.",
     source: "Samuelson and Zeckhauser (1988). Johnson and Goldstein (2003): the rate of consent to organ donation varies by several dozen points between neighbouring countries, depending on whether consent is presumed or must be given explicitly.",
-    celebre: "Johnson and Goldstein (2003): in Germany, where people have to register to be organ donors, about 12% of the population consents. In neighbouring Austria, where consent is presumed, the rate exceeds 99%. This is registered consent, not the number of actual donations, which also depends on other factors.",
-    celebre2: "Around 1990, New Jersey and Pennsylvania offered drivers the same option: cheaper insurance that limits the right to sue. In New Jersey it was the default; in Pennsylvania drivers had to ask for it. About 80% of New Jersey drivers kept it, against about 25% of Pennsylvania drivers who chose it.",
-    celebre2Source: "Johnson, Hershey, Meszaros and Kunreuther, Journal of Risk and Uncertainty, 1993, cited by Kunreuther and Pauly, NBER Working Paper 26994, 2020",
+    celebre: "Around 1990, New Jersey and Pennsylvania offered drivers the same option: cheaper insurance that limits the right to sue. In New Jersey it was the default; in Pennsylvania drivers had to ask for it. About 80% of New Jersey drivers kept it, against about 25% of Pennsylvania drivers who chose it.",
+    celebreSource: "Johnson, Hershey, Meszaros and Kunreuther, Journal of Risk and Uncertainty, 1993, cited by Kunreuther and Pauly, NBER Working Paper 26994, 2020",
     distinction: "Loss aversion is the mechanism; status quo bias is one of its manifestations: changing exposes us to losses that weigh more than the gains."
   },
   "biais:dotation": {
@@ -260,7 +261,8 @@
       "Sophie refuses to sell her old car at the market price, which she finds “ridiculous”, though she would never pay that much for an equivalent car."],
     parade: "Ask how much you would pay to acquire the object if you did not own it. That amount is a better estimate of its value.",
     source: "Kahneman, Knetsch and Thaler (1990). Students given a mug ask for a median of about twice what other students are willing to pay for the same mug.",
-    celebre: "Jack Knetsch (1989) gives one group a mug and another a chocolate bar, then offers each the chance to swap. 89% keep the mug and 90% keep the chocolate, whereas a third group, free to choose, splits roughly evenly. Plott and Zeiler (2005) showed that the size of the effect depends heavily on the procedure.",
+    celebre: "Jack Knetsch (1989) gives one group a mug and another a chocolate bar, then offers each the chance to swap. 89% keep the mug and 90% keep the chocolate, whereas in a third group, free to choose, 56% take the mug. The result is debated: Plott and Zeiler (2007) made this asymmetry disappear by changing the procedure.",
+    celebreSource: "Knetsch, “The endowment effect and evidence of nonreversible indifference curves”, American Economic Review, 1989; Plott and Zeiler, American Economic Review, 2007",
     distinction: "The endowment effect arises from mere possession; the IKEA effect, from the effort invested in making or assembling."
   },
   "biais:leurre": {
@@ -275,7 +277,6 @@
       "A newspaper offers a digital subscription at €60, a print subscription at €120 and a “print + digital” subscription at €120. Almost all subscribers choose the combined option."],
     parade: "Mentally remove the option nobody will choose and check that the choice stays the same. Start from your needs rather than from the comparison between offers.",
     source: "Huber, Payne and Puto (1982).",
-    celebre: "Dan Ariely (2008) reports a subscription offer from The Economist: web $59, print $125, web + print $125. With these three options, 84% of his students choose web + print. Without the print-only option, which nobody takes, only 32% do.",
     distinction: "The decoy effect works by comparison with an added option; anchoring, by a starting number that steers an estimate."
   },
   "biais:ikea": {
@@ -291,6 +292,7 @@
     parade: "Have your work assessed by an outside person. Distinguish your attachment to an object from its value to others.",
     source: "Norton, Mochon and Ariely (2012).",
     celebre: "In the study by Norton, Mochon and Ariely (2012), participants who assembled an IKEA storage box themselves were willing to pay about 63% more for it than those who were shown it already assembled.",
+    celebreSource: "Norton, Mochon and Ariely, “The IKEA effect: When labor leads to love”, Journal of Consumer Psychology, 2012",
     distinction: "The IKEA effect comes from the work invested; the endowment effect appears even for an object simply received."
   },
   "biais:resultat": {
@@ -306,6 +308,7 @@
     parade: "Separate the decision from its outcome: what should have been decided, given the information available at the time? Judge decisions over many cases, not just one.",
     source: "Jonathan Baron and John Hershey (1988): participants rate the same medical decision as better when told it turned out well than when told it turned out badly.",
     celebre: "Super Bowl, February 2015: with 26 seconds left, Seattle attempts a pass from the one-yard line, which is intercepted by Malcolm Butler. Coach Pete Carroll is accused of making one of the worst decisions in American football history; several analysts nevertheless defended the choice. Poker player Annie Duke used it as the opening example of her book “Thinking in Bets” (2018).",
+    celebreSource: "Annie Duke, Thinking in Bets, chapter 1, Portfolio, 2018",
     distinction: "Hindsight bias makes us believe the outcome was predictable; outcome bias makes us judge the decision good or bad according to that outcome. The two often go together."
   },
   "biais:omission": {
@@ -366,7 +369,8 @@
       "From hearing his parents tell how he got lost in a supermarket at the age of four, Simon ends up “remembering” precise details of this episode, which never happened."],
     parade: "Be wary of how vivid a memory is: vividness is no guarantee of accuracy. Collect testimonies early, separately, with open questions.",
     source: "Loftus and Palmer (1974). After a video of an accident, participants estimate a higher speed if the question uses “smashed” rather than “hit”. A week later, more of them remember broken glass that was not there.",
-    celebre: "Loftus and Pickrell (1995) manage to implant in some participants the memory of having been lost in a shopping mall in childhood: 6 participants out of 24 end up “remembering” it; a preregistered replication in 2023, with 123 participants, finds 35%. In the United States, a mistaken identification by a witness features in 69% of convictions overturned thanks to DNA (Innocence Project).",
+    celebre: "Loftus and Pickrell (1995) manage to implant in some participants the memory of having been lost in a shopping mall in childhood, through a story attributed to a relative: 6 participants out of 24 end up “remembering” it, at least in part. A preregistered replication in 2023, with 123 participants, counts 35%, a figure disputed by a reanalysis of the same data, which accepts only five false memories.",
+    celebreSource: "Loftus and Pickrell, “The formation of false memories”, Psychiatric Annals, 1995; Murphy et al., Memory, 2023; Andrews and Brewin, Scientific American, 2025",
     celebre2: "The psychologist Jean Piaget long “saw” a scene from when he was two: in his pram on the Champs-Élysées, a man tried to kidnap him and his nurse fought him off, her face scratched. When Piaget was about fifteen, his parents received a letter from the former nurse, who had joined the Salvation Army: she confessed she had made up the whole story and faked the scratches. Piaget concluded that he had heard the story as a child and projected it into his memory. In 2010, a study of memories people no longer believe, published in Psychological Science, still cites the case.",
     celebre2Source: "Jean Piaget, Play, Dreams and Imitation in Childhood (1945; English translation 1951); Mazzoni, Scoboria and Harvey, “Nonbelieved memories”, Psychological Science, 2010",
     distinction: "The misinformation effect alters the memory of the facts themselves; hindsight bias, the memory of what we thought before the outcome was known."
@@ -398,6 +402,7 @@
     parade: "Take stock of all the information, not just the most striking. Ask whether a negative item is really more important, or just more salient.",
     source: "Baumeister, Bratslavsky, Finkenauer and Vohs (2001), “Bad is stronger than good”; Rozin and Royzman (2001).",
     celebre: "Robertson et al. (2023), on about 105,000 headline variants tested by the Upworthy website: for a headline of average length, each additional negative word raises the click rate by about 2.3% (in relative terms). Positive words have the opposite effect.",
+    celebreSource: "Robertson, Pröllochs et al., “Negativity drives online news consumption”, Nature Human Behaviour, 2023",
     distinction: "Negativity bias concerns the weight given to negative information; the availability heuristic, the frequency we estimate from ease of recall."
   },
   "biais:pic-fin": {
@@ -412,7 +417,8 @@
       "A long, boring wedding meal ends with a spectacular dessert and a moving speech. Several guests later describe it as “a wonderful evening”."],
     parade: "Evaluate an experience from notes taken while it unfolds, not just from memory. Conversely, take care over the ending of an experience you provide for others.",
     source: "Kahneman, Fredrickson, Schreiber and Redelmeier (1993), “When more pain is preferred to less”.",
-    celebre: "Redelmeier, Katz and Kahneman (2003): patients whose colonoscopy is prolonged by a few minutes of lesser discomfort keep a less painful memory of the procedure, although they endured more discomfort in total.",
+    celebre: "Redelmeier, Katz and Kahneman (2003) randomly assigned 682 patients: for half of them, the colonoscopy was extended by up to three minutes with the instrument kept still, a less painful ending. These patients kept a slightly less unpleasant memory of the procedure, even though it had lasted longer.",
+    celebreSource: "Redelmeier, Katz and Kahneman, “Memories of colonoscopy: a randomized trial”, Pain, 2003",
     distinction: "The primacy effect gives more weight to the first information received; the peak-end rule, to the most intense moment and the last moments of a lived experience."
   },
   "biais:frequence": {
@@ -442,6 +448,7 @@
     parade: "Note the source of ideas at the moment you come across them. Before claiming an idea, check that it does not already exist.",
     source: "The term was proposed by the psychologist Théodore Flournoy around 1900. Brown and Murphy (1989) reproduced the phenomenon in the laboratory: participants put forward as new ideas heard a few minutes earlier.",
     celebre: "In 1976, Judge Richard Owen concluded that George Harrison’s song “My Sweet Lord” reuses the melody of “He’s So Fine” by the Chiffons (1963). He found that Harrison had not copied deliberately, but unconsciously, a tune he knew.",
+    celebreSource: "Bright Tunes Music Corp. v. Harrisongs Music, US District Court, Southern District of New York, 1976; Brown and Murphy, “Cryptomnesia: Delineating inadvertent plagiarism”, Journal of Experimental Psychology, 1989",
     celebre2: "In his 1902 dissertation, Carl Gustav Jung noticed that a passage of “Thus Spoke Zarathustra” (1883), in which sailors who have gone ashore “to shoot rabbits” see Zarathustra fly past towards a volcano, closely follows a ship’s log from 1686 published by Justinus Kerner in his “Blätter aus Prevorst”. Jung asked Nietzsche’s sister: her brother had read Kerner between the ages of twelve and fifteen, at their grandfather’s, and never afterwards. For Jung, a trivial detail forgotten since youth had come back almost word for word without being recognised as a memory: a typical case of cryptomnesia.",
     celebre2Source: "Carl Gustav Jung, On the Psychology and Pathology of So-Called Occult Phenomena, 1902",
     distinction: "The misinformation effect alters the content of a memory; cryptomnesia erases its origin, so that a memory is taken for a creation."
@@ -458,7 +465,8 @@
       "To find out whether an investment is a good one, Laure searches online for “why this investment is a good choice”, and never for “risks of this investment”."],
     parade: "Actively look for what would refute your hypothesis. Ask what observation would make you change your mind, and whether you have really looked for it.",
     source: "Peter Wason (1960), the “2-4-6” task. Participants must guess the rule (in fact: “three increasing numbers”). They propose almost only sequences that fit their hypothesis, instead of trying to refute it.",
-    celebre: "The Brandon Mayfield case (2004). After the Madrid bombings, the FBI matched a fingerprint to an American lawyer. Three experts confirmed the identification, until the Spanish police identified the real culprit. The report of the Justice Department’s Inspector General (2006) noted that the examiners had been asked to confirm a colleague’s identification rather than examine it independently, and that ambiguous details were interpreted in favour of that identification. The Spanish police’s warnings were not enough to call it into question.",
+    celebre: "The Brandon Mayfield case (2004). After the Madrid bombings, the FBI matched a fingerprint to an American lawyer. Two FBI examiners, then a court-appointed expert, confirmed the identification, until the Spanish police identified the real culprit. In 2006, the Justice Department’s Inspector General found that ambiguous details of the print had been reinterpreted in the light of the suspect’s prints, and that the laboratory’s overconfidence kept it from taking the Spanish police’s negative report seriously.",
+    celebreSource: "US Department of Justice, Office of the Inspector General, “A Review of the FBI’s Handling of the Brandon Mayfield Case”, 2006",
     celebre2: "In October 2002, a US National Intelligence Estimate concluded that Iraq was pursuing weapons of mass destruction programmes. After the 2003 invasion, the Iraq Survey Group did not find the weapons that had been announced. In July 2004, the Senate Intelligence Committee pointed to a “collective presumption” that had led analysts to read ambiguous evidence as conclusive and to minimise evidence that contradicted it. In 2005, the Robb–Silberman Commission wrote that analysts had skewed the analysis “toward confirmation of their original hypothesis”.",
     celebre2Source: "Commission on the Intelligence Capabilities of the United States Regarding Weapons of Mass Destruction, report, 2005; US Senate Select Committee on Intelligence, report of 9 July 2004",
     distinction: "Confirmation bias concerns how information is sought and interpreted; belief bias, how the validity of a line of reasoning is assessed."
@@ -490,6 +498,7 @@
     parade: "Distinguish “I’ve heard that before” from “I have a reason to believe it”. Look for the original source of a familiar claim.",
     source: "Hasher, Goldstein and Toppino (1977). Statements presented several times, a few weeks apart, are judged truer than new statements.",
     celebre: "Fazio, Brashier, Payne and Marsh (2015): repetition makes the statement “A sari is the pleated skirt worn by Scots” more credible, even among participants who otherwise know that it is a kilt.",
+    celebreSource: "Fazio, Brashier, Payne and Marsh, “Knowledge does not protect against illusory truth”, Journal of Experimental Psychology: General, 2015",
     distinction: "Repeating a claim makes it more credible; mere exposure to a stimulus makes it more pleasant."
   },
   "biais:barnum": {
@@ -504,7 +513,6 @@
       "A teacher hands out the same “personality profile” to the whole class, presented as personalised. Almost all the pupils find it a close match."],
     parade: "Ask whether the description would be just as accurate for someone else. Demand precise, verifiable predictions.",
     source: "Bertram Forer (1949). The name “Barnum effect” was proposed by Paul Meehl (1956).",
-    celebre: "In 1948, Bertram Forer gave his 39 students a “personalised profile” that was in fact identical for everyone and taken from an astrology book. The average accuracy rating they gave it was 4.26 out of 5.",
     distinction: "The Barnum effect comes from the vagueness of a description, which suits almost everyone; confirmation bias, from the way we select favourable information."
   },
   "biais:illusion-controle": {
@@ -520,6 +528,7 @@
     parade: "Identify what really depends on you. Ask whether the result would change if someone else acted in your place.",
     source: "Ellen Langer (1975), “The illusion of control”.",
     celebre: "In Langer’s experiment, participants who had chosen their own lottery ticket asked on average $8.67 to sell it back, against $1.96 for those who had been assigned the ticket. Klusowski, Small and Simmons (2021) dispute this interpretation: the effect rarely appears in better-controlled experiments.",
+    celebreSource: "Langer, “The illusion of control”, Journal of Personality and Social Psychology, 1975; Klusowski, Small and Simmons, Psychological Science, 2021",
     celebre2: "In 1967, the sociologist James Henslin published his observations of St. Louis cab drivers playing dice: they believed that a hard throw produces a high number and a soft throw a low one, took their time, concentrated and talked to the dice. None of these gestures changes how a die lands. Ellen Langer cited these observations in 1975, in the paper in which she described the illusion of control.",
     celebre2Source: "James Henslin, “Craps and Magic”, American Journal of Sociology, 1967; Clark and Wohl, Addiction, 2022",
     distinction: "The illusion of control concerns the ability to influence chance; the gambler’s fallacy, the supposed odds of a draw based on previous ones."
@@ -537,6 +546,7 @@
     parade: "Ask how many patterns you would have found in purely random data. Test the pattern on new data, without knowing in advance what you should find in it.",
     source: "Term introduced by the psychiatrist Klaus Conrad (1958).",
     celebre: "The “face on Mars”, photographed by the Viking 1 probe in 1976 in the Cydonia region. Higher-resolution images from Mars Global Surveyor (1998, 2001) show a simple eroded mesa.",
+    celebreSource: "NASA/JPL, Mars Global Surveyor images, 1998 and 2001; Phil Plait, “The Face on Mars and Other Cases of Cosmic Pareidolia”, Scientific American, 2024",
     celebre2: "In November 2004, a Florida woman, Diana Duyser, auctioned on eBay a ten-year-old grilled cheese sandwich in which she saw the face of the Virgin Mary: the online casino GoldenPalace.com bought it for $28,000. Psychologists call this pareidolia: seeing a definite, meaningful shape in a vague or random stimulus. In 2014, a study titled “Seeing Jesus in toast” won the Ig Nobel Prize in Neuroscience: when told that a face might be hidden in them, its participants “saw” one in 34% of images of pure noise.",
     celebre2Source: "Associated Press, 23 November 2004; Kevin Brooks, “Holy grilled cheese sandwich! What is pareidolia?”, The Conversation, 2013",
     distinction: "Apophenia is the spontaneous perception of a pattern; the Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument."
@@ -553,7 +563,8 @@
       "When a poll is favourable to her candidate, Annie shares it; when it is unfavourable, she suddenly takes an interest in the sample size and the method."],
     parade: "Apply the same level of scrutiny to arguments whatever their conclusion. Ask: would I judge this study the same way if it reached the opposite result?",
     source: "Ziva Kunda (1990), “The case for motivated reasoning”. Hastorf and Cantril (1954), “They saw a game”: after a rough match between Princeton and Dartmouth, 86% of Princeton students blame Dartmouth for starting the rough play, against 36% of Dartmouth students.",
-    celebre: "Kahan, Peters, Dawson and Slovic (2017): the participants most comfortable with numbers interpret a table of results on a skin-rash cream better. When the same figures concern a ban on carrying guns, their answers polarise according to their political views, and the gap is largest among the most numerate.",
+    celebre: "Kahan, Peters, Dawson and Slovic (2017): the participants most comfortable with numbers interpret a table of results on a skin-rash cream better. When the same figures concern a ban on carrying guns, their answers polarise according to their political views, and the gap is largest among the most numerate. A European replication (Connor et al., 2020) finds the effect, but not this wider gap among the most numerate.",
+    celebreSource: "Kahan, Peters, Dawson and Slovic, “Motivated numeracy and enlightened self-government”, Behavioural Public Policy, 2017; Connor, Sullivan, Alfano and Tintarev, Behavioural Public Policy, 2020",
     distinction: "Confirmation bias can be involuntary and apply to any hypothesis; motivated reasoning is driven by the desire to reach a conclusion that matters to us."
   },
   "biais:perseverance": {
@@ -599,6 +610,7 @@
     parade: "Before drawing a conclusion about someone’s character, ask which constraints of the situation could explain their behaviour.",
     source: "Jones and Harris (1967): participants attribute a pro-Castro opinion to the author of a text favourable to Fidel Castro, even knowing that the position had been assigned to him. Lee Ross (1977) gave the phenomenon its current name.",
     celebre: "Ross, Amabile and Steinmetz (1977): participants chosen by lot play the role of questioner, who invents difficult questions, or of contestant. Contestants and observers then judge the questioner to be more knowledgeable, without taking into account the advantage his role gave him.",
+    celebreSource: "Ross, Amabile and Steinmetz, Journal of Personality and Social Psychology, 1977",
     distinction: "The fundamental attribution error concerns the explanation of other people’s behaviour; self-serving bias, that of our own successes and failures."
   },
   "biais:halo": {
@@ -615,6 +627,7 @@
     parade: "Assess each criterion separately, with observable evidence. Where possible, mask irrelevant information (anonymous CVs, anonymous papers).",
     source: "Edward Thorndike (1920), “A constant error in psychological ratings”. The ratings that officers gave their soldiers on distinct qualities (physique, intelligence, loyalty) were too strongly correlated.",
     celebre: "Nisbett and Wilson (1977): students watch a teacher with a Belgian accent, filmed either warm or cold. When he is warm, his appearance and accent are judged appealing; when cold, irritating. Participants deny that his attitude influenced these judgements.",
+    celebreSource: "Nisbett and Wilson, “The halo effect: Evidence for unconscious alteration of judgments”, Journal of Personality and Social Psychology, 1977",
     distinction: "The halo effect extends the impression left by one quality to other qualities; the primacy effect gives more weight to the information received first."
   },
   "biais:faux-consensus": {
@@ -629,7 +642,8 @@
       "A vegetarian since her teens, Camille is convinced that most people her age eat little meat, and is startled by the menu at the staff canteen."],
     parade: "Replace intuition with measurement: survey, user testing, data. Ask whether your circle is representative.",
     source: "Ross, Greene and House (1977).",
-    celebre: "Ross, Greene and House (1977) ask students to walk around campus wearing an advertising sandwich board. Those who agree estimate that a majority of students would agree too; those who refuse, that a majority would refuse.",
+    celebre: "Ross, Greene and House (1977) ask students to walk around campus for half an hour wearing a large sandwich board. Those who agree estimate that a majority of students would agree too; those who refuse, that a majority would refuse.",
+    celebreSource: "Ross, Greene and House, “The false consensus effect”, Journal of Experimental Social Psychology, 1977",
     distinction: "The false consensus effect concerns the opinions and tastes we attribute to others; the curse of knowledge, the knowledge we assume is shared."
   },
   "biais:conformisme": {
@@ -645,6 +659,7 @@
     parade: "State your opinion before hearing others’. In a group, a single dissenter is enough to greatly reduce the pressure: someone has to dare to be that person.",
     source: "Solomon Asch (1951, 1956).",
     celebre: "In Asch’s experiments, a participant has to say which of three lines is the same length as a reference line, after several confederates who all give the same wrong answer. About three quarters of participants go along with this obviously wrong answer at least once. Conformity drops sharply as soon as one other participant gives the right answer.",
+    celebreSource: "Asch, “Opinions and Social Pressure”, Scientific American, 1955",
     distinction: "Conformity is individual: one person aligns with a group’s opinion. Groupthink is collective: a whole group decides badly, for lack of critical examination."
   },
   "biais:pensee-groupe": {
@@ -659,7 +674,6 @@
       "A very united management team approves a takeover plan in an hour; nobody asks for outside advice, and a member who has doubts keeps them to himself."],
     parade: "Appoint a “devil’s advocate”, collect opinions anonymously, have the person in charge speak last, consult outside experts.",
     source: "Irving Janis (1972), “Victims of Groupthink”. Analyses in particular the Bay of Pigs invasion (1961), decided by the Kennedy administration despite doubts that several participants kept to themselves in meetings.",
-    celebre: "Challenger (1986). The day before the launch, engineers at Morton Thiokol, including Roger Boisjoly, recommend not launching in the cold, because of the O-rings. Under pressure from NASA, the company’s management reverses that advice. The shuttle breaks apart 73 seconds after liftoff.",
     distinction: "Groupthink is a collective failure of deliberation; conformity, one person’s alignment with the majority view."
   },
   "biais:autorite": {
@@ -674,7 +688,8 @@
       "During a drill, a nurse receives a phone order to give a drug at an excessive dose from a “doctor” she does not know; she is about to do it without checking."],
     parade: "Distinguish the legitimacy of a person from the legitimacy of a request. Put in place procedures that explicitly allow anyone, whatever their rank, to stop a dangerous action.",
     source: "Stanley Milgram (1963). 65% of participants administered what they believed to be electric shocks of up to 450 volts to another participant, on the orders of an experimenter.",
-    celebre: "Hofling et al. (1966): a fake doctor orders night-shift nurses by phone to give 20 mg of a fictitious drug, “Astroten”, whose label states a maximum dose of 10 mg. 21 nurses out of 22 prepare to do so before being stopped. A replication under more realistic conditions (Rank and Jacobson, 1977) finds only 2 out of 18.",
+    celebre: "Hofling et al. (1966): an unknown doctor orders night-shift nurses by phone to give an excessive dose of a drug they do not know. All but one prepare to do so before being stopped. A replication attempt (Rank and Jacobson, 1977) fails to reproduce this result.",
+    celebreSource: "Hofling et al., “An experimental study in nurse-physician relationships”, Journal of Nervous and Mental Disease, 1966; Rank and Jacobson, Journal of Health and Social Behavior, 1977",
     distinction: "Obedience to authority consists of following orders; the appeal to authority, of believing a claim because an authority supports it."
   },
   "biais:exposition": {
@@ -690,6 +705,7 @@
     parade: "Ask whether a preference rests on criteria or merely on familiarity. Compare the options on objective elements.",
     source: "Robert Zajonc (1968). Chinese ideograms and invented words are judged more positively by participants who do not understand them, the more often they have seen them.",
     celebre: "Mita, Dermer and Knight (1977): people are shown a photo of themselves and the same photo reversed. They prefer the mirror image, the one they see every day, whereas their friends prefer the normal photo.",
+    celebreSource: "Mita, Dermer and Knight, “Reversed facial images and the mere-exposure hypothesis”, Journal of Personality and Social Psychology, 1977",
     distinction: "The mere exposure effect concerns what we like; the illusory truth effect, what we believe to be true."
   },
   "biais:malediction-savoir": {
@@ -705,6 +721,7 @@
     parade: "Have a beginner read it or test it. Spell out the “obvious” steps and define every term.",
     source: "Camerer, Loewenstein and Weber (1989) introduced the expression in economics.",
     celebre: "Elizabeth Newton (1990): participants tap out the rhythm of a well-known song on a table and estimate that the listener will recognise it one time in two. In reality, fewer than 3% of tunes are recognised: the tapper hears the melody in their head, while the listener hears only knocks.",
+    celebreSource: "Elizabeth L. Newton, “The rocky road from actions to intentions”, PhD thesis, Stanford University, 1990; Chip and Dan Heath, “The Curse of Knowledge”, Harvard Business Review, 2006",
     distinction: "The curse of knowledge concerns what others know; the false consensus effect, what they think or prefer."
   },
   "biais:endogroupe": {
@@ -720,6 +737,7 @@
     parade: "Evaluate blind where possible. Ask whether you would judge a person from another group the same way if they had done exactly the same thing.",
     source: "Henri Tajfel, Michael Billig, Robert Bundy and Claude Flament (1971), the minimal group paradigm: teenagers in Bristol, split into two groups according to their supposed preference for Klee or Kandinsky, award more rewards to members of their own group, to the point of sacrificing part of the total gain to widen the gap with the other group.",
     celebre: "In April 1968, the day after the assassination of Martin Luther King, the schoolteacher Jane Elliott divides her class in Riceville, Iowa, by eye colour and declares one group superior. Within a day, disparagement and favouritism appear among the pupils. It was a classroom demonstration, not a controlled experiment.",
+    celebreSource: "PBS Frontline, “A Class Divided”, 1985; Maykel Verkuyten, “Group Identity and Ingroup Bias”, Human Development, 2021",
     distinction: "The false consensus effect is believing that others think as we do; ingroup bias is judging more favourably those who belong to the same group as us."
   },
   "biais:dunning-kruger": {
@@ -734,7 +752,8 @@
       "In a grammar contest, most of the candidates who made the most mistakes thought they were above average."],
     parade: "Seek external feedback and objective assessments. Treat the feeling of mastery as no measure of competence.",
     source: "Kruger and Dunning (1999). Participants in the bottom quartile (around the 12th percentile) estimated themselves on average above the 60th percentile. Caveat: part of the effect is explained by statistical artefacts (regression to the mean, the “better than average” effect). The size of the effect remains debated.",
-    celebre: "In 1995, in Pittsburgh, McArthur Wheeler robbed two banks with his face uncovered, convinced that the lemon juice he had smeared on it made him invisible to cameras. This news item inspired the study by Dunning and Kruger.",
+    celebre: "In 1995, in Pittsburgh, McArthur Wheeler robbed two banks with his face uncovered, convinced that the lemon juice he had smeared on it made him invisible to cameras. Kruger and Dunning open the 1999 article that describes the effect with this news item.",
+    celebreSource: "Kruger and Dunning, “Unskilled and unaware of it”, Journal of Personality and Social Psychology, 1999",
     distinction: "The Dunning-Kruger effect links self-overestimation to a lack of competence; overprecision also affects experts, whose margins of error are too narrow."
   },
   "biais:planification": {
@@ -749,7 +768,8 @@
       "A town announces the opening of the new media library for the start of the school year, without taking into account that all its recent building projects have run a year late."],
     parade: "Start from the actual durations of comparable projects (“reference class forecasting”), then adjust. Add an explicit margin.",
     source: "Kahneman and Tversky (1979). Buehler, Griffin and Ross (1994): students estimate on average that they will finish their dissertation in 34 days; it takes them 56 on average.",
-    celebre: "Flyvbjerg, Holm and Buhl (2002) study 258 major transport infrastructure projects: costs are underestimated in nearly 9 cases out of 10, with an average overrun of 28%. Berlin Brandenburg Airport, planned for 2011, opened in 2020.",
+    celebre: "Flyvbjerg, Holm and Buhl (2002) study 258 major transport infrastructure projects: costs are underestimated in nearly 9 cases out of 10, with an average overrun of 28%. The authors see this first as deliberate underestimation. Flyvbjerg later linked these overruns to the planning fallacy, alongside this element of calculation.",
+    celebreSource: "Flyvbjerg, Holm and Buhl, “Underestimating costs in public works projects: Error or lie?”, Journal of the American Planning Association, 2002; Flyvbjerg, International Journal of Project Management, 2013",
     distinction: "The planning fallacy is a form of optimism applied to the time and cost of our own projects; it persists even when we know that previous projects ran late. Optimism bias concerns, more broadly, the odds of any event, good or bad."
   },
   "biais:autocomplaisance": {
@@ -764,7 +784,8 @@
       "When his pupils pass the exam, a teacher sees the quality of his teaching; when they fail, he blames their lack of work."],
     parade: "Apply the same type of explanation to successes and failures. Ask what share belongs to chance or context in both cases.",
     source: "Miller and Ross (1975), a review of work on attributions of success and failure.",
-    celebre: "Bettman and Weitz (1983), on shareholder letters in annual reports: good results are attributed mostly to internal factors (strategy, teams), bad ones to external factors (economic conditions, weather, regulation).",
+    celebre: "Bettman and Weitz (1983) analyse the letters to shareholders in 181 annual reports published in 1972 and 1974: poor results are attributed, more than good ones, to causes that are external, temporary and beyond management’s control. It is the same self-serving pattern as in individuals.",
+    celebreSource: "Bettman and Weitz, “Attributions in the board room”, Administrative Science Quarterly, 1983",
     distinction: "Self-serving bias explains our own successes and failures in a flattering way; the fundamental attribution error explains other people’s behaviour by their personality."
   },
   "biais:optimisme": {
@@ -780,6 +801,7 @@
     parade: "Reason from the statistics of the general population, then justify any departure in your own favour with specific facts.",
     source: "Neil Weinstein (1980). Students rate their own chances of experiencing various negative events as lower than their classmates’, and their chances of positive events as higher.",
     celebre: "Ola Svenson (1981): 93% of a sample of American students and 69% of a Swedish sample consider themselves more skilful drivers than the median driver. By definition, only half can be. The result was replicated by Koppel et al. (Meta-Psychology, 2023) in a preregistered study of 1,203 participants. This result illustrates the “better-than-average” effect, a neighbour of optimism bias: what people overrate here is their abilities, not their chances of future events.",
+    celebreSource: "Svenson, “Are we all less risky and more skillful than our fellow drivers?”, Acta Psychologica, 1981; Koppel et al., Meta-Psychology, 2023",
     distinction: "Optimism bias skews how we rate our chances of future events, good or bad; overprecision overstates the accuracy of our own estimates."
   },
   "biais:angle-mort": {
@@ -811,6 +833,7 @@
     parade: "Deliberately widen your ranges. Estimate the lower bound (“I’m almost certain it’s at least…”) and the upper bound separately. Write down your forecasts to measure your own calibration.",
     source: "Alpert and Raiffa (1969 report, published in 1982). Moore and Healy (2008) distinguish overprecision from overestimation of one’s abilities and the “better than average” effect.",
     celebre: "In Alpert and Raiffa’s study, students had to give 98% confidence intervals: the true value fell outside in 42% of cases, instead of 2%. For 90% intervals, studies typically find that the true value is included in only 30 to 60% of cases (McKenzie, Liersch and Yaniv, 2008).",
+    celebreSource: "Alpert and Raiffa, in Kahneman, Slovic and Tversky (eds), “Judgment under Uncertainty”, Cambridge University Press, 1982; McKenzie, Liersch and Yaniv, Organizational Behavior and Human Decision Processes, 2008",
     distinction: "Overprecision concerns the width of margins of error, in beginners and experts alike; the Dunning-Kruger effect, the overestimation of their level by the least competent."
   },
   "sophismes:ad-hominem": {
@@ -879,7 +902,8 @@
       "“A famous physicist has stated that this meditation method cures anxiety: so it’s proven.”"],
     parade: "Ask whether the person is competent in that precise field, whether they express the consensus of their discipline, and what evidence they rely on.",
     source: "Latin name proposed by John Locke (An Essay Concerning Human Understanding, 1690, Book IV, Chapter 17).",
-    celebre: "Linus Pauling, twice a Nobel laureate (chemistry in 1954, peace in 1962), promoted from the 1970s large doses of vitamin C against the common cold, then against cancer. Clinical trials did not confirm these effects, but his prestige lastingly fixed the idea in the public mind.",
+    celebre: "Linus Pauling, twice a Nobel laureate (chemistry in 1954, peace in 1962), promoted large doses of vitamin C from 1970 against the common cold, then against cancer, although medicine was not his field. Trials did not confirm the promised effects; against cancer, two Mayo Clinic trials found no benefit. Yet his prestige lastingly fixed the idea in the public mind.",
+    celebreSource: "Harry Collins and Trevor Pinch, “Dr. Golem”, University of Chicago Press, 2005; Joe Schwarcz, McGill University, 2024",
     celebre2: "From 1946 to 1952, Camel cigarette advertisements claimed: “More doctors smoke Camels than any other cigarette”, based on a “nationwide” survey of 113,597 doctors. The historians Martha Gardner and Allan Brandt (2006) note that most doctors appear to have been surveyed just after receiving free cartons of Camels. Above all, the brand doctors smoke says nothing about whether tobacco is safe: the advertisements borrowed their authority to reassure smokers.",
     celebre2Source: "Martha Gardner and Allan Brandt, “‘The doctors’ choice is America’s choice’”, American Journal of Public Health, 2006",
     distinction: "The appeal to authority consists of believing a claim because an authority supports it; obedience to authority, of following its orders."
@@ -912,7 +936,8 @@
       "“Hazing has existed in this school since its founding: it’s a custom, there’s no reason to ban it.”"],
     parade: "Ask what reasons, apart from age, justify the practice.",
     source: "Jeremy Bentham, “The Book of Fallacies” (1824), Part I, chapter 2: “The Wisdom of our Ancestors, or Chinese Argument”.",
-    celebre: "Bloodletting was practised in medicine for more than two millennia. In December 1799, George Washington, suffering from a severe throat infection, was bled four times in about twelve hours. Estimates of the volume taken range from 2.4 to 3.7 litres, 40% or more of his blood. He died that same evening.",
+    celebre: "Bloodletting was practised in medicine for more than two millennia, justified by the theory of humours and by its very age. In December 1799, George Washington, suffering from a severe throat infection, was bled four times in about twelve hours: at least 2.4 litres, 40% or more of his blood. He died that same evening.",
+    celebreSource: "Harriet Hall, “Popular Medical Fallacies”, Skeptic, 2008; Howard Markel, PBS NewsHour, 2014",
     distinction: "The appeal to tradition invokes the age of a practice; the appeal to nature, its natural character."
   },
   "sophismes:nature": {
@@ -944,6 +969,7 @@
     parade: "Acknowledge the emotion, then return to the question: “I understand, but what are the reasons to think it is true?”",
     source: "In the Rhetoric (Book I, chapter 2), Aristotle distinguishes pathos (emotion), ethos (the speaker’s credibility) and logos (reasoning).",
     celebre: "“Daisy” (1964), a Lyndon Johnson campaign ad: a little girl pulls the petals off a daisy, then a countdown ends in a nuclear explosion. The ad contains no argument about his opponent’s programme; it merely suggests danger.",
+    celebreSource: "Museum of the Moving Image, “The Living Room Candidate”, “Peace, Little Girl (Daisy)” ad, 1964; TIME, 2014",
     distinction: "The appeal to emotion stirs a feeling in place of reasons; the appeal to consequences judges a claim true or false according to whether its effects would be desirable."
   },
   "sophismes:consequences": {
@@ -974,7 +1000,6 @@
       "“This grammar rule comes from Latin, a dead language: it has no reason to exist any more.”"],
     parade: "Separate the history of an idea from its justification: “Its origin doesn’t tell us whether it is true. What lets us judge it today?”",
     source: "Hans Reichenbach (1938) distinguishes the context of discovery of an idea from its context of justification.",
-    celebre: "August Kekulé said he found the ring structure of benzene (1865) by dreaming of a snake biting its own tail. This dreamlike origin takes nothing away from the validity of the structure, established by other means.",
     distinction: "The personal attack targets the person who defends an idea; the genetic fallacy, the historical origin of that idea."
   },
   "sophismes:ad-baculum": {
@@ -1023,6 +1048,7 @@
     parade: "Return explicitly to the question: “That’s a different subject. On the question asked, what is your answer?”",
     source: "The English expression is said to come from an anecdote by the journalist William Cobbett (1807): a smoked herring dragged across the ground to throw hounds off a scent.",
     celebre: "The “Chewbacca defense” from the series South Park (1998), a parody of Johnnie Cochran’s closing argument at the O. J. Simpson trial: the lawyer points out that Chewbacca lives on Endor, which “does not make sense”, and concludes that the jury must acquit.",
+    celebreSource: "Robert Arp, “The Chewbacca Defense: A South Park Logic Lesson”, in Irwin and Johnson (eds), Introducing Philosophy through Pop Culture, Wiley-Blackwell, 2010",
     distinction: "The red herring changes the subject; the straw man stays on the subject, but distorts the opposing position."
   },
   "sophismes:question-piege": {
@@ -1083,7 +1109,6 @@
       "“Either we close the municipal swimming pool completely, or we raise everyone’s taxes.” Neither adjusted fees nor reduced hours are considered."],
     parade: "Look for intermediate or different options: “Why only these two possibilities?”",
     source: "Described in the classical logic tradition.",
-    celebre: "George W. Bush, speech to Congress of 20 September 2001: “Either you are with us, or you are with the terrorists.”",
     distinction: "The false dilemma artificially reduces the options to two; the middle ground fallacy assumes the truth lies halfway between two positions."
   },
   "sophismes:juste-milieu": {
@@ -1133,6 +1158,7 @@
     parade: "Compare scale and evidence, not just category: “Are the two comparable in seriousness, frequency, soundness?”",
     source: "Studied in research on the media coverage of science under the name “false balance”. Maxwell and Jules Boykoff, “Balance as bias” (Global Environmental Change, 2004): in the US prestige press from 1988 to 2002, the pursuit of balance drew popular discourse away from the scientific consensus on global warming.",
     celebre: "In 2011, a report commissioned by the BBC Trust from the geneticist Steve Jones criticised the BBC for giving excessive attention to fringe opinions in its science coverage, notably on climate, in the name of an overly rigid application of impartiality.",
+    celebreSource: "BBC Trust, “Review of impartiality and accuracy of the BBC’s coverage of science”, report by Steve Jones, July 2011",
     distinction: "The middle ground fallacy concludes that the truth lies between two positions; false equivalence asserts that two positions or two facts are equal."
   },
   "sophismes:nirvana": {
@@ -1163,7 +1189,8 @@
       "“The new mayor took office in March, and unemployment fell in April: it’s thanks to him.”"],
     parade: "Ask what would have happened without A. Only a comparison with a control group allows you to conclude there is an effect.",
     source: "Aristotle, Rhetoric (Book II, chapter 24): “taking what is not the cause for the cause”, because one thing happened at the same time as, or after, another. His example: Demades blamed all the evils on Demosthenes’ policy, because the war followed it.",
-    celebre: "In 1998, Andrew Wakefield published in The Lancet a study of 12 children suggesting a link between the MMR vaccine and autism, relying notably on symptoms appearing after vaccination. But the first signs of autism often appear at the age when this vaccine is given. The paper was retracted in 2010, and large studies have found no link.",
+    celebre: "In 1998, Andrew Wakefield published in The Lancet a study of 12 children suggesting a link between the MMR vaccine and autism: for eight of them, the parents dated the first problems to the vaccination. But this vaccine is given at the age when the first signs of autism become visible: symptoms appearing shortly after the injection were to be expected, even with no link at all. The paper was retracted in 2010.",
+    celebreSource: "Wakefield et al., The Lancet, 1998 (retracted in 2010); Children’s Hospital of Philadelphia, Vaccine Education Center, “Vaccines and Autism”",
     distinction: "Post hoc relies on succession in time (A then B); mistaking correlation for causation, on joint variation (A and B together)."
   },
   "sophismes:correlation": {
@@ -1179,7 +1206,8 @@
       "“The neighbourhoods with the most firefighters are those with the most fires: firefighters cause fires.”"],
     parade: "Look for a common factor, consider reverse causation, and ask whether there is a controlled study (a randomised trial).",
     source: "Tyler Vigen, “Spurious Correlations” (2015): for example, the number of films starring Nicolas Cage and the number of swimming-pool drownings in the United States.",
-    celebre: "Hormone therapy for the menopause: observational studies showed that treated women had less heart disease. In 2002, the Women’s Health Initiative randomised trial found instead a slight increase in risk. In the observational studies, the women taking the treatment were, on average, better off and in better health.",
+    celebre: "Hormone therapy for the menopause: observational studies showed that treated women had less heart disease. In 2002, the Women’s Health Initiative randomised trial (oestrogen plus progestin) found instead a slight increase in risk. One explanation put forward: in the observational studies, the women taking the treatment were, on average, better off and in better health than the others.",
+    celebreSource: "Writing Group for the WHI Investigators, JAMA, 2002; Lawlor, Davey Smith and Ebrahim, International Journal of Epidemiology, 2004",
     celebre2: "In 2004, three Berlin researchers published “New evidence for the theory of the stork” in an epidemiology journal. From 1991 to 1999, out-of-hospital births in Berlin rose along with the number of stork pairs in neighbouring Brandenburg, a statistically significant correlation; births in hospital did not follow. The article describes itself as a humorous case study: it shows how a coincidental statistical association can lend a popular belief the appearance of scientific endorsement.",
     celebre2Source: "Höfer, Przyrembel and Verleger, “New evidence for the theory of the stork”, Paediatric and Perinatal Epidemiology, 2004",
     distinction: "Mistaking correlation for causation relies on joint variation; post hoc, on mere succession in time."
@@ -1197,7 +1225,6 @@
       "“If we let café terraces stay open until midnight, soon there will be noise all night, then fights, and the neighbourhood will become unlivable.”"],
     parade: "Ask for each link in the chain to be justified: “Why would B necessarily follow from A?”",
     source: "Douglas Walton, “Slippery Slope Arguments” (1992): not all arguments of this type are fallacious; they are legitimate when each step is supported.",
-    celebre: "The “domino theory”, set out by President Eisenhower on 7 April 1954: if Indochina fell under communist control, the whole of Southeast Asia would follow. It was used to justify American involvement in Vietnam.",
     distinction: "The slippery slope announces a chain of undemonstrated steps; the appeal to consequences rejects a claim because of its consequences, with no intermediate chain."
   },
   "sophismes:tireur-elite": {
@@ -1293,6 +1320,7 @@
     parade: "Ask for the full data set, the full period, and how the selection was made. Prefer meta-analyses to isolated studies.",
     source: "Publication bias, whereby positive results are published more often than null results, is an institutional form of it: Robert Rosenthal called it “the file drawer problem” (Psychological Bulletin, 1979).",
     celebre: "Those who deny global warming have long claimed that the climate has not warmed “since 1998”. That year was exceptionally hot because of a strong El Niño episode: taking it as a starting point hid the long-term trend.",
+    celebreSource: "Easterling and Wehner, “Is the climate warming or cooling?”, Geophysical Research Letters, 2009",
     distinction: "Cherry-picking discards the unfavourable data; hasty generalisation concludes from too little data."
   },
   "sophismes:affirmation-consequent": {
@@ -1355,6 +1383,7 @@
     parade: "Remind the person that the burden of proof lies with whoever makes the claim. Bertrand Russell: we cannot prove that no teapot is orbiting the Sun, but that is no reason to believe in one.",
     source: "Latin name proposed by John Locke (An Essay Concerning Human Understanding, 1690, Book IV, Chapter 17), for whom the argument consists in requiring the opponent to accept what is put forward as proof or to provide a better one. Bertrand Russell, “celestial teapot” (1952).",
     celebre: "Joseph McCarthy (1950), about a person on his list of alleged communists: “I do not have much information on this except the general statement of the agency that there is nothing in the files to disprove his Communist connections.”",
+    celebreSource: "Richard Rovere, Senator Joe McCarthy, 1959; Douglas Walton, “The appeal to ignorance, or argumentum ad ignorantiam”, Argumentation, 1999",
     distinction: "The appeal to ignorance holds a claim true for lack of contrary evidence; moving the goalposts rejects the evidence provided by changing the requirement."
   },
   "sophismes:sophisme-sophisme": {
@@ -1402,6 +1431,7 @@
     parade: "Go back to the full source and read what comes before and after. Ask whether the author would endorse the proposed interpretation.",
     source: "The Talk.Origins Archive’s “Quote Mine Project” documents biologists’ words twisted in debates about evolution: short passages stripped of their context, to the point of making them say the opposite of what their authors meant.",
     celebre: "In On the Origin of Species (1859), Darwin writes that supposing the eye could have formed by natural selection “seems, I freely confess, absurd in the highest possible degree”. The sentence is often quoted alone, whereas Darwin immediately explains why this difficulty is only apparent, describing the intermediate stages observed in nature.",
+    celebreSource: "Charles Darwin, On the Origin of Species, 1859, chapter 6; TalkOrigins Archive, “Quote Mine Project”",
     distinction: "Cherry-picking selects data from among others; quoting out of context cuts up a statement to change its meaning."
   },
   "sophismes:continuum": {
