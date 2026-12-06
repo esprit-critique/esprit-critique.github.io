@@ -2,7 +2,7 @@
 // Dans l'en-tête, sur toutes les pages. Tolérante aux accents, à la casse et à l'ordre des mots ; « B 10 » ou « s7 »
 // ouvre une fiche par son numéro. Au clavier : flèches pour parcourir, Entrée pour ouvrir, Échap pour fermer.
 // Sur la liste des fiches, la même barre filtre la liste (app.js, rechercheDansFiches) et n'ouvre pas de menu.
-// Dépend de app.js (normaliser, casSources, rechercheDansFiches, TYPES, rechercheNumero, texteRecherche, el, lienVers) et de ateliers.js (tousLesAteliers).
+// Dépend de app.js (normaliser, casSources, noterPosition, rechercheDansFiches, TYPES, rechercheNumero, texteRecherche, el, lienVers) et de ateliers.js (tousLesAteliers).
 
 const RECHERCHE = { index: null, resultats: [], actif: -1 };
 const RECHERCHE_MAX = 12;   // résultats affichés au plus ; le reste est signalé
@@ -191,6 +191,7 @@ function fermerRecherche(effacer) {
 
 // Ouvre le résultat choisi : l'adresse change, la page s'affiche (afficherPage, dans app.js)
 function ouvrirResultat(adresse) {
+  noterPosition();   // ouvert au clavier, sans clic : la position de la page quittée, pour le bouton Retour (app.js)
   fermerRecherche(true);
   $("recherche-globale").blur();
   if (location.hash === adresse) afficherPage(); else location.hash = adresse;

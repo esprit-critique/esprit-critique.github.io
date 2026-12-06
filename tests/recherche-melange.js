@@ -59,6 +59,29 @@ const ok = (libelle, condition, detail = '') => {
   ok('Échap referme la liste sans effacer le texte', (await p.getAttribute('#recherche-globale', 'aria-expanded')) === 'false' && (await p.inputValue('#recherche-globale')) === 'ancrage');
   await p.keyboard.press('Escape');
   ok('Échap une seconde fois efface la recherche', (await p.inputValue('#recherche-globale')) === '');
+  // Retour arrière après un résultat ouvert au clavier : la page quittée retrouve sa position. En page normale, la
+  // transition de vue redessine après la restauration du navigateur : sans la position notée, la page remontait en haut.
+  // À 1 280 px, l'en-tête est collant : on cherche sans remonter en haut de la page (à 390 px, on remonte au champ)
+  const pRetour = await nouvellePage(1280, 900);
+  await pRetour.goto(SITE);
+  for (const page of ['#guide', '#ateliers']) {
+    const p = pRetour;
+    await p.evaluate(h => { location.hash = h; }, page);
+    await p.waitForTimeout(500);
+    await p.evaluate(() => window.scrollTo(0, 1200));
+    await p.waitForTimeout(100);
+    await chercher(p, 'ancrage');
+    // Mesurée après la saisie : Playwright fait défiler la page pour montrer le champ avant d'y écrire
+    const yAvant = await p.evaluate(() => Math.round(window.scrollY));
+    await p.keyboard.press('ArrowDown');
+    await p.keyboard.press('Enter');
+    await p.waitForTimeout(500);
+    await p.goBack();
+    await p.waitForTimeout(800);
+    const yApres = await p.evaluate(() => Math.round(window.scrollY));
+    ok('retour arrière vers ' + page + ' après une recherche : même position', yAvant > 500 && Math.abs(yApres - yAvant) < 5, 'avant ' + yAvant + ', après ' + yApres);
+  }
+  await pRetour.close();
   await p.close();
 
   // ---------- Thèmes des ateliers ----------

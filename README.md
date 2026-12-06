@@ -10,17 +10,19 @@ pour l'utiliser comme une application.
 
 ## Ce qu'on y trouve
 
-- **90 fiches** : 51 biais cognitifs et 39 sophismes, avec définition, mécanisme, exemple, cas célèbre,
-  « ne pas confondre avec », parade et sources. 37 fiches sont illustrées.
+- **90 fiches** : 51 biais cognitifs et 39 sophismes, avec définition, mécanisme, exemple, « ne pas confondre
+  avec », parade et sources. 37 fiches sont illustrées ; 59 ont un cas célèbre sourcé (deux pour 13 d'entre elles,
+  qui alternent d'un jour à l'autre), réunis avec leurs sources dans le guide (« Cas célèbres et leurs sources »).
 - **Un quiz** à révision espacée : les notions ratées reviennent après 1, 3, 7, 14 puis 30 jours. On y indique sa
   certitude (les erreurs commises en étant sûr reviennent dès le lendemain) ; un mode « Notions proches » oppose
   chaque notion à sa voisine ; un mode « Réponse libre » demande de retrouver le nom de mémoire ; les révisions
   prévues s'exportent dans un agenda (fichier .ics). Après chaque réponse, « Trouver l'indice » demande de toucher le
   passage de la situation qui trahit la notion. Chaque fiche a quatre situations : les révisions utilisent en priorité
   les deux dernières, pour ne pas reconnaître un texte déjà lu.
-- **Une recherche dans tout le site** (en haut de chaque page) : fiches, ateliers, expériences de pensée, guide et lexique ; accents et casse ignorés, « B 10 » ouvre une fiche, flèches et Entrée au clavier.
+- **Une recherche dans tout le site** (en haut de chaque page) : fiches, ateliers, expériences de pensée, guide, lexique, puis les faits sourcés ; accents et casse ignorés, « B 10 » ouvre une fiche, flèches et Entrée au clavier.
 - **Planche de Galton** (en tête des thèmes de la page Ateliers) : vingt questions, une à la fois, tirées au hasard dans les jeux les plus rapides (une question peut être passée), puis un bilan avec un anneau par catégorie. Les réponses ne sont pas enregistrées. Un thème qui compte au moins trois jeux rapides se joue aussi seul en mélange (`#chiffres/melange/<thème>`).
-- **Un défi du jour** : dix questions difficiles, les mêmes pour tout le monde, une tentative par jour.
+- **La pièce du jour** (sur l'accueil) : un document fictif à expertiser, puis sa contre-expertise (voir plus bas).
+  Le défi de dix questions reste accessible en « Défi libre ».
 - **53 ateliers**, dont le Grand test. La page Ateliers les range en onze thèmes de deux à six ateliers, chacun sur sa page (`#ateliers/<thème>`, `THEMES_ATELIERS` dans `ateliers.js`) ; le profil les compte par domaine :
   - *le monde en chiffres* : état du monde, causes de décès, duels entre 155 pays (démographie, économie,
     géopolitique), cartes mentales, ordres de grandeur, chronologie ;
@@ -44,7 +46,7 @@ pour l'utiliser comme une application.
 - **Un portrait** qui rassemble ce que vos réponses révèlent : étalonnage, ancrage, perception du hasard…
 - **Relancer le hasard** : une fiche tirée au hasard ouvre un bandeau de tirage (touche R, carte précédente, périmètre) ;
   un mode « Cartes » recto verso ; un défi libre partageable (`#defi/<graine>`) ; l'illusion du jour sur l'accueil.
-- **Des parcours** : neuf chemins à travers les fiches et les ateliers (« Premiers pas », « Les chiffres qui trompent »…),
+- **Des parcours** : seize chemins à travers les fiches et les ateliers (« Premiers pas », « Les chiffres qui trompent »…),
   avec un quiz ciblé ; rien n'est verrouillé.
 - **Des images à partager** (une fiche, son grade), dessinées sur l'appareil ; l'aide des raccourcis clavier (touche `?`).
 - **Synchronisation chiffrée** entre appareils, facultative et sans adresse électronique (Profil, Réglages ;
@@ -221,17 +223,17 @@ source primaire (marquées « à vérifier » dans les cartes et le fichier à r
 Pour l'essayer sur son ordinateur : `tests/lancer.sh grand` fabrique une copie d'essai (`static/_site-grand.html`,
 drapeaux à true) le temps du banc ; on peut aussi le faire à la main, sans jamais modifier `grand-test.js`.
 
-## La pièce du jour (en préparation)
+## La pièce du jour
 
 Chaque jour, un document fictif (brève, publicité, sondage, publication, communiqué d'étude, bulletin municipal), le
 même pour tous à un niveau donné, à expertiser : repérer ce qui trompe, nommer le procédé, chiffrer, conclure ; puis la
-contre-expertise, calculée à partir de la vérité cachée de la pièce, et la pièce rectifiée. Elle remplacera la carte
+contre-expertise, calculée à partir de la vérité cachée de la pièce, et la pièce rectifiée. Elle a remplacé la carte
 « Défi du jour » de l'accueil (le défi reste en « Défi libre »).
 
-**Pas encore publiée** : `PIECE_VISIBLE = false` dans `static/piece.js` ; la bascule appartient au propriétaire,
-après relecture de `tests/piece-a-relire.md` (`RELECTURE_PIECE` dans `static/piece-donnees.js`). Brief, plan et
-journal : `tests/piece-brief.md`, `tests/piece-plan.md`, `tests/piece-journal.md`. Pour l'essayer :
-`tests/lancer.sh piece` fabrique une copie d'essai (`static/_site-piece.html`, drapeau à true) le temps du banc.
+**Publiée le 1er décembre 2026** (`PIECE_VISIBLE = true` dans `static/piece.js`), niveaux 1 à 4, après relecture des
+textes déclarée par le propriétaire (`RELECTURE_PIECE` dans `static/piece-donnees.js`). Reste à faire : le niveau 5
+(dossier de deux feuilles). Brief, plan et journal : `tests/piece-brief.md`, `tests/piece-plan.md`,
+`tests/piece-journal.md`.
 
 | Fichier | Contenu |
 |---|---|

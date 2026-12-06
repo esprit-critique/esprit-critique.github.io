@@ -565,6 +565,15 @@ f.onload = async () => {
     await aller("quiz");
     const qR = w.eval("quiz").serie.find(q => q.fiche.id === "ancrage" && q.type === "biais");
     ok("révision : situation supplémentaire en priorité", !!qR && qR.cas === qR.fiche.casSup[1], "mode " + w.eval("quiz").mode + ", série " + w.eval("quiz").serie.map(q => q.fiche.id).join(",") + ", cas " + (qR ? qR.cas.slice(0, 50) : "absent"));
+    // Moins de dix notions dues : la série est complétée (notions vues les moins solides, notions nouvelles), étiquetées
+    const sRev = w.eval("quiz").serie, nDues = w.eval("clesAReviser().length");
+    const cleRev = q => w.eval("cleFiche")(q.type, q.fiche);
+    ok("révision : série complétée à 10, notions dues d'abord, sans doublon", sRev.length === 10 && nDues >= 1 && sRev.slice(0, nDues).every(q => w.eval("memoire")[cleRev(q)].d <= w.eval("aujourdHui()")) && new Set(sRev.map(cleRev)).size === 10, sRev.length + " questions, " + nDues + " dues");
+    // Étiquette : « Nouvelle notion » ou « Pour consolider » selon la mémoire ; aucune sur une notion due
+    const etiq = q => { const e = w.eval("etiquetteRevision")(q); return e ? e.textContent : null; };
+    const memRev = w.eval("memoire"), aujRev = w.eval("aujourdHui()");
+    const etiqFausses = sRev.filter(q => { const m = memRev[cleRev(q)]; return etiq(q) !== (!m ? "Nouvelle notion" : m.d <= aujRev ? null : "Pour consolider"); });
+    ok("révision : chaque notion ajoutée porte son étiquette, une notion due aucune", sRev.slice(nDues).every(q => etiq(q)) && !etiqFausses.length, sRev.map(q => q.fiche.id + "=" + etiq(q)).join(", "));
     await aller("quiz/tout");
 
     // ---------- Quiz chrono ----------
