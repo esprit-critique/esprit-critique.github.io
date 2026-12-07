@@ -74,8 +74,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 
 ## Hors code
 
-- [ ] Relecture scientifique indépendante.
-- [ ] Relecture de la traduction par un anglophone.
+- [x] Relecture scientifique : faite par le propriétaire (7 décembre 2026).
+- [x] Relecture de la traduction : faite par le propriétaire (7 décembre 2026).
 - [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).
 
 
