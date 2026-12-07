@@ -958,3 +958,12 @@ Un visiteur sans activité ne voit plus que la présentation, la situation du jo
 phrase qui annonce la suite ; pièce du jour, vrai ou faux, Grand test, « Au hasard », illusion, révisions et « À explorer »
 apparaissent après la première réponse. Choix du propriétaire parmi trois pistes (présentation en deux écrans et fiches
 plus denses écartées).
+
+## 7 décembre 2026 : transfert, « Vu ailleurs »
+
+Carte d'accueil « Vu ailleurs » : un court document fictif (message, avis, courriel), sans nommer de notion. Il ne
+vient que pour une notion en boîte 3 ou plus (au moins deux bonnes réponses espacées : mesure différée), un par jour,
+jamais deux fois. Deux étapes : « Ça tient » ou « Quelque chose cloche », puis nommer l'erreur (quatre notions ou « Je ne
+saurais pas la nommer »). 24 documents fautifs et 8 sains de contrôle (TRANSFERT, donnees.js ; anglais dans
+en/fiches.js). Clé `transfert` (id → jour, résultat 0, 1 ou 2), bloc « Transfert » du portrait. Aucun fait réel : rien à
+sourcer.

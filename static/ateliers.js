@@ -1029,6 +1029,19 @@ function afficherPortrait() {
     ajouter("Vigilance", "#2a8a5c", "#quiz", bloc);
   } else ajouter("Vigilance", "#2a8a5c", "#quiz", null, "Reconnaissez-vous un raisonnement qui tient, quand il ressemble à une erreur ?");
 
+  // 11 ter. Transfert : documents « Vu ailleurs » de l'accueil (app.js, carteVuAilleurs), sur des notions bien retenues
+  const transfert = typeof TRANSFERT === "undefined" ? [] : TRANSFERT.filter(d => lire("transfert", {})[d.id]).map(d => [d, lire("transfert", {})[d.id].r]);
+  const fautifs = transfert.filter(([d]) => !d.saine), sains = transfert.filter(([d]) => d.saine);
+  if (transfert.length >= SEUIL_PORTRAIT) {
+    const liste = el("ul", "liste-simple");
+    liste.append(el("li", null, T("Erreurs reconnues et nommées : {0} sur {1}", fautifs.filter(x => x[1] === 2).length, fautifs.length)),
+      el("li", null, T("Erreurs vues sans pouvoir les nommer : {0}", fautifs.filter(x => x[1] === 1).length)),
+      el("li", null, T("Documents sains reconnus : {0} sur {1}", sains.filter(x => x[1] === 2).length, sains.length)));
+    const bloc = el("div");
+    bloc.append(liste, paragraphe("Reconnaître une notion hors de sa fiche, dans un message ou une publicité, des jours après l'avoir apprise : c'est le transfert, le but de tout entraînement.", "source"));
+    ajouter("Transfert", "#8a5a2b", "#accueil", bloc);
+  } else ajouter("Transfert", "#8a5a2b", "#accueil", null, "Reconnaissez-vous les notions apprises quand elles surgissent ailleurs, sans être annoncées ? Les documents « Vu ailleurs » de l'accueil viennent avec les notions bien retenues.");
+
   // 12. Repérer les sophismes (le débat truqué)
   const debats = lire("debats", []);
   if (debats.length) {
