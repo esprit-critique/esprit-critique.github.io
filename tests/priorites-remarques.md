@@ -28,7 +28,9 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 
 ## Priorité 3
 
-- [ ] Transfert : situations non annoncées, mesure différée.
+- [x] Transfert : situations non annoncées, mesure différée. Fait : carte « Vu ailleurs » de l'accueil, 32 documents
+      fictifs (24 avec une erreur, 8 sains), une notion seulement en boîte 3 ou plus, bloc « Transfert » du portrait.
+      Suite possible : plus de documents, et sur d'autres notions.
 - [ ] Profil par compétences : notions, raisonnement, calibration, vérification, transfert ; reconnaître, construire,
       changer d'avis.
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord).

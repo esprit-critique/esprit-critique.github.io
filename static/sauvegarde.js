@@ -87,6 +87,7 @@ const SCHEMAS_SAUVEGARDE = {
     "!": ["j", "mode", "index", "q"] },
   // Situations saines et option « aucune erreur » du quiz (app.js, noterVigilance)
   vigilance: { s: "paire", m: "paire" },
+  transfert: ["dico", { j: "jour", r: "entier", "!": ["j", "r"] }, 200],
   profil: { pseudo: "texte", accueilFait: "booleen", piege: "texte", personnage: { forme: "texte", genre: "texte", equipement: "texte", fond: "texte" } },
   parcours: { actif: "texte", quiz: ["dico", "booleen", 50] }
 };

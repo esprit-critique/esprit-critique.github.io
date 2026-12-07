@@ -226,7 +226,7 @@ const CLES_SAUVEGARDE = [
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
   "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "devinHabitudes", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
-  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance"
+  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance", "transfert"
 ];
 
 // Forme attendue de chaque clé, pour vérifier une sauvegarde importée : une valeur d'une autre forme
@@ -235,7 +235,7 @@ const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit", "imprevisible",
     "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
-    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance"],
+    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance", "transfert"],
   nombre: ["objectif", "jourMax"],
   texte: ["derniereFiche", "modeQuiz", "typeFiches", "themePays", "theme"],
   booleen: ["certitudeQuiz", "ceciteFaite"]
@@ -1280,6 +1280,8 @@ function afficherAccueil() {
   // Défi du jour, puis vrai ou faux du jour
   if (!nouveau) {
     principal.append(carteDefi, carteVF);
+    const vu = carteVuAilleurs();   // après le vrai ou faux : rien ne le distingue d'une autre activité du jour
+    if (vu) principal.appendChild(vu);
     if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
   }
   zone.appendChild(colonnes);
@@ -1452,6 +1454,67 @@ function carteVraiFauxDuJour() {
     return retour;
   }
   if (memo && memo.j === jour && memo.id === a.id) corriger(memo.r);
+  return carte;
+}
+
+// ===================== Vu ailleurs (transfert) =====================
+// Transfert (priorité 3, décision du 7 décembre 2026) : un court document fictif (TRANSFERT, donnees.js), présenté
+// comme on le croiserait ailleurs, sans nommer de notion. Il ne vient qu'une fois la notion bien retenue (boîte 3 ou
+// plus : au moins deux bonnes réponses espacées, donc des jours après la première rencontre) : c'est la mesure
+// différée. Un document par jour, jamais deux fois le même ; certains sont sains, pour ne pas apprendre que « quelque
+// chose cloche » toujours. transfert : id → { j : jour, r : 0 manqué, 1 erreur vue mais pas nommée, 2 juste }
+function documentVuAilleurs(jour) {
+  if (typeof TRANSFERT === "undefined") return null;
+  const faits = lire("transfert", {});
+  const duJour = TRANSFERT.find(d => faits[d.id] && faits[d.id].j === jour);
+  if (duJour) return duJour;
+  const libres = TRANSFERT.filter(d => !faits[d.id] && INDEX.has(d.cle) && ((memoire[d.cle] || {}).b || 0) >= 3);
+  return libres.length ? melanger(libres, generateur(jour * 104729 + 7))[0] : null;
+}
+
+function carteVuAilleurs() {
+  const jour = aujourdHui(), d = documentVuAilleurs(jour);
+  if (!d) return null;
+  const { type, fiche } = INDEX.get(d.cle);
+  const carte = el("article", "carte vu-ailleurs");
+  carte.style.setProperty("--c", "#8a5a2b");
+  carte.append(el("p", "surtitre", "Vu ailleurs"), el("p", "source", T("{0}, document fictif", d.genre)));
+  d.texte.split("\n").forEach(ligne => carte.appendChild(el("p", "cas", ligne)));
+  carte.appendChild(el("p", "consigne", "Qu'en pensez-vous ?"));
+  const boutons = [];
+  const bouton = (texte, action) => { const b = el("button", "choix", texte); b.addEventListener("click", action); carte.appendChild(b); boutons.push(b); return b; };
+  function finir(r) {
+    ecrire("transfert", { ...lire("transfert", {}), [d.id]: { j: jour, r } });
+    noterActivite();
+    focusSur(corriger(r).querySelector(".verdict"));
+  }
+  const tient = bouton("Ça tient", () => { tient.classList.add("choisi"); finir(d.saine ? 2 : 0); });
+  const cloche = bouton("Quelque chose cloche", () => {
+    cloche.classList.add("choisi");
+    if (d.saine) return finir(0);
+    // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
+    boutons.forEach(b => { b.disabled = true; });
+    carte.appendChild(el("p", "consigne", "Laquelle ?"));
+    const options = choisirOptions(type, fiche, generateur(jour));
+    focusSur(options.map(o => bouton(o.nom, () => finir(o === fiche ? 2 : 1)))[0]);
+    bouton("Je ne saurais pas la nommer", () => finir(1));
+  });
+  function corriger(r) {
+    boutons.forEach(b => { b.disabled = true; });
+    const verdict = d.saine ? (r ? T("Bien vu : ce document tient.") : T("Fausse alerte : ce document tient."))
+      : r === 2 ? T("Bien vu : {0}.", fiche.nom) : r === 1 ? T("Il y avait bien une erreur : {0}.", fiche.nom) : T("Quelque chose clochait : {0}.", fiche.nom);
+    const retour = el("div", "retour-quiz");
+    retour.append(el("p", "verdict " + (r ? "juste" : "faux"), verdict), el("p", null, d.explication),
+      el("p", "source", d.saine ? "Certains documents de cette rubrique ne contiennent aucune erreur : savoir le dire compte autant que repérer une erreur."
+        : "Vous aviez rencontré cette notion dans sa fiche. La reconnaître ailleurs, des jours plus tard et sans qu'on vous l'annonce, c'est ce qu'on appelle le transfert."));
+    const actions = el("div", "actions");
+    actions.appendChild(lienVers("#" + type + "/" + fiche.id, d.saine ? "La fiche à laquelle il ressemblait" : "Relire la fiche", "bouton secondaire"));
+    retour.appendChild(actions);
+    carte.appendChild(retour);
+    return retour;
+  }
+  const fait = lire("transfert", {})[d.id];
+  if (fait && fait.j === jour) corriger(fait.r);
   return carte;
 }
 

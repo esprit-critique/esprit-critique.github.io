@@ -517,6 +517,33 @@ f.onload = async () => {
     if (sauveActivite !== null) w.localStorage.setItem("activite", sauveActivite); else w.localStorage.removeItem("activite");
     if (sauveResultats !== null) w.localStorage.setItem("resultatsAteliers", sauveResultats);
 
+    // ---------- Vu ailleurs (transfert) : un document fictif, seulement pour une notion bien retenue ----------
+    {
+      const sauveMemoire = w.localStorage.getItem("memoire"), sauveTransfert = w.localStorage.getItem("transfert");
+      const carteVu = () => vue().querySelector(".vu-ailleurs");
+      const viderMemoire = "Object.keys(memoire).forEach(k => delete memoire[k]); ";   // memoire est une constante d'app.js
+      w.eval(viderMemoire + "ecrire('memoire', memoire); ecrire('transfert', {}); ecrire('activite', [aujourdHui()])");
+      await aller("fiches"); await aller("accueil");
+      ok("vu ailleurs : absent sans notion bien retenue", !carteVu());
+      // Une seule notion retenue (boîte 3) : son document fautif, ou son contrôle sain, selon le jour
+      w.eval(viderMemoire + "memoire['sophismes:tu-quoque'] = { b: 3, d: aujourdHui() + 7, n: 3, j: 3 }; ecrire('memoire', memoire)");
+      await aller("fiches"); await aller("accueil");
+      const doc = w.eval("documentVuAilleurs(aujourdHui()).id"), nomTq = w.eval("INDEX.get('sophismes:tu-quoque').fiche.nom");
+      const estNom = b => b.textContent.trim() === nomTq;
+      ok("vu ailleurs : le document de la notion retenue, sans nommer la notion", doc === "t-tu-quoque" && !!carteVu() && !carteVu().textContent.includes(nomTq), doc);
+      const boutonVu = t => [...carteVu().querySelectorAll("button")].find(b => b.textContent.trim() === t);
+      boutonVu("Quelque chose cloche").click();
+      ok("vu ailleurs : « quelque chose cloche » demande laquelle, la notion parmi les propositions", !!boutonVu("Je ne saurais pas la nommer") && [...carteVu().querySelectorAll("button")].some(estNom));
+      [...carteVu().querySelectorAll("button")].find(estNom).click();
+      ok("vu ailleurs : nommée juste, enregistrée (r = 2) et corrigée", w.eval("lire('transfert', {})['t-tu-quoque'].r") === 2 && /Bien vu/.test(carteVu().querySelector(".verdict").textContent) && [...carteVu().querySelectorAll("button")].every(b => b.disabled));
+      await aller("fiches"); await aller("accueil");
+      ok("vu ailleurs : le même document, corrigé, jusqu'au lendemain", !!carteVu() && !!carteVu().querySelector(".verdict"));
+      ok("vu ailleurs : un autre jour, pas deux fois le même", w.eval("documentVuAilleurs(aujourdHui() + 1)") === null);
+      if (sauveMemoire !== null) w.localStorage.setItem("memoire", sauveMemoire); else w.localStorage.removeItem("memoire");
+      if (sauveTransfert !== null) w.localStorage.setItem("transfert", sauveTransfert); else w.localStorage.removeItem("transfert");
+      w.eval(viderMemoire + "Object.assign(memoire, lire('memoire', {}))");
+    }
+
     // ---------- Changement de jour sur l'accueil resté ouvert (retour sur la page, minuteur de minuit) ----------
     // La page du banc peut être en arrière-plan : la vérification ne s'applique qu'à une page visible, on la dit visible
     Object.defineProperty(w.document, "visibilityState", { get: () => "visible", configurable: true });
