@@ -104,6 +104,9 @@ function choixNiveau(id, relancer, options = {}) {
     else b.setAttribute("aria-label", "Niveau automatique");
     b.addEventListener("click", () => {
       enregistrerNiveau(id, valeur === "auto" ? { mode: "auto", serie: 0 } : { mode: "choisi", niveau: valeur, serie: 0 });
+      // L'adresse suit le niveau choisi (#tests/logique/3), pour pouvoir la partager ; sans nouvelle entrée d'historique
+      const [vue, atelier] = location.hash.slice(1).split("/");
+      if ((vue === "tests" || vue === "chiffres") && atelier === id) history.replaceState(history.state, "", "#" + vue + "/" + id + (valeur === "auto" ? "" : "/" + valeur));
       relancer();
       remonter();
     });

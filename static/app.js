@@ -2480,6 +2480,12 @@ function afficherPage() {
     if (theme) { titre = theme.titre; afficherThemeAteliers(theme); } else { titre = "Ateliers"; afficherAteliers(); }
   }
   if (vue === "portrait") { titre = "Votre portrait"; afficherPortrait(); }
+  // #tests/logique/3 : l'atelier ouvert d'emblée au niveau 3, adresse partageable (note du 7 décembre 2026) ; le niveau
+  // reste choisi, comme après un clic sur sa puce
+  const niveauDemande = Number(adresse.split("/")[2]);
+  if ((vue === "chiffres" || vue === "tests") && !reprise && Number.isInteger(niveauDemande) && niveauDemande >= 1 && niveauDemande <= niveauMax(id)) {
+    enregistrerNiveau(id, { mode: "choisi", niveau: niveauDemande, serie: 0 });
+  }
   if (vue === "chiffres") { if (!reprise) afficherChiffres($("vue-chiffres"), id); titre = JEUX.find(j => j.id === id).titre; }
   if (vue === "tests") { if (!reprise) afficherExperiences($("vue-tests"), id); titre = EXPERIENCES.find(e => e.id === id).titre; }
   // #bingo/<graine> : la grille du bingo des sophismes correspondant à cette graine, à partager
