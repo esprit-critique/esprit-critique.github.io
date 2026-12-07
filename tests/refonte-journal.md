@@ -923,3 +923,6 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   situations fautives (même décor, une seule différence décisive) ; voir `tests/priorites-remarques.md`.
 - Publication de la PR #182 d'abord en échec (incident GitHub Pages : « No artifacts named github-pages »), réussie à
   la relance. Après une fusion, vérifier que le site en ligne a bien changé.
+- SECURITE.md, « Ce qu'il y a à protéger » : disait qu'aucune donnée n'est envoyée et qu'il n'existe aucune base de
+  données, alors que la synchronisation facultative (Cloudflare Worker + D1) est décrite plus bas et dans la politique
+  de confidentialité. Phrase corrigée le 7 décembre 2026.

@@ -12,8 +12,10 @@ Signalement d'une faille : [SECURITY.md](SECURITY.md).
 | L'intégrité du site publié | dépôt GitHub, GitHub Pages | Un site modifié pourrait tromper ou piéger des visiteurs qui lui font confiance |
 | La justesse des contenus | `static/donnees.js` et les autres fichiers de contenu | Un chiffre faux ruinerait la crédibilité d'un site d'esprit critique |
 
-Aucune donnée n'est envoyée à un serveur : il n'existe ni compte, ni base de données, ni mesure d'audience. GitHub,
-qui héberge le site, voit les adresses IP des visiteurs comme tout hébergeur (politique de confidentialité du site).
+Sans synchronisation, aucune donnée n'est envoyée à un serveur : ni compte, ni mesure d'audience. La synchronisation,
+facultative, envoie la progression chiffrée dans le navigateur à un Cloudflare Worker, qui la garde dans une base D1
+(voir « Synchronisation chiffrée » plus bas) : le serveur ne voit qu'un contenu chiffré. GitHub, qui héberge le site,
+voit les adresses IP des visiteurs comme tout hébergeur (politique de confidentialité du site).
 
 ## Contre qui
 
