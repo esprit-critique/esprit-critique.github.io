@@ -1345,11 +1345,44 @@ EXPERIENCES.push(
           "Wineburg et McGrew (2019) ont observé 45 internautes expérimentés évaluer des sites réels : 10 historiens docteurs, 10 vérificateurs de faits professionnels et 25 étudiants de Stanford. Historiens et étudiants restaient sur le site et se laissaient souvent prendre à des signes faciles à imiter : logo officiel, nom de domaine, présentation soignée. Les vérificateurs, eux, quittaient le site après un coup d'œil et ouvraient d'autres onglets pour savoir qui était derrière : ils arrivaient à des conclusions mieux fondées, bien plus vite.",
           "La question utile n'est pas « ce site a-t-il l'air sérieux ? » mais « que disent de lui des sources indépendantes ? » : qui le finance, qui l'écrit, que vaut ce qu'il avance ailleurs."
         ], [["#biais/halo", "Effet de halo"], ["#sophismes/autorite", "Argument d'autorité"]]);
+        zone.appendChild(verifierCeSite());
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "laterale").lancer(zone), "D'autres sites");
       }, "Site", { id: "laterale", points: r => r && r.juste ? 1 : 0 });
     }
   }
 );
+
+// « Vérifiez-nous » (décision du 7 décembre 2026) : après les sites inventés, un vrai cas de ce site-ci et la source
+// qu'il cite. Le joueur la cherche lui-même, hors du site, et dit ce qu'il a trouvé : ni note ni points, le but est le
+// geste de vérifier ; un écart s'envoie aussitôt par « Signaler une erreur ».
+function verifierCeSite() {
+  const c = melanger(casSources())[0];
+  const bloc = el("div", "encadre-lecture verification-source");
+  bloc.append(el("p", "consigne", "Et ce site-ci ?"),
+    paragraphe("Les quatre sites étaient inventés. Celui-ci ne l'est pas : appliquez-lui la même méthode. Voici un cas tiré d'une de nos fiches, avec la source que nous citons. Cherchez cette source hors de ce site, et voyez si elle dit bien ce que nous affirmons."),
+    el("p", "consigne", T("Fiche : {0}", c.fiche.nom)), el("p", "cas", c.texte), el("p", "source", T("Source : {0}.", c.source)));
+  const reponses = [
+    ["La source confirme le cas", "Bien : vous ne nous avez pas crus sur parole. Gardez ce réflexe ici aussi, surtout quand un fait vous plaît.", false],
+    ["Elle ne dit pas tout à fait cela", "Merci : c'est exactement ce que nous voulons savoir. Dites-nous ce qui cloche, avec la source qui le montre.", true],
+    ["Je n'ai pas trouvé la source", "Une source introuvable est déjà une information. Cherchez les auteurs et l'année, ou un titre entre guillemets ; si elle reste introuvable, signalez-le.", true]];
+  const boutons = reponses.map(([texte, retour, signaler]) => {
+    const b = el("button", "bouton secondaire", texte);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      boutons.forEach(x => { x.disabled = true; });
+      b.setAttribute("aria-pressed", "true");
+      const p = paragraphe(retour);
+      if (signaler) p.append(texteNoeud(" "), lienSignaler(T("cas célèbre de la fiche « {0} »", c.fiche.nom)));
+      bloc.appendChild(p);
+      annoncer(p.textContent);
+    });
+    return b;
+  });
+  const ligne = el("div", "actions");
+  ligne.append(...boutons);
+  bloc.appendChild(ligne);
+  return bloc;
+}
 
 [["biais:halo", "#tests/laterale"], ["sophismes:autorite", "#tests/laterale"]].forEach(([cle, adresse]) => {
   ATELIERS_DES_FICHES[cle] = [...new Set([...(ATELIERS_DES_FICHES[cle] || []), adresse])];

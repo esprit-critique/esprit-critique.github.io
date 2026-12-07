@@ -444,6 +444,8 @@ f.onload = async () => {
       if (fiche.celebre2 && carte.querySelectorAll("p.celebre").length !== 1) manques.push(cle + " : nombre de cas");
       if (fiche.distinction) { contient("distinction", fiche.distinction[1]); const v = w.eval("INDEX").get(fiche.distinction[0]); if (v && !carte.querySelector('a[href="#' + v.type + "/" + v.fiche.id + '"]')) manques.push(cle + " : lien de distinction"); }
       if (w.eval("SCHEMAS")[cle] && !carte.querySelector("figure.schema svg")) manques.push(cle + " : illustration");
+      const signalement = carte.querySelector(".lien-signaler");
+      if (!signalement || !decodeURIComponent(signalement.href).replace(/[\u00a0\u202f]/g, " ").includes(fiche.nom.replace(/[\u00a0\u202f]/g, " "))) manques.push(cle + " : lien « Signaler une erreur »");
       if (w.eval("entrainementFiche")(type, fiche) && !carte.querySelector(".entrainement .exercice")) manques.push(cle + " : exercices");
       const ateliersF = w.eval("ateliersDeLaFiche")(cle);
       if (ateliersF.length && carte.querySelectorAll(".ateliers-fiche a").length !== ateliersF.length) manques.push(cle + " : ateliers");
@@ -493,6 +495,20 @@ f.onload = async () => {
     w.localStorage.setItem("activite", JSON.stringify([w.eval("aujourdHui()")]));
     await aller("quiz"); await aller("accueil");
     ok("ouverture : disparaît dès qu'une activité existe", !vue().querySelector(".ouverture"));
+    // Piège de l'ouverture : un « Le saviez-vous ? » sans source ; toute réaction le révèle, avec la source, une fois
+    const profilAvant = w.localStorage.getItem("profil");
+    w.localStorage.setItem("profil", JSON.stringify({ ...JSON.parse(profilAvant || "{}"), piege: undefined }));
+    await aller("quiz"); await aller("accueil");
+    const piege = vue().querySelector(".saviez-vous");
+    const sansSource = !!piege && !/Jönsson|source/i.test(piege.querySelector("h2").textContent + piege.querySelector("p:not(.surtitre)").textContent);
+    ok("piège : « Le saviez-vous ? » sans source ni signe du test, trois réactions", sansSource && piege.querySelectorAll("button").length === 3);
+    piege.querySelector("button").click();
+    ok("piège : la réaction révèle le test, la source et le lien de signalement", !piege.querySelector("button") && /Jönsson/.test(piege.textContent)
+      && /github\.com\/esprit-critique\/esprit-critique\.github\.io\/issues\/new\?title=/.test(piege.querySelector(".lien-signaler").href)
+      && JSON.parse(w.localStorage.getItem("profil")).piege === "etonne");
+    await aller("quiz"); await aller("accueil");
+    ok("piège : une seule fois par visiteur", !vue().querySelector(".saviez-vous"));
+    if (profilAvant === null) w.localStorage.removeItem("profil"); else w.localStorage.setItem("profil", profilAvant);
     if (sauveActivite !== null) w.localStorage.setItem("activite", sauveActivite); else w.localStorage.removeItem("activite");
     if (sauveResultats !== null) w.localStorage.setItem("resultatsAteliers", sauveResultats);
 

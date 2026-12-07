@@ -637,6 +637,13 @@ f.onload = async () => {
       visibles("[data-suivant]")[0].click(); await pause(3);
     }
     ok("latérale : quatre sites jugés, recherches comptées", vue().querySelector(".grand-score").textContent.replace(/\s/g, "") === "4/4" && /pour les 4 sites/i.test(vue().textContent) && /Wineburg/.test(vue().textContent));
+    // « Et ce site-ci ? » : un vrai cas sourcé du site ; « Elle ne dit pas tout à fait cela » propose le signalement
+    const ceSite = vue().querySelector(".verification-source");
+    const espacesSimples = t => t.replace(/[\u00a0\u202f]/g, " ");
+    const casCite = ceSite && w.eval("casSources()").find(c => espacesSimples(ceSite.textContent).includes(espacesSimples(c.source)));
+    [...(ceSite ? ceSite.querySelectorAll("button") : [])].find(b => /pas tout à fait/.test(b.textContent))?.click(); await pause(3);
+    ok("latérale : « Et ce site-ci ? », un cas réel et sa source, signalement proposé", !!casCite && espacesSimples(ceSite.textContent).includes(espacesSimples(casCite.texte))
+      && [...ceSite.querySelectorAll("button")].every(b => b.disabled) && /issues\/new/.test((ceSite.querySelector(".lien-signaler") || {}).href || ""));
     controler();
     // Bilan avant et après : deux formes parallèles
     w.localStorage.removeItem("bilanFormes");

@@ -85,7 +85,7 @@ const SCHEMAS_SAUVEGARDE = {
   quizEnCours: { j: "jour", mode: "texte", index: "entier", bonnes: "entier", points: ["liste", "nombre", 30],
     q: ["liste", { f: "fiche", c: "entier", o: ["liste", "fiche", 4], v: "fiche", l: "booleen", r: "fiche", rl: "texte", n: "texte", "!": ["f", "o"] }, 30],
     "!": ["j", "mode", "index", "q"] },
-  profil: { pseudo: "texte", accueilFait: "booleen", personnage: { forme: "texte", genre: "texte", equipement: "texte", fond: "texte" } },
+  profil: { pseudo: "texte", accueilFait: "booleen", piege: "texte", personnage: { forme: "texte", genre: "texte", equipement: "texte", fond: "texte" } },
   parcours: { actif: "texte", quiz: ["dico", "booleen", 50] }
 };
 
