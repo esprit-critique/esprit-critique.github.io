@@ -967,3 +967,14 @@ jamais deux fois. Deux étapes : « Ça tient » ou « Quelque chose cloche », 
 saurais pas la nommer »). 24 documents fautifs et 8 sains de contrôle (TRANSFERT, donnees.js ; anglais dans
 en/fiches.js). Clé `transfert` (id → jour, résultat 0, 1 ou 2), bloc « Transfert » du portrait. Aucun fait réel : rien à
 sourcer.
+
+## 7 décembre 2026 : « Même erreur ? », réplication, cas célèbres (lot 11)
+
+- Quiz, mode « Même erreur ? » (Autres façons de jouer) : deux situations, de la même fiche ou de deux fiches de la
+  même famille (ni voisines ni défendables l'une pour l'autre), une chance sur deux ; pas de boîte de révision ni de
+  reprise. Choix du propriétaire pour approfondir le transfert.
+- « Fabriquer un résultat » : réplication de l'analyse sur de nouveaux participants, biais de publication dans
+  l'explication (inventaire : tests/methode-scientifique-inventaire.md).
+- Cas célèbres, lot 11 : pensée de groupe (Wirecard), équivoque (Gongsun Long), pétition de principe (cercle
+  cartésien). 64 fiches ont un cas.
+- Contrôle instable « recherche : le fait sourcé ouvre le guide » : défilement relancé par un minuteur.
