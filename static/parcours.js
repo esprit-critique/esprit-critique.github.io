@@ -235,16 +235,46 @@ function afficherParcours(id, sous) {
     const li = el("li", "etape" + (fait ? " faite" : ""));
     const suivante = !fait && !suivanteMise;
     if (suivante) { li.classList.add("suivante"); suivanteMise = true; }
-    li.append(el("span", "etape-etat", fait ? T("Fait") : suivante ? T("Prochaine étape") : T("À faire")), lienVers(adresse, texte, suivante ? "bouton" : "lien-texte"));
+    li.append(el("span", "etape-etat", T("{0} · {1}", T(PHASES_ETAPES[e[0]] || "Combiner"), fait ? T("Fait") : suivante ? T("Prochaine étape") : T("À faire"))), lienVers(adresse, texte, suivante ? "bouton" : "lien-texte"));
     chemin.appendChild(li);
   });
   zone.appendChild(chemin);
+  if (fini) zone.appendChild(sectionTransferer(p));
   if (fini) {
     const fin = el("article", "carte conclusion-parcours");
     const nom = prenomDuJoueur();
     fin.append(avecPersonnage(sceau(p, 56)), el("h2", null, T("Parcours terminé : {0}", p.titre)), el("p", "reaction", nom ? T("Bravo, {0} : un parcours de plus à votre actif.", nom) : T("Bravo : un parcours de plus à votre actif.")), el("p", null, p.conclusion), lienVers("#parcours", "Choisir un autre parcours", "bouton secondaire"));
     zone.appendChild(fin);
   }
+}
+
+// Découvrir, s'entraîner, combiner, transférer (priorité 3, note du propriétaire) : la phase de chaque étape, d'après son
+// genre (fiche, atelier, quiz), et une section « Transférer » sous un parcours terminé. Pas d'étape de plus : un
+// parcours déjà terminé ne le serait plus, et les points d'étape sont repérés par leur rang.
+const PHASES_ETAPES = { f: "Découvrir", a: "S'entraîner", q: "Combiner", s: "Combiner" };
+// Les documents « Vu ailleurs » (TRANSFERT, donnees.js) des notions du parcours, un à la fois, jusqu'au dernier
+function sectionTransferer(p) {
+  const section = el("section", "transferer-parcours");
+  section.append(el("h2", null, "Transférer"), el("p", null, "Reconnaître ces notions ailleurs, sans qu'on vous les annonce : de courts documents comme on en croise tous les jours, certains sans aucune erreur."));
+  const cles = new Set(p.etapes.filter(e => e.startsWith("f:")).map(e => e.slice(2)));
+  const docs = typeof TRANSFERT === "undefined" ? [] : TRANSFERT.filter(x => cles.has(x.cle));
+  const faits = lire("transfert", {}), vus = docs.filter(x => faits[x.id]).length;
+  const restant = docs.find(x => !faits[x.id]);
+  if (docs.length) section.appendChild(el("p", "source", T("Documents vus : {0} sur {1}.", vus, docs.length)));
+  if (restant) {
+    const carte = carteVuAilleurs(restant);
+    // Une fois la réponse donnée, le document suivant, sans quitter la page
+    carte.addEventListener("click", e => {
+      if (!e.target.closest("button") || !lire("transfert", {})[restant.id] || carte.querySelector(".document-suivant")) return;
+      const suite = el("button", "bouton document-suivant", "Document suivant");
+      suite.addEventListener("click", () => section.replaceWith(sectionTransferer(p)));
+      carte.appendChild(suite);
+    });
+    section.appendChild(carte);
+  } else section.appendChild(el("p", null, docs.length ? "Vous avez vu tous les documents de ce parcours. D'autres viendront sur l'accueil, au fil de vos révisions, et le quiz « Même erreur ? » compare des situations de décors différents."
+    : "Ce parcours n'a pas encore de document à lui. Le quiz « Même erreur ? » compare des situations de décors différents."));
+  section.appendChild(lienVers("#quiz/meme", "Quiz « Même erreur ? »", "bouton secondaire"));
+  return section;
 }
 
 // Le sceau d'un parcours terminé : l'emblème dans un cercle, à la couleur de la première fiche du parcours

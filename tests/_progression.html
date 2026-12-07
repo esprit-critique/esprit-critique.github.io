@@ -410,6 +410,11 @@ f.onload = async () => {
     const luc1 = JSON.parse(w.localStorage.getItem("lucidite")).total;
     const etapesChiffres = PARC.find(p => p.id === "chiffres").etapes.length;
     ok("parcours terminé : conclusion et sceau affichés", !!d2.querySelector(".conclusion-parcours .sceau"));
+    // Phases et section « Transférer » (priorité 3) : « Les chiffres qui trompent » a des documents (taille de
+    // l'échantillon, survivant, corrélation…)
+    ok("parcours : chaque étape dit sa phase (Découvrir, S'entraîner, Combiner)", [...d2.querySelectorAll("#vue-parcours .etape-etat")].every(e => /^(Découvrir|S'entraîner|Combiner) · /.test(e.textContent.replace(/[\u202f\u00a0]/g, " ").replace("’", "'"))));
+    const transferer = d2.querySelector("#vue-parcours .transferer-parcours");
+    ok("parcours terminé : section « Transférer » avec un document « Vu ailleurs » du parcours", !!transferer && !!transferer.querySelector(".vu-ailleurs") && !!transferer.querySelector('a[href="#quiz/meme"]'));
     ok("parcours terminé : 10 par étape et 50 pour le parcours (" + (10 * etapesChiffres + 50) + ")", luc1 - luc0 === 10 * etapesChiffres + 50, String(luc1 - luc0));
     w.location.hash = "parcours"; await pause(150);
     w.location.hash = "parcours/chiffres"; await pause(250);
