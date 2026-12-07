@@ -210,8 +210,9 @@ dans le navigateur, sous la seule clé `grandTest`, exportée et importée avec 
 
 **Publié le 1er novembre 2026**, après une relecture d'ensemble déclarée par le propriétaire du site
 (`RELECTURE_GT` dans `static/grand-test-donnees.js`, détail dans `tests/grand-test-a-relire.md`) :
-`GRAND_TEST_VISIBLE = true` et `PERSONNAGES_VISIBLES = true`. Une partie des sources citées reste à ouvrir sur la
-source primaire (marquées « à vérifier » dans les cartes et le fichier à relire).
+`GRAND_TEST_VISIBLE = true` et `PERSONNAGES_VISIBLES = true`. Les sources des 140 vrai-faux et des cartes, jamais
+ouvertes ou marquées « à vérifier », ont été contre-vérifiées le 7 décembre 2026 (`tests/propositions-gt-sources-*.md`) :
+source affichée remplacée par une source lue, explications corrigées là où un fait n'était pas étayé.
 
 | Fichier | Contenu |
 |---|---|
