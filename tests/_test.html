@@ -117,6 +117,8 @@ f.onload = async () => {
     ok("2 700 tirages de leurres sans notion proche ni doublon", problemes === 0 && tailles.size === 1 && tailles.has(4));
 
     // ---------- Quiz ----------
+    // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)
+    w.eval("PART_SAINES = 0; nouvelleSerie()");
     await aller("quiz");
     ok("quiz : 7 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 7);
     // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
@@ -147,7 +149,7 @@ f.onload = async () => {
     ok("certitude : demandée avant la correction", !!vue().querySelector(".certitude") && !vue().querySelector(".retour-quiz"));
     touche("7");
     ok("clavier : touche 2 puis 7 (Sûr) répond", !!vue().querySelector(".retour-quiz") && !vue().querySelector(".certitude"));
-    ok("quiz : la correction cite le cas réel du jour de la notion", !!w.eval("quiz.serie[0].fiche.celebre") === !!vue().querySelector(".retour-quiz .cas-reel"));
+    ok("quiz : la correction cite le cas réel du jour de la notion", !!w.eval("quiz.serie[0].fiche.celebre && !quiz.serie[0].saine") === !!vue().querySelector(".retour-quiz .cas-reel"));
     touche("Enter");
     ok("clavier : Entrée passe à la question 2", vue().querySelector(".quiz-entete").textContent.includes("Question 2 / 10"));
     for (let i = 1; i < 10; i++) {
@@ -160,7 +162,8 @@ f.onload = async () => {
     ok("certitude : 10 réponses comptées par niveau", ["sur", "plutot", "hasard"].reduce((t, k) => t + (cert[k] ? cert[k][0] : 0), 0) === 10);
     ok("quiz : bilan", vue().textContent.includes("Bilan de la série"));
     const mem = JSON.parse(w.localStorage.getItem("memoire"));
-    ok("mémoire : " + Object.keys(mem).length + " fiches suivies", Object.keys(mem).length >= 10);
+    // Une situation saine (une chance sur huit par question) n'entre pas dans les boîtes
+    ok("mémoire : " + Object.keys(mem).length + " fiches suivies", Object.keys(mem).length >= 10 - w.eval("quiz.serie.filter(q => q.saine).length"));
     // Simule des révisions dues : on avance toutes les dates
     Object.values(mem).forEach(m => { m.d = 0; });
     w.localStorage.setItem("memoire", JSON.stringify(mem));
@@ -557,7 +560,8 @@ f.onload = async () => {
     ok("situations supplémentaires : deux par fiche, toutes différentes", toutes.every(r => Array.isArray(r.fiche.casSup) && r.fiche.casSup.length === 2 && new Set([r.fiche.cas, r.fiche.cas2, ...r.fiche.casSup]).size === 4));
     const indices = w.eval("INDICES");
     ok("indices : 180 passages, chacun présent mot pour mot dans sa situation", Object.keys(indices).length === 180 && toutes.every(r => [1, 2].every(k => { const t = r.fiche[k === 1 ? "cas" : "cas2"]; const i = indices[w.eval("cleFiche")(r.type, r.fiche) + "#" + k]; return i && t.split(i).length === 2; })));
-    w.eval('lancerQuiz("tout")');
+    // Situations saines coupées pour la suite du banc : séries prévisibles (contrôles dédiés plus bas)
+    w.eval('PART_SAINES = 0; lancerQuiz("tout")');
     await aller("quiz/tout");
     const qI = w.eval("quiz").serie[w.eval("quiz").index];
     vue().querySelectorAll(".choix")[0].click(); await pause(3);
@@ -590,6 +594,57 @@ f.onload = async () => {
     const memRev = w.eval("memoire"), aujRev = w.eval("aujourdHui()");
     const etiqFausses = sRev.filter(q => { const m = memRev[cleRev(q)]; return etiq(q) !== (!m ? "Nouvelle notion" : m.d <= aujRev ? null : "Pour consolider"); });
     ok("révision : chaque notion ajoutée porte son étiquette, une notion due aucune", sRev.slice(nDues).every(q => etiq(q)) && !etiqFausses.length, sRev.map(q => q.fiche.id + "=" + etiq(q)).join(", "));
+    await aller("quiz/tout");
+
+    // ---------- « Aucune erreur » et situations saines (décision du 7 décembre 2026) ----------
+    const statsS = w.eval(`(() => {
+      const avant = { mode: quiz.mode, serie: quiz.serie, index: quiz.index, bonnes: quiz.bonnes };
+      PART_SAINES = 1 / 8; quiz.mode = "tout";
+      let total = 0, saines = 0, options = true; const parSerie = new Set();
+      for (let k = 0; k < 300; k++) {
+        nouvelleSerie();
+        const n = quiz.serie.filter(q => q.saine).length;
+        total += quiz.serie.length; saines += n; parSerie.add(n);
+        options = options && new Set(quiz.serie.map(q => q.fiche)).size === quiz.serie.length && quiz.serie.every(q => q.options.length === 5
+          && estAucuneErreur(q.options[4]) && q.options.slice(0, 4).every(o => !estAucuneErreur(o)) && (!q.saine || (q.cas === q.fiche.saine.cas && q.options.includes(q.fiche))));
+      }
+      // Série en cours avec une situation saine, répondue « aucune erreur » : sauvée puis reprise à l'identique
+      nouvelleSerie();
+      const r = INDEX.get("sophismes:autorite");
+      quiz.serie[0] = questionSaine(r.type, r.fiche); quiz.serie[0].reponse = quiz.serie[0].options[4]; quiz.index = 1;
+      sauverQuizEnCours(); quiz.serie = [];
+      const repris = reprendreQuizEnCours() && quiz.serie[0].saine === true && quiz.serie[0].cas === r.fiche.saine.cas && quiz.serie[0].reponse === AUCUNE_ERREUR.sophismes
+        && quiz.serie.every(q => q.options.length === 5);
+      effacer("quizEnCours"); Object.assign(quiz, avant); PART_SAINES = 0;
+      return { part: Math.round(1000 * saines / total) / 1000, varie: parSerie.size, options, repris };
+    })()`);
+    ok("aucune erreur : 5 propositions, « aucune erreur » en dernier, sans doublon", statsS.options === true);
+    ok("situations saines : environ une question sur huit, leur nombre change d'une série à l'autre", statsS.part > 0.09 && statsS.part < 0.16 && statsS.varie >= 3, JSON.stringify(statsS));
+    ok("situations saines : reprises à l'identique après un rechargement", statsS.repris === true);
+    const ficheSaines = toutes.filter(r => r.fiche.saine);
+    ok("situations saines : 30 fiches, chacune différente des autres situations de la fiche", ficheSaines.length === 30
+      && ficheSaines.every(r => r.fiche.saine.explication && ![r.fiche.cas, r.fiche.cas2, ...r.fiche.casSup].includes(r.fiche.saine.cas)));
+    // Une situation saine jouée : « aucune erreur » est juste ; la notion ressemblante ne bouge pas dans les boîtes
+    // La révision ci-dessus a posé une échéance hors bornes (d: -100000), que l'enregistrement suivant écrirait : remise à 0
+    w.eval(`if (memoire["biais:ancrage"]) memoire["biais:ancrage"].d = 0; effacer("vigilance"); effacer("quizEnCours"); quiz.mode = "tout"; nouvelleSerie(); const rA = INDEX.get("biais:ancrage"); quiz.serie[0] = questionSaine(rA.type, rA.fiche); quiz.index = 0; quiz.bonnes = 0`);
+    const memAncrage = JSON.stringify(w.eval('memoire["biais:ancrage"]') || null);
+    await aller("accueil"); await aller("quiz");
+    const repondre = async k => {
+      vue().querySelectorAll(".choix")[k].click(); await pause(3);
+      const c = vue().querySelectorAll(".certitude [data-niveau]");
+      if (c.length) { c[0].click(); await pause(3); }
+    };
+    await repondre(4);
+    const retourS = vue().querySelector(".retour-quiz"), espS = t => t.replace(/[\u00a0\u202f]/g, " ");
+    ok("situation saine : « aucune erreur » juste, explication, lien vers la notion ressemblante, pas de cas réel", !!retourS && /^Bonne réponse/.test(retourS.querySelector(".verdict").textContent)
+      && espS(retourS.textContent).includes(espS(w.eval("INDEX").get("biais:ancrage").fiche.saine.explication)) && !!retourS.querySelector('a[href="#biais/ancrage"]') && !retourS.querySelector(".cas-reel"));
+    ok("situation saine : la notion ressemblante reste hors des boîtes, vigilance notée", JSON.stringify(w.eval('memoire["biais:ancrage"]') || null) === memAncrage
+      && JSON.stringify(JSON.parse(w.localStorage.getItem("vigilance")).s) === "[1,1]");
+    vue().querySelector("[data-suivant]").click(); await pause(5);
+    await repondre(4);
+    ok("erreur manquée : « aucune erreur » sur une situation fautive est faux, et compté", /^Réponse attendue/.test(vue().querySelector(".retour-quiz .verdict").textContent)
+      && /Vous n'avez pas vu d'erreur/.test(espS(vue().querySelector(".retour-quiz").textContent)) && JSON.stringify(JSON.parse(w.localStorage.getItem("vigilance")).m) === "[1,1]");
+    w.eval('lancerQuiz("tout")');
     await aller("quiz/tout");
 
     // ---------- Quiz chrono ----------
@@ -728,7 +783,9 @@ f.onload = async () => {
     const validee = w.validerSauvegarde(JSON.parse(JSON.stringify(avantImport.cles)));
     const perdues = Object.keys(avantImport.cles).filter(c => JSON.stringify(validee.valides[c]) !== JSON.stringify(avantImport.cles[c]));
     ok("sauvegarde : la progression du banc passe la validation sans perte (" + Object.keys(avantImport.cles).length + " clés)", !perdues.length && validee.ecartees === 0,
-      perdues.map(c => c + " : " + JSON.stringify(avantImport.cles[c]).slice(0, 200)).join(" | "));
+      perdues.map(c => c + " : " + (avantImport.cles[c] && typeof avantImport.cles[c] === "object" && !Array.isArray(avantImport.cles[c])
+        ? Object.keys(avantImport.cles[c]).filter(k => JSON.stringify((validee.valides[c] || {})[k]) !== JSON.stringify(avantImport.cles[c][k])).map(k => k + "=" + JSON.stringify(avantImport.cles[c][k])).join(", ")
+        : JSON.stringify(avantImport.cles[c]).slice(0, 200))).join(" | "));
   } catch (e) {
     lignes.push("EXCEPTION " + e.message + "\n" + e.stack);
   }

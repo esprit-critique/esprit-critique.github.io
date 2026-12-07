@@ -18,7 +18,8 @@ Décisions du 7 décembre 2026 : piège annoncé à l'ouverture, sans faux fait,
 lien « Signaler une erreur » ; une réponse défendable vaut un demi-point, avec une explication qualitative soignée ;
 environ une question saine sur huit, placée au hasard (ni position ni nombre fixes par série).
 
-- [ ] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout.
+- [x] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout : 30 situations saines,
+      une chance sur huit par question, bloc « Vigilance » du portrait.
 - [ ] Accepter une seconde réponse défendable quand deux notions voisines conviennent.
 - [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
       « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
@@ -40,3 +41,4 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Relecture scientifique indépendante.
 - [ ] Relecture de la traduction par un anglophone.
 - [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).
+

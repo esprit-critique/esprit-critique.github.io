@@ -905,3 +905,17 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   montre), sous la source de chaque fiche, dans le guide des cas sourcés, au pied de page, dans le piège.
 - Lecture latérale : après les quatre sites inventés, « Et ce site-ci ? » (`verifierCeSite()`) montre un vrai cas
   sourcé du site ; le joueur cherche la source et dit ce qu'il a trouvé, sans note.
+
+### Priorité 2, point 4 : ne pas voir des biais partout (7 décembre 2026)
+
+- 30 situations saines (15 biais, 15 sophismes), champ `saine` ({ cas, explication }) de la fiche à laquelle chacune
+  ressemble, rédigées puis contre-vérifiées (raisonnement indiscutablement sain, piège crédible) :
+  `tests/propositions-situations-saines.md`, 20 VALIDÉ, 10 À CORRIGER, aucune rejetée. Anglais dans `en/fiches.js`.
+  Absentes des pages statiques des fiches (comme les autres situations du quiz).
+- Quiz (modes Tout, Biais, Sophismes, À réviser) : « Aucun biais : le raisonnement tient » (ou « Aucun sophisme »)
+  en cinquième proposition ; chaque question a une chance sur huit (`PART_SAINES`) d'être une situation saine, sauf une
+  notion due en révision : ni nombre ni place fixes. La correction dit pourquoi le raisonnement tient et à quelle notion
+  il ressemblait ; une situation saine n'entre pas dans les boîtes. Bilan : « Fausses alertes ».
+- Nouvelle clé `vigilance` ({ s: [saines vues, reconnues], m: [questions fautives, « aucune erreur » répondu] }),
+  bloc « Vigilance » du portrait. `quizEnCours` gagne trois champs facultatifs (a, s, ra) : anciennes séries reprises
+  telles quelles.
