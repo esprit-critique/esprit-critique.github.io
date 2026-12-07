@@ -11,7 +11,7 @@
     avec VRAI_FAUX (Jaccard des trigrammes de mots ≤ 0,5), sujets exclus absents des questions de société,
     affirmations d'exposition anodines, mots critiques jamais présents dans leur liste.
 python3 tests/grand_test_banques.py [FICHIER_RAPPORT]"""
-import os, re, sys
+import glob, os, re, sys
 from grand_test_commun import ICI, lire, executer, Rapport
 
 sortie = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ICI, "rapports", "banques.txt")
@@ -67,8 +67,12 @@ if R:
     ok("vrai-faux : chaque affirmation fausse dit si sa diffusion est documentée", all(x.get("diffusion") for x in faux), [x["id"] for x in faux if not x.get("diffusion")])
     ouvertes_diff = [x["id"] for x in vf if x.get("diffusionOuverte") and not re.match(r"^(MACDO|DEKKER|SIMONS|MCCLOSKEY)", x["diffusion"])]
     ok("vrai-faux : diffusion « ouverte » seulement pour les enquêtes réellement ouvertes", not ouvertes_diff, ouvertes_diff)
-    ouvertes_src = [x["id"] for x in vf if x.get("sourceOuverte") and not re.search(r"Banque mondiale|Pashler|McCloskey|Philpot|Ranehill|Hagger", x["source"])]
-    ok("vrai-faux : source « ouverte » seulement pour les sources réellement ouvertes (31 octobre et 1er novembre 2026)", not ouvertes_src, ouvertes_src)
+    # Contre-vérifiées le 7 décembre 2026 : éléments dotés d'un verdict dans tests/propositions-gt-sources-*.md
+    verifies = set()
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "propositions-gt-sources-*.md")):
+        verifies |= set(re.findall(r"^## (\S+)\n(?:(?!^## ).*\n)*?Contre-vérification : (?:VALIDÉ|À CORRIGER)", open(f, encoding="utf8").read(), re.M))
+    ouvertes_src = [x["id"] for x in vf if x.get("sourceOuverte") and x["id"] not in verifies and not re.search(r"Banque mondiale|Pashler|McCloskey|Philpot|Ranehill|Hagger", x["source"])]
+    ok("vrai-faux : source « ouverte » seulement pour les sources réellement ouvertes (31 octobre, 1er novembre et 7 décembre 2026)", not ouvertes_src, ouvertes_src)
     ok("vrai-faux : explications de trois phrases au plus", all(len(phrases(x["explication"])) <= 3 for x in vf), [x["id"] for x in vf if len(phrases(x["explication"])) > 3])
     mauvaises = [(x["id"], f) for x in vf for f in x.get("fiches", []) if f not in fiches]
     ok("vrai-faux : fiches liées réelles", not mauvaises, mauvaises)
@@ -169,7 +173,7 @@ if R:
     ok("cartes : source, date, statut (établi, discuté, à répliquer) et limite pour chacune",
        all(c["source"] and c["date"] and c["statut"] in ("établi", "discuté", "à répliquer") and c["limite"] for c in ca))
     ouvertes = re.compile(r"Macdonald|Dekker|Simons et Chabris|Gapminder|Ipsos|Banque mondiale|paradoxe des anniversaires|Klein|Hagger|Ranehill|Watts|Gignac|Wood et Porter|Haran")
-    ok("cartes : « source ouverte » seulement pour les sources réellement ouvertes", all(not c.get("sourceOuverte") or ouvertes.search(c["source"]) for c in ca), [c["id"] for c in ca if c.get("sourceOuverte") and not ouvertes.search(c["source"])])
+    ok("cartes : « source ouverte » seulement pour les sources réellement ouvertes", all(not c.get("sourceOuverte") or c["id"] in verifies or ouvertes.search(c["source"]) for c in ca), [c["id"] for c in ca if c.get("sourceOuverte") and c["id"] not in verifies and not ouvertes.search(c["source"])])
     ok("cartes : aucun chiffre de sondage électoral sans données vérifiées",  not re.search(r"\d", next(c for c in ca if c["id"] == "ca-sondages-loin")["texte"]))
     ok("cartes : aucune peur, aucun conseil médical (mots exclus)", not [c["id"] for c in ca if re.search(r"danger mortel|mourir|terrifi|traitement|médicament|vaccin", c["texte"], re.I)])
 

@@ -880,3 +880,17 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   Boston (aversion à la perte), Dell (halo), Shirley Sherrod (citation hors contexte), draft de la NBA (coûts
   irrécupérables). 13 fiches à deux cas. Écartés en route, repêchables : FMI avant 2008 (pensée de groupe, rapport
   lu sur la source primaire), théorie des dominos (manuels de Salmon et Damer à lire).
+
+### Priorité 1 des remarques du 6 décembre (7 décembre 2026)
+
+- Remarques classées dans `tests/priorites-remarques.md` (priorités 1 à 3, hors code), cochées au fil des lots.
+- PR #179 : documentation remise d'accord avec le site ; retour arrière qui garde la position (les transitions de vue
+  redessinaient la page après la restauration du navigateur : la position est notée dans `history.state`) ; révisions
+  jamais vides (`complementRevision()` : notions vues fragiles et notions jamais vues, étiquetées).
+- Grand test : les 145 éléments à source jamais ouverte ou « à vérifier » (122 vrai-faux, 23 cartes) contre-vérifiés
+  par sept agents `verificateur-sources` (`tests/propositions-gt-sources-1.md` à `-7.md`) : 84 VALIDÉ, 61 À CORRIGER,
+  aucun REJETÉ, aucune valeur de vérité fausse. Source affichée remplacée par une source lue ; explications corrigées
+  en français et en anglais (ex. le test ne bat la relecture qu'après un délai, le foie humain repousse en deux à
+  trois mois, onze jours entre les morts de Cervantès et de Shakespeare). Deux sources non lues retirées à
+  l'intégration (Mayo Clinic, Bibliothèque du Congrès), l'OED affiché via Grammarphobia qui le cite. Le champ
+  `diffusion`, non affiché, garde ses « à vérifier ».
