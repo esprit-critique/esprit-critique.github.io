@@ -522,7 +522,8 @@ f.onload = async () => {
     // Réplication : proposée seulement si le résultat a été « publié » (p < 0,05 obtenu par hasard)
     const repliquer = [...vue().querySelectorAll("button")].find(b => /^Répliquer/.test(b.textContent));
     if (repliquer) { repliquer.click(); await pause(5); }
-    ok("fabriquer : la réplication donne une nouvelle valeur p", !repliquer || (vue().querySelectorAll(".p-valeur").length === 2 && repliquer.disabled));
+    // Le bilan a remplacé l'analyse : la seule valeur p affichée est celle de la réplication (ou « trop peu de participants »)
+    ok("fabriquer : la réplication donne une nouvelle valeur p", !repliquer || ((vue().querySelectorAll(".p-valeur").length === 1 || /Trop peu de participants/.test(vue().textContent)) && repliquer.disabled));
     // Cécité au choix
     w.localStorage.removeItem("ceciteFaite");
     await aller("accueil"); await aller("tests/cecite");
