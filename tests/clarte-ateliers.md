@@ -140,7 +140,7 @@ Ce qui distingue vraiment `rep` de `concl`, c'est la raison valable.
 - `so-vacances-ete`, argument « Les élèves des pays qui réussissent le mieux ont moins de vacances, donc c'est grâce à cela. », étiqueté `post-hoc`. Aucune succession dans le temps n'est en jeu : c'est une corrélation entre pays. L'étiquette juste serait `correlation`.
 - Proposition : changer ces deux identifiants (`tradition` vers une mention « appel à la nouveauté (fiche : tradition) » si l'interface le permet ; `post-hoc` vers `correlation`). Cette décision revient au propriétaire, car c'est une donnée et non un texte.
 - Moins net : `so-esport-olympique`, « Le jeu vidéo rend violent, donc… », étiqueté `generalisation-hative`. C'est une affirmation sans preuve, pas une généralisation tirée de quelques cas. `so-changement-heure`, « On a toujours trouvé ça pénible… », étiqueté `emotion`, se reconnaît mal comme un appel à l'émotion.
-- [ ] **À trancher par le propriétaire** (étiquettes de données, non appliqué).
+- [x] **Appliqué le 7 décembre 2026, accord du propriétaire** : so-notes-primaire réécrit en appel à la tradition, so-vacances-ete étiqueté correlation.
 
 ### 2.6 `static/experiences.js:70` : CRT `aiguilles`
 **Problème.** « en 24 heures à partir de minuit » ne dit pas si les deux minuits comptent. La réponse 22 suppose qu'on compte celui du début et pas celui de la fin.

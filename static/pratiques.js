@@ -568,6 +568,14 @@ const QUI_PROUVE = [
     explication: "Affirmer une absence, c'est affirmer quelque chose : c'est à Hugo de dire sur quoi il s'appuie, une pêche, un inventaire. Lou ne fait que poser une question." },
   { texte: "Un institut de géophysique annonce un séisme de magnitude 6, enregistré par des dizaines de stations dont les relevés sont publics. Un internaute : « Je n'y crois pas, prouvez-le. »", reponse: 1,
     explication: "Les preuves sont déjà là, publiques et concordantes. Pour les rejeter, l'internaute doit dire en quoi tous ces relevés seraient faux." },
+  // Avalanches d'affirmations (loi de Brandolini, décision du 7 décembre 2026) : la charge de la preuve ne passe pas à
+  // celui qui doute parce qu'on lui en lance beaucoup. Situations fictives
+  { texte: "Dans un débat, un invité enchaîne douze affirmations sur les éoliennes en deux minutes, puis lance à l'ingénieure en face : « Vous ne pouvez en réfuter aucune, donc j'ai raison. »", reponse: 0,
+    explication: "C'est à l'invité d'appuyer chacune de ses douze affirmations. Les réfuter toutes prendrait bien plus de temps qu'il n'en a fallu pour les lancer : c'est la loi de Brandolini. La riposte utile : demander la source de l'affirmation la plus importante, plutôt que courir après les douze." },
+  { texte: "Un service météorologique publie un siècle de relevés de température, concordants et consultables par tous. En une heure, un blogueur publie quinze objections et écrit : « Tant qu'on ne m'a pas répondu point par point, rien n'est prouvé. »", reponse: 1,
+    explication: "Les relevés sont publics et concordants : en les contestant, le blogueur affirme qu'ils sont faux, et c'est à lui de dire pourquoi. Exiger une réponse à chaque objection renverse la charge de la preuve : les écrire lui a pris une heure, y répondre prendrait des semaines (loi de Brandolini)." },
+  { texte: "Un adversaire d'Inès publie dix affirmations. Inès publie dix messages pour les démentir, chacun en affirmant le contraire. Le lendemain, l'adversaire en publie trente nouvelles.", reponse: 2,
+    explication: "En démentant, Inès affirme à son tour : chacun doit appuyer ce qu'il avance. Mais démentir point par point est une course perdue d'avance (loi de Brandolini) : Inès gagnerait à rappeler que c'est à l'adversaire d'appuyer ses affirmations, et à n'en traiter qu'une, la plus importante, jusqu'au bout." },
 ];
 
 // ===================== La pyramide du désaccord =====================
@@ -652,7 +660,7 @@ EXPERIENCES.push(
     titre: "Qui doit prouver ?",
     resume: "Dans un désaccord, qui doit apporter des preuves : celui qui affirme, celui qui doute, les deux, ou personne ? Dix situations.",
     lancer(zone) {
-      // Dix situations sur vingt-trois, les moins récemment vues d'abord : deux parties de suite ne se ressemblent plus
+      // Dix situations sur vingt-six, les moins récemment vues d'abord : deux parties de suite ne se ressemblent plus
       derouler(zone, tirerNouveaux("qui-prouve", QUI_PROUVE, 10, q => q.texte), (q, zone, fini) => {
         zone.appendChild(el("p", "cas", q.texte));
         zone.appendChild(el("p", "consigne", "Qui doit apporter des preuves ?"));
@@ -674,8 +682,9 @@ EXPERIENCES.push(
         afficherScore(zone, "qui-prouve", resultats.filter(Boolean).length, resultats.length);
         ajouterExplication(zone, "La charge de la preuve", [
           "C'est à celui qui affirme d'apporter des preuves, pas aux autres de démontrer qu'il a tort. Douter n'est pas affirmer le contraire : celui qui dit « je n'en sais rien » n'a rien à prouver.",
-          "Mais contester un résultat solidement établi, c'est affirmer quelque chose à son tour : il faut alors dire pourquoi les preuves existantes seraient fausses. Et pour une affaire de goût, il n'y a rien à prouver, seulement des raisons à échanger."
-        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#guide/philosophie", "Outils philosophiques"]]);
+          "Mais contester un résultat solidement établi, c'est affirmer quelque chose à son tour : il faut alors dire pourquoi les preuves existantes seraient fausses. Et pour une affaire de goût, il n'y a rien à prouver, seulement des raisons à échanger.",
+          "Face à une avalanche d'affirmations, ne courez pas après chacune : réfuter demande bien plus de temps que lancer (loi de Brandolini). Rappelez à qui revient la preuve, et examinez à fond l'affirmation la plus importante."
+        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#sophismes/brandolini", "Mitraillage d'arguments"], ["#guide/philosophie", "Outils philosophiques"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "qui-prouve").lancer(zone));
       }, "Situation", { id: "qui-prouve" });
     }
@@ -1291,7 +1300,11 @@ EXPERIENCES.push(
     lancer(zone) {
       // Les sites n'ont pas d'identifiant : le nom en tient lieu (sans lui, tous passaient pour déjà vus après une partie)
       const sites = tirerNouveaux("laterale", SITES_FICTIFS, 4, s => s.nom);
+      // Temps passé à juger chaque site (loi de Brandolini, décision du 7 décembre 2026) : gardé pour le bilan de cette
+      // partie seulement, rien n'est enregistré ; une partie reprise après rechargement n'a que les sites joués depuis
+      const durees = [];
       derouler(zone, sites, (s, zone, fini) => {
+        const debut = Date.now();
         // Le caractère fictif et le sens des trois jugements sont dits une fois, au premier site
         if (s === sites[0]) {
           const intro = el("div", "encadre-lecture intro-laterale");
@@ -1338,6 +1351,7 @@ EXPERIENCES.push(
           const b = boutonChoix(t, k);
           b.addEventListener("click", () => {
             verdictDonne = true;
+            durees.push((Date.now() - debut) / 1000);
             boutons.forEach(x => { x.disabled = true; });
             boutons[s.verdict].classList.add("juste");
             if (k !== s.verdict) b.classList.add("faux");
@@ -1359,6 +1373,7 @@ EXPERIENCES.push(
         const cherches = resultats.filter(r => r.cherche).length;
         afficherScore(zone, "laterale", justes, resultats.length);
         zone.appendChild(paragraphe(cherches === 0 ? T("Pour aucun des {0} sites, vous n'avez cherché ce que d'autres en disaient avant de juger.", resultats.length) : cherches === resultats.length ? T("Pour les {0} sites, vous avez cherché ce que d'autres en disaient avant de juger.", resultats.length) : T("Pour {0} sites sur {1}, vous avez cherché ce que d'autres en disaient avant de juger.", cherches, resultats.length)));
+        if (durees.length) zone.appendChild(paragraphe(T("Vous avez mis en moyenne {0} secondes à juger chaque site, alors que son affirmation se lit, et s'écrit, en quelques secondes. Vérifier prend toujours plus de temps qu'affirmer : c'est l'asymétrie que décrit la loi de Brandolini.", Math.round(durees.reduce((a, b) => a + b, 0) / durees.length))));
         ajouterExplication(zone, "Lire en largeur, pas en profondeur", [
           "Wineburg et McGrew (2019) ont observé 45 internautes expérimentés évaluer des sites réels : 10 historiens docteurs, 10 vérificateurs de faits professionnels et 25 étudiants de Stanford. Historiens et étudiants restaient sur le site et se laissaient souvent prendre à des signes faciles à imiter : logo officiel, nom de domaine, présentation soignée. Les vérificateurs, eux, quittaient le site après un coup d'œil et ouvraient d'autres onglets pour savoir qui était derrière : ils arrivaient à des conclusions mieux fondées, bien plus vite.",
           "La question utile n'est pas « ce site a-t-il l'air sérieux ? » mais « que disent de lui des sources indépendantes ? » : qui le finance, qui l'écrit, que vaut ce qu'il avance ailleurs."

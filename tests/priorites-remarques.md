@@ -38,7 +38,9 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       Fait : carte « Vos compétences » en tête du portrait (maîtrise des domaines, transfert, trois gestes).
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
       tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
-- [ ] Désinformation et loi de Brandolini : prolonger l'existant.
+- [ ] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
+      (« Qui doit prouver ? », trois avalanches ; temps de vérification au bilan de la lecture latérale). Point 2 en cours
+      (propositions sourcées : tests/propositions-pre-refutation.md).
       Existant : fiche brandolini, réplique d'Antoine dans le débat truqué, « Réparer l'argument », citations, lecture
       latérale, hameçonnage, pièces. Proposition du 7 décembre 2026, à valider par le propriétaire :
       1. « Démonter » ou « Réparer l'argument », un niveau « avalanche » : face à dix affirmations d'un coup, choisir la

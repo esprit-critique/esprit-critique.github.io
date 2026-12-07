@@ -1003,3 +1003,11 @@ Relecture d'environ 1 000 énoncés d'ateliers par l'agent redacteur : 32 consta
 anglais (consigne de « Réparer l'argument », gabarits b-echantillon et b-risque-relatif du Grand test, précisions de
 vrai ou faux, consignes de « Survivants », lecture latérale, « Qui doit prouver ? »…). Laissés au propriétaire : voir
 tests/priorites-remarques.md (Reprise). Relevé : tests/clarte-ateliers.md.
+
+## 7 décembre 2026 : loi de Brandolini, étiquettes du Grand test
+
+Accord du propriétaire sur la proposition. « Qui doit prouver ? » : trois situations d'avalanche d'affirmations
+(réponses équilibrées : celui qui affirme, celui qui doute, les deux), explication et lien vers le mitraillage
+d'arguments. Lecture latérale : temps moyen passé à juger chaque site, rapporté à l'asymétrie de Brandolini (rien
+d'enregistré). Grand test, Impartialité : so-notes-primaire réécrit en appel à la tradition, so-vacances-ete étiqueté
+correlation.
