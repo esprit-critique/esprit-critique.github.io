@@ -937,3 +937,11 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - Quiz : la notion défendable remplace un leurre ; la choisir vaut un demi-point (« 7,5 »), une explication
   qualitative et le rappel de la réponse attendue ; la mémoire de la notion ne bouge pas. `quizEnCours.bonnes` passe
   d'entier à nombre (valeurs anciennes toujours valides).
+
+### Priorité 2, point 7 : cas d'autres cultures, lot 10 (7 décembre 2026)
+
+- `tests/propositions-cas-celebres-10.md` : 3 cas hors France et monde anglo-saxon, contre-vérifiés (3 À CORRIGER).
+  Intégrés : conseillers sida allemands (taux de base, Gigerenzer et al., AIDS Care, 1998) ; cybernétique attaquée en
+  URSS (homme de paille, Gerovitch, The Russian Review, 2001). Écarté à l'intégration : Fukushima (pensée de groupe),
+  appuyé seulement sur un court article d'actes d'un doctorant qui juge son analyse « encore au stade de la
+  vérification ». 61 fiches ont un cas. Point 7 à poursuivre au fil des lots (pistes écartées en fin de fichier).
