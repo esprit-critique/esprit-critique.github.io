@@ -576,7 +576,7 @@ const BIAIS = [
     cas: "Un site d'information constate que ses titres annonçant une menace ou un échec sont beaucoup plus lus que ceux annonçant un progrès, et en publie de plus en plus.",
     cas2: "Après un entretien annuel comportant huit compliments et une critique, Samir ne repense pendant des jours qu'à la critique.",
     casSup: ["Un restaurant a reçu cinquante avis élogieux et un seul avis très sévère. Hésitante, Julie renonce à y réserver à cause de ce seul avis.",
-      "Après une journée de vacances agréable gâchée en fin d'après-midi par une dispute de dix minutes, Marc décrit la journée comme « ratée »."],
+      "On présente à Marc un nouveau collègue : ponctuel, serviable, il lui est arrivé une fois de mentir à un client, et il est drôle. Des mois plus tard, Marc se méfie toujours de lui, sans avoir rien observé d'autre."],
     parade: "Faire le bilan de l'ensemble des informations, et pas seulement des plus marquantes. Se demander si un élément négatif est réellement plus important, ou seulement plus saillant.",
     source: "Baumeister, Bratslavsky, Finkenauer et Vohs (2001), « Bad is stronger than good » ; Rozin et Royzman (2001).",
     // Cas et source contre-vérifiés le 6 décembre 2026 : tests/propositions-sources-cas-2.md
@@ -1724,7 +1724,7 @@ const SOPHISMES = [
     exemple: "Un fermier tire au hasard sur une grange, puis dessine des cibles autour des impacts les plus groupés pour se prétendre tireur d'élite.",
     cas: "Un auteur relève dix points communs entre les présidents Lincoln et Kennedy (dates, nombre de lettres des noms…) et y voit une coïncidence troublante, sans mentionner les milliers de points sur lesquels ils diffèrent.",
     cas2: "Une association remarque qu'un quartier compte cinq cas de leucémie en trois ans, plus que les quartiers voisins, et y voit la preuve d'une cause locale, sans se demander combien de quartiers présenteraient par hasard un tel regroupement.",
-    casSup: ["Un voyant publie en fin d'année la liste des prédictions qui se sont réalisées, sans mentionner les dizaines d'autres qui ont échoué.",
+    casSup: ["Un laboratoire teste une crème sur vingt critères de la peau. Un seul s'améliore, la souplesse. La publicité annonce ensuite : « Crème cliniquement testée pour assouplir la peau », comme si c'était le but de l'essai dès le départ.",
       "Un investisseur sélectionne après coup, dans des années de cours de bourse, les quelques motifs qui ont précédé une hausse, et y voit une méthode infaillible."],
     saine: { cas: "Dans une entreprise de livraison de repas, Marta remarque que les plaintes pour plats froids du mois dernier semblent concentrées sur une même tournée. Avant d'agir, elle note cette hypothèse et suit les plaintes des deux mois suivants : elles se concentrent encore sur cette tournée. Un contrôle trouve alors le caisson isotherme de la camionnette défectueux.",
       explication: "Marta a formulé son hypothèse, puis l'a mise à l'épreuve sur des données nouvelles, recueillies après coup, et un contrôle indépendant a trouvé une cause. Le sophisme du tireur d'élite aurait consisté à repérer un regroupement dans les données déjà disponibles et à le déclarer significatif sans autre vérification, comme on dessine la cible autour des impacts." },

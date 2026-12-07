@@ -21,7 +21,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [x] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout : 30 situations saines,
       une chance sur huit par question, bloc « Vigilance » du portrait.
 - [x] Accepter une seconde réponse défendable quand deux notions voisines conviennent : 22 situations, demi-point,
-      explication qualitative. À réécrire plutôt que racheter : biais:negativite#4, sophismes:tireur-elite#3.
+      explication qualitative. Réécrites le 7 décembre 2026 : biais:negativite#4 (impression d'un collègue, sans fin ni pic), sophismes:tireur-elite#3
+      (crème testée sur vingt critères, cible tracée après coup).
 - [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
       « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
 - [x] Cas culturellement plus variés dans les prochains lots de cas célèbres : lot 10 (Allemagne, URSS), lot 11
@@ -38,6 +39,16 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
       tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
 - [ ] Désinformation et loi de Brandolini : prolonger l'existant.
+      Existant : fiche brandolini, réplique d'Antoine dans le débat truqué, « Réparer l'argument », citations, lecture
+      latérale, hameçonnage, pièces. Proposition du 7 décembre 2026, à valider par le propriétaire :
+      1. « Démonter » ou « Réparer l'argument », un niveau « avalanche » : face à dix affirmations d'un coup, choisir la
+         bonne riposte (exiger la source de l'affirmation centrale, rappeler la charge de la preuve) plutôt que tout
+         réfuter point par point. Situations fictives : rien à sourcer.
+      2. Pré-réfutation (inoculation) : les techniques de manipulation du jeu Bad News (Roozenbeek et van der Linden,
+         2019 : usurpation, émotion, polarisation, complot, discrédit, trolls) comme procédés de « Pièces à
+         expertiser ». Sources à contre-vérifier ; textes de la pièce relus par le propriétaire.
+      3. Lecture latérale : mesurer le temps de vérification d'une affirmation produite en quelques secondes (l'asymétrie
+         de Brandolini rendue tangible).
 - [x] Découvrir, s'entraîner, combiner, transférer : par les parcours. Fait : phase affichée sur chaque étape,
       section « Transférer » sous un parcours terminé (documents « Vu ailleurs » de ses notions, quiz « Même erreur ? »).
 - [ ] Raisonnement ouvert et collectif.
