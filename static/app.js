@@ -1270,12 +1270,18 @@ function afficherAccueil() {
   });
   // Nouveau venu : la situation d'abord (une question à moins de deux écrans, au lieu de deux), le programme ensuite.
   // Le Grand test (45 à 60 minutes, grand-test-interface.js) passe après les trois cartes du jour, pour tout le monde
-  if (nouveau) principal.append(carteJour, programme); else principal.append(programme, carteJour);
+  // Découverte allégée (décision du 7 décembre 2026) : tant que le visiteur n'a rien fait, l'accueil se limite aux deux
+  // boutons, à la présentation, à la situation du jour et au « Le saviez-vous ? » ; le reste vient après sa première
+  // activité (une réponse suffit)
+  if (nouveau) principal.append(carteJour, el("p", "source suite-accueil", "Après votre première réponse, l'accueil s'enrichit : la pièce du jour, le vrai ou faux, les révisions et votre progression."));
+  else principal.append(programme, carteJour);
   const piege = carteSaviezVous();
   if (piege) principal.appendChild(piege);
   // Défi du jour, puis vrai ou faux du jour
-  principal.append(carteDefi, carteVF);
-  if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
+  if (!nouveau) {
+    principal.append(carteDefi, carteVF);
+    if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
+  }
   zone.appendChild(colonnes);
 
   // Révisions
@@ -1316,8 +1322,10 @@ function afficherAccueil() {
   const vierge = nouveau && !acquis.size && !Object.keys(memoire).length;
   if (!vierge) [carteProgressionAccueil(), carteBilanSemaine()].forEach(c => { if (c) laterale.appendChild(c); });
   // « Au hasard » dans la colonne principale : les deux colonnes finissent à peu près ensemble sur ordinateur
-  principal.appendChild(carteAuHasard());
-  laterale.append(carteIllusionDuJour(), carteRevision);
+  if (!nouveau) {
+    principal.appendChild(carteAuHasard());
+    laterale.append(carteIllusionDuJour(), carteRevision);
+  }
 
   // Progression
   const stats = statistiques();
@@ -1369,7 +1377,7 @@ function afficherAccueil() {
     suggestions.push(["#" + r.type + "/" + r.fiche.id, "Une fiche à découvrir", r.fiche.nom, COULEURS[r.fiche.categorie]]);
   }
   // Sous les deux colonnes : sur téléphone, après l'illusion, les révisions et la progression (ordre du brief)
-  if (suggestions.length) {
+  if (suggestions.length && !nouveau) {
     zone.appendChild(el("h3", "titre-bloc", "À explorer"));
     const grille = el("div", "cartes-grille");
     suggestions.forEach(([adresse, surtitre, titre, couleur]) => {

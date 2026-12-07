@@ -78,7 +78,10 @@ f.onload = async () => {
     ok("publié : drapeau à true, relecture déclarée", w.eval("PIECE_VISIBLE === true && RELECTURE_PIECE.relu === true"));
     const source = await (await fetch("/piece.js", { cache: "no-store" })).text();
     ok("publié : piece.js déclare PIECE_VISIBLE à true", /^const PIECE_VISIBLE = true;$/m.test(source));
+    // Accueil allégé : sans activité, l'accueil ne montre que la situation du jour ; une journée d'activité suffit
+    w.eval("ecrire('activite', [aujourdHui()])");
     await aller("accueil");
+    w.eval("afficherAccueil()");   // la page était peut-être déjà l'accueil : redessinée avec l'activité
     ok("publié : accueil avec la carte de la pièce, à la place du défi du jour", !!d.querySelector(".pdj-carte") && !d.querySelector("#vue-accueil .defi-jour"));
     await aller("piece");
     ok("publié : #piece ouvre la pièce du jour", vue().id === "vue-piece" && !!q(".pdj-feuille"));
@@ -228,6 +231,7 @@ f.onload = async () => {
     // --- Intégration (lot P3) : pièce du jour enregistrée, une seule tentative, reprise après rechargement ---
     {
       w.localStorage.clear();
+      w.localStorage.setItem("activite", JSON.stringify([w.eval("aujourdHui()")]));   // accueil complet, pas allégé
       await charger("/_site-piece.html?r=1#accueil");   // une autre adresse que la page en cours : sinon aucun chargement
       await new Promise((res, rej) => { const sc = d.createElement("script"); sc.src = "/controle-affichage.js"; sc.onload = res; sc.onerror = rej; d.head.appendChild(sc); });
       ok("accueil : la carte « La pièce du jour » remplace le défi, dans le programme du jour",

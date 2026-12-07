@@ -53,7 +53,9 @@ f.onload = async () => {
     ok("5 onglets", d.querySelectorAll(".onglet").length === 5);
     ok("onglet Accueil actif", d.querySelector(".onglet.actif").dataset.onglet === "accueil");
     ok("situation du jour : 4 choix", [...vue().querySelectorAll("article.carte")].find(c => /Situation du jour/i.test(c.querySelector(".surtitre")?.textContent || "")).querySelectorAll(".choix").length === 4);
-    ok("vrai ou faux du jour : 2 choix", vue().querySelectorAll(".vf-jour .choix").length === 2);
+    // Accueil allégé : le vrai ou faux et les autres cartes attendent la première réponse (le contrôle « nouveau jour »
+    // plus bas vérifie qu'il revient)
+    ok("visiteur vierge : accueil allégé, sans vrai ou faux, avec l'annonce de la suite", !vue().querySelector(".vf-jour") && !!vue().querySelector(".suite-accueil"));
     // Visiteur vierge : ni tuiles ni maîtrise à zéro (audit d'expérience, décembre 2026) ; les 3 tuiles reviennent avec la
     // première progression (contrôle « reprise » plus haut : une fiche acquise suffit)
     ok("visiteur vierge : ni tuiles de progression ni maîtrise à zéro", vue().querySelectorAll(".tuile").length === 0 && !vue().querySelector(".carte-progression-v2"));
