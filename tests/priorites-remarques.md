@@ -37,7 +37,9 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       changer d'avis.
       Fait : carte « Vos compétences » en tête du portrait (maîtrise des domaines, transfert, trois gestes).
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
-      tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
+      tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat » ;
+      prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
+      « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
 - [ ] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
       (« Qui doit prouver ? », trois avalanches ; temps de vérification au bilan de la lecture latérale). Point 2 en cours
       (propositions sourcées : tests/propositions-pre-refutation.md).

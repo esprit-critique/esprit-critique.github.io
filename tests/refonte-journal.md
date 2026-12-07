@@ -1011,3 +1011,9 @@ Accord du propriétaire sur la proposition. « Qui doit prouver ? » : trois sit
 d'arguments. Lecture latérale : temps moyen passé à juger chaque site, rapporté à l'asymétrie de Brandolini (rien
 d'enregistré). Grand test, Impartialité : so-notes-primaire réécrit en appel à la tradition, so-vacances-ete étiqueté
 correlation.
+
+## 7 décembre 2026 : prédiction annoncée (« Trouver la règle »)
+
+Deux boutons de test : « j'attends oui » ou « j'attends non ». Le journal dit si la prédiction est confirmée ou
+démentie ; le bilan compte les tentatives de réfutation (« non » attendu) et les prédictions démenties. Propositions
+de pré-réfutation contre-vérifiées (5 procédés retenus, 1 rejeté), à intégrer aux pièces après relecture.
