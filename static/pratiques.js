@@ -263,9 +263,27 @@ EXPERIENCES.push(
         const part = simulerChercheurs(1000);
         zone.appendChild(el("p", "grand-score", Math.round(100 * part) + PC));
         zone.appendChild(paragraphe(T("Sur 1 000 études simulées à l'instant, toutes sur une tisane sans effet, un chercheur qui essaie les trois mesures, les trois sous-groupes, avec ou sans valeurs extrêmes, puis ajoute dix participants par groupe faute de résultat, obtient p < 0,05 dans {0} % des cas. Avec une seule analyse fixée d'avance, ce serait 5 %.", Math.round(100 * part))));
+        // Réplication (inventaire de la méthode scientifique, 7 décembre 2026) : la même analyse, fixée cette fois, sur de
+        // nouveaux participants. Sans effet réel, le résultat ne revient qu'une fois sur vingt
+        if (publie) {
+          const replique = el("button", "bouton secondaire", "Répliquer : même analyse, nouveaux participants");
+          const sortie = el("div");
+          sortie.setAttribute("aria-live", "polite");
+          replique.addEventListener("click", () => {
+            const n = 20 + 10 * ajouts;
+            const r2 = analyseTisane({ tisane: Array.from({ length: n }, participantTisane), temoin: Array.from({ length: n }, participantTisane) }, choix);
+            replique.disabled = true;
+            if (!r2) { sortie.appendChild(paragraphe("Trop peu de participants dans ce sous-groupe.")); return; }
+            sortie.append(el("p", "grand-score p-valeur" + (r2.p < 0.05 ? " significatif" : ""), "p = " + fr(Number(r2.p.toFixed(3)))),
+              paragraphe(r2.p < 0.05 ? "Encore « significatif », par pur hasard : sans effet réel, cela arrive une fois sur vingt. Une deuxième réplication le dirait."
+                : "Le résultat disparaît : avec une analyse fixée d'avance et de nouvelles données, la tisane ne fait plus rien. C'est pourquoi un résultat ne vaut que s'il se réplique."));
+          });
+          zone.append(replique, sortie);
+        }
         ajouterExplication(zone, "Les degrés de liberté du chercheur", [
           "Simmons, Nelson et Simonsohn (2011) ont montré qu'en combinant quelques libertés d'analyse de ce genre, on obtient un faux positif dans 61 % des cas. Ils ont ainsi « démontré » qu'écouter une chanson des Beatles rajeunissait les auditeurs.",
-          "Les remèdes : déclarer à l'avance la mesure, l'échantillon et l'analyse (préenregistrement), publier toutes les analyses essayées, et se méfier d'un résultat isolé, surtout s'il est surprenant."
+          "Les remèdes : déclarer à l'avance la mesure, l'échantillon et l'analyse (préenregistrement), publier toutes les analyses essayées, et se méfier d'un résultat isolé, surtout s'il est surprenant.",
+          "Le biais de publication aggrave le problème : si vingt laboratoires testent la même tisane et que seul celui qui obtient « p < 0,05 » publie, la littérature ne contient que ce faux positif. Les dix-neuf résultats nuls restent dans les tiroirs, et l'effet paraît établi."
         ], [["#sophismes/cherry-picking", "Cueillette de cerises"], ["#sophismes/tireur-elite", "Sophisme du tireur d'élite"], ["#biais/taille-echantillon", "Taille de l'échantillon"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "fabriquer").lancer(zone), "Nouvelles données");
       };

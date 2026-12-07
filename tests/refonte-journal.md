@@ -985,3 +985,9 @@ Remarque d'un visiteur sur biais:primaute#1 (« dans un ordre inverse » : le gr
 situation réécrite avec les deux listes d'Asch en entier, groupes A et B. Relecture de toutes les situations (390) et
 des documents « Vu ailleurs » par l'agent redacteur : 7 situations rendues claires (référents, information manquante),
 indices mis à jour. Relevé : tests/clarte-situations.md. Énoncés des ateliers : relecture à part (tests/clarte-ateliers.md).
+## 7 décembre 2026 : profil par compétences
+
+Carte « Vos compétences » en tête du portrait : notions, raisonnement (domaine « Pièges et preuves »), calibration
+(« Savoir ce qu'on sait »), vérification (« Argumenter et vérifier »), sur l'échelle de maîtrise du profil, et transfert
+(documents « Vu ailleurs », dès trois réponses). Trois gestes : reconnaître (quiz), construire (« Réparer l'argument »,
+« Reformuler sans trahir »), changer d'avis (leçons retenues). Sans mesure : « à mesurer ». Aucune clé nouvelle.
