@@ -1016,6 +1016,19 @@ function afficherPortrait() {
     ajouter("Certitude au quiz", "#2a8a5c", "#quiz", bloc);
   } else ajouter("Certitude au quiz", "#2a8a5c", "#quiz", null, "Quand vous êtes sûr de votre réponse au quiz, avez-vous raison ?");
 
+  // 11 bis. Vigilance : reconnaître un raisonnement qui tient (situations saines du quiz), sans laisser passer une erreur
+  const vigilance = lire("vigilance", {});
+  const [saines, reconnues] = vigilance.s || [0, 0], [avecErreur, manquees] = vigilance.m || [0, 0];
+  if (saines >= SEUIL_PORTRAIT) {
+    const bloc = el("div");
+    const liste = el("ul", "liste-simple");
+    liste.append(el("li", null, T("Raisonnements sains reconnus : {0} ({1})", pct(reconnues / saines), pluriel(saines, "situation saine", "situations saines"))),
+      el("li", null, T("Fausses alertes : {0}", saines - reconnues)),
+      el("li", null, T("Erreurs prises pour un raisonnement sain : {0} sur {1}", manquees, avecErreur)));
+    bloc.append(liste, paragraphe("L'esprit critique ne consiste pas à voir des biais partout : un raisonnement peut ressembler à une erreur et tenir.", "source"));
+    ajouter("Vigilance", "#2a8a5c", "#quiz", bloc);
+  } else ajouter("Vigilance", "#2a8a5c", "#quiz", null, "Reconnaissez-vous un raisonnement qui tient, quand il ressemble à une erreur ?");
+
   // 12. Repérer les sophismes (le débat truqué)
   const debats = lire("debats", []);
   if (debats.length) {

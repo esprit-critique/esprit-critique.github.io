@@ -226,7 +226,7 @@ const CLES_SAUVEGARDE = [
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
   "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "devinHabitudes", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
-  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours"
+  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance"
 ];
 
 // Forme attendue de chaque clé, pour vérifier une sauvegarde importée : une valeur d'une autre forme
@@ -235,7 +235,7 @@ const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit", "imprevisible",
     "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
-    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours"],
+    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance"],
   nombre: ["objectif", "jourMax"],
   texte: ["derniereFiche", "modeQuiz", "typeFiches", "themePays", "theme"],
   booleen: ["certitudeQuiz", "ceciteFaite"]
@@ -481,6 +481,26 @@ function creerQuestion(type, fiche, alea = Math.random) {
   return { type, fiche, cas, options: choisirOptions(type, fiche, alea) };
 }
 
+// « Aucun biais » (décision du 7 décembre 2026) : pour ne pas apprendre à voir des biais partout, chaque question des
+// séries de quiz propose aussi « aucune erreur ici », en dernier ; et chaque question a, indépendamment, une chance sur
+// huit d'être une situation saine (champ saine de la fiche à laquelle elle ressemble). Ni leur nombre ni leur place
+// dans la série ne sont fixes : on ne peut pas deviner quand il y en a une.
+let PART_SAINES = 1 / 8;   // « let » : les bancs la mettent à 0 pour garder des séries prévisibles
+const AUCUNE_ERREUR = {
+  biais: { id: "aucun", nom: "Aucun biais : le raisonnement tient", definition: "La conclusion découle de ce qui est observé ; il n'y a pas d'erreur de jugement." },
+  sophismes: { id: "aucun", nom: "Aucun sophisme : l'argument tient", definition: "Les raisons avancées soutiennent vraiment la conclusion ; il n'y a pas d'erreur de raisonnement." }
+};
+const estAucuneErreur = option => option === AUCUNE_ERREUR.biais || option === AUCUNE_ERREUR.sophismes;
+function avecAucuneErreur(q) {
+  q.options = [...q.options.filter(o => !estAucuneErreur(o)), AUCUNE_ERREUR[q.type]];
+  return q;
+}
+// La réponse attendue : « aucune erreur » pour une situation saine, la notion sinon
+const reponseAttendue = q => q.saine ? AUCUNE_ERREUR[q.type] : q.fiche;
+function questionSaine(type, fiche) {
+  return avecAucuneErreur({ type, fiche, cas: fiche.saine.cas, options: choisirOptions(type, fiche), saine: true });
+}
+
 // Focus porté sur un texte (verdict, consigne, titre) quand le contrôle actionné disparaît ou se désactive : sinon il
 // tombait sur BODY, le clavier perdait sa place et le lecteur d'écran ne lisait rien. Sans défilement (montrer() s'en
 // charge) ; pas d'anneau sur un texte (style.css, « .focus-texte »).
@@ -569,22 +589,26 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
 
   function corriger(option) {
     carte.dataset.repondu = "1";
-    const juste = option === q.fiche;
+    const attendue = reponseAttendue(q);
+    const juste = option === attendue;
     // La couleur de la catégorie n'apparaît qu'après la réponse, pour ne pas donner d'indice
     carte.style.setProperty("--c", COULEURS[q.fiche.categorie]);
     boutons.forEach((b, i) => {
       b.disabled = true;
       b.classList.remove("choisi");
-      if (q.options[i] === q.fiche) b.classList.add("juste");
+      if (q.options[i] === attendue) b.classList.add("juste");
       else if (q.options[i] === option) b.classList.add("faux");
     });
     const retour = el("div", "retour-quiz");
-    retour.append(
+    if (q.saine) retour.append(...correctionSaine(q, option, juste));
+    else retour.append(
       el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : {0}.", q.fiche.nom) : T("Réponse attendue : {0}.", q.fiche.nom)),
       el("p", null, q.fiche.definition)
     );
-    retour.appendChild(casReelQuiz(q.fiche));
-    if (!juste) retour.appendChild(el("p", "source", T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
+    if (!q.saine) retour.appendChild(casReelQuiz(q.fiche));
+    if (!juste && !q.saine) retour.appendChild(el("p", "source", estAucuneErreur(option)
+      ? "Vous n'avez pas vu d'erreur : il y en avait une, et c'est elle que la notion décrit."
+      : T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
     if (q.voisine) {
       const p = el("p", "distinction");
@@ -594,7 +618,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
       [[q.type, q.fiche], [q.voisine.type, q.voisine.fiche]].forEach(([t, f]) => liens.appendChild(lienVers("#" + t + "/" + f.id, f.nom)));
       retour.appendChild(liens);
     }
-    const indice = boutonIndice(carte, q);
+    const indice = q.saine ? null : boutonIndice(carte, q);
     if (indice) retour.appendChild(indice);
     const zoneActions = el("div", "actions");
     actions(zoneActions);
@@ -605,6 +629,19 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
   }
 
   if (reponseDejaDonnee) corriger(reponseDejaDonnee);
+}
+
+// Correction d'une situation saine : pourquoi le raisonnement tient, et la notion à laquelle il ressemblait
+function correctionSaine(q, option, juste) {
+  const elements = [
+    el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : {0}.", AUCUNE_ERREUR[q.type].nom) : T("Réponse attendue : {0}.", AUCUNE_ERREUR[q.type].nom)),
+    el("p", null, q.fiche.saine.explication)];
+  const proche = el("p", "source");
+  proche.append(texteNoeud(juste ? "Elle ressemblait à : " : "Elle ressemblait à la notion que vous avez vue, sans la commettre : "),
+    lienVers("#" + q.type + "/" + q.fiche.id, q.fiche.nom), texteNoeud(". " + q.fiche.definition));
+  elements.push(proche);
+  if (!juste && option !== q.fiche) elements.push(el("p", "source", T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
+  return elements;
 }
 
 // Après la correction, le cas réel du jour de la notion (celebreDuJour) : la situation inventée trouve son pendant
@@ -1867,10 +1904,12 @@ function sauverQuizEnCours() {
   ecrire("quizEnCours", {
     j: aujourdHui(), mode: quiz.mode, index: quiz.index, bonnes: quiz.bonnes, points: (quiz.points || []).map(x => x || 0),
     q: quiz.serie.map(q => {
-      const e = { f: cleDeFiche.get(q.fiche), c: Math.max(0, situationsDe(q.fiche).indexOf(q.cas)), o: q.options.map(o => cleDeFiche.get(o)) };
+      const e = { f: cleDeFiche.get(q.fiche), c: Math.max(0, situationsDe(q.fiche).indexOf(q.cas)), o: q.options.filter(o => !estAucuneErreur(o)).map(o => cleDeFiche.get(o)) };
+      if (q.options.some(estAucuneErreur)) e.a = true;
+      if (q.saine) e.s = true;
       if (q.voisine) e.v = cleDeFiche.get(q.voisine.fiche);
       if (q.libre) e.l = true;
-      if (q.reponse) { if (cleDeFiche.has(q.reponse)) e.r = cleDeFiche.get(q.reponse); else e.rl = String(q.reponse.nom || ""); }
+      if (q.reponse) { if (cleDeFiche.has(q.reponse)) e.r = cleDeFiche.get(q.reponse); else if (estAucuneErreur(q.reponse)) e.ra = true; else e.rl = String(q.reponse.nom || ""); }
       if (q.niveau) e.n = q.niveau;
       return e;
     })
@@ -1888,13 +1927,25 @@ function reprendreQuizEnCours() {
     const q = { type: r.type, fiche: r.fiche, cas: situationsDe(r.fiche)[e.c] || r.fiche.cas, options: options.map(x => x.fiche) };
     if (e.v) { const v = INDEX.get(e.v); if (!v) return null; q.voisine = v; q.consigne = CONSIGNE_DUEL; }
     if (e.l) q.libre = true;
-    if (e.r && INDEX.get(e.r)) q.reponse = INDEX.get(e.r).fiche; else if (e.rl) q.reponse = { nom: e.rl };
+    if (e.s) { if (!r.fiche.saine) return null; q.saine = true; q.cas = r.fiche.saine.cas; }
+    if (e.a || e.s) avecAucuneErreur(q);
+    if (e.r && INDEX.get(e.r)) q.reponse = INDEX.get(e.r).fiche; else if (e.ra && e.a) q.reponse = AUCUNE_ERREUR[q.type]; else if (e.rl) q.reponse = { nom: e.rl };
     if (e.n) q.niveau = e.n;
     return q;
   });
   if (!serie.length || serie.some(q => !q) || !(s.index < serie.length)) { effacer("quizEnCours"); return false; }
   Object.assign(quiz, { mode: s.mode, serie, index: s.index, bonnes: s.bonnes || 0, points: s.points || [], pointsDonnes: false });
   return true;
+}
+
+// Vigilance (vigilance) : s = [situations saines vues, reconnues saines] ; m = [questions avec une erreur, où l'on a
+// répondu « aucune erreur »]. Fausses alertes : s[0] - s[1] ; erreurs manquées : m[1]
+function noterVigilance(q, option) {
+  const v = lire("vigilance", {});
+  const [n, k] = (q.saine ? v.s : v.m) || [0, 0];
+  const compte = q.saine ? option === reponseAttendue(q) : estAucuneErreur(option);
+  v[q.saine ? "s" : "m"] = [n + 1, k + (compte ? 1 : 0)];
+  ecrire("vigilance", v);
 }
 
 function noterDuel(cle, juste) {
@@ -1910,7 +1961,7 @@ function noterCertitude(cle, certitude, juste) {
   const [n, j] = stats[certitude] || [0, 0];
   stats[certitude] = [n + 1, j + (juste ? 1 : 0)];
   ecrire("certitudes", stats);
-  if (certitude === "sur" && !juste) {
+  if (certitude === "sur" && !juste && cle) {
     const liste = lire("erreursSures", []).filter(e => e.cle !== cle);
     liste.push({ cle, j: aujourdHui() });
     ecrire("erreursSures", liste.slice(-30));
@@ -1967,8 +2018,25 @@ function nouvelleSerie() {
   });
   // Réponse libre : la situation seule ; retrouver le nom de mémoire est plus exigeant que le reconnaître
   if (quiz.mode === "libre") quiz.serie.forEach(q => { q.libre = true; });
+  else ajouterSituationsSaines();
   quiz.index = 0;
   quiz.bonnes = 0;
+}
+
+// Chaque question, sauf une notion due en révision, a une chance sur huit de céder sa place à une situation saine d'une
+// fiche du même mode, pas déjà dans la série ; toutes reçoivent l'option « aucune erreur »
+function ajouterSituationsSaines() {
+  const dues = new Set(quiz.mode === "reviser" ? clesAReviser() : []);
+  const prises = new Set(quiz.serie.map(q => q.fiche));
+  const candidates = [...INDEX.values()].filter(r => r.fiche.saine && (quiz.mode === "tout" || quiz.mode === "reviser" || r.type === quiz.mode));
+  quiz.serie = quiz.serie.map(q => {
+    if (Math.random() >= PART_SAINES || dues.has(cleFiche(q.type, q.fiche))) return avecAucuneErreur(q);
+    const libres = candidates.filter(r => !prises.has(r.fiche));
+    if (!libres.length) return avecAucuneErreur(q);
+    const r = libres[Math.floor(Math.random() * libres.length)];
+    prises.add(r.fiche);
+    return questionSaine(r.type, r.fiche);
+  });
 }
 
 function lancerQuiz(mode) {
@@ -2088,15 +2156,17 @@ function afficherQuiz() {
   rendreQuestion(carte, q, q.reponse, (option, certitude) => {
     q.reponse = option;
     q.niveau = certitude;
-    const juste = option === q.fiche;
+    const juste = option === reponseAttendue(q);
     const cle = cleFiche(q.type, q.fiche);
+    if (q.options.some(estAucuneErreur)) noterVigilance(q, option);
     if (juste) quiz.bonnes++;
     // Barème des points de lucidité (progression.js) : il paie l'étalonnage ; réponse libre juste : 12
     quiz.points = quiz.points || [];
     quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : pointsReponse(q.voisine ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste);
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
-    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else enregistrerReponse(cle, juste, certitude);
-    if (certitude) noterCertitude(cle, certitude, juste);
+    // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
+    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    if (certitude) noterCertitude(q.saine ? null : cle, certitude, juste);
     compteur.textContent = pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses");
     sauverQuizEnCours();
   }, actions => {
@@ -2132,7 +2202,8 @@ function afficherBilan(zone) {
     quiz.pointsGagnes = gagner("quiz", totalSerie(quiz.points || []), String(Date.now()));
   }
   if (quiz.mode === "seance") { bilanSeance(zone); return; }
-  const ratees = quiz.serie.filter(q => q.reponse !== q.fiche);
+  const ratees = quiz.serie.filter(q => !q.saine && q.reponse !== q.fiche);
+  const faussesAlertes = quiz.serie.filter(q => q.saine && q.reponse !== reponseAttendue(q));
   const records = lire("records", {});
   const ancien = records[quiz.mode];
   if (quiz.mode !== "reviser" && n === TAILLE_SERIE && (ancien === undefined || quiz.bonnes > ancien)) {
@@ -2171,10 +2242,21 @@ function afficherBilan(zone) {
     });
     carte.appendChild(ul);
   }
+  // Situations saines prises pour une erreur : la fiche à laquelle elles ressemblaient, pour voir la différence
+  if (faussesAlertes.length) {
+    carte.appendChild(el("p", "consigne", "Fausses alertes"));
+    const ul = el("ul", "liste-simple");
+    faussesAlertes.forEach(q => {
+      const li = el("li", null, "Le raisonnement tenait ; il ressemblait à : ");
+      li.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, q.fiche.nom));
+      ul.appendChild(li);
+    });
+    carte.appendChild(ul);
+  }
   // Votre score face au hasard (pas pour la réponse libre : rien à deviner). Après la liste à revoir : ce qui sert
   // à la prochaine séance d'abord, la lecture statistique du score ensuite
-  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(quiz.bonnes, n, quiz.mode === "proches" ? 0.5 : 0.25));
-  if (quiz.serie.some(q => q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
+  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(quiz.bonnes, n, quiz.mode === "proches" ? 0.5 : 1 / ((quiz.serie[0] || {}).options || [1, 2, 3, 4]).length));
+  if (quiz.serie.some(q => !q.saine && q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
     carte.appendChild(el("p", "source", "Les erreurs commises en étant sûr reviennent dès demain : on les corrige mieux que les autres (Butterfield et Metcalfe, 2001), mais elles réapparaissent si la correction est oubliée (Butler, Fazio et Marsh, 2011)."));
   }
 
@@ -2956,7 +3038,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && $("recherche-globale")) { e.preventDefault(); $("recherche-globale").focus(); return; }
   const section = document.querySelector("main > section:not([hidden])");
   if (!section) return;
-  // Certitude au quiz : 7 Sûr, 8 Plutôt sûr, 9 Au hasard (les touches 1 à 4 restent aux réponses)
+  // Certitude au quiz : 7 Sûr, 8 Plutôt sûr, 9 Au hasard (les touches 1 à 5 restent aux réponses)
   const certitude = /^[789]$/.test(e.key) && section.querySelectorAll(".certitude [data-niveau]")[Number(e.key) - 7];
   if (certitude) {
     e.preventDefault();

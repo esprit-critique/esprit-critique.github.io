@@ -40,3 +40,13 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Relecture scientifique indépendante.
 - [ ] Relecture de la traduction par un anglophone.
 - [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).
+
+## Reprise (7 décembre 2026, arrêt à la limite d'usage)
+
+Point 4 en cours sur la branche `situations-saines` (commit de travail, pas de PR) : 30 situations saines intégrées
+(champ `saine` des fiches, FR et EN, contre-vérifiées dans `tests/propositions-situations-saines.md`), option
+« aucune erreur » en dernier, une chance sur huit par question (`PART_SAINES`), clé `vigilance`, bloc « Vigilance » du
+portrait, traductions faites. Restent 3 échecs de banc à corriger : `ateliers` « portrait : page affichée (15 cartes) »
+(le bloc Vigilance ajoute une carte : mettre le compte à jour) ; `test` « sauvegarde … sans perte (25 clés) » et
+« sauvegardes automatiques … » (probablement la nouvelle clé `vigilance` ou la forme de `memoire` : lire le détail du
+rapport). Puis bancs complets, PR, CI, fusion. Ensuite point 5 (demi-point, explication qualitative), puis 7.

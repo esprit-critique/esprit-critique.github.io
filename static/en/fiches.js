@@ -42,6 +42,8 @@
     distinction: "Availability concerns the frequency we attribute to an event; the illusory truth effect concerns the credibility we give to a repeated claim."
   },
   "biais:taux-de-base": {
+    saine: { cas: "In the middle of a flu epidemic, Amara’s two flatmates were diagnosed with flu the week before. Amara now has a fever, aches and a dry cough, and her home flu test is positive. Her doctor concludes over the phone that it is very probably flu and advises her to stay at home.",
+      explication: "Even before the test, flu was already the likeliest explanation: an epidemic, sick contacts, typical symptoms. The positive result adds to a high starting probability. Base rate neglect would have meant drawing the same conclusion about a rare disease from a positive test alone, in someone with neither exposure nor symptoms." },
     nom: "Base rate neglect",
     autresNoms: "Base rate fallacy, Négligence du taux de base",
     definition: "Ignoring how common a phenomenon is to begin with (its prior probability) in favour of a more striking piece of specific information.",
@@ -72,6 +74,8 @@
     distinction: "Base rate neglect ignores how common a phenomenon is to begin with; the conjunction fallacy judges a detailed scenario more probable than the more general scenario that contains it."
   },
   "biais:erreur-du-joueur": {
+    saine: { cas: "Leïla and Ousmane are playing with a 32-card deck, 16 red and 16 black, turning the cards over one by one without putting them back. Of the first 14 cards, 12 are red. Leïla bets that the next one will be black: “There are far more black cards left than red ones.”",
+      explication: "Drawn cards do not go back into the deck: 4 red and 14 black remain, so black is far more likely. The gambler’s fallacy assumes independent draws, as with a roulette wheel or a coin, where a run of reds changes nothing about what follows; that is not the case here." },
     nom: "Gambler’s fallacy",
     autresNoms: "Monte Carlo fallacy, Erreur du joueur",
     definition: "Believing that an independent random event becomes more or less probable depending on previous results.",
@@ -88,6 +92,8 @@
     distinction: "The gambler’s fallacy concerns the odds of a draw (“red has to come up”); the illusion of control concerns the ability to influence that draw (“if I throw the dice myself…”)."
   },
   "biais:regression-moyenne": {
+    saine: { cas: "A secondary school identifies the forty pupils with the lowest maths marks of the term. By drawing lots, twenty get extra support twice a week and the other twenty do not. The following term both groups improve, but the first one clearly more. The head teacher, Mrs Haddad, credits the support with the gap between the two groups, not with the whole improvement.",
+      explication: "Pupils picked for extreme marks partly bounce back on their own: that is one reason why the group without support improves too. By crediting the support only with the gap over this randomly drawn control group, Mrs Haddad cancels out that pull back towards the mean. It would have been the bias had she credited the support with the whole rebound, with no comparison group." },
     nom: "Regression fallacy",
     autresNoms: "Neglect of regression to the mean, Négligence de la régression vers la moyenne",
     definition: "Attributing a specific cause to a return towards normal that is simply explained by statistical variability.",
@@ -104,6 +110,8 @@
     distinction: "Post hoc attributes an effect to whatever precedes it; regression to the mean explains why that attribution so often misleads after an extreme result."
   },
   "biais:survivant": {
+    saine: { cas: "Lucía is thinking of opening a tea room in her town. Rather than asking the owners of tea rooms that are doing well, she gets from the chamber of commerce the list of every tea room opened in town over the past ten years, including those that closed, and compares what the ones that lasted did with what the ones that failed did.",
+      explication: "Lucía looks at all the businesses that opened, not just the survivors: she can see whether the practices of the thriving tea rooms were also those of the ones that closed. Survivorship bias would have meant copying the tea rooms still open, without knowing how many did the same thing and disappeared." },
     nom: "Survivorship bias",
     autresNoms: "Survivor bias, Biais du survivant",
     definition: "Drawing conclusions from a sample that contains only the cases that passed a selection, forgetting those that were eliminated.",
@@ -153,6 +161,8 @@
     distinction: "Correlation mistaken for causation overlooks that a common factor can create an apparent link; Simpson’s paradox shows that such a factor can even reverse the direction of a comparison."
   },
   "biais:taille-echantillon": {
+    saine: { cas: "At the end of a match, basketball coach Tomasz has to choose who will take the deciding free throws. Tonight Hugo has made all 6 of his, and Kwame 3 out of 5. Yet Tomasz picks Kwame: over the whole season Kwame has made 172 out of 200, Hugo 120 out of 200.",
+      explication: "Tomasz judges on hundreds of shots rather than a handful, where chance weighs heavily. The bias would have been to prefer Hugo for his 6 successes tonight, taking a small sample for a true picture of his level." },
     nom: "Insensitivity to sample size",
     autresNoms: "Law of small numbers, Négligence de la taille de l'échantillon",
     definition: "Giving as much credit to a result from a small sample as to one from a large sample, although small samples vary far more.",
@@ -169,6 +179,8 @@
     distinction: "Hasty generalisation is an explicit line of reasoning from a few cases; insensitivity to sample size is an error of intuition that also affects numerical data."
   },
   "biais:ancrage": {
+    saine: { cas: "On a classified ads site, a seller is asking €1,400 for a second-hand electric bike. Before replying, Priya notes the price of this model in a dozen recent listings and on a trade-in site, which hover around €800. She offers the seller €780, sending him the links to the comparable listings.",
+      explication: "Priya sets her offer from market prices she has gathered herself, independently of the first figure on the table. It would have been anchoring had she bargained from the €1,400, for instance by offering “a bit less”, with nothing else to compare against." },
     nom: "Anchoring effect",
     autresNoms: "Anchoring, Effet d'ancrage",
     definition: "A numerical estimate remains influenced by a value presented earlier, even when that value is arbitrary.",
@@ -219,6 +231,8 @@
     distinction: "Loss aversion is the general principle; the endowment effect is one consequence of it, applied to objects we own."
   },
   "biais:couts-irrecuperables": {
+    saine: { cas: "Thanh and Marc are converting a barn to live in. The frame and walls are done; the roof is still missing, which three roofers have quoted at about €9,000. Without a roof the barn will deteriorate and remain unsellable; roofed, it will be worth far more than that. They decide to finish the work.",
+      explication: "Their decision rests on what remains to be paid and what they will get for it, not on what they have already spent. It would have been the sunk cost fallacy had they carried on “so as not to have paid for the frame for nothing”, when finishing would cost more than it brings in." },
     nom: "Sunk cost fallacy",
     autresNoms: "Concorde effect, Biais des coûts irrécupérables",
     definition: "Persisting with a project or a choice because of the resources already invested, when only future costs and benefits should count.",
@@ -237,6 +251,8 @@
     distinction: "The sunk cost fallacy pushes people to persevere because of what they have already invested; status quo bias, to change nothing, even without any past investment."
   },
   "biais:statu-quo": {
+    saine: { cas: "As she does every year, Ingrid compares her electricity contract with other suppliers’ offers using a comparison site, based on her actual consumption. No offer would save her more than a few euros a year, and some require a two-year commitment. She keeps her current contract.",
+      explication: "Ingrid does not keep her contract by default: she has compared the alternatives and none is better. Status quo bias would have meant staying with her supplier without looking at the offers, or turning down a clearly better one out of mere attachment to the current situation." },
     nom: "Status quo bias",
     autresNoms: "Default effect, Biais du statu quo",
     etymologie: "Status quo: short for Latin in statu quo ante, “in the state in which things were before”.",
@@ -346,6 +362,8 @@
     distinction: "Optimism bias concerns the probability of events; impact bias, the intensity and duration of the emotions they will cause."
   },
   "biais:retrospectif": {
+    saine: { cas: "The bridge linking Kenji’s neighbourhood to the town centre is closed for urgent repairs. At lunch, Kenji says he saw it coming. He shows his colleagues the message he sent the day before to his building’s group chat: new cracks on the pier, with photos, and the sentence “they’re going to have to close it”.",
+      explication: "Kenji’s prediction was dated and written down before the event, with its reasons: it is not reconstructed after the fact. Hindsight bias would have meant claiming “I knew it” once the closure was announced, with no trace of an earlier prediction, remembering a certainty one never had." },
     nom: "Hindsight bias",
     autresNoms: "Knew-it-all-along effect, Biais rétrospectif",
     definition: "Once the outcome is known, judging that it was predictable, and believing that you had anticipated it yourself.",
@@ -458,6 +476,8 @@
     distinction: "The misinformation effect alters the content of a memory; cryptomnesia erases its origin, so that a memory is taken for a creation."
   },
   "biais:confirmation": {
+    saine: { cas: "The back tyre of Samir’s bike goes flat every night. He suspects the valve, which has already been replaced once. Rather than changing it straight away, he removes the inner tube, inflates it and plunges the whole of it into a basin of water. Bubbles come out only from the tip of the valve; everywhere else the tube is airtight. He changes the valve.",
+      explication: "Samir puts his idea to a test that could have disproved it: had there been a puncture elsewhere, bubbles would have come out somewhere else. Confirmation bias would have meant looking only for what incriminates the valve, for instance by dipping only the valve in the water." },
     nom: "Confirmation bias",
     autresNoms: "Biais de confirmation",
     definition: "Preferentially seeking, interpreting and remembering information that confirms what one already believes.",
@@ -520,6 +540,8 @@
     distinction: "The Barnum effect comes from the vagueness of a description, which suits almost everyone; confirmation bias, from the way we select favourable information."
   },
   "biais:illusion-controle": {
+    saine: { cas: "At the funfair, a stall promises a cuddly toy to anyone who hits the bullseye three times with darts. Daniel has played darts at a club every week for five years; his brother Elijah has never played. Daniel insists on throwing himself: “I stand a better chance than you.”",
+      explication: "In darts, skill matters, and Daniel has been practising for years: his influence on the outcome is real. The illusion of control would have meant believing he stands a better chance by throwing himself in a game of pure chance, such as a lottery wheel or dice." },
     nom: "Illusion of control",
     autresNoms: "Illusion de contrôle",
     definition: "Overestimating the influence of one’s own actions on events that actually depend on chance.",
@@ -572,6 +594,8 @@
     distinction: "Confirmation bias can be involuntary and apply to any hypothesis; motivated reasoning is driven by the desire to reach a conclusion that matters to us."
   },
   "biais:perseverance": {
+    saine: { cas: "A journal retracts one of the trials that showed a migraine treatment to be effective, because of errors in its data. Dr Akosua Mensah keeps prescribing it: five other independent trials, run by other teams, find the same effect, and her specialty’s guidelines, which did not rely on the retracted trial, are unchanged.",
+      explication: "The doctor’s belief did not rest on the retracted trial alone: the other, independent evidence still stands. It would have been belief perseverance had the retracted trial been her only reason to believe it and she had kept the same conviction after its retraction." },
     nom: "Belief perseverance",
     autresNoms: "Persévérance des croyances",
     definition: "Continuing to hold a belief as true after the information on which it was based has been discredited.",
@@ -602,6 +626,8 @@
     distinction: "The fundamental attribution error explains behaviour by personality; the belief in a just world explains a misfortune by the victim’s fault."
   },
   "biais:attribution": {
+    saine: { cas: "For three months Pablo has been late for morning meetings and afternoon ones, working from home as well as at the office, on strike days as on others. His colleagues who take the same bus are on time. His manager, Ms Okafor, concludes that the cause lies with him rather than with transport, and asks him what is going on.",
+      explication: "The lateness recurs in every situation, even when the journey plays no part, and the others, under the same constraints, are punctual: the facts rule out the circumstance everyone shares. Ms Okafor does not decide, for all that, between poor organisation and a personal constraint: she asks him. The fundamental attribution error would have meant judging Pablo disorganised from one or two late arrivals, without asking what his journey had been like on those days." },
     nom: "Fundamental attribution error",
     autresNoms: "Correspondence bias, Erreur fondamentale d'attribution",
     definition: "Explaining other people’s behaviour by their personality rather than by the situation, underestimating the weight of circumstances.",
@@ -618,6 +644,8 @@
     distinction: "The fundamental attribution error concerns the explanation of other people’s behaviour; self-serving bias, that of our own successes and failures."
   },
   "biais:halo": {
+    saine: { cas: "For a developer post, Nadia gives every candidate the same exercise: fix and improve a real module of the company’s software. The code Yasmine hands in is by far the clearest and the only one without errors. Nadia ranks her first for the post, stating that she is judging her programming skills only.",
+      explication: "Nadia draws a conclusion about programming from an exercise that measures programming, in the conditions of the job. The halo effect would have meant extending this good impression to qualities the exercise does not measure, such as management ability or honesty, or judging the code by the candidate’s ease or appearance." },
     nom: "Halo effect",
     autresNoms: "Effet de halo",
     etymologie: "Halo: from Greek halōs, “threshing floor”, then a ring of light around the sun or moon.",
@@ -763,6 +791,8 @@
     distinction: "The Dunning-Kruger effect links self-overestimation to a lack of competence; overprecision also affects experts, whose margins of error are too narrow."
   },
   "biais:planification": {
+    saine: { cas: "To announce the opening date of the new media library, Sven, a project manager at the town hall, does not start from the architect’s ideal schedule. He looks back at the council’s last six building projects, which all finished two to five months late, and announces an opening four months after the architect’s planned date.",
+      explication: "Sven bases his forecast on how long comparable projects actually took, not on a scenario where everything goes smoothly. The planning fallacy would have meant announcing the ideal schedule’s date, as if this project were exempt from the delays every previous one had suffered." },
     nom: "Planning fallacy",
     autresNoms: "Erreur de planification",
     definition: "Underestimating the time, cost and risks of a future task, even when similar tasks have already overrun their forecasts.",
@@ -847,6 +877,8 @@
     distinction: "Overprecision concerns the width of margins of error, in beginners and experts alike; the Dunning-Kruger effect, the overestimation of their level by the least competent."
   },
   "sophismes:ad-hominem": {
+    saine: { cas: "At a meeting of the flat owners, Mr Benali assures everyone that the roof work was done properly. Mrs Lindqvist points out that he is the brother-in-law of the manager of the firm that did it, and asks for an independent expert to inspect the roof before the balance is paid. She does not claim the work is poor.",
+      explication: "Mrs Lindqvist flags a relevant conflict of interest, since the meeting would otherwise have to take Mr Benali at his word, and she asks for a check rather than drawing a conclusion. An ad hominem would have meant declaring the work poor because Mr Benali is the contractor’s brother-in-law." },
     nom: "Personal attack",
     autresNoms: "Ad hominem, Argumentum ad hominem, Attaque personnelle",
     etymologie: "Ad hominem: from Latin ad, marking direction, and hominem, “man”: aimed at the person one is arguing with.",
@@ -899,6 +931,8 @@
     distinction: "The personal attack targets the person who defends an idea; guilt by association targets other people, considered despicable, who also defend it."
   },
   "sophismes:autorite": {
+    saine: { cas: "Little Inaya’s parents are unsure about the date of her next vaccination. They follow the advice of their paediatrician, Dr Baptiste Morel, who advises them to stick to the official vaccination schedule. The father sums up: “It’s his specialty, and he says the same as the national guidelines.”",
+      explication: "The paediatrician is speaking about his own field, and his advice agrees with the consensus of the health authorities: relying on it is reasonable. It would have been an appeal to authority had it been an expert outside his specialty, a celebrity, or a lone doctor contradicting the consensus." },
     nom: "Appeal to authority",
     autresNoms: "Argumentum ad verecundiam, Argument d'autorité",
     etymologie: "Verecundia: Latin for “respectful fear, reserve, modesty”; the argument relies on the listener’s deference to authority.",
@@ -919,6 +953,8 @@
     distinction: "The appeal to authority consists of believing a claim because an authority supports it; obedience to authority, of following its orders."
   },
   "sophismes:popularite": {
+    saine: { cas: "On joining the team, Chiara saves her documents in the shared folder, naming them her own way. Her colleague Dmitri asks her to rename them: “Here everyone starts the name with the date, then the client. Do the same, that’s how we find files.”",
+      explication: "The appeal to popularity holds a claim to be true, or an action to be right, because many people go along with it, when their number has no bearing on the question. Here it makes all the difference: a naming convention only works if everyone follows it, and Dmitri gives the reason, finding files." },
     nom: "Appeal to popularity",
     autresNoms: "Argumentum ad populum, Bandwagon fallacy, Appel à la popularité",
     definition: "Considering a claim true or an action good because a large number of people go along with it.",
@@ -983,6 +1019,8 @@
     distinction: "The appeal to emotion stirs a feeling in place of reasons; the appeal to consequences judges a claim true or false according to whether its effects would be desirable."
   },
   "sophismes:consequences": {
+    saine: { cas: "Before a three-month stay in a region where rabies is present among stray dogs, Fatou and Malik wonder whether to have their dog, who is coming with them, vaccinated. Malik decides: “If he catches rabies there, he’ll die of it and could bite someone. We’re getting him vaccinated.”",
+      explication: "Malik decides on a course of action from its likely consequences, which is the right way to choose what to do. The appeal to consequences is a fallacy when a claim is judged true or false because its consequences would be pleasant or dreadful, for instance “rabies can’t be present there, that would be too serious”." },
     nom: "Appeal to consequences",
     autresNoms: "Argumentum ad consequentiam, Appel aux conséquences",
     definition: "Judging a claim true or false according to whether its consequences are desirable or not.",
@@ -1030,6 +1068,8 @@
     distinction: "The appeal to emotion stirs a feeling to win agreement; the appeal to force threatens consequences for whoever does not agree."
   },
   "sophismes:homme-de-paille": {
+    saine: { cas: "At the town council, Ms Diallo responds to her opponent’s proposal. She reads out word for word the passage from their manifesto: “roof over the swimming pool so it can open all year round”. She takes the cost stated in that same manifesto, compares it with the council’s budget, then explains why she thinks the expense is too heavy.",
+      explication: "Ms Diallo criticises the proposal as her opponent worded it, quoted word for word and with their own figures. A straw man would have meant attacking a distorted or caricatured version, for instance “he wants to build a luxury water park”." },
     nom: "Straw man",
     autresNoms: "Strawman fallacy, Homme de paille",
     definition: "Distorting an opponent’s position, by caricaturing or exaggerating it, in order to refute it more easily.",
@@ -1107,6 +1147,8 @@
     distinction: "The red herring moves the debate to another subject; the Gish gallop floods it with quantity."
   },
   "sophismes:faux-dilemme": {
+    saine: { cas: "Before the quarter-final of the regional cup, coach Aïcha gathers her players. The rules provide for a penalty shoot-out if the score is level, and only the winner goes through. “Tonight either we win and play the semi-final, or we lose and our cup run ends here. No replay: only one team goes through.”",
+      explication: "The rules leave only two outcomes in the cup: going through or being knocked out. The two options she names really do exhaust the possibilities. A false dilemma, by contrast, presents two options as the only ones when others exist." },
     nom: "False dilemma",
     autresNoms: "False dichotomy, Black-and-white fallacy, Faux dilemme",
     definition: "Presenting two options as the only possible ones, when others exist.",
@@ -1187,6 +1229,8 @@
     distinction: "The false dilemma ignores options that exist; the nirvana fallacy compares a real option with an ideal option that does not exist."
   },
   "sophismes:post-hoc": {
+    saine: { cas: "For months Hoang has had stomach aches. With his doctor, he cuts out dairy products for three weeks: the pain goes away. He reintroduces them and it returns within two days; he cuts them out again and it stops. To rule out the effect of expectation, the doctor then has him take identical capsules every day, some containing lactose, others a placebo, without his knowing which: the pain comes back only with the lactose. The doctor concludes that lactose is the cause.",
+      explication: "The suspected cause has been removed and reintroduced several times, and the effect followed each time, even when Hoang did not know what he was taking: neither coincidence nor mere expectation explains the result well. The post hoc fallacy would have meant concluding after a single improvement, which could have been due to chance or to an episode ending naturally." },
     nom: "Post hoc ergo propter hoc",
     autresNoms: "“After this, therefore because of this”",
     definition: "Concluding that one event caused another because it came before it.",
@@ -1223,6 +1267,8 @@
     distinction: "Mistaking correlation for causation relies on joint variation; post hoc, on mere succession in time."
   },
   "sophismes:pente-glissante": {
+    saine: { cas: "The supplier of an association’s invoicing software reports a vulnerability that lets attackers read the stored data, already exploited by hackers against other customers, and releases a patch. Leïa, the volunteer in charge of IT, urges the committee: “Without the patch our server stays open to this attack; if hackers come after us, they’ll be able to read the members’ file, and we’ll have to report the breach.”",
+      explication: "Every link in the chain is established: the vulnerability exists, it is already being exploited, it gives access to the data, and a personal data breach must, as a rule, be reported. Leïa presents the attack as a risk, not a certainty. A slippery slope, by contrast, strings together unproven steps, each presented as inevitable, all the way to disaster." },
     nom: "Slippery slope",
     autresNoms: "Pente glissante",
     definition: "Claiming that a first measure will inevitably lead to a series of ever more serious consequences, without justifying each step.",
@@ -1238,6 +1284,8 @@
     distinction: "The slippery slope announces a chain of undemonstrated steps; the appeal to consequences rejects a claim because of its consequences, with no intermediate chain."
   },
   "sophismes:tireur-elite": {
+    saine: { cas: "At a meal delivery company, Marta notices that last month’s complaints about cold food seem to be concentrated on one delivery round. Before acting, she writes down this hypothesis and tracks the complaints over the next two months: they are again concentrated on that round. An inspection then finds the van’s insulated compartment faulty.",
+      explication: "Marta stated her hypothesis, then put it to the test on new data gathered afterwards, and an independent inspection found a cause. The Texas sharpshooter fallacy would have meant spotting a cluster in the data already available and declaring it meaningful with no further check, like drawing the target around the bullet holes." },
     nom: "Texas sharpshooter fallacy",
     autresNoms: "Sophisme du tireur d'élite",
     definition: "Spotting a cluster in random data after the fact and presenting it as significant, while ignoring the data that do not fit it.",
@@ -1270,6 +1318,8 @@
     distinction: "Post hoc draws a causation from mere succession; the single cause fallacy keeps one real factor but ignores all the others."
   },
   "sophismes:generalisation-hative": {
+    saine: { cas: "At a cooperative dairy, Ravi is checking a batch of 20,000 pots of yoghurt before shipping. A program draws 500 pots at random from across the whole day’s production; he opens and tests them. All of them pass. Ravi concludes that the whole batch can go out.",
+      explication: "The conclusion covers the whole batch on the strength of a large sample drawn at random from all of the production, and so representative. It does not guarantee that every pot passes, but it shows that faults, if any, are very rare, which is enough to ship the batch. A hasty generalisation, by contrast, starts from a few cases, or from cases picked because they were to hand, such as the first ten pots off the line." },
     nom: "Hasty generalisation",
     autresNoms: "Secundum quid, Généralisation hâtive",
     definition: "Drawing a general conclusion from too few cases, or from unrepresentative ones.",
@@ -1287,6 +1337,8 @@
     distinction: "Hasty generalisation concludes from too few cases; cherry-picking, from cases chosen from among others that contradict the conclusion."
   },
   "sophismes:vrai-ecossais": {
+    saine: { cas: "For a wedding meal, the caterer asks how many guests are vegetarian. Jonas counts his friend Bilal, who calls himself vegetarian. His sister Mei corrects him: “Bilal eats chicken nearly every lunchtime. A vegetarian doesn’t eat meat, chicken included: put him down for the standard menu.”",
+      explication: "Mei relies on the accepted definition of the word, fixed long before the discussion: not eating meat. The no true Scotsman fallacy, by contrast, redefines a group after the fact to exclude an awkward counterexample, for instance “a true vegetarian would never take a plane”." },
     nom: "No true Scotsman",
     autresNoms: "Aucun vrai Écossais",
     definition: "Faced with a counterexample, changing the definition of a group after the fact to exclude it and protect a generalisation.",
@@ -1317,6 +1369,8 @@
     distinction: "Composition transfers a property from the parts to the whole; equivocation plays on two senses of the same word."
   },
   "sophismes:cherry-picking": {
+    saine: { cas: "A team is studying air pollution in a neighbourhood with twelve sensors. In February, the technician notes in the log that sensor no. 7 has broken down; it is repaired six weeks later. When analysing the data, Sofia leaves out that sensor’s readings for those six weeks, and says so in her report.",
+      explication: "The data are left out for a reason known before the analysis, unrelated to what they show, and the exclusion is declared. It would have been cherry-picking had Sofia removed readings because they went against her conclusion, or without saying so." },
     nom: "Cherry-picking",
     autresNoms: "Incomplete evidence, Cueillette de cerises",
     definition: "Presenting only the data that support a conclusion, passing over those, sometimes the majority, that contradict it.",
@@ -1334,6 +1388,8 @@
     distinction: "Cherry-picking discards the unfavourable data; hasty generalisation concludes from too little data."
   },
   "sophismes:affirmation-consequent": {
+    saine: { cas: "Selin is going over a chess game played on an app that refuses any illegal move. In chess you may castle only if your king has never yet moved. She sees that White castled on move 30 and concludes that the white king had not moved before.",
+      explication: "The rule says castling is allowed only if the king has not moved: castling therefore implies the king has not moved, and the reasoning is valid. Affirming the consequent would have been concluding the reverse: “the king hasn’t moved, so White castled”, when a king that stays put does not force anyone to castle." },
     nom: "Affirming the consequent",
     autresNoms: "Affirmation du conséquent",
     definition: "Concluding that the condition of an implication is true because its consequence is.",
@@ -1349,6 +1405,8 @@
     distinction: "Both invert an implication “if P then Q”: affirming the consequent concludes from Q to P, denying the antecedent concludes from not-P to not-Q."
   },
   "sophismes:negation-antecedent": {
+    saine: { cas: "The results of a nursing entrance exam are published online: the full list of successful candidates, signed by the board, is authoritative. If Bongani had passed, his name and candidate number would be on it. With his sister, he goes through the list twice, then searches for his number with the search function: it is not there. He concludes he has not passed.",
+      explication: "The reasoning follows the valid form: “if passed, then on the list; not on the list; so not passed”. Denying the antecedent works the other way: denying the condition to rule out a consequence that could have had other causes, as in “if it rains the road is wet; it hasn’t rained; so the road is dry”." },
     nom: "Denying the antecedent",
     autresNoms: "Négation de l'antécédent",
     definition: "Concluding that the consequence of an implication is false because its condition is.",
@@ -1380,6 +1438,8 @@
     distinction: "Begging the question assumes the conclusion in the premises of an argument; the loaded question slips a presupposition into a question."
   },
   "sophismes:ignorance": {
+    saine: { cas: "A beekeepers’ cooperative has a batch of honey tested for a pesticide. The laboratory uses a validated method able to detect the product well below the permitted limit. The test detects nothing. The manager, Matteo, concludes that the batch is within the limit and puts it on sale.",
+      explication: "Here the lack of a result counts as evidence, because the search used a tool that would have found the product had it exceeded the limit; and the conclusion goes no further than the tool allows. The appeal to ignorance holds something false because it has not been proven, without any search capable of finding it having been carried out." },
     nom: "Appeal to ignorance",
     autresNoms: "Argumentum ad ignorantiam, Burden-of-proof reversal, Appel à l'ignorance",
     definition: "Concluding that a claim is true because it has not been proven false, or false because it has not been proven true.",
