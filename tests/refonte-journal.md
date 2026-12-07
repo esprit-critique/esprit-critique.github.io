@@ -991,3 +991,10 @@ Carte « Vos compétences » en tête du portrait : notions, raisonnement (domai
 (« Savoir ce qu'on sait »), vérification (« Argumenter et vérifier »), sur l'échelle de maîtrise du profil, et transfert
 (documents « Vu ailleurs », dès trois réponses). Trois gestes : reconnaître (quiz), construire (« Réparer l'argument »,
 « Reformuler sans trahir »), changer d'avis (leçons retenues). Sans mesure : « à mesurer ». Aucune clé nouvelle.
+
+## 7 décembre 2026 : clarté des énoncés des ateliers
+
+Relecture d'environ 1 000 énoncés d'ateliers par l'agent redacteur : 32 constats, 27 appliqués en français et en
+anglais (consigne de « Réparer l'argument », gabarits b-echantillon et b-risque-relatif du Grand test, précisions de
+vrai ou faux, consignes de « Survivants », lecture latérale, « Qui doit prouver ? »…). Laissés au propriétaire : voir
+tests/priorites-remarques.md (Reprise). Relevé : tests/clarte-ateliers.md.

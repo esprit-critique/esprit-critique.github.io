@@ -168,7 +168,7 @@ EXPERIENCES.push(
           q = melangerOptions({ options: ["Sur les ailes et le fuselage, là où les impacts sont nombreux", "Sur les moteurs et le poste de pilotage, là où les impacts sont rares", "Partout de la même façon"], juste: 1,
             explication: "Les avions observés sont ceux qui sont revenus. S'ils portent peu d'impacts sur les moteurs, c'est que les avions touchés là ne sont pas revenus : c'est là qu'il faut blinder. Les impacts visibles montrent au contraire les endroits où un avion peut être touché et rentrer quand même." });
         } else zone.appendChild(el("p", "cas", e.texte));
-        zone.appendChild(el("p", "consigne", e.wald ? "Votre choix" : "Qu'est-ce qui explique le mieux cette impression ?"));
+        zone.appendChild(el("p", "consigne", e.wald ? "Votre choix" : "Quelle remarque montre le mieux le défaut de ce raisonnement ?"));
         const boutons = q.options.map((t, k) => {
           const b = boutonChoix(t, k);
           b.addEventListener("click", () => {
@@ -531,7 +531,7 @@ const QUI_PROUVE = [
     explication: "Le vendeur renverse la charge de la preuve : c'est à lui, qui vante un effet, de le démontrer." },
   { texte: "Sami : « Il a plu toute la journée hier à Lyon. » Clara : « Je ne crois pas. »", reponse: 0,
     explication: "Sami affirme un fait vérifiable ; c'est à lui de le montrer, par exemple avec un relevé météo. Le doute de Clara n'affirme rien." },
-  { texte: "Mathilde : « La Terre tourne autour du Soleil. » Bob : « Je n'y crois pas, prouve-le. »", reponse: 1,
+  { texte: "Mathilde : « La Terre tourne autour du Soleil, comme l'établissent des siècles d'observations astronomiques. » Bob : « Je n'y crois pas, prouve-le. »", reponse: 1,
     explication: "Mathilde énonce un fait établi depuis des siècles, et dont les preuves sont accessibles à tous : elles ont déjà été apportées. Celui qui conteste un résultat aussi solide doit expliquer en quoi il serait faux." },
   { texte: "Emma : « Le bleu est la plus belle couleur. » Tom : « Pas du tout, c'est le vert. »", reponse: 3,
     explication: "Préférences esthétiques : il n'y a rien à prouver, seulement des goûts à échanger." },
@@ -988,14 +988,14 @@ EXPERIENCES.push(
 const ROLES_ARGUMENT = ["Conclusion", "Raison", "Objection", "Réponse à une objection", "Hors sujet"];
 // Confusions entre deux rôles proches (clé : « rôle attendu-rôle choisi ») : le critère qui les sépare
 const CONFUSIONS_ROLES = {
-  "0-1": "C'est la thèse : les autres phrases la soutiennent, et elle ne soutient rien d'autre.",
-  "1-0": "Elle est peut-être elle-même appuyée par une autre phrase, mais ce n'est pas la thèse du texte : elle sert à en soutenir une autre.",
-  "1-3": "Une réponse à une objection défend la thèse contre une critique formulée juste avant. Celle-ci apporte un appui direct, sans répondre à aucune critique.",
-  "3-1": "Elle soutient bien la thèse, mais indirectement : elle n'apporte pas de raison nouvelle, elle neutralise une objection.",
-  "2-3": "Elle critique la thèse ; une réponse, au contraire, défendrait la thèse contre une critique.",
-  "3-2": "Elle commence parfois par « mais » ou « pourtant », mais elle ne critique pas la thèse : elle répond à la critique.",
-  "1-4": "Retirez-la : la thèse perd un appui. Une phrase hors sujet, elle, peut disparaître sans rien changer.",
-  "4-1": "Elle peut être vraie et parler du même sujet, mais la retirer ne change rien à l'argument : elle ne soutient pas la thèse."
+  "0-1": "C'est la conclusion : les autres phrases la soutiennent, et elle ne soutient rien d'autre.",
+  "1-0": "Elle est peut-être elle-même appuyée par une autre phrase, mais ce n'est pas la conclusion du texte : elle sert à en soutenir une autre.",
+  "1-3": "Une réponse à une objection défend la conclusion contre une critique formulée juste avant. Celle-ci apporte un appui direct, sans répondre à aucune critique.",
+  "3-1": "Elle soutient bien la conclusion, mais indirectement : elle n'apporte pas de raison nouvelle, elle neutralise une objection.",
+  "2-3": "Elle critique la conclusion ; une réponse, au contraire, défendrait la conclusion contre une critique.",
+  "3-2": "Elle commence parfois par « mais » ou « pourtant », mais elle ne critique pas la conclusion : elle répond à la critique.",
+  "1-4": "Retirez-la : la conclusion perd un appui. Une phrase hors sujet, elle, peut disparaître sans rien changer.",
+  "4-1": "Elle peut être vraie et parler du même sujet, mais la retirer ne change rien à l'argument : elle ne soutient pas la conclusion."
 };
 const ARGUMENTS_A_DEMONTER = [
   { titre: "La rue du Marché",
@@ -1088,7 +1088,7 @@ EXPERIENCES.push(
             if (r !== p.role) b.classList.add("faux");
             const cible = p.appui === null ? "" : " " + T("« {0} »", T(arg.phrases[p.appui].t));
             const detail = [
-              T("C'est la thèse que tout le texte veut établir."),
+              T("C'est la conclusion que tout le texte veut établir."),
               T("Elle soutient :") + cible,
               T("Elle conteste :") + cible,
               T("Elle répond à l'objection :") + cible,
@@ -1298,8 +1298,8 @@ EXPERIENCES.push(
           intro.appendChild(paragraphe("Tous les sites, organismes et résultats de recherche de ce jeu sont inventés. Pour chacun, vous pouvez examiner le site lui-même, ou chercher ce que d'autres en disent, avant de juger.", "source"));
           const legende = el("ul", "liste-simple source");
           [["Fiable pour cette information", "la source est sérieuse et ce qu'elle avance est confirmé."],
-            ["Engagé", "elle défend une position ou un intérêt, sans le cacher : utile, mais à croiser."],
-            ["Peu fiable", "elle cache qui elle est ou qui la paie, ou ce qu'elle avance est faux."]].forEach(([mot, sens]) => {
+            ["Engagé", "elle défend une position ou un intérêt, sans le cacher ; elle peut exagérer : utile, mais à croiser."],
+            ["Peu fiable", "elle cache qui elle est ou qui la paie, ou ce qu'elle avance est inventé ou démenti."]].forEach(([mot, sens]) => {
             const li = el("li");
             li.append(el("strong", null, mot), texteNoeud(" : " + T(sens)));
             legende.appendChild(li);
