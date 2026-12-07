@@ -8,7 +8,7 @@
 // Drapeau : rien de la pièce n'est exposé tant qu'il vaut false (la copie d'essai des bancs le passe à true)
 const PIECE_VISIBLE = true;
 // Toute modification qui change une pièce existante incrémente la version (gardée avec chaque résultat)
-const PIECE_VERSION = 1;
+const PIECE_VERSION = 2;
 // Premier jour de la pièce du jour (17 novembre 2026) : la pièce n° 1
 const PIECE_JOUR_UN = 20774;
 
@@ -402,6 +402,45 @@ const PIECE_REGLES = {
     poser(piece, z) { z.d = { peur: true }; },
     detecte: (piece, z) => !!z.d.peur
   },
+  // Procédés de la pré-réfutation (tests/propositions-pre-refutation.md)
+  "attaque-source": {
+    // La légende de l'image donne les chiffres et qui les publie ; le texte rejette ces chiffres pour un trait prêté à
+    // leurs auteurs, sans en discuter aucun
+    poser(piece, z) { z.d = { attaque: true }; },
+    detecte: (piece, z) => !!(z.d.attaque && pieceZoneDe(piece, "image-legende"))
+  },
+  "contradiction": {
+    // Le texte et une réponse du même compte (celui de la publication) : « rien n'a bougé », puis « tout a changé ».
+    // La réponse est une faute, pas une information : la pièce rectifiée la remplace par une réponse ordinaire
+    poser(piece, z) {
+      z.d = { contradiction: true };
+      const r = pieceZoneDe(piece, "reponse");
+      r.honnete = JSON.parse(JSON.stringify(r.d));
+      r.d = { reponse: "contradiction" };
+      r.honneteFixe = true;
+    },
+    detecte: (piece, z) => !!(z.d.contradiction && piece.zones.some(x => x.d.reponse === "contradiction"))
+  },
+  "bouc-emissaire": {
+    // part : part du problème due au groupe accusé (au plus le seuil de l'intensité), écrite dans la réponse avec la cause principale
+    poser(piece, z, I) {
+      const max = PIECE_PROCEDES["bouc-emissaire"].intensites[I] || 10;
+      const part = pieceEntier(piece.alea, max - 5, max), principale = pieceEntier(piece.alea, 55, 65);
+      z.d = { bouc: true, part };
+      z.honnete = { boucJuste: true };
+      pieceZoneDe(piece, "reponse").d = { reponse: "bouc", part, principale };
+    },
+    detecte: (piece, z) => !!(z.d.bouc && z.d.part <= 30 && piece.zones.some(x => x.d.reponse === "bouc")),
+    parametre: z => z.d.bouc ? z.d.part : null, seuils: [30, 60, "max"]
+  },
+  "intention-cachee": {
+    poser(piece, z) {
+      z.d = { cachee: true };
+      z.honnete = { raison: true };
+      pieceZoneDe(piece, "reponse").d = { reponse: "raison" };
+    },
+    detecte: (piece, z) => !!(z.d.cachee && piece.zones.some(x => x.d.reponse === "raison"))
+  },
   "prix-barre": {
     poser(piece, z, I) {
       const f = { forte: 2, moyenne: 1.6, faible: 1.3 }[I] || 2;
@@ -428,7 +467,8 @@ const PIECE_REGLES = {
   },
   // Procédés « dossier » : posés par pieceDossier(), sur deux feuilles à la fois
   "circulaire": { poser() {}, detecte: (piece, z) => z.d.source === "circulaire" },
-  "citation-tronquee": { poser() {}, detecte: (piece, z) => !!z.d.tronquee }
+  "citation-tronquee": { poser() {}, detecte: (piece, z) => !!z.d.tronquee },
+  "faux-compte": { poser() {}, detecte: (piece, z) => !!z.d.faux }
 };
 
 // ===================== Leurres =====================
@@ -442,7 +482,10 @@ const PIECE_LEURRES_POSER = {
   "associe": z => { z.d.associe = true; },
   "popularite-fait": z => { z.d = { popularite: true, conclut: false }; },
   "source-datee": z => { z.d.precise = true; },
-  "hausse-reelle": z => { z.d.reelle = true; }
+  "hausse-reelle": z => { z.d.reelle = true; },
+  "critique-methode": z => { z.d = { reponse: "critique" }; },
+  "compte-authentique": (z, piece) => { z.d = { compte: PIECE_MONDES.find(m => m.id === piece.monde).compteOfficiel, officiel: true }; },
+  "deux-avis": z => { z.d = { reponse: "desaccord" }; }
 };
 
 // ===================== Génération =====================
@@ -452,8 +495,9 @@ function pieceDuJour(jour, niveau) {
   return construirePiece(niveau, jour, grainePiece(jour, niveau), pieceChoixDuJour(jour, niveau));
 }
 // Le monde laisse-t-il assez de leurres possibles avec ce format et ce piège principal ? (sinon tous les essais échouent)
-function pieceLeurresPossibles(monde, format, niveau, principal) {
-  const P = principal && PIECE_PROCEDES[principal], roles = P ? P.formats[format] : [];
+// reserve : rôles gardés pour un procédé « dossier », où aucun leurre ne se pose
+function pieceLeurresPossibles(monde, format, niveau, principal, reserve = []) {
+  const P = principal && PIECE_PROCEDES[principal], roles = P ? [...P.formats[format], ...reserve] : reserve;
   const possibles = Object.values(PIECE_LEURRES).filter(L => L.formats[format] && !roles.includes(L.formats[format]) && (!L.requiert || monde[L.requiert])
     && !(P && P.effet !== "aucun" && L.formats[format] === PIECE_FORMATS[format].conclusion));
   // Deux leurres ne partagent pas une zone : on compte les zones distinctes
@@ -500,6 +544,9 @@ function piecePiegesTires(niveau, format, monde, alea, imposes, recents, options
   if (recents) candidats.sort((a, b) => recents.includes(a) - recents.includes(b));
   for (const p of candidats) {
     if (pieges.length >= voulu) break;
+    // Un principal des jours précédents ne revient pas en piège secondaire : avec un seul candidat possible (publication
+    // dont le texte est déjà pris), deux jours proches auraient sinon le même ensemble, principal et secondaire échangés
+    if (recents && recents.includes(p) && pieges.length >= N.pieges[0]) continue;
     if (pieges.includes(p) || pieges.some(q => PIECE_PROCEDES[q].incompatibles.includes(p) || PIECE_PROCEDES[p].incompatibles.includes(q))) continue;
     // Deux pièges ne partagent ni zone ni preuve
     if (pieges.some(q => roles(q).some(r => roles(p).includes(r)))) continue;
@@ -575,7 +622,8 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   piece.zones.forEach(z => {
     if (z.etat === "piegee") return;
     // Une zone de preuve garde ce qu'elle montre (c'est une information vraie)
-    if (pieges.some(p => PIECE_PROCEDES[p].formats[format].slice(1).includes(z.role))) z.honnete = JSON.parse(JSON.stringify(z.d));
+    if (pieges.some(p => PIECE_PROCEDES[p].formats[format].slice(1).includes(z.role)) && !z.honneteFixe) z.honnete = JSON.parse(JSON.stringify(z.d));
+    delete z.honneteFixe;
   });
   // Conclusion tolérée pour chaque piège qui la rend non établie ou contredite
   const conclusion = pieceZoneDe(piece, PIECE_FORMATS[format].conclusion);
@@ -641,8 +689,10 @@ function piecePairesDossier(croise, liste = PIECE_MONDES) {
   const C = croise && PIECE_PROCEDES[croise], formats = Object.keys(PIECE_FORMATS);
   const premiers = C ? Object.keys(C.dossier.a) : formats, seconds = C ? Object.keys(C.dossier.b) : formats;
   return premiers.flatMap(a => seconds.filter(b => b !== a && PIECE_TYPE_CHIFFRE[a] !== PIECE_TYPE_CHIFFRE[b]
-    && liste.some(m => pieceMondeCompatible(m, a, []) && pieceMondeCompatible(m, b, []))).map(b => [a, b]));
+    && liste.some(m => pieceMondeDossier(m, [a, b], croise))).map(b => [a, b]));
 }
+// Monde possible pour une paire de formats et un procédé « dossier » (champ du monde qu'il requiert : faux-compte)
+const pieceMondeDossier = (m, paire, croise) => paire.every(f => pieceMondeCompatible(m, f, [])) && !(croise && PIECE_PROCEDES[croise].requiert && !m[PIECE_PROCEDES[croise].requiert]);
 // Choix du jour : pièces saines comptées par bloc de 20 jours ; procédé « dossier » en rotation ; procédé principal
 // ordinaire, celui qui attend depuis le plus longtemps parmi ceux qui peuvent se poser sur une paire de formats (comme
 // pieceChoixDuJour : un même ensemble de procédés ne revient pas à quelques jours d'intervalle) ; paire en rotation
@@ -671,7 +721,9 @@ function pieceChoixDossierJour(jour, dernier, veille) {
   const place = (p, [a, b]) => [a, b].findIndex((f, k) => pieceProcedeCompatible(p, f) && !(C && PIECE_PROCEDES[p].formats[f].includes(C.dossier[k ? "b" : "a"][f]))
     && (k === 0 || pieceProfil([p]) === "tendance"));
   const liste = pieceMondesDu(jour), n = liste.length;
-  const mondesDe = (paire, p) => liste.filter(m => paire.every(f => pieceMondeCompatible(m, f, [])) && (!p || pieceMondeCompatible(m, paire[place(p, paire)], [p])));
+  // Avec le principal, la feuille qui le porte doit encore pouvoir recevoir ses leurres, hors de la zone du procédé « dossier »
+  const mondesDe = (paire, p) => liste.filter(m => pieceMondeDossier(m, paire, croise) && (!p || (k => pieceMondeCompatible(m, paire[k], [p])
+    && pieceLeurresPossibles(m, paire[k], 5, p, C ? [C.dossier[k ? "b" : "a"][paire[k]]] : []))(place(p, paire))));
   // Mémoires indexées par le nombre de mondes en service : elles changent le jour où un monde entre dans la rotation
   const toutes = pieceAccepteMemoire["paires " + n + " " + croise] || (pieceAccepteMemoire["paires " + n + " " + croise] = piecePairesDossier(croise, liste));
   // Paires où un principal peut se poser : ne dépend que du procédé « dossier » et du principal, gardé en mémoire
@@ -703,7 +755,7 @@ function pieceChoixDossierJour(jour, dernier, veille) {
 function pieceDossier(jour, graine, choix, libre) {
   const N = PIECE_NIVEAUX[5], [fA, fB] = choix.paire, C = choix.croise ? PIECE_PROCEDES[choix.croise] : null;
   const ra = C ? C.dossier.a[fA] : null, rb = C ? C.dossier.b[fB] : null, effet = !!C && C.effet !== "aucun";
-  const mondes = choix.mondes.map(id => PIECE_MONDES.find(m => m.id === id)).filter(m => pieceMondeCompatible(m, fA, []) && pieceMondeCompatible(m, fB, []));
+  const mondes = choix.mondes.map(id => PIECE_MONDES.find(m => m.id === id)).filter(m => pieceMondeDossier(m, [fA, fB], choix.croise));
   for (let essai = 0; essai < 60; essai++) {
     // Le premier monde de la rotation d'abord ; les suivants seulement si aucun essai n'aboutit avec lui
     const alea = pieceAlea("dossier", graine, essai), monde = mondes[Math.floor(essai / 20) % mondes.length];
@@ -724,6 +776,12 @@ function pieceDossier(jour, graine, choix, libre) {
         zb.d = { source: "circulaire", vers: fA, feuille: 1 };
         // L'autre moitié de la boucle : la marquer vaut d'avoir trouvé le piège (z.aussi), sans compter deux fois
         zb.toleres = [choix.croise];
+      } else if (choix.croise === "faux-compte") {
+        // Le compte de la publication imite celui de la collectivité ; le bandeau du bulletin donne le seul vrai compte
+        za.d = { compte: monde.compteOfficiel + "_Officiel", faux: true };
+        za.honnete = { compte: monde.compteOfficiel };
+        zb.d = { compteOfficiel: true };
+        zb.honnete = JSON.parse(JSON.stringify(zb.d));
       } else {
         za.d = { expert: "dans", tronquee: true };
         za.honnete = { expert: "dans", complete: true };
@@ -935,6 +993,12 @@ function pieceTexteZone(role, d, piece, m, notes) {
     }
     case "slogan": case "texte": {
       const p = m.produit;
+      if (d.attaque) return T("Les chiffres {0} ? Ils viennent {1}. Ces chiffres sont faux, point.", T(m.acteurDe), T(m.discredit));
+      if (d.contradiction) return T("Depuis {0}, {1} : rien n'a bougé, pas d'un pouce. Un échec complet !", T(m.intervention), T(m.mesure));
+      if (d.bouc) return T("{0} ? C'est la faute {1}, et de personne d'autre !", pieceCap(T(m.bouc.probleme)), T(m.bouc.groupe[0]));
+      if (d.boucJuste) return T("{0} : d'abord à cause {1}, d'après le relevé {2}.", pieceCap(T(m.bouc.probleme)), T(m.bouc.cause[0]), T(m.acteurDe));
+      if (d.cachee) return T("{0} ? En réalité, {1} veut {2}. La preuve : personne {3} ne l'a démenti.", pieceCap(T(m.intervention)), T(m.acteur), T(m.cachee[0]), T(m.acteurDe));
+      if (d.raison) return T("{0} a une raison connue : {1}.", pieceCap(T(m.intervention)), T(m.cachee[1]));
       if (d.popularite) return d.conclut ? T("Déjà {0} {1} : c'est bien la preuve que ça marche !", fr(v.clients), T(p.clients)) : T("Déjà {0} {1}.", fr(v.clients), T(p.clients));
       if (d.nature) return d.conclut ? T("100 % naturel, donc forcément sans danger.") : T("Ingrédients d'origine naturelle.");
       if (d.peur) return role === "slogan" ? T("Sans {0}, {1}. Alors, qu'attendez-vous ?", T(p.nom), T(m.peur)) : T("Sans {0}, {1}. Ouvrez les yeux !", T(m.intervention), T(m.peur));
@@ -977,7 +1041,14 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "reponse": case "reponse-2": case "reponse-3": {
       if (d.expert) return T("@{0}, {1} : les chiffres tiennent, mais il faudra du recul pour juger.", PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 3) % PIECE_COMPTES.length], T(m.expert[0]));
       // La phrase entière (dossier) vient d'un compte de plus que les autres réponses : jamais deux réponses du même compte
-      const qui = "@" + PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 1 + (d.reponse === 1 ? 1 : d.reponse === 2 ? 2 : d.reponse === "citation" ? 3 : 0)) % PIECE_COMPTES.length];
+      // La contradiction vient du compte même de la publication ; « critique » et « désaccord » (leurres) gardent le compte de leur rang
+      const rang = { 1: 1, 2: 2, citation: 3, critique: 1, desaccord: 2 }[d.reponse] || 0;
+      const qui = "@" + (d.reponse === "contradiction" ? v.compte : PIECE_COMPTES[(PIECE_COMPTES.indexOf(v.compte) + 1 + rang) % PIECE_COMPTES.length]);
+      if (d.reponse === "contradiction") return T("{0} : et en plus, depuis {1}, {2} : tout a changé du jour au lendemain. Je le répète : un échec complet !", qui, T(m.intervention), T(m.mesure));
+      if (d.reponse === "bouc") return T("{0} : d'après le relevé {1}, {2} % des cas sont dus {3}, et {4} % {5}.", qui, T(m.acteurDe), d.part, T(m.bouc.groupe[1]), d.principale, T(m.bouc.cause[1]));
+      if (d.reponse === "raison") return T("{0} : {1} a une raison connue : {2}.", qui, T(m.intervention), T(m.cachee[1]));
+      if (d.reponse === "critique") return T("{0} : ces chiffres viennent {1} ; j'aimerais les voir confirmés par un relevé indépendant.", qui, T(m.acteurDe));
+      if (d.reponse === "desaccord") return T("{0} : je ne suis pas d'accord avec ce message : à mon avis, ça change tout.", qui);
       if (d.reponse === "changement") return T("{0} : en {1}, il y a aussi eu {2}.", qui, d.annee, T(m.autreChangement));
       if (d.reponse === "option") return T("{0} : ou bien {1}, non ?", qui, T(m.dilemme[2]));
       if (d.reponse === "citation") return T("{0} : la citation complète, par {1} : « Dire que {2} a changé la donne serait prématuré ».", qui, T(m.expert[0]), T(m.intervention));
@@ -998,7 +1069,8 @@ function pieceTexteZone(role, d, piece, m, notes) {
       avantApres: T("Mesure avant puis après, sur les mêmes participants, sans groupe de comparaison.") }[d.comparaison];
     case "methode-financeur": return d.financeur === "interesse" ? T("Étude indépendante, financée par {0}.", T(m.etude.financeur)) : T("Étude financée par un organisme public, sans lien avec {0}.", T(m.acteur));
     case "conclusion": return T("Conclusion : {0} améliore {1} chez les {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.participants));
-    case "bandeau": return d.tonVif ? T("Le journal {0} : ça bouge, et on vous dit tout !", T(m.acteurDe)) : T("Le journal {0}", T(m.acteurDe));
+    case "bandeau": if (d.compteOfficiel) return T("Le journal {0} · Notre seul compte : @{1}", T(m.acteurDe), m.compteOfficiel);
+      return d.tonVif ? T("Le journal {0} : ça bouge, et on vous dit tout !", T(m.acteurDe)) : T("Le journal {0}", T(m.acteurDe));
     case "bilan-avant": return d.bilan === "record" ? T("Avant {0} : {1} {2}, en {3}.", T(m.intervention), fr(d.valeur), u, d.annee) : T("Avant {0} : {1} {2} en moyenne par an.", T(m.intervention), fr(d.valeur), u);
     case "bilan-apres": return T("Après : {0} {1}.", fr(d.valeur), u);
     case "chiffres": return T("Moyenne des trois années précédentes : {0} {1}.", fr(d.moyenne), u) + (d.record ? " " + T("L'année suivante avait été exceptionnelle.") : "") + " " + T("Dernier relevé : {0} {1}.", fr(d.apres), u);

@@ -186,6 +186,14 @@ Pour reprendre dans une nouvelle session : lire `CLAUDE.md`, ce journal (« Éta
   regardés ; deux défauts corrigés (« de un spécialiste », deux réponses du même compte). `CLAUDE.md` à jour. Textes
   nouveaux des lots P4 et P5 (mentions, procédés « dossier ») : relus par le propriétaire le 1er décembre, après leur
   ajout (`tests/piece-a-relire.md`, sections « Mentions manquantes » et « Procédés réservés au niveau 5 »).
+- **Pré-réfutation (8 décembre 2026, branche `piece-pre-refutation`).** Cinq procédés tirés des techniques de Bad News
+  (2019) et des vidéos de Roozenbeek et al. (2022), contre-vérifiés (`tests/propositions-pre-refutation.md`) :
+  `attaque-source`, `contradiction`, `bouc-emissaire`, `intention-cachee` (publication seulement) et `faux-compte`
+  (procédé « dossier »), trois leurres, `PIECE_VERSION` 2. Écarts et décisions : `tests/piece-a-relire.md`, § 10, à
+  relire par le propriétaire (`RELECTURE_PIECE` inchangé). Deux réglages du moteur : un principal des six jours
+  précédents n'est plus pris en piège secondaire ; au niveau 5, un principal n'est retenu que si sa feuille peut encore
+  recevoir ses leurres hors de la zone du procédé « dossier » (sinon il était abandonné, et deux dossiers proches se
+  ressemblaient).
 
 ## Mesures
 
