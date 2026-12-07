@@ -894,3 +894,14 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   trois mois, onze jours entre les morts de Cervantès et de Shakespeare). Deux sources non lues retirées à
   l'intégration (Mayo Clinic, Bibliothèque du Congrès), l'OED affiché via Grammarphobia qui le cite. Le champ
   `diffusion`, non affiché, garde ses « à vérifier ».
+
+### Priorité 2, point 6 : « Vérifiez-nous » (7 décembre 2026)
+
+- Piège de l'accueil (`carteSaviezVous()`) : un « Le saviez-vous ? » ordinaire, fait vrai sans source (tardigrades
+  exposés au vide spatial, Jönsson et al. 2008, vérifié dans `tests/propositions-gt-sources-3.md`). Toute réaction le
+  révèle : « Vous venez de nous croire sur parole », la source, puis « vérifiez-nous ». Une fois par visiteur
+  (`profil.piege`, champ ajouté au schéma). Pas en mode sobre.
+- « Signaler une erreur » (`lienSignaler()`) : ticket GitHub prérempli (page, ce qui est faux, la source qui le
+  montre), sous la source de chaque fiche, dans le guide des cas sourcés, au pied de page, dans le piège.
+- Lecture latérale : après les quatre sites inventés, « Et ce site-ci ? » (`verifierCeSite()`) montre un vrai cas
+  sourcé du site ; le joueur cherche la source et dit ce qu'il a trouvé, sans note.

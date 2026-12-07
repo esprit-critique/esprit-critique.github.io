@@ -14,9 +14,14 @@ pas de nouvel atelier, on enrichit les ateliers existants.
 
 ## Priorité 2
 
+Décisions du 7 décembre 2026 : piège annoncé à l'ouverture, sans faux fait, et sans que rien ne le laisse deviner ;
+lien « Signaler une erreur » ; une réponse défendable vaut un demi-point, avec une explication qualitative soignée ;
+environ une question saine sur huit, placée au hasard (ni position ni nombre fixes par série).
+
 - [ ] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout.
 - [ ] Accepter une seconde réponse défendable quand deux notions voisines conviennent.
-- [ ] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché).
+- [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
+      « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
 - [ ] Cas culturellement plus variés dans les prochains lots de cas célèbres.
 
 ## Priorité 3
@@ -34,4 +39,4 @@ pas de nouvel atelier, on enrichit les ateliers existants.
 
 - [ ] Relecture scientifique indépendante.
 - [ ] Relecture de la traduction par un anglophone.
-- [ ] Lien « Signaler une erreur ».
+- [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).

@@ -126,6 +126,18 @@ function lienVers(adresse, texte, classe) {
   return a;
 }
 
+// « Signaler une erreur » : un ticket GitHub prérempli avec l'adresse de la page, ce qui est faux et la source qui le
+// montre (décision du 7 décembre 2026). Ouvert dans un autre onglet : la partie en cours n'est pas perdue
+const ADRESSE_SIGNALEMENT = "https://github.com/esprit-critique/esprit-critique.github.io/issues/new";   // un lien, rien n'y est chargé
+function lienSignaler(sujet, texte) {
+  const a = el("a", "lien-signaler", texte || T("Signaler une erreur"));
+  const corps = [T("Page : {0}", location.href), "", T("Ce qui est faux ou imprécis :"), "", T("La source qui le montre :"), ""].join("\n");
+  a.href = ADRESSE_SIGNALEMENT + "?title=" + encodeURIComponent(T("Erreur : {0}", sujet)) + "&body=" + encodeURIComponent(corps);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
 // Minuscules et sans accents, pour une recherche tolérante
 function normaliser(texte) {
   return texte.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -1045,6 +1057,45 @@ function ouverture() {
   return bloc;
 }
 
+// Piège de l'ouverture (décision du 7 décembre 2026) : un fait vrai, donné sans source sur le ton assuré d'un « Le
+// saviez-vous ? » ordinaire, rien ne signale le test. Quelle que soit la réaction, la carte révèle qu'on vient de croire
+// le site sur parole, puis donne la source. Jamais de faux fait : qui part avant la révélation n'emporte rien de faux.
+// Une seule fois par visiteur (profil.piege garde la réaction).
+// Fait et source contre-vérifiés le 7 décembre 2026 (tests/propositions-gt-sources-3.md, vf-tardigrade-espace) :
+// Jönsson et al. (2008), Current Biology, 18, R729-R731 ; ESA, mission Foton-M3, septembre 2007.
+function carteSaviezVous() {
+  if ((lire("profil", {}) || {}).piege) return null;
+  const carte = el("article", "carte saviez-vous");
+  carte.append(el("p", "surtitre", "Le saviez-vous ?"), el("h2", null, "Des animaux ont survécu dans le vide spatial, sans aucune protection."),
+    el("p", null, "En 2007, des chercheurs ont exposé de minuscules animaux au vide de l'espace, pendant un vol en orbite autour de la Terre. Une partie d'entre eux a survécu. C'est scientifiquement démontré."));
+  const actions = el("div", "actions");
+  [["etonne", "Étonnant !"], ["savait", "Je le savais"], ["source", "D'où vient ce fait ?"]].forEach(([reaction, texte]) => {
+    const b = el("button", "bouton secondaire", texte);
+    b.type = "button";
+    b.addEventListener("click", () => reveler(reaction));
+    actions.appendChild(b);
+  });
+  carte.appendChild(actions);
+  function reveler(reaction) {
+    ecrire("profil", { ...(lire("profil", {}) || {}), piege: reaction });
+    actions.remove();
+    const doute = reaction === "source";
+    const titre = el("h3", null, doute ? "Bon réflexe : c'était la bonne question." : "Vous venez de nous croire sur parole.");
+    titre.tabIndex = -1;
+    const suite = el("div", "actions");
+    suite.append(lienVers("#guide/cas", "Les cas célèbres et leurs sources", "bouton secondaire"), lienSignaler(T("Le saviez-vous ?")));
+    carte.append(titre,
+      el("p", null, doute ? "Nous n'avions donné aucune source, exprès : ce « Le saviez-vous ? » était un test. Vous l'avez passé."
+        : "Ce fait est vrai. Mais nous n'avions donné aucune source : rien ne vous permettait de le savoir. Un site qui se trompe, ou qui veut tromper, a exactement le même ton assuré."),
+      el("p", "source", "Source : Jönsson et al. (2008), Current Biology, 18 ; Agence spatiale européenne, mission Foton-M3. Ces animaux sont des tardigrades, longs de moins d'un millimètre."),
+      el("p", null, "Sur ce site, chaque fait porte sa source. Ne nous croyez pas sur parole : vérifiez-nous, et signalez ce qui cloche."),
+      suite);
+    titre.focus();
+    annoncer(titre.textContent);
+  }
+  return carte;
+}
+
 // Bouton du quiz sur l'accueil : « Reprendre » seulement si une série est vraiment en cours dans cette visite (elle ne
 // survit pas à un rechargement) ; sinon « Continuer » promettait une reprise et relançait une série neuve
 function libelleEntreeQuiz() {
@@ -1155,6 +1206,8 @@ function afficherAccueil() {
   // Nouveau venu : la situation d'abord (une question à moins de deux écrans, au lieu de deux), le programme ensuite.
   // Le Grand test (45 à 60 minutes, grand-test-interface.js) passe après les trois cartes du jour, pour tout le monde
   if (nouveau) principal.append(carteJour, programme); else principal.append(programme, carteJour);
+  const piege = carteSaviezVous();
+  if (piege) principal.appendChild(piege);
   // Défi du jour, puis vrai ou faux du jour
   principal.append(carteDefi, carteVF);
   if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) principal.appendChild(carteGrandTest());
@@ -1628,7 +1681,9 @@ function afficherFiche(type, fiche) {
     });
     voirAussi = creerSection("Voir aussi", voir);
   }
-  ajouterGroupe(carte, "Aller plus loin", [creerSection("Source", fiche.source, "source"), voirAussi]);
+  const signaler = el("p", "source");
+  signaler.appendChild(lienSignaler(fiche.nom, T("Une erreur dans cette fiche ? Signalez-la")));
+  ajouterGroupe(carte, "Aller plus loin", [creerSection("Source", fiche.source, "source"), voirAussi, creerSection(null, signaler)]);
 
   // Pied : acquis et mémorisation
   const pied = el("div", "pied-fiche");
@@ -2702,6 +2757,9 @@ function casSources() {
   art.id = "g-cas";
   art.append(el("h2", null, "Cas célèbres et leurs sources"),
     el("p", null, "Les cas réels des fiches, avec la source qui les rattache à la notion. Une fiche qui en a deux n'en montre qu'un par jour : les voici tous les deux."));
+  const verifiez = el("p", null, "Ne nous croyez pas sur parole : ces sources sont là pour être vérifiées. Une erreur ? ");
+  verifiez.appendChild(lienSignaler(T("Cas célèbres"), T("Signalez-la")));
+  art.appendChild(verifiez);
   casSources().forEach(c => {
     const bloc = el("div", "cas-source");
     bloc.id = "g-" + c.ancre;
