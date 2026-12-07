@@ -37,6 +37,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Raisonnement ouvert et collectif.
 - [ ] Densité des pages et premier contact (onboarding).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
+      Fait : accueil allégé (un nouveau visiteur ne voit que la présentation et la situation du jour jusqu'à sa
+      première réponse). Reste : densité des fiches et des ateliers, si le besoin se confirme.
 - [x] Adresses dédiées aux exercices les plus intéressants (fait : niveau d'atelier, #tests/logique/3 ; la Planche
       de Galton d'un thème avait déjà #chiffres/melange/<thème>) (lien direct partageable vers un exercice précis), à
       choisir selon la priorité (note du 7 décembre 2026).

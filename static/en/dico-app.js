@@ -136,6 +136,7 @@ EN_AJOUTER([
   ["La pièce du jour", "The item of the day"],
   ["Vrai ou faux du jour", "True or false of the day"],
   ["Continuer au quiz", "Continue to the quiz"],
+  ["Après votre première réponse, l'accueil s'enrichit : la pièce du jour, le vrai ou faux, les révisions et votre progression.", "After your first answer, the home page fills out: the piece of the day, the true or false, your reviews and your progress."],
   ["Révisions", "Reviews"],
   ["{0} à revoir aujourd'hui", "{0} to review today"],
   ["Les notions reviennent après 1, 3, 7, 14 puis 30 jours, tant que vous y répondez correctement le jour venu. Une bonne réponse avant ce jour compte, mais ne fait pas avancer la notion : c'est l'espacement qui aide à retenir.", "Concepts come back after 1, 3, 7, 14 and then 30 days, as long as you answer them correctly on the day. A correct answer before that day counts, but does not move the concept forward: spacing is what helps you remember."],

@@ -951,3 +951,10 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - Choix du propriétaire : niveau d'atelier et Planche de Galton par thème. `#tests/<id>/<n>` (ou `#chiffres/…`) ouvre
   l'atelier au niveau n, choisi comme par sa puce ; choisir une puce met l'adresse à jour (`history.replaceState`).
   La Planche de Galton d'un thème avait déjà son adresse, `#chiffres/melange/<thème>`.
+
+## 7 décembre 2026 : accueil allégé
+
+Un visiteur sans activité ne voit plus que la présentation, la situation du jour, le piège « Le saviez-vous ? » et une
+phrase qui annonce la suite ; pièce du jour, vrai ou faux, Grand test, « Au hasard », illusion, révisions et « À explorer »
+apparaissent après la première réponse. Choix du propriétaire parmi trois pistes (présentation en deux écrans et fiches
+plus denses écartées).
