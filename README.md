@@ -11,7 +11,7 @@ pour l'utiliser comme une application.
 ## Ce qu'on y trouve
 
 - **90 fiches** : 51 biais cognitifs et 39 sophismes, avec définition, mécanisme, exemple, « ne pas confondre
-  avec », parade et sources. 37 fiches sont illustrées ; 59 ont un cas célèbre sourcé (deux pour 13 d'entre elles,
+  avec », parade et sources. 37 fiches sont illustrées ; 61 ont un cas célèbre sourcé (deux pour 13 d'entre elles,
   qui alternent d'un jour à l'autre), réunis avec leurs sources dans le guide (« Cas célèbres et leurs sources »).
 - **Un quiz** à révision espacée : les notions ratées reviennent après 1, 3, 7, 14 puis 30 jours. On y indique sa
   certitude (les erreurs commises en étant sûr reviennent dès le lendemain) ; un mode « Notions proches » oppose

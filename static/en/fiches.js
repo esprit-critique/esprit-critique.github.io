@@ -42,6 +42,8 @@
     distinction: "Availability concerns the frequency we attribute to an event; the illusory truth effect concerns the credibility we give to a repeated claim."
   },
   "biais:taux-de-base": {
+    celebre: "A researcher from the Max Planck Institute in Berlin posed as a client at 20 public AIDS counselling and testing centres in Germany: 27 years old, heterosexual, with no risky behaviour. At the time, infection in this group was estimated at about 1 man in 10,000, so a positive test, even confirmed, meant infection only about half the time. Yet half the counsellors told him that a positive test would be absolutely certain; sixteen out of twenty said they did not know how common infection was in his group, that it could not be known, or that it was irrelevant (\"statistics are of no use for the individual case\"). Gerd Gigerenzer and his colleagues published the study in 1998.",
+    celebreSource: "Gigerenzer, Hoffrage and Ebert, “AIDS Counselling for Low-Risk Clients”, AIDS Care, 1998",
     saine: { cas: "In the middle of a flu epidemic, Amara’s two flatmates were diagnosed with flu the week before. Amara now has a fever, aches and a dry cough, and her home flu test is positive. Her doctor concludes over the phone that it is very probably flu and advises her to stay at home.",
       explication: "Even before the test, flu was already the likeliest explanation: an epidemic, sick contacts, typical symptoms. The positive result adds to a high starting probability. Base rate neglect would have meant drawing the same conclusion about a rare disease from a positive test alone, in someone with neither exposure nor symptoms." },
     nom: "Base rate neglect",
@@ -1068,6 +1070,8 @@
     distinction: "The appeal to emotion stirs a feeling to win agreement; the appeal to force threatens consequences for whoever does not agree."
   },
   "sophismes:homme-de-paille": {
+    celebre: "In 1948, the American mathematician Norbert Wiener published \"Cybernetics\", on control and communication in the animal and the machine. In the USSR, in the early 1950s, the press and official philosophers attacked it: an \"American pseudo-science\", \"the science of modern slaveholders\"; in 1954, the \"Short Philosophical Dictionary\" defined it as a \"reactionary pseudo-science\". Some critics had not read the book, which could no longer be borrowed from libraries. They turned Wiener's sentence \"information is information, not matter or energy\" into \"information has nothing to do with matter\" in order to brand it idealist. The historian Slava Gerovitch calls this an ideological straw man. In 1955, after Stalin's death, the first Soviet publication in the open press to speak favourably of it appeared.",
+    celebreSource: "Slava Gerovitch, “‘Russian Scandals’: Soviet Readings of American Cybernetics”, The Russian Review, 2001",
     saine: { cas: "At the town council, Ms Diallo responds to her opponent’s proposal. She reads out word for word the passage from their manifesto: “roof over the swimming pool so it can open all year round”. She takes the cost stated in that same manifesto, compares it with the council’s budget, then explains why she thinks the expense is too heavy.",
       explication: "Ms Diallo criticises the proposal as her opponent worded it, quoted word for word and with their own figures. A straw man would have meant attacking a distorted or caricatured version, for instance “he wants to build a luxury water park”." },
     nom: "Straw man",
