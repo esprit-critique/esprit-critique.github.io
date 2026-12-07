@@ -766,6 +766,9 @@ f.onload = async () => {
       await aller("tests/" + id);
       ok("expérience " + id, vue().id === "vue-tests" && !!vue().querySelector(".fiche-titre"));
     }
+    // Quatre statuts de citation : un statut hors liste laisserait l'atelier sans bonne réponse
+    const statutsCit = ["authentique", "empruntee", "deformee", "apocryphe"];
+    ok("citations : statuts connus, « Empruntée » présent", w.eval("CITATIONS").every(c => statutsCit.includes(c.statut)) && w.eval("CITATIONS").some(c => c.statut === "empruntee"));
     // Entrée dans les champs : passe au suivant, puis valide (les trois questions originales, comme au premier passage)
     const vusCrt = JSON.parse(w.localStorage.getItem("vus") || "{}");
     delete vusCrt.crt;

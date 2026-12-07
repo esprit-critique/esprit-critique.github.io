@@ -45,7 +45,7 @@ const MAITRISE_JEUX = {
   wald: ["raisonner", "note", 0.5],   // où renforcer l'avion
   fabriquer: ["raisonner", "aucun", 0],   // fabriquer un résultat : expérience
   "douter-juste": ["raisonner", "note", 0.5],   // douter juste, deux réponses
-  citations: ["raisonner", "note", 0.33],   // authentique, déformée ou inventée (philosopher, rattaché à raisonner)
+  citations: ["raisonner", "note", 0.25],   // authentique, empruntée, déformée ou inventée (philosopher, rattaché à raisonner)
   pensee: ["raisonner", "aucun", 0],   // expériences de pensée : pas de bonne réponse
   cecite: ["raisonner", "aucun", 0],   // cécité au choix : une seule fois
   "faux-souvenirs": ["raisonner", "aucun", 0],   // faux souvenirs : une seule fois

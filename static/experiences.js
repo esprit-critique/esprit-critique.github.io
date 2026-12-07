@@ -1264,10 +1264,10 @@ const EXPERIENCES = [
     couleur: "#7a5c2e",
     duree: "3 min",
     titre: "Qui l'a vraiment dit ?",
-    resume: T("Voltaire, Einstein, Gandhi, Machiavel… Huit citations célèbres par partie : authentiques, déformées ou inventées ? {0} citations vérifiées.", CITATIONS.length),
+    resume: T("Voltaire, Einstein, Gandhi, Machiavel… Huit citations célèbres par partie : authentiques, empruntées, déformées ou inventées ? {0} citations vérifiées.", CITATIONS.length),
     lancer(zone) {
-      const statuts = [["authentique", "Authentique : bien de cet auteur"], ["deformee", "Déformée : l'original est différent"], ["apocryphe", "Inventée ou mal attribuée"]];
-      const verdicts = { authentique: "Authentique.", deformee: "Déformée.", apocryphe: "Inventée ou mal attribuée." };
+      const statuts = [["authentique", "Authentique : la formule est de lui"], ["empruntee", "Empruntée : il reprenait une formule plus ancienne"], ["deformee", "Déformée : l'original est différent"], ["apocryphe", "Inventée ou mal attribuée"]];
+      const verdicts = { authentique: "Authentique.", empruntee: "Empruntée.", deformee: "Déformée.", apocryphe: "Inventée ou mal attribuée." };
       deroulerNiveaux(zone, {
         id: "citations", n: 8, libelle: "Citation", relancer: () => EXPERIENCES.find(e => e.id === "citations").lancer(zone),
         tirer: niveau => tirerSelonNiveau("citations", CITATIONS, 1, niveau)[0]
