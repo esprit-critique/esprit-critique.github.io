@@ -900,9 +900,11 @@ f.onload = async () => {
     visibles("[data-valider]")[0].click();
     await pause(20);
     ok("2-4-6 : journal de 2 essais", vue().querySelectorAll(".journal li").length === 2);
+    ok("2-4-6 : chaque essai dit si la prédiction annoncée est confirmée ou démentie", [...vue().querySelectorAll(".journal li")].every(li => /prédiction (confirmée|démentie)/.test(li.textContent)));
     [...vue().querySelectorAll("button")].find(b => /Révéler/.test(b.textContent)).click();
     await pause(20);
     ok("2-4-6 : règle révélée", /La règle était/.test(vue().textContent));
+    ok("2-4-6 : bilan des prédictions (attendu « non », démenties)", /attendu « non » pour 0 sur 2/.test(vue().textContent.replace(/[\u202f\u00a0]/g, " ")));
 
     // ---------- Monty Hall ----------
     await aller("tests/monty-hall");

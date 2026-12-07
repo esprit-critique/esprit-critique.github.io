@@ -756,10 +756,16 @@ const EXPERIENCES = [
         ligne.appendChild(c);
         return c;
       });
-      const tester = el("button", "bouton", "Tester");
-      tester.dataset.valider = "1";
-      ligne.appendChild(tester);
+      // Prédiction annoncée avant chaque essai (méthode scientifique, décision du 7 décembre 2026) : on teste en disant
+      // ce qu'on attend ; attendre « non », c'est chercher à réfuter son hypothèse, ce que fait rarement le participant
+      // de Wason. Deux boutons plutôt qu'un choix séparé : une seule action par essai
+      const predictions = [];   // true : « oui » attendu
+      const testerOui = el("button", "bouton", "Tester : j'attends « oui »");
+      const testerNon = el("button", "bouton secondaire", "Tester : j'attends « non »");
+      testerOui.dataset.valider = "1";
+      ligne.append(testerOui, testerNon);
       zone.appendChild(ligne);
+      const boutonsTest = [testerOui, testerNon];
 
       const journal = el("ul", "journal");
       zone.appendChild(journal);
@@ -773,26 +779,29 @@ const EXPERIENCES = [
       const reveler = el("button", "bouton secondaire large", "Révéler la règle");
       zone.appendChild(reveler);
 
-      tester.addEventListener("click", () => {
+      const tester = attendu => {
         const v = champs.map(c => lireNombre(c.value));
         if (v.some(isNaN)) { champs.find(c => isNaN(lireNombre(c.value))).focus(); return; }
         const ok = regle.test(v[0], v[1], v[2]);
         essais.push(ok);
+        predictions.push(attendu);
         suites.push(v);
-        const li = el("li", ok ? "juste-texte" : "faux-texte", listeNombres(v) + " — " + (ok ? "oui, respecte la règle" : "non, ne respecte pas la règle"));
+        const li = el("li", ok ? "juste-texte" : "faux-texte", listeNombres(v) + " — " + T(ok ? "oui, respecte la règle" : "non, ne respecte pas la règle") + " " + T(attendu === ok ? "(prédiction confirmée)" : "(prédiction démentie)"));
         journal.appendChild(li);
         champs.forEach(c => { c.value = ""; });
         if (suites.length >= budget) {
-          tester.disabled = true;
+          boutonsTest.forEach(b => { b.disabled = true; });
           champs.forEach(c => { c.disabled = true; });
           journal.appendChild(el("li", "source", "Budget épuisé : écrivez votre règle, puis révélez-la."));
           hypothese.focus();
         } else champs[0].focus();
-      });
+      };
+      testerOui.addEventListener("click", () => tester(true));
+      testerNon.addEventListener("click", () => tester(false));
 
       reveler.addEventListener("click", () => {
         reveler.remove();
-        tester.disabled = true;
+        boutonsTest.forEach(b => { b.disabled = true; });
         hypothese.disabled = true;
         champs.forEach(c => { c.disabled = true; });
         // Une suite est informative si elle sort de l'hypothèse la plus évidente : elle seule peut montrer que celle-ci est trop étroite
@@ -805,6 +814,10 @@ const EXPERIENCES = [
         if (hypothese.value.trim()) zone.appendChild(paragraphe(T("Votre hypothèse : « {0} ».", hypothese.value.trim())));
         if (suites.length) zone.appendChild(paragraphe(T("Suites informatives : {0} sur {1}. Elles sortaient de l'hypothèse la plus évidente (« {2} ») : ce sont elles qui pouvaient montrer qu'elle était trop étroite. Une suite qui la respecte ne peut que la confirmer.", informatives, suites.length, T(evidente.texte))));
         zone.appendChild(paragraphe(T(negatifs > 1 ? "Vous avez proposé {0}, dont {1} qui ne respectaient pas la règle." : "Vous avez proposé {0}, dont {1} qui ne respectait pas la règle.", pluriel(essais.length, "suite"), negatifs)));
+        if (predictions.length) {
+          const attenduNon = predictions.filter(p => !p).length, dementies = predictions.filter((p, k) => p !== essais[k]).length;
+          zone.appendChild(paragraphe(T("Vous avez attendu « non » pour {0} sur {1} : ce sont vos tentatives de réfuter votre propre hypothèse. Prédictions démenties : {2}. Une prédiction démentie n'est pas un échec : c'est elle qui montre qu'une hypothèse est fausse, et qui fait avancer.", attenduNon, pluriel(predictions.length, "suite"), dementies)));
+        }
         ajouterExplication(zone, "Ce que montre cette expérience", [
           negatifs === 0 && essais.length > 0
             ? "Toutes vos suites respectaient la règle : chacune a confirmé votre hypothèse sans jamais pouvoir la mettre en défaut. C'est la stratégie la plus courante."
@@ -1251,10 +1264,10 @@ const EXPERIENCES = [
     couleur: "#7a5c2e",
     duree: "3 min",
     titre: "Qui l'a vraiment dit ?",
-    resume: T("Voltaire, Einstein, Gandhi, Machiavel… Huit citations célèbres par partie : authentiques, déformées ou inventées ? {0} citations vérifiées.", CITATIONS.length),
+    resume: T("Voltaire, Einstein, Gandhi, Machiavel… Huit citations célèbres par partie : authentiques, empruntées, déformées ou inventées ? {0} citations vérifiées.", CITATIONS.length),
     lancer(zone) {
-      const statuts = [["authentique", "Authentique : bien de cet auteur"], ["deformee", "Déformée : l'original est différent"], ["apocryphe", "Inventée ou mal attribuée"]];
-      const verdicts = { authentique: "Authentique.", deformee: "Déformée.", apocryphe: "Inventée ou mal attribuée." };
+      const statuts = [["authentique", "Authentique : la formule est de lui"], ["empruntee", "Empruntée : il reprenait une formule plus ancienne"], ["deformee", "Déformée : l'original est différent"], ["apocryphe", "Inventée ou mal attribuée"]];
+      const verdicts = { authentique: "Authentique.", empruntee: "Empruntée.", deformee: "Déformée.", apocryphe: "Inventée ou mal attribuée." };
       deroulerNiveaux(zone, {
         id: "citations", n: 8, libelle: "Citation", relancer: () => EXPERIENCES.find(e => e.id === "citations").lancer(zone),
         tirer: niveau => tirerSelonNiveau("citations", CITATIONS, 1, niveau)[0]

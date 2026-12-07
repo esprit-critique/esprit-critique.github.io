@@ -37,10 +37,15 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       changer d'avis.
       Fait : carte « Vos compétences » en tête du portrait (maîtrise des domaines, transfert, trois gestes).
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
-      tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
+      tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat » ;
+      prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
+      « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
+      Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR citations-empruntee) ; cinq procédés de
+      pré-réfutation dans les pièces, relus par le propriétaire (PR #202). Reste : aveugle et placebo, niveaux de
+      preuve, lire une étude.
 - [ ] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
       (« Qui doit prouver ? », trois avalanches ; temps de vérification au bilan de la lecture latérale). Point 2 en cours
-      (propositions sourcées : tests/propositions-pre-refutation.md).
+      (propositions sourcées : tests/propositions-pre-refutation.md) : fait, PR #202.
       Existant : fiche brandolini, réplique d'Antoine dans le débat truqué, « Réparer l'argument », citations, lecture
       latérale, hameçonnage, pièces. Proposition du 7 décembre 2026, à valider par le propriétaire :
       1. « Démonter » ou « Réparer l'argument », un niveau « avalanche » : face à dix affirmations d'un coup, choisir la

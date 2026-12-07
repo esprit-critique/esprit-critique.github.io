@@ -1005,7 +1005,7 @@ function questionsDuDefi(jour, graine) {
   const rotation = graine === undefined && jour >= ROTATION_DEPUIS;
   const prendre = (liste, n, sel) => rotation ? tirerSansRemise(liste, n, jour, sel) : melanger(liste, alea).slice(0, n);
   const difficiles = l => l.filter(x => (x.niveau || 1) >= 2);
-  const statuts = [["authentique", "Authentique"], ["deformee", "Déformée"], ["apocryphe", "Inventée ou mal attribuée"]];
+  const statuts = [["authentique", "Authentique"], ["empruntee", "Empruntée"], ["deformee", "Déformée"], ["apocryphe", "Inventée ou mal attribuée"]];
   // Ordre des options tiré à part : les défis déjà partagés gardent les mêmes questions
   const aleaOrdre = generateur((graine !== undefined ? graine : jour * 7 + 2026) + 1);
   const monde = prendre(difficiles(MONDE), 3, 11).map(m => melangerOptions({ texte: m.question, options: m.options, juste: m.juste, explication: m.explication }, aleaOrdre));
@@ -1017,7 +1017,7 @@ function questionsDuDefi(jour, graine) {
   const vfTirees = stable ? tirerSansRemise(difficiles(VRAI_FAUX), 6, jour, 13, 3) : prendre(difficiles(VRAI_FAUX), 3, 13);
   const vfGardees = stable ? [...vfTirees.filter(a => !voisins.has(a.id)), ...vfTirees.filter(a => voisins.has(a.id))].slice(0, 3) : vfTirees;
   const vf = vfGardees.map(a => ({ consigne: "Cette affirmation est-elle vraie ou fausse ?", texte: a.texte, options: ["Vrai", "Faux"], juste: a.vrai ? 0 : 1, explication: a.explication }));
-  const citations = prendre(difficiles(CITATIONS), 2, 17).map(c => ({ consigne: "Cette citation est-elle authentique, déformée ou inventée ?", texte: T("« {0} » — attribuée à {1}", T(c.texte), c.auteur), options: statuts.map(([, l]) => l), juste: statuts.findIndex(([st]) => st === c.statut), explication: c.explication }));
+  const citations = prendre(difficiles(CITATIONS), 2, 17).map(c => ({ consigne: "Cette citation est-elle authentique, empruntée, déformée ou inventée ?", texte: T("« {0} » — attribuée à {1}", T(c.texte), c.auteur), options: statuts.map(([, l]) => l), juste: statuts.findIndex(([st]) => st === c.statut), explication: c.explication }));
   const chrono = prendre(PAIRES_CELEBRES, 2, 19).map(p => {
     const [a, b] = melanger([evenement(p.a), evenement(p.b)], alea);
     return { texte: "Lequel a eu lieu en premier ?", options: [a.nom, b.nom], juste: momentEvenement(a) < momentEvenement(b) ? 0 : 1, explication: p.note };

@@ -296,7 +296,7 @@ const MONDE = [
     explication: "Environ 132 millions en 2024 : 16,3 naissances pour 1 000 habitants, sur 8,14 milliards d'habitants (ONU, World Population Prospects, via la Banque mondiale ; calcul du site).", public: null },
   { id: "deces", niveau: 2, depuis: 20778, question: "Combien de personnes meurent chaque année dans le monde ?",
     options: ["environ 6 millions", "environ 60 millions", "environ 300 millions"], juste: 1,
-    explication: "Environ 61 millions en 2024 : 7,6 décès pour 1 000 habitants, sur 8,14 milliards d'habitants. Il naît environ deux fois plus de bébés (ONU, World Population Prospects, via la Banque mondiale ; calcul du site).", public: null },
+    explication: "Environ 61 millions en 2023 selon l'OMS, 61,7 millions selon l'ONU : environ 7,6 décès pour 1 000 habitants. Il naît environ deux fois plus de bébés (OMS, Global Health Estimates ; ONU, World Population Prospects 2024).", public: null },
   { id: "tuberculose", niveau: 3, depuis: 20778, question: "Combien de personnes tombent malades de la tuberculose chaque année dans le monde ?",
     options: ["environ 100 000", "environ 1 million", "environ 10 millions"], juste: 2,
     explication: "Environ 10,7 millions en 2024 : 131 cas pour 100 000 habitants, contre 190 en 2000 (OMS, Global Tuberculosis Report, via la Banque mondiale ; calcul du site).", public: null },
@@ -824,7 +824,7 @@ const VRAI_FAUX = [
   { id: "soleil-masse", niveau: 2, texte: "Le Soleil concentre plus de 99 % de la masse du Système solaire.", vrai: true,
     explication: "Environ 99,86 %.", source: "NASA" },
   { id: "son-eau", niveau: 1, texte: "Le son se propage plus vite dans l'eau que dans l'air.", vrai: true,
-    explication: "Il s'y propage beaucoup plus vite que dans l'air.", source: "NOAA, National Ocean Service, « How far does sound travel in the ocean? »" },
+    explication: "Environ 1 500 mètres par seconde dans l'eau, contre 340 dans l'air : plus de quatre fois plus vite, parce que les propriétés mécaniques de l'eau diffèrent de celles de l'air.", source: "NOAA, Ocean Exploration, « Understanding Ocean Acoustics »" },
   { id: "eclair", niveau: 2, texte: "L'air traversé par un éclair devient plus chaud que la surface du Soleil.", vrai: true,
     explication: "Il atteint environ 30 000 °C, contre environ 5 500 °C à la surface du Soleil.", source: "NOAA" },
   { id: "abeilles", niveau: 1, texte: "Une abeille ouvrière qui pique un humain en meurt, en général.", vrai: true,
@@ -1407,7 +1407,7 @@ const GRANDEURS = [
   { id: "terre-soleil", niveau: 2, q: "Distance moyenne entre la Terre et le Soleil, en kilomètres", v: 1.496e8, source: "Union astronomique internationale" },
   { id: "univers", niveau: 1, q: "Âge de l'Univers, en années", v: 1.38e10, source: "mission Planck, 2018" },
   { id: "terre-age", niveau: 1, q: "Âge de la Terre, en années", v: 4.54e9, source: "datations radiométriques" },
-  { id: "deces-jour", niveau: 2, q: "Nombre de décès par jour dans le monde", v: 167000, source: "61 millions de décès en 2023 (OMS)" },
+  { id: "deces-jour", niveau: 2, q: "Nombre de décès par jour dans le monde", v: 167000, source: "61 millions de décès en 2023 (OMS ; ONU : 61,7 millions)" },
   { id: "naissances-jour", niveau: 2, q: "Nombre de naissances par jour dans le monde", v: 363000, source: "taux de natalité de 16,3 ‰ en 2024 (Banque mondiale)" },
   { id: "battements", niveau: 2, q: "Nombre de battements de cœur au cours d'une vie de 80 ans", v: 2.9e9, source: "calcul pour 70 battements par minute" },
   { id: "oceans", niveau: 3, q: "Volume total des océans, en kilomètres cubes", v: 1.332e9, source: "Charette et Smith, 2010" },
@@ -1476,7 +1476,7 @@ const FERMI = [
     ["Naissances par habitant et par an", 0.0163, "taux de natalité de 16,3 ‰ en 2024 (Banque mondiale)"],
     ["Jours dans une année", 365, "calendrier", true]] },
   { id: "deces-jour", facteurs: [
-    ["Décès par an dans le monde", 61e6, "OMS, 2023"],
+    ["Décès par an dans le monde", 61e6, "OMS, 2023 ; l'ONU en compte 61,7 millions"],
     ["Jours dans une année", 365, "calendrier", true]] },
   { id: "internautes", facteurs: [
     ["Habitants de la Terre", 8.2e9, "Banque mondiale, 2025"],
@@ -1554,8 +1554,10 @@ const PAIRES_VILLES = [
 ];
 
 // ===================== Qui l'a vraiment dit ? =====================
-// Citations célèbres. statut : « authentique » (bien attribuée), « deformee » (l'original est différent),
-// « apocryphe » (aucune trace chez l'auteur supposé). Vérifiées dans les œuvres, Wikipédia,
+// Citations célèbres. statut : « authentique » (la formule est de l'auteur, même si l'idée est plus ancienne),
+// « empruntee » (il l'a dite, mais une trace écrite antérieure de la formule existe : sa seule parole ne suffit pas),
+// « deformee » (tirée d'une phrase réelle de l'auteur, raccourcie ou retouchée ; l'emporte sur « empruntee »),
+// « apocryphe » (aucune phrase de l'auteur dont elle serait tirée). Définitions : tests/propositions-citations-sources.md. Vérifiées dans les œuvres, Wikipédia,
 // Wikiquote ou Quote Investigator.
 // Niveaux : 1, citations dont l'attribution est très connue ou très discutée ; 2, citations courantes dont
 // l'origine l'est moins ; 3, attributions erronées tenaces ou citations authentiques peu connues.
@@ -1599,12 +1601,12 @@ const CITATIONS = [
     explication: "Camus a écrit en 1944 : « Mal nommer un objet, c'est ajouter au malheur de ce monde », dans un article où il commentait les idées du philosophe Brice Parain." },
   { id: "socrate", niveau: 2, texte: "Je sais que je ne sais rien.", auteur: "Socrate", statut: "deformee",
     explication: "La formule ne figure pas telle quelle chez Platon. Dans l'« Apologie », Socrate dit qu'il est plus sage qu'un autre en ceci qu'il ne croit pas savoir ce qu'il ne sait pas." },
-  { id: "churchill", niveau: 2, texte: "La démocratie est le pire des régimes, à l'exception de tous les autres.", auteur: "Winston Churchill", statut: "authentique",
-    explication: "Churchill l'a bien dite à la Chambre des communes, en novembre 1947… en la présentant comme un mot déjà connu : « On a dit que la démocratie est la pire forme de gouvernement… » Son véritable auteur reste inconnu." },
+  { id: "churchill", niveau: 2, texte: "La démocratie est le pire des régimes, à l'exception de tous les autres.", auteur: "Winston Churchill", statut: "empruntee",
+    explication: "Churchill l'a bien dite à la Chambre des communes, le 11 novembre 1947, mais en la présentant comme un mot déjà connu : « On a dit que la démocratie est la pire forme de gouvernement, à l'exception de toutes les autres qui ont été essayées de temps à autre. » Son premier auteur reste inconnu : on la trouve déjà, sans nom d'auteur, dans un rapport sur l'éducation des adultes en Nouvelle-Écosse, en mai 1946." },
   { id: "russell", niveau: 3, texte: "Le problème de ce monde, c'est que les imbéciles sont sûrs d'eux, alors que les gens intelligents sont pleins de doutes.", auteur: "Bertrand Russell", statut: "authentique",
     explication: "Russell l'écrit en 1933, dans un article sur la montée du nazisme : « les stupides sont sûrs d'eux, tandis que les intelligents sont pleins de doutes ». On la rapproche souvent de l'effet Dunning-Kruger, décrit en 1999." },
-  { id: "newton", niveau: 1, texte: "Si j'ai vu plus loin, c'est en me tenant sur les épaules de géants.", auteur: "Isaac Newton", statut: "authentique",
-    explication: "Newton l'écrit en 1675 dans une lettre à Robert Hooke. L'image est bien plus ancienne : Jean de Salisbury l'attribue en 1159 à Bernard de Chartres." },
+  { id: "newton", niveau: 1, texte: "Si j'ai vu plus loin, c'est en me tenant sur les épaules de géants.", auteur: "Isaac Newton", statut: "empruntee",
+    explication: "Newton l'écrit en février 1676 (1675 selon le calendrier anglais de l'époque) dans une lettre à Robert Hooke. Mais l'image était déjà proverbiale : vers 1159, Jean de Salisbury rapporte que Bernard de Chartres nous comparait à des nains juchés sur les épaules de géants, et un recueil de proverbes publié en 1651 sous le nom du poète George Herbert dit : « Un nain sur les épaules d'un géant voit le plus loin des deux. »" },
   { id: "marx", niveau: 1, texte: "La religion est l'opium du peuple.", auteur: "Karl Marx", statut: "authentique",
     explication: "Elle figure dans l'introduction à la « Critique de la philosophie du droit de Hegel » (écrite en 1843, publiée en 1844), juste après : « La religion est le soupir de la créature opprimée, l'âme d'un monde sans cœur »." },
   { id: "kant", niveau: 2, texte: "Sapere aude ! Aie le courage de te servir de ton propre entendement.", auteur: "Emmanuel Kant", statut: "authentique",
@@ -1624,7 +1626,7 @@ const CITATIONS = [
   { id: "rabelais", niveau: 2, texte: "Science sans conscience n'est que ruine de l'âme.", auteur: "François Rabelais", statut: "authentique",
     explication: "La phrase figure dans « Pantagruel » (1532), dans une lettre de Gargantua à son fils." },
   { id: "einstein-des", niveau: 2, texte: "Dieu ne joue pas aux dés.", auteur: "Albert Einstein", statut: "authentique",
-    explication: "Authentique sur le fond : dans une lettre à Max Born de 1926, Einstein écrit être convaincu que « Lui ne joue pas aux dés », pour contester le caractère probabiliste de la mécanique quantique." },
+    explication: "Dans une lettre à Max Born du 4 décembre 1926, Einstein écrit que la mécanique quantique ne nous rapproche guère du secret du « Vieux », et qu'il est convaincu que « Lui ne joue pas aux dés ». Le « Vieux », c'est Dieu dans sa façon de parler : il refusait l'idée que les lois de la nature soient, au fond, une affaire de probabilités." },
   { id: "nietzsche", niveau: 2, texte: "Ce qui ne me tue pas me rend plus fort.", auteur: "Friedrich Nietzsche", statut: "authentique",
     explication: "Elle figure dans « Crépuscule des idoles » (1888), parmi les « Maximes et pointes »." },
   { id: "candide", niveau: 1, texte: "Il faut cultiver notre jardin.", auteur: "Voltaire", statut: "authentique",
@@ -1664,12 +1666,12 @@ const CITATIONS = [
     explication: "« Veni, vidi, vici » : selon Suétone (« Vie de César », 37), la formule était inscrite sur un écriteau porté lors du triomphe qui célébrait sa victoire dans le Pont, en Asie Mineure, pour dire la rapidité de cette victoire." },
   { id: "hamlet", niveau: 1, texte: "Être ou ne pas être, telle est la question.", auteur: "William Shakespeare", statut: "authentique",
     explication: "« To be, or not to be, that is the question » : début du monologue d'Hamlet, acte III, scène 1." },
-  { id: "franklin-temps", niveau: 2, texte: "Le temps, c'est de l'argent.", auteur: "Benjamin Franklin", statut: "authentique",
-    explication: "« Remember that time is money » : « Conseils à un jeune artisan » (1748). Franklin a popularisé la maxime ; elle circulait peut-être déjà avant lui." },
+  { id: "franklin-temps", niveau: 2, texte: "Le temps, c'est de l'argent.", auteur: "Benjamin Franklin", statut: "empruntee",
+    explication: "« Remember that time is money » : Franklin l'écrit en 1748, dans « Conseils à un jeune artisan ». Mais la formule était imprimée dès 1719 à Londres, dans le périodique « The Free-Thinker », où une épouse répète en vain à son mari que « le temps, c'est de l'argent ». Franklin l'a popularisée, pas inventée." },
   { id: "santayana-passe", niveau: 2, texte: "Ceux qui ne peuvent se souvenir du passé sont condamnés à le répéter.", auteur: "George Santayana", statut: "authentique",
     explication: "« La Vie de la raison », premier volume (1905). La phrase est souvent prêtée à Churchill, qui l'a paraphrasée devant la Chambre des communes en 1948." },
-  { id: "sagan-preuves", niveau: 2, texte: "Les affirmations extraordinaires exigent des preuves extraordinaires.", auteur: "Carl Sagan", statut: "authentique",
-    explication: "Il l'a dite dès 1977 et écrite dans « Broca's Brain » (1979). L'idée est plus ancienne : Laplace écrivait déjà que « plus un fait est extraordinaire, plus il a besoin d'être appuyé de fortes preuves »." },
+  { id: "sagan-preuves", niveau: 2, texte: "Les affirmations extraordinaires exigent des preuves extraordinaires.", auteur: "Carl Sagan", statut: "empruntee",
+    explication: "Sagan l'a dite dès 1977 et écrite dans « Broca's Brain » (1979), mais la formule circulait déjà : en 1975, dans une lettre à la revue Parapsychology Review, le sociologue Marcello Truzzi écrivait qu'« une affirmation extraordinaire exige une preuve extraordinaire ». L'idée est bien plus ancienne : Laplace écrivait que « plus un fait est extraordinaire, plus il a besoin d'être appuyé de fortes preuves »." },
   { id: "edison-genie", niveau: 2, texte: "Le génie, c'est 1 % d'inspiration et 99 % de transpiration.", auteur: "Thomas Edison", statut: "authentique",
     explication: "Edison s'en est réclamé dans une lettre de 1927 ; des versions plus anciennes de ses propos, dès 1898, donnaient 2 % et 98 %." },
   { id: "twain-mensonge", niveau: 3, texte: "Un mensonge peut faire le tour de la Terre pendant que la vérité met ses chaussures.", auteur: "Mark Twain", statut: "apocryphe",
@@ -1688,8 +1690,8 @@ const CITATIONS = [
   { id: "mandela-education", depuis: 20781, niveau: 2, texte: "L'éducation est l'arme la plus puissante pour changer le monde.", auteur: "Nelson Mandela", statut: "authentique",
     explication: "Elle a tout d'une phrase de poster, mais elle est de lui : discours au lancement du réseau éducatif Mindset, à l'université du Witwatersrand, à Johannesburg, le 16 juillet 2003 : « L'éducation est l'arme la plus puissante que nous puissions utiliser pour changer le monde »." },
   // Vérifié via https://kinginstitute.stanford.edu/our-god-marching ; https://quoteinvestigator.com/2012/11/15/arc-of-universe/
-  { id: "king-arc", depuis: 20781, niveau: 3, texte: "L'arc de l'univers moral est long, mais il penche vers la justice.", auteur: "Martin Luther King", statut: "authentique",
-    explication: "King l'a bien dite, notamment à Montgomery, en Alabama, le 25 mars 1965 : « Combien de temps ? Pas longtemps, car l'arc de l'univers moral est long, mais il penche vers la justice. » Mais il citait : dès 1958, il la mettait entre guillemets. L'image vient d'un sermon du pasteur abolitionniste Theodore Parker, publié en 1853." },
+  { id: "king-arc", depuis: 20781, niveau: 3, texte: "L'arc de l'univers moral est long, mais il penche vers la justice.", auteur: "Martin Luther King", statut: "empruntee",
+    explication: "King l'a bien dite, notamment à Montgomery, en Alabama, le 25 mars 1965 : « Combien de temps ? Pas longtemps, car l'arc de l'univers moral est long, mais il penche vers la justice. » Mais il citait : dès 1958, il la mettait entre guillemets. Elle condense un sermon du pasteur abolitionniste Theodore Parker, publié en 1853, et circulait déjà sous cette forme, au nom de Parker, en 1918." },
   // Sources lues le 22 novembre 2026 : https://it.wikisource.org/wiki/Il_Saggiatore/6
   { id: "galilee-livre", depuis: 20781, niveau: 3, texte: "Le grand livre de l'univers est écrit en langue mathématique.", auteur: "Galilée", statut: "authentique",
     explication: "« L'Essayeur » (« Il Saggiatore », 1623) : la philosophie « est écrite dans ce très grand livre continuellement ouvert devant nos yeux (je veux dire l'univers) », et « il est écrit en langue mathématique ». Galilée répond à un adversaire qui croit qu'il faut toujours s'appuyer sur l'opinion d'un auteur célèbre." },
@@ -1747,7 +1749,7 @@ const CITATIONS = [
     explication: "Lettre au général Juan José Flores, Barranquilla, 9 novembre 1830. Bolívar y tire les leçons de vingt ans de pouvoir : « 1°. L'Amérique est ingouvernable pour nous. 2°. Celui qui sert une révolution laboure la mer. 3°. La seule chose à faire en Amérique est d'émigrer. »" },
   // Vérifié via https://archive.org/download/strenuouslifees00roosgoog/strenuouslifees00roosgoog_djvu.txt ; https://www.hnn.us/article/37338 ; https://amp.insurancejournal.com/news/national/2007/04/05/78483.htm
   { id: "roosevelt-baton", depuis: 20782, niveau: 2, texte: "Parle doucement et porte un gros bâton : tu iras loin.", auteur: "Theodore Roosevelt", statut: "authentique",
-    explication: "Il la prononce le 2 septembre 1901, à la foire de l'État du Minnesota, et la présente lui-même comme un proverbe : « Beaucoup d'entre vous connaissent sans doute le vieux proverbe : “Parle doucement et porte un gros bâton ; tu iras loin.” »" },
+    explication: "Il la prononce le 2 septembre 1901, à la foire de l'État du Minnesota, en la présentant comme un vieux proverbe ; en 1900, dans une lettre, il la disait ouest-africaine. Mais personne n'a retrouvé ce proverbe avant lui : sa lettre de 1900 est la première trace connue de la formule." },
   // Sources lues les 22 et 23 novembre 2026 : https://archive.org/download/mylifework00ford/mylifework00ford_djvu.txt
   { id: "ford-noir", depuis: 20782, niveau: 2, texte: "Le client peut avoir une voiture de la couleur qu'il veut, pourvu qu'elle soit noire.", auteur: "Henry Ford", statut: "authentique",
     explication: "Ford le raconte lui-même dans « My Life and Work » (1922), écrit avec le journaliste Samuel Crowther : en 1909, en annonçant qu'il ne construirait plus qu'un modèle, la Ford T, il dit avoir lancé : « N'importe quel client peut avoir une voiture peinte de la couleur qu'il veut, pourvu qu'elle soit noire. » Il ajoute que personne ne fut d'accord avec lui." },
@@ -1762,7 +1764,7 @@ const CITATIONS = [
     explication: "Aucun texte de Lincoln, mort en 1865, ne la contient. Les témoins qui la placent dans un discours de 1856 ou de 1858 se sont manifestés près d'un demi-siècle plus tard ; les historiens Don et Virginia Fehrenbacher jugent leur témoignage peu fiable. La plus ancienne attribution connue date des années 1880, dans les milieux qui militaient pour la prohibition de l'alcool." },
   // Sources lues les 22 et 23 novembre 2026 : https://freakonomics.com/2008/04/17/our-daily-bleg-did-ibm-really-see-a-world-market-for-about-five-computers/ ; https://quoteinvestigator.com/2026/08/29/market-five/
   { id: "watson-ordinateurs", depuis: 20782, niveau: 2, texte: "Je pense qu'il y a un marché mondial pour peut-être cinq ordinateurs.", auteur: "Thomas J. Watson, président d'IBM (1943)", statut: "apocryphe",
-    explication: "On ne la trouve ni dans ses discours, ni dans ses lettres, ni dans la presse de l'époque. Cette formulation apparaît pour la première fois dans un livre de 1981 sur les prédictions ratées. Selon IBM, elle déforme une phrase de Thomas J. Watson Jr. aux actionnaires, le 28 avril 1953, sur la machine IBM 701 : la tournée de présentation devait rapporter cinq commandes, elle en avait rapporté dix-huit." },
+    explication: "On ne la trouve ni dans ses discours, ni dans ses lettres, ni dans la presse de l'époque. Cette formulation apparaît pour la première fois dans un livre de 1981 sur les prédictions ratées. Selon IBM, elle déforme une phrase de son fils, Thomas J. Watson Jr., aux actionnaires, le 28 avril 1953, sur la machine IBM 701 : la tournée de présentation devait rapporter cinq commandes, elle en avait rapporté dix-huit." },
   // Sources lues les 22 et 23 novembre 2026 : https://quoteinvestigator.com/2013/01/28/baby-shoes/ ; https://www.snopes.com/fact-check/baby-shoes/ ; https://www.mentalfloss.com/literature/authors/ernest-hemingway-did-not-write-six-word-baby-shoes-story
   { id: "hemingway-chaussures", depuis: 20782, niveau: 3, texte: "À vendre : chaussures de bébé, jamais portées.", auteur: "Ernest Hemingway", statut: "apocryphe",
     explication: "Aucun écrit de Hemingway, mort en 1961, ne la contient. L'anecdote du pari, où il aurait écrit cette histoire en six mots pour prouver qu'il le pouvait, n'apparaît dans des publications que près de trente ans après sa mort ; l'agent littéraire Peter Miller la publie en 1991, en disant la tenir d'un diffuseur d'articles de presse." },
