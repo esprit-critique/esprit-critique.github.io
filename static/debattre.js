@@ -1111,13 +1111,13 @@ EXPERIENCES.push(
     couleur: "#3d6b4f",
     duree: "5 min",
     titre: "Réparer l'argument",
-    resume: T("Dénoncer un sophisme ne suffit pas. Parmi quatre réécritures, trouvez celle qui garde la conclusion et corrige le raisonnement. {0} arguments, dix par partie.", REPARATIONS.length),
+    resume: T("Dénoncer un sophisme ne suffit pas. Parmi quatre réécritures, trouvez celle qui corrige le raisonnement : elle appuie la conclusion, ou une conclusion plus juste, sur une raison valable. {0} arguments, dix par partie.", REPARATIONS.length),
     lancer(zone) {
       const LIBELLES = {
         rep: "Réparation",
         autre: "Autre sophisme",
         acc: "Simple accusation",
-        concl: "Changement de conclusion"
+        concl: "Conclusion abandonnée"
       };
       // Niveaux : 1 et 2, réparer ; 3, trouver d'abord la prémisse cachée dont dépend l'argument ; 4, le sophisme n'est
       // plus annoncé : le reconnaître (parmi trois, dont son voisin, ou « Aucun »), puis réparer ; 5, le reconnaître,
@@ -1142,7 +1142,7 @@ EXPERIENCES.push(
         // Étapes avant la réparation (niveaux 3 à 5) : points obtenus à chacune, 0 ou 1
         const pointsEtapes = [];
         const etapeReparation = () => {
-        zone.appendChild(el("p", "consigne", "Quelle réécriture le répare ?"));
+        zone.appendChild(el("p", "consigne", "Quelle réécriture le répare, en appuyant sa conclusion sur une raison valable ?"));
         const options = melanger([["rep", x.rep[0]], ["autre", x.autre[0]], ["acc", x.acc], ["concl", x.concl]]);
         const boutons = options.map(([type, texte], i) => {
           const b = boutonChoix(texte, i);
@@ -1156,7 +1156,7 @@ EXPERIENCES.push(
               rep: x.rep[1],
               autre: T("Garde la conclusion, mais commet un autre sophisme : {0}.", ficheSophisme(x.autre[1]).nom.toLowerCase()) + " " + ficheSophisme(x.autre[1]).definition,
               acc: "Dénoncer le sophisme ne fournit aucune raison, ni pour la conclusion ni contre elle : l'argument n'est pas réparé.",
-              concl: "Évite le défaut en renonçant à ce que l'argument voulait établir : ce n'est plus le même argument."
+              concl: "Évite le défaut en renonçant à ce que l'argument voulait établir, sans apporter de raison : rien n'est réparé."
             };
             const liste = el("ul", "liste-simple");
             ["rep", "autre", "acc", "concl"].forEach(t => {
@@ -1251,7 +1251,7 @@ EXPERIENCES.push(
         afficherScore(zone, "reparer", totalRep, resultats.length, fr(totalRep) + " / " + resultats.length);
         ajouterExplication(zone, "Critiquer, puis reconstruire", [
           "Repérer un sophisme montre qu'un argument ne prouve pas sa conclusion ; cela ne montre pas que la conclusion est fausse. Pour savoir ce qu'elle vaut, il faut chercher de meilleures raisons, pour ou contre.",
-          "Une réparation garde la conclusion et lui donne un appui légitime : un fait vérifiable, une comparaison, une mesure, ou une prémisse qui rend le raisonnement valide. Quand aucun appui n'existe, la conclusion honnête est souvent plus modeste, et il faut le reconnaître."
+          "Une réparation donne à la conclusion, ou à une conclusion plus juste, un appui légitime : un fait vérifiable, une comparaison, une mesure, ou une prémisse qui rend le raisonnement valide. Quand aucun appui n'existe, la conclusion honnête est souvent plus modeste, et il faut le reconnaître."
         ], [["#sophismes/sophisme-sophisme", "Sophisme du sophisme"], ["#guide/methode", "Examiner une affirmation"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(e => e.id === "reparer").lancer(zone));
       }, "Argument");

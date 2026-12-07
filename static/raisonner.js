@@ -500,7 +500,7 @@ EXPERIENCES.push(
         } else {
           zone.appendChild(el("p", "consigne", e.tour === "avant" ? "Une étude (fictive)" : "Une étude (fictive), à revoir"));
           zone.appendChild(el("p", "cas", T(e.s.methode) + " " + T(e.s[e.sens])));
-          zone.appendChild(el("p", "consigne", "Qualité de cette étude, de 1 à 7 ?"));
+          zone.appendChild(el("p", "consigne", "Qualité de la méthode de cette étude, de 1 à 7 ?"));
           zone.appendChild(echelleSept("Très faible", "Excellente", (n, premier) => { notes[e.tour][e.s.id + ":" + e.sens] = n; if (premier) terminer(); }));
         }
       }, () => {
