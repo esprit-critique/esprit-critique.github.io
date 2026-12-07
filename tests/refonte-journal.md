@@ -919,3 +919,7 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - Nouvelle clé `vigilance` ({ s: [saines vues, reconnues], m: [questions fautives, « aucune erreur » répondu] }),
   bloc « Vigilance » du portrait. `quizEnCours` gagne trois champs facultatifs (a, s, ra) : anciennes séries reprises
   telles quelles.
+- À faire en dernière priorité (demande du 7 décembre 2026) : plus de situations saines, plus proches des
+  situations fautives (même décor, une seule différence décisive) ; voir `tests/priorites-remarques.md`.
+- Publication de la PR #182 d'abord en échec (incident GitHub Pages : « No artifacts named github-pages »), réussie à
+  la relance. Après une fusion, vérifier que le site en ligne a bien changé.

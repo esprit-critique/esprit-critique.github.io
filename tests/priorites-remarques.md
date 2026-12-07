@@ -36,9 +36,19 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Raisonnement ouvert et collectif.
 - [ ] Densité des pages et premier contact (onboarding).
 
+## Dernière priorité
+
+- [ ] Plus de situations saines, et plus proches des situations fautives : même décor, même tournure, une seule
+      différence décisive (demande du 7 décembre 2026). Contre-vérifiées comme les 30 premières.
+
 ## Hors code
 
 - [ ] Relecture scientifique indépendante.
 - [ ] Relecture de la traduction par un anglophone.
 - [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).
 
+
+## Reprise
+
+- Contrôle instable à corriger : « recherche : le fait sourcé ouvre le guide sur son cas » (tests/_test.html) échoue
+  parfois à 1280 px en intégration continue (page restée en haut), passe à la relance. Vu sur les PR #180 et #182.
