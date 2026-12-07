@@ -518,6 +518,12 @@ f.onload = async () => {
     visibles("[data-valider]")[0].click(); await pause(10);
     const partFab = Number((vue().querySelector(".grand-score").textContent.match(/\d+/) || [0])[0]);
     ok("fabriquer : 1 000 études simulées, part de faux positifs plausible (" + partFab + " %)", partFab > 25 && partFab < 80 && /Simmons/.test(vue().textContent));
+    ok("fabriquer : le biais de publication expliqué", /biais de publication/.test(vue().textContent));
+    // Réplication : proposée seulement si le résultat a été « publié » (p < 0,05 obtenu par hasard)
+    const repliquer = [...vue().querySelectorAll("button")].find(b => /^Répliquer/.test(b.textContent));
+    if (repliquer) { repliquer.click(); await pause(5); }
+    // Le bilan a remplacé l'analyse : la seule valeur p affichée est celle de la réplication (ou « trop peu de participants »)
+    ok("fabriquer : la réplication donne une nouvelle valeur p", !repliquer || ((vue().querySelectorAll(".p-valeur").length === 1 || /Trop peu de participants/.test(vue().textContent)) && repliquer.disabled));
     // Cécité au choix
     w.localStorage.removeItem("ceciteFaite");
     await aller("accueil"); await aller("tests/cecite");
@@ -1004,7 +1010,7 @@ f.onload = async () => {
 
     // ---------- Portrait ----------
     await aller("portrait");
-    ok("portrait : page affichée (17 cartes + « Le Grand test »)", vue().id === "vue-portrait" && vue().querySelectorAll("article.carte").length === 18);
+    ok("portrait : page affichée (18 cartes + « Le Grand test »)", vue().id === "vue-portrait" && vue().querySelectorAll("article.carte").length === 19 && /Vos compétences/.test(vue().textContent) && /Transfert : à mesurer|Transfert : \d/.test(vue().textContent.replace(/[\u202f\u00a0]/g, " ")));
     ok("portrait : mesures disponibles", vue().querySelectorAll("article.carte:not(.a-mesurer)").length >= 7, vue().querySelectorAll("article.carte:not(.a-mesurer)").length + " mesures");
     ok("portrait : courbe d'étalonnage", !!vue().querySelector("svg.graphe"));
     ok("portrait : sans texte suspect", textesSuspects().length === 0, textesSuspects().join());

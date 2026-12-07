@@ -873,6 +873,36 @@ function afficherPortrait() {
   const ajouter = (titre, couleur, adresse, contenu, aMesurer) => blocs.push({ titre, couleur, adresse, contenu, aMesurer });
   const pct = x => Math.round(100 * x) + PC;
 
+  // Compétences (priorité 3, note du propriétaire) : cinq compétences et trois gestes, lus dans les mesures existantes.
+  // Quatre compétences reprennent la maîtrise des domaines du profil (progression.js, même échelle de 0 à 1 000) ; le
+  // transfert vient des documents « Vu ailleurs ». Sans mesure : « à mesurer », jamais un zéro qui passerait pour un score
+  {
+    const d = donneesProgression();
+    const m = maitrises(d, tousLesAteliers().map(a => a.atelier.id), INDEX.size).domaines;
+    const faits = typeof TRANSFERT === "undefined" ? [] : TRANSFERT.map(x => (d.transfert || {})[x.id]).filter(Boolean);
+    const transfert = faits.length >= 3 ? Math.round(1000 * faits.reduce((t, f) => t + Math.min(2, f.r), 0) / (2 * faits.length)) : 0;
+    const ligne = (nom, valeur, adresse) => {
+      const li = el("li");
+      li.append(lienVers(adresse, nom), texteNoeud(valeur ? T(" : {0} / 1 000", valeur) : T(" : à mesurer")));
+      return li;
+    };
+    const competences = el("ul", "liste-simple");
+    competences.append(ligne(T("Notions"), m.notions, "#quiz"), ligne(T("Raisonnement"), m.raisonner, "#ateliers/pieges"),
+      ligne(T("Calibration"), m.confiance, "#chiffres/vrai-faux"), ligne(T("Vérification"), m.debattre, "#ateliers/verifier"),
+      ligne(T("Transfert"), transfert, "#quiz/meme"));
+    const gestes = el("ul", "liste-simple");
+    const quiz = Object.values(d.memoire || {}).reduce((t, x) => [t[0] + (x.n || 0), t[1] + (x.j || 0)], [0, 0]);
+    gestes.appendChild(el("li", null, quiz[0] >= SEUIL_PORTRAIT ? T("Reconnaître : {0} de bonnes réponses au quiz ({1})", pct(quiz[1] / quiz[0]), pluriel(quiz[0], "réponse")) : T("Reconnaître : à mesurer (quiz)")));
+    const construits = ["reparer", "reformuler"].map(reussiteAtelier).filter(Boolean);
+    gestes.appendChild(el("li", null, construits.length ? T("Construire : {0} de réussite à « Réparer l'argument » et « Reformuler sans trahir »", pct(moyenne(construits.map(r => r.taux)))) : T("Construire : à mesurer (« Réparer l'argument », « Reformuler sans trahir »)")));
+    const lecons = (d.compteursLucidite || {}).leconsRetenues || 0;
+    gestes.appendChild(el("li", null, lecons ? T("Changer d'avis : {0} commises en étant sûr, puis corrigées le jour de la révision", pluriel(lecons, "erreur")) : T("Changer d'avis : à mesurer (erreurs commises en étant sûr, puis corrigées)")));
+    const bloc = el("div");
+    bloc.append(competences, el("p", "consigne", "Trois gestes"), gestes,
+      paragraphe("Chaque compétence regroupe des activités du site ; le lien mène à celles qui l'exercent. Le détail de chaque mesure suit, carte par carte.", "source"));
+    ajouter("Vos compétences", "#2a6f8a", "#profil", bloc);
+  }
+
   // 0. Le Grand test (grand-test-interface.js), s'il est publié : mode, date et axes séparés, sans score global
   if (typeof GRAND_TEST_VISIBLE !== "undefined" && GRAND_TEST_VISIBLE) {
     const resume = resumePortraitGrandTest();
