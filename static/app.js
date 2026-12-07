@@ -1489,8 +1489,9 @@ function documentVuAilleurs(jour) {
   return libres.length ? melanger(libres, generateur(jour * 104729 + 7))[0] : null;
 }
 
-function carteVuAilleurs() {
-  const jour = aujourdHui(), d = documentVuAilleurs(jour);
+// choisi : un document imposé (section « Transférer » d'un parcours terminé, parcours.js) au lieu de celui du jour
+function carteVuAilleurs(choisi) {
+  const jour = aujourdHui(), d = choisi || documentVuAilleurs(jour);
   if (!d) return null;
   const { type, fiche } = INDEX.get(d.cle);
   const carte = el("article", "carte vu-ailleurs");

@@ -978,3 +978,9 @@ sourcer.
 - Cas célèbres, lot 11 : pensée de groupe (Wirecard), équivoque (Gongsun Long), pétition de principe (cercle
   cartésien). 64 fiches ont un cas.
 - Contrôle instable « recherche : le fait sourcé ouvre le guide » : défilement relancé par un minuteur.
+
+## 7 décembre 2026 : parcours, découvrir, s'entraîner, combiner, transférer
+
+Chaque étape affiche sa phase (fiche : Découvrir ; atelier : S'entraîner ; quiz : Combiner). Sous un parcours terminé,
+une section « Transférer » propose un à un les documents « Vu ailleurs » de ses notions, puis le quiz « Même erreur ? ».
+Pas d'étape ajoutée : les parcours terminés le restent, et les points d'étape repérés par leur rang ne bougent pas.

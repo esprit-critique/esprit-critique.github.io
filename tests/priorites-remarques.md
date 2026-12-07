@@ -37,7 +37,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
       tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
 - [ ] Désinformation et loi de Brandolini : prolonger l'existant.
-- [ ] Découvrir, s'entraîner, combiner, transférer : par les parcours.
+- [x] Découvrir, s'entraîner, combiner, transférer : par les parcours. Fait : phase affichée sur chaque étape,
+      section « Transférer » sous un parcours terminé (documents « Vu ailleurs » de ses notions, quiz « Même erreur ? »).
 - [ ] Raisonnement ouvert et collectif.
 - [ ] Densité des pages et premier contact (onboarding).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
