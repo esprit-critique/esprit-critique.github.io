@@ -791,7 +791,7 @@ const GENERATEURS_GT = {
     return {
       type: "qcm",
       texte: "On compare " + deux + ". Chaque jour, " + grand.charAt(0).toLowerCase() + grand.slice(1) + " voit passer environ " + n1 + " " + unites + ", " + petit.charAt(0).toLowerCase() + petit.slice(1) + " environ " + n2 + ". Chacun, indépendamment des autres, " + evenement + " une fois sur deux.",
-      question: "Sur une année, où compte-t-on le plus de jours où cette proportion dépasse " + seuil + " % ?",
+      question: "Sur une année, où compte-t-on le plus de jours où plus de " + seuil + " % des " + unites + " de la journée font ce choix ?",
       choix: [petit, grand, "À peu près autant dans les deux", "Impossible à dire sans connaître les jours de la semaine"],
       juste: 0, leurre: 2, valeurs: { n1, n2, seuil },
       explication: "Plus un échantillon est petit, plus sa proportion s'écarte souvent de la moyenne : avec " + n2 + " personnes, quelques choix suffisent à dépasser " + seuil + " %. Avec " + n1 + ", les écarts se compensent. Les résultats extrêmes viennent donc plus souvent des petits échantillons."
@@ -801,7 +801,7 @@ const GENERATEURS_GT = {
     const [t1, t2, b1, b2] = f.nombres[i % f.nombres.length], [epreuve, participants] = f.surfaces[i];
     return {
       type: "qcm",
-      texte: "Lors de " + epreuve + ", on suit les 10 % des " + participants + " qui ont le mieux réussi la première. En moyenne, ils passent de " + t1 + " à " + t2 + " points. Les 10 % les moins bons, eux, passent de " + b1 + " à " + b2 + " points. La moyenne de l'ensemble est la même aux deux.",
+      texte: "Lors de " + epreuve + ", on suit les 10 % des " + participants + " qui ont le mieux réussi la première épreuve. En moyenne, ils passent de " + t1 + " à " + t2 + " points. Les 10 % les moins bons, eux, passent de " + b1 + " à " + b2 + " points. La moyenne de l'ensemble est la même aux deux épreuves.",
       question: "Quelle est l'explication la plus probable ?",
       choix: ["Le premier résultat devait aussi à la chance, qui ne se répète pas.",
         "Les meilleurs se sont relâchés après leur succès, et les moins bons se sont mobilisés.", "La seconde fois était plus difficile pour tout le monde.", "Les moins bons ont copié les meilleurs."],
@@ -815,7 +815,7 @@ const GENERATEURS_GT = {
     return {
       type: "qcm",
       texte: "Une étude (fictive) annonce : « " + majuscule(facteur) + " augmente de " + hausse + " % le risque de " + evenement + ". » Sans cela, ce risque concerne " + n + " " + population + " sur 10 000.",
-      question: "Pour 10 000 " + population + " concernés, combien de cas en plus faut-il attendre ?",
+      question: "Si 10 000 " + population + " sont dans cette situation, combien de cas de plus faut-il attendre que sans elle ?",
       choix: [nombreGT(juste) + " cas", nombreGT(leurre) + " cas", nombreGT(n + juste) + " cas", nombreGT(n * hausse) + " cas"],
       juste: 0, leurre: 1, valeurs: { n, hausse },
       explication: "« +" + hausse + " % » est une hausse relative : elle s'applique aux " + n + " cas habituels. " + hausse + " % de " + n + " font " + nombreGT(juste) + " cas de plus sur 10 000, soit " + nombreGT(n + juste) + " au total. Un risque rare reste rare, même quand il augmente beaucoup en pourcentage."

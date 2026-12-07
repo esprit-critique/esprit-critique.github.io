@@ -167,7 +167,7 @@ const GENERATEURS_GT_EN = {
     return {
       type: "qcm",
       texte: "We are comparing " + deux + ". Each day, " + minus(grand) + " sees about " + n1 + " " + unites + " pass through, " + minus(petit) + " about " + n2 + ". Each one, independently of the others, " + evenement + " half the time.",
-      question: "Over a year, which has more days when this proportion exceeds " + seuil + "%?",
+      question: "Over a year, which has more days when more than " + seuil + "% of that day’s " + unites + " make this choice?",
       choix: [petit, grand, "About the same in both", "Impossible to say without knowing the days of the week"],
       juste: 0, leurre: 2, valeurs: { n1, n2, seuil },
       explication: "The smaller a sample, the more often its proportion strays from the average: with " + n2 + " people, a few choices are enough to exceed " + seuil + "%. With " + n1 + ", the deviations cancel out. Extreme results therefore come more often from small samples."
@@ -177,7 +177,7 @@ const GENERATEURS_GT_EN = {
     const [t1, t2, b1, b2] = f.nombres[i % f.nombres.length], [epreuve, participants] = f.surfaces[i];
     return {
       type: "qcm",
-      texte: "In " + epreuve + ", we follow the top 10% of " + participants + " on the first one. On average, they go from " + t1 + " to " + t2 + " points. The bottom 10%, meanwhile, go from " + b1 + " to " + b2 + " points. The overall average is the same in both.",
+      texte: "In " + epreuve + ", we follow the top 10% of " + participants + " on the first round. On average, they go from " + t1 + " to " + t2 + " points. The bottom 10%, meanwhile, go from " + b1 + " to " + b2 + " points. The overall average is the same in both rounds.",
       question: "What is the most likely explanation?",
       choix: ["The first result also owed something to luck, which does not repeat.",
         "The best relaxed after their success, and the weakest pulled themselves together.", "The second time was harder for everyone.", "The weakest copied the best."],
@@ -191,7 +191,7 @@ const GENERATEURS_GT_EN = {
     return {
       type: "qcm",
       texte: "A (fictitious) study announces: “" + facteur + " increases the risk of " + evenement + " by " + hausse + "%.” Without it, this risk affects " + n + " " + population + " in 10,000.",
-      question: "Out of 10,000 " + population + " affected, how many extra cases should we expect?",
+      question: "If 10,000 " + population + " are in this situation, how many more cases should we expect than without it?",
       choix: [nombreGT(juste) + " cases", nombreGT(leurre) + " cases", nombreGT(n + juste) + " cases", nombreGT(n * hausse) + " cases"],
       juste: 0, leurre: 1, valeurs: { n, hausse },
       explication: "“+" + hausse + "%” is a relative increase: it applies to the usual " + n + " cases. " + hausse + "% of " + n + " makes " + nombreGT(juste) + " extra cases in 10,000, or " + nombreGT(n + juste) + " in all. A rare risk stays rare, even when it rises a lot in percentage terms."

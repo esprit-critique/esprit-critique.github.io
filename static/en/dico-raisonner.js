@@ -269,7 +269,7 @@ EN_AJOUTER([
   ["Vous allez revoir les six études. Pour chacune, demandez-vous : « aurais-je jugé sa méthode de la même façon si elle avait trouvé le résultat inverse ? »", "You are about to review the six studies again. For each one, ask yourself: “would I have judged its method the same way if it had found the opposite result?”"],
   ["Une étude (fictive)", "A (fictitious) study"],
   ["Une étude (fictive), à revoir", "A (fictitious) study, to review again"],
-  ["Qualité de cette étude, de 1 à 7 ?", "Quality of this study, from 1 to 7?"],
+  ["Qualité de la méthode de cette étude, de 1 à 7 ?", "Quality of this study’s method, from 1 to 7?"],
   ["Très faible", "Very poor"],
   ["Excellente", "Excellent"],
   ["Vous étiez neutre (4 sur 7) sur les trois questions : l'asymétrie ne peut pas se calculer. Rejouez en prenant position.", "You were neutral (4 out of 7) on all three questions: the asymmetry cannot be calculated. Play again and take a stance."],

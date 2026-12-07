@@ -64,3 +64,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 
 - Contrôle instable (corrigé le 7 décembre 2026 : minuteur en plus de requestAnimationFrame) : « recherche : le fait sourcé ouvre le guide sur son cas » (tests/_test.html) échoue
   parfois à 1280 px en intégration continue (page restée en haut), passe à la relance. Vu sur les PR #180 et #182.
+- 7 décembre 2026, soir. Clarté : situations du quiz (PR #197) et énoncés des ateliers (27 corrections sur 32,
+  tests/clarte-ateliers.md). À trancher par le propriétaire : statuts des citations (Authentique / Déformée /
+  Inventée), étiquettes de sophisme de l'Impartialité (Grand test), sources de « Décès par jour » et de son-eau.
+  Prochains lots proposés : désinformation et Brandolini (contenu sourcé, contre-vérification), raisonnement ouvert et
+  collectif, suite de la méthode scientifique (tests/methode-scientifique-inventaire.md).
