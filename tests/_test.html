@@ -644,6 +644,22 @@ f.onload = async () => {
     await repondre(4);
     ok("erreur manquée : « aucune erreur » sur une situation fautive est faux, et compté", /^Réponse attendue/.test(vue().querySelector(".retour-quiz .verdict").textContent)
       && /Vous n'avez pas vu d'erreur/.test(espS(vue().querySelector(".retour-quiz").textContent)) && JSON.stringify(JSON.parse(w.localStorage.getItem("vigilance")).m) === "[1,1]");
+    // ---------- Réponses défendables (demi-point) ----------
+    const defs = Object.entries(w.eval("DEFENDABLES"));
+    const defsInvalides = defs.filter(([k, [autre, expl]]) => { const [cle, n] = k.split("#"); const r = w.eval("INDEX").get(cle), a = w.eval("INDEX").get(autre);
+      return !r || !a || a.type !== r.type || autre === cle || !["1", "2", "3", "4"].includes(n) || !w.eval("situationsDe")(r.fiche)[n - 1] || !expl; });
+    ok("défendables : " + defs.length + " entrées, notions et situations existantes, même type", defs.length >= 20 && !defsInvalides.length, defsInvalides.map(([k]) => k).join(", "));
+    const [cleD, [autreD]] = defs[0], [cleFD, nD] = cleD.split("#");
+    w.eval(`effacer("quizEnCours"); quiz.mode = "tout"; nouvelleSerie(); { const r = INDEX.get("${cleFD}"); const q = avecAucuneErreur(creerQuestion(r.type, r.fiche)); q.cas = situationsDe(r.fiche)[${nD} - 1]; quiz.serie[0] = proposerDefendable(q); } quiz.index = 0; quiz.bonnes = 0`);
+    const memD = JSON.stringify(w.eval(`memoire["${cleFD}"]`) || null);
+    await aller("accueil"); await aller("quiz");
+    const nomD = w.eval("INDEX").get(autreD).fiche.nom;
+    const choixD = [...vue().querySelectorAll(".choix")].findIndex(b => espS(b.textContent).includes(espS(nomD)));
+    ok("défendables : la notion défendable figure parmi les propositions", choixD >= 0);
+    if (choixD >= 0) await repondre(choixD);
+    ok("défendables : demi-point, explication, réponse attendue rappelée, mémoire inchangée", /Réponse défendable/.test(espS(vue().querySelector(".retour-quiz .verdict").textContent))
+      && /^0,5 bonne réponse$/.test(espS(vue().querySelector(".compteur-bonnes").textContent)) && !!vue().querySelector(".choix.defendable")
+      && JSON.stringify(w.eval(`memoire["${cleFD}"]`) || null) === memD);
     w.eval('lancerQuiz("tout")');
     await aller("quiz/tout");
 

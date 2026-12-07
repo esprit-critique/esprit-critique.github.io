@@ -495,6 +495,30 @@ function avecAucuneErreur(q) {
   q.options = [...q.options.filter(o => !estAucuneErreur(o)), AUCUNE_ERREUR[q.type]];
   return q;
 }
+// Réponse défendable (décision du 7 décembre 2026) : pour certaines situations, une seconde notion se défend vraiment
+// (DEFENDABLES, donnees.js : « type:id#n » → [notion défendable, explication], n = rang de la situation parmi cas, cas2
+// et casSup). Elle figure parmi les propositions et vaut un demi-point, avec une explication qualitative ; elle ne
+// compte pas pour la mémoire de la notion attendue.
+function defendableDe(q) {
+  if (q.saine || q.voisine || q.libre || typeof DEFENDABLES === "undefined") return null;
+  const e = DEFENDABLES[cleFiche(q.type, q.fiche) + "#" + (situationsDe(q.fiche).indexOf(q.cas) + 1)];
+  const r = e && INDEX.get(e[0]);
+  return r && r.type === q.type ? { fiche: r.fiche, explication: e[1] } : null;
+}
+// La notion défendable prend la place d'un leurre, sinon elle ne serait jamais proposée (les leurres évitent les
+// notions proches)
+function proposerDefendable(q) {
+  const d = defendableDe(q);
+  if (!d || q.options.includes(d.fiche)) return q;
+  const leurres = q.options.map((o, i) => i).filter(i => q.options[i] !== q.fiche && !estAucuneErreur(q.options[i]));
+  q.options = [...q.options];
+  q.options[leurres[Math.floor(Math.random() * leurres.length)]] = d.fiche;
+  return q;
+}
+// Demi-points : « 7,5 » en français
+const nombreBonnes = n => Number.isInteger(n) ? pluriel(n, "bonne réponse", "bonnes réponses")
+  : T(n < 2 ? "{0} bonne réponse" : "{0} bonnes réponses", LANGUE === "en" ? String(n) : String(n).replace(".", ","));
+
 // La réponse attendue : « aucune erreur » pour une situation saine, la notion sinon
 const reponseAttendue = q => q.saine ? AUCUNE_ERREUR[q.type] : q.fiche;
 function questionSaine(type, fiche) {
@@ -591,22 +615,26 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     carte.dataset.repondu = "1";
     const attendue = reponseAttendue(q);
     const juste = option === attendue;
+    const defendable = !juste && defendableDe(q);
+    const demi = !!defendable && option === defendable.fiche;
     // La couleur de la catégorie n'apparaît qu'après la réponse, pour ne pas donner d'indice
     carte.style.setProperty("--c", COULEURS[q.fiche.categorie]);
     boutons.forEach((b, i) => {
       b.disabled = true;
       b.classList.remove("choisi");
       if (q.options[i] === attendue) b.classList.add("juste");
-      else if (q.options[i] === option) b.classList.add("faux");
+      else if (q.options[i] === option) b.classList.add(demi ? "defendable" : "faux");
     });
     const retour = el("div", "retour-quiz");
     if (q.saine) retour.append(...correctionSaine(q, option, juste));
+    else if (demi) retour.append(el("p", "verdict juste", T("Réponse défendable, un demi-point : {0}.", option.nom)), el("p", null, defendable.explication),
+      el("p", "source", T("La réponse attendue : {0}. {1}", q.fiche.nom, q.fiche.definition)));
     else retour.append(
       el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : {0}.", q.fiche.nom) : T("Réponse attendue : {0}.", q.fiche.nom)),
       el("p", null, q.fiche.definition)
     );
     if (!q.saine) retour.appendChild(casReelQuiz(q.fiche));
-    if (!juste && !q.saine) retour.appendChild(el("p", "source", estAucuneErreur(option)
+    if (!juste && !q.saine && !demi) retour.appendChild(el("p", "source", estAucuneErreur(option)
       ? "Vous n'avez pas vu d'erreur : il y en avait une, et c'est elle que la notion décrit."
       : T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
@@ -2018,7 +2046,7 @@ function nouvelleSerie() {
   });
   // Réponse libre : la situation seule ; retrouver le nom de mémoire est plus exigeant que le reconnaître
   if (quiz.mode === "libre") quiz.serie.forEach(q => { q.libre = true; });
-  else ajouterSituationsSaines();
+  else { ajouterSituationsSaines(); quiz.serie.forEach(proposerDefendable); }
   quiz.index = 0;
   quiz.bonnes = 0;
 }
@@ -2125,7 +2153,7 @@ function afficherQuiz() {
   const q = quiz.serie[quiz.index];
   const entete = el("div", "quiz-entete");
   // Référence gardée : en séance, « S'arrêter ici » vient après le compteur, qui n'est donc plus le dernier enfant
-  const compteur = el("span", "compteur-bonnes", pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses"));
+  const compteur = el("span", "compteur-bonnes", nombreBonnes(quiz.bonnes));
   entete.append(el("span", null, T("Question {0} / {1}", quiz.index + 1, quiz.serie.length)), compteur);
   const etiquette = etiquetteRevision(q);
   if (etiquette) entete.appendChild(etiquette);
@@ -2157,17 +2185,18 @@ function afficherQuiz() {
     q.reponse = option;
     q.niveau = certitude;
     const juste = option === reponseAttendue(q);
+    const d = !juste && defendableDe(q), demi = !!d && option === d.fiche;
     const cle = cleFiche(q.type, q.fiche);
     if (q.options.some(estAucuneErreur)) noterVigilance(q, option);
-    if (juste) quiz.bonnes++;
+    if (juste) quiz.bonnes++; else if (demi) quiz.bonnes += 0.5;
     // Barème des points de lucidité (progression.js) : il paie l'étalonnage ; réponse libre juste : 12
     quiz.points = quiz.points || [];
-    quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : pointsReponse(q.voisine ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste);
+    quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : (demi ? Math.round(pointsReponse(BAREME_QUIZ, certitude || "aucune", true) / 2) : pointsReponse(q.voisine ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste));
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
     // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
-    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine) noterActivite(); else enregistrerReponse(cle, juste, certitude);
-    if (certitude) noterCertitude(q.saine ? null : cle, certitude, juste);
-    compteur.textContent = pluriel(quiz.bonnes, "bonne réponse", "bonnes réponses");
+    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    if (certitude) noterCertitude(q.saine || demi ? null : cle, certitude, juste || demi);
+    compteur.textContent = nombreBonnes(quiz.bonnes);
     sauverQuizEnCours();
   }, actions => {
     actions.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, "Voir la fiche", "bouton secondaire"));
@@ -2202,7 +2231,7 @@ function afficherBilan(zone) {
     quiz.pointsGagnes = gagner("quiz", totalSerie(quiz.points || []), String(Date.now()));
   }
   if (quiz.mode === "seance") { bilanSeance(zone); return; }
-  const ratees = quiz.serie.filter(q => !q.saine && q.reponse !== q.fiche);
+  const ratees = quiz.serie.filter(q => !q.saine && q.reponse !== q.fiche && !(defendableDe(q) && q.reponse === defendableDe(q).fiche));
   const faussesAlertes = quiz.serie.filter(q => q.saine && q.reponse !== reponseAttendue(q));
   const records = lire("records", {});
   const ancien = records[quiz.mode];
@@ -2214,7 +2243,7 @@ function afficherBilan(zone) {
   const carte = el("article", "carte");
   carte.style.setProperty("--c", "#2a8a5c");
   carte.appendChild(avecPersonnage(el("p", "consigne", quiz.mode === "reviser" ? "Bilan de la révision" : "Bilan de la série"), el("p", "reaction", reactionBilan(n ? quiz.bonnes / n : 0))));
-  carte.appendChild(el("p", "grand-score", quiz.bonnes + " / " + n));
+  carte.appendChild(el("p", "grand-score", (LANGUE === "en" ? String(quiz.bonnes) : String(quiz.bonnes).replace(".", ",")) + " / " + n));
   const lignePts = lignePoints(quiz.pointsGagnes, quiz.bloque, "100 points de quiz par jour au plus.");
   if (lignePts) carte.appendChild(lignePts);
 
@@ -2255,7 +2284,7 @@ function afficherBilan(zone) {
   }
   // Votre score face au hasard (pas pour la réponse libre : rien à deviner). Après la liste à revoir : ce qui sert
   // à la prochaine séance d'abord, la lecture statistique du score ensuite
-  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(quiz.bonnes, n, quiz.mode === "proches" ? 0.5 : 1 / ((quiz.serie[0] || {}).options || [1, 2, 3, 4]).length));
+  if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(Math.floor(quiz.bonnes), n, quiz.mode === "proches" ? 0.5 : 1 / ((quiz.serie[0] || {}).options || [1, 2, 3, 4]).length));
   if (quiz.serie.some(q => !q.saine && q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
     carte.appendChild(el("p", "source", "Les erreurs commises en étant sûr reviennent dès demain : on les corrige mieux que les autres (Butterfield et Metcalfe, 2001), mais elles réapparaissent si la correction est oubliée (Butler, Fazio et Marsh, 2011)."));
   }

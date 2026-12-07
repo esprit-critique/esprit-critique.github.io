@@ -82,7 +82,7 @@ const SCHEMAS_SAUVEGARDE = {
   // Partie d'atelier commencée et pas encore terminée (deroulerNiveaux, niveaux.js)
   partieEnCours: { id: "id", niveau: "entier", debut: "jour", reponses: "entier", justes: "entier", sur: "entier", "!": ["id", "reponses", "justes", "sur"] },
   // Série de quiz laissée en cours (app.js, sauverQuizEnCours) : fiches désignées par leur clé, rang de la situation
-  quizEnCours: { j: "jour", mode: "texte", index: "entier", bonnes: "entier", points: ["liste", "nombre", 30],
+  quizEnCours: { j: "jour", mode: "texte", index: "entier", bonnes: "nombre", points: ["liste", "nombre", 30],
     q: ["liste", { f: "fiche", c: "entier", o: ["liste", "fiche", 4], v: "fiche", l: "booleen", r: "fiche", rl: "texte", n: "texte", a: "booleen", s: "booleen", ra: "booleen", "!": ["f", "o"] }, 30],
     "!": ["j", "mode", "index", "q"] },
   // Situations saines et option « aucune erreur » du quiz (app.js, noterVigilance)
