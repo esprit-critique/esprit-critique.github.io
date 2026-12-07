@@ -710,6 +710,8 @@
       "A very united management team approves a takeover plan in an hour; nobody asks for outside advice, and a member who has doubts keeps them to himself."],
     parade: "Appoint a “devil’s advocate”, collect opinions anonymously, have the person in charge speak last, consult outside experts.",
     source: "Irving Janis (1972), “Victims of Groupthink”. Analyses in particular the Bay of Pigs invasion (1961), decided by the Kennedy administration despite doubts that several participants kept to themselves in meetings.",
+    celebre: "In June 2020, Wirecard, a Munich-based payments company that had joined the DAX in 2018, admitted that 1.9 billion euros recorded in trust accounts probably did not exist, and then went bankrupt. In 2023, the legal scholar Katja Langenbucher re-read the testimony gathered by the Bundestag's committee of inquiry through Irving Janis's groupthink framework. She saw self-censorship and pressure on dissenters in it: in 2017, a member of the supervisory board who had strong doubts about the future chief financial officer voted for him; as the only one against, she said, she would have committed \"a breach of trust\". She also saw a \"mindguard\": the CEO, Markus Braun, refused to look outside the company for a chief operating officer, the company being \"so unique\". Langenbucher presents this testimony as an illustration, not as proof.",
+    celebreSource: "Katja Langenbucher, « Gruppendenken und Corporate Governance – illustriert am Beispiel des Wirecard-Skandals », JuristenZeitung, 2023",
     distinction: "Groupthink is a collective failure of deliberation; conformity, one person’s alignment with the majority view."
   },
   "biais:autorite": {
@@ -1439,6 +1441,8 @@
       "“This treatment works, because those who follow it feel better; and those who feel better must owe it to this treatment.”"],
     parade: "Ask for a justification independent of the conclusion: “How do we know that without first assuming it is true?”",
     source: "Described by Aristotle in the Prior Analytics (Book II, chapter 16). “Petitio principii” literally means “asking for the starting point to be granted”.",
+    celebre: "In 1641, René Descartes published his \"Meditations\", followed by objections from several scholars and his replies. The theologian Antoine Arnauld asked how Descartes avoided \"reasoning in a circle\": according to Descartes, we are sure that what we perceive clearly and distinctly is true only because God exists; but we are sure that God exists only because we perceive it clearly. The rule would thus be used to prove itself. Descartes replied by distinguishing the present perception of something evident from the memory of having perceived it. This \"Cartesian circle\" has given rise to a vast literature; according to the philosopher Lex Newman, most specialists today consider that Descartes does not fall into it.",
+    celebreSource: "Antoine Arnauld, Fourth Objections to Descartes’s “Meditations” (1641); Lex Newman, “Descartes’ Epistemology”, Stanford Encyclopedia of Philosophy, 2023",
     distinction: "Begging the question assumes the conclusion in the premises of an argument; the loaded question slips a presupposition into a question."
   },
   "sophismes:ignorance": {
@@ -1489,6 +1493,8 @@
       "“One must respect the law. The law of the jungle is a law. So one must respect the law of the jungle.”"],
     parade: "Ask for the precise definition of the term and check that it stays the same throughout the reasoning.",
     source: "Described by Aristotle in the Sophistical Refutations (chapter 4, fallacies “dependent on language”).",
+    celebre: "In the 3rd century BC, in China, Gongsun Long, of the \"School of Names\", maintained that \"a white horse is not a horse\". One of his arguments: someone who asks for a horse can be given a brown or a black horse; someone who asks for a white horse cannot; so a white horse is not a horse. For the philosopher Chris Fraser, the most natural reading is that the argument keeps playing on two senses of \"is\": \"is identical to\" (the kind \"white horse\" is not the kind \"horse\", which is true) and \"is a member of\" (a white horse is indeed a horse). His contemporary Xunzi already listed this thesis among the incorrect uses of names. Other specialists, however, read the argument differently, as a genuine philosophical problem.",
+    celebreSource: "Chris Fraser, « School of Names », Stanford Encyclopedia of Philosophy, 2024",
     distinction: "Equivocation slides a word from one sense to another during an argument; the persuasive definition imposes a new sense from the outset on a value-laden word."
   },
   "sophismes:hors-contexte": {
