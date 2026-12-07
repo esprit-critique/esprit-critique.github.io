@@ -518,6 +518,11 @@ f.onload = async () => {
     visibles("[data-valider]")[0].click(); await pause(10);
     const partFab = Number((vue().querySelector(".grand-score").textContent.match(/\d+/) || [0])[0]);
     ok("fabriquer : 1 000 études simulées, part de faux positifs plausible (" + partFab + " %)", partFab > 25 && partFab < 80 && /Simmons/.test(vue().textContent));
+    ok("fabriquer : le biais de publication expliqué", /biais de publication/.test(vue().textContent));
+    // Réplication : proposée seulement si le résultat a été « publié » (p < 0,05 obtenu par hasard)
+    const repliquer = [...vue().querySelectorAll("button")].find(b => /^Répliquer/.test(b.textContent));
+    if (repliquer) { repliquer.click(); await pause(5); }
+    ok("fabriquer : la réplication donne une nouvelle valeur p", !repliquer || (vue().querySelectorAll(".p-valeur").length === 2 && repliquer.disabled));
     // Cécité au choix
     w.localStorage.removeItem("ceciteFaite");
     await aller("accueil"); await aller("tests/cecite");
