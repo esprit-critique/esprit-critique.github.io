@@ -5,7 +5,7 @@
 
 // Relecture des textes par le propriétaire (sur le modèle de RELECTURE_GT) : tant qu'elle n'est pas déclarée, rien n'est publié
 // Déclarée par le propriétaire le 1er décembre 2026, après lecture de tests/piece-a-relire.md
-const RELECTURE_PIECE = { relu: true, date: "2026-12-01" };
+const RELECTURE_PIECE = { relu: true, date: "2026-12-07" };
 
 // ===================== Mondes =====================
 // Chaque monde fournit des groupes nominaux complets (articles et élisions compris) : les gabarits de piece.js les

@@ -234,7 +234,7 @@ elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'e
 - Rubriques de brève : « Vie locale », « Transports », « Éducation », « Consommation », « Sport ».
 - Signature : « La rédaction » ; organismes : « l'observatoire de la ligne », « le service des sports », sans nom propre.
 
-## 10. Procédés de la pré-réfutation (8 décembre 2026) : à relire par le propriétaire
+## 10. Procédés de la pré-réfutation (8 décembre 2026) : relu par le propriétaire le 7 décembre 2026
 
 **À relire par le propriétaire** (catalogue, phrases et traductions de cette section). Sources et contre-vérification :
 `tests/propositions-pre-refutation.md` (Roozenbeek et van der Linden, 2019, jeu Bad News ; Roozenbeek et al., 2022,
