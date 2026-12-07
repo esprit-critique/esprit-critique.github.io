@@ -928,3 +928,12 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   de confidentialité. Phrase corrigée le 7 décembre 2026.
 - Notes du 7 décembre 2026 (priorité 3, `tests/priorites-remarques.md`) : créer des adresses dédiées aux exercices les
   plus intéressants ; simplifier la découverte du site.
+
+### Priorité 2, point 5 : réponses défendables (7 décembre 2026)
+
+- `DEFENDABLES` (donnees.js, anglais dans en/fiches.js) : 22 situations où une seconde notion du même type se défend
+  vraiment (`tests/propositions-defendables.md` : 36 proposées, 19 VALIDÉ, 3 À CORRIGER, 14 REJETÉ, dont 12 parce que
+  la seconde notion était d'un autre type : un sophisme parmi des biais trahirait la réponse).
+- Quiz : la notion défendable remplace un leurre ; la choisir vaut un demi-point (« 7,5 »), une explication
+  qualitative et le rappel de la réponse attendue ; la mémoire de la notion ne bouge pas. `quizEnCours.bonnes` passe
+  d'entier à nombre (valeurs anciennes toujours valides).

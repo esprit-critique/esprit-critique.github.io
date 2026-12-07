@@ -787,6 +787,8 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 .choix:disabled { cursor: default; }
 .choix.juste { background: var(--vert-doux); border-color: var(--vert); color: var(--vert); font-weight: 600; }
 .choix.faux { background: var(--rouge-doux); border-color: var(--rouge); color: var(--rouge); }
+/* Réponse défendable (demi-point) : bordure verte en tirets, sans le fond de la réponse attendue */
+.choix.defendable { border: 2px dashed var(--vert); color: var(--vert); }
 
 .retour-quiz { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--trait); animation: apparition 0.28s ease-out; }
 @keyframes apparition { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

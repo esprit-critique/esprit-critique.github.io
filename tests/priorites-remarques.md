@@ -20,7 +20,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 
 - [x] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout : 30 situations saines,
       une chance sur huit par question, bloc « Vigilance » du portrait.
-- [ ] Accepter une seconde réponse défendable quand deux notions voisines conviennent.
+- [x] Accepter une seconde réponse défendable quand deux notions voisines conviennent : 22 situations, demi-point,
+      explication qualitative. À réécrire plutôt que racheter : biais:negativite#4, sophismes:tireur-elite#3.
 - [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
       « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
 - [ ] Cas culturellement plus variés dans les prochains lots de cas célèbres.
