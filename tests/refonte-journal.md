@@ -978,3 +978,10 @@ sourcer.
 - Cas célèbres, lot 11 : pensée de groupe (Wirecard), équivoque (Gongsun Long), pétition de principe (cercle
   cartésien). 64 fiches ont un cas.
 - Contrôle instable « recherche : le fait sourcé ouvre le guide » : défilement relancé par un minuteur.
+
+## 7 décembre 2026 : profil par compétences
+
+Carte « Vos compétences » en tête du portrait : notions, raisonnement (domaine « Pièges et preuves »), calibration
+(« Savoir ce qu'on sait »), vérification (« Argumenter et vérifier »), sur l'échelle de maîtrise du profil, et transfert
+(documents « Vu ailleurs », dès trois réponses). Trois gestes : reconnaître (quiz), construire (« Réparer l'argument »,
+« Reformuler sans trahir »), changer d'avis (leçons retenues). Sans mesure : « à mesurer ». Aucune clé nouvelle.
