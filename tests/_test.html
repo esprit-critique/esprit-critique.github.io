@@ -122,10 +122,10 @@ f.onload = async () => {
     // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)
     w.eval("PART_SAINES = 0; nouvelleSerie()");
     await aller("quiz");
-    ok("quiz : 7 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 7);
+    ok("quiz : 8 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 8);
     // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
-    ok("quiz : Notions proches, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
-      && vue().querySelectorAll("details.autres-modes .puce").length === 3 && !vue().querySelector("details.autres-modes").open);
+    ok("quiz : Notions proches, Même erreur, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
+      && vue().querySelectorAll("details.autres-modes .puce").length === 4 && !vue().querySelector("details.autres-modes").open);
     // Le monde en chiffres : un seul nombre précis parmi des valeurs rondes trahissait la bonne réponse (31 questions sur
     // 37, audit de décembre 2026) ; les leurres ont désormais la même précision qu'elle
     const seulPrecis = w.eval(`MONDE.filter(q => {
@@ -229,6 +229,18 @@ f.onload = async () => {
     vue().querySelector("[data-suivant]").click();
     await pause(5);
     ok("notions proches : bilan", /Bilan de la série/.test(vue().textContent));
+    // ---------- Mode « Même erreur ? » (transfert) ----------
+    await aller("quiz/meme");
+    const serieM = w.eval("quiz.serie");
+    ok("même erreur : 10 paires de deux situations différentes, deux réponses", serieM.length === 10 && serieM.every(q => q.paire && q.paire.cas && q.paire.cas !== q.cas && q.options.length === 2));
+    ok("même erreur : jamais une paire de notions voisines", serieM.every(q => q.paire.fiche === q.fiche || !(w.eval("PROCHES").get(w.eval("cleFiche")(q.type, q.fiche)) || new Set()).has(w.eval("cleFiche")(q.type, q.paire.fiche))));
+    ok("même erreur : situations A et B affichées", vue().querySelectorAll(".carte .cas").length >= 2 && /Situation B/.test(vue().textContent));
+    const memAvantM = JSON.stringify(w.eval("memoire"));
+    const attendueM = w.eval("reponseAttendue(quiz.serie[0])");
+    [...vue().querySelectorAll(".choix")].find(b => b.textContent.includes(attendueM.nom)).click();
+    vue().querySelectorAll(".certitude [data-niveau]")[0].click();
+    ok("même erreur : bonne réponse corrigée avec la ou les notions, sans toucher aux boîtes", /Bonne réponse/.test(vue().querySelector(".verdict").textContent) && vue().querySelectorAll(".retour-quiz a[href^='#biais/'], .retour-quiz a[href^='#sophismes/']").length >= 1 && JSON.stringify(w.eval("memoire")) === memAvantM);
+    await aller("quiz/tout");
     // Paragraphe d'analyse du portrait (analysePortrait) : trois profils types et le texte attendu pour chacun
     const PROFILS_PORTRAIT = {
       vide: [{ memoire: {}, duels: {}, certitudes: {}, activite: [], revisions: 0, aReviser: 0, ateliers: [], aujourdhui: 20000, conseil: null },

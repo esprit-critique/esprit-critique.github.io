@@ -24,16 +24,18 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       explication qualitative. À réécrire plutôt que racheter : biais:negativite#4, sophismes:tireur-elite#3.
 - [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
       « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
-- [ ] Cas culturellement plus variés dans les prochains lots de cas célèbres.
+- [x] Cas culturellement plus variés dans les prochains lots de cas célèbres : lot 10 (Allemagne, URSS), lot 11
+      (Allemagne, Chine ancienne, France). Règle gardée pour les lots suivants.
 
 ## Priorité 3
 
 - [x] Transfert : situations non annoncées, mesure différée. Fait : carte « Vu ailleurs » de l'accueil, 32 documents
       fictifs (24 avec une erreur, 8 sains), une notion seulement en boîte 3 ou plus, bloc « Transfert » du portrait.
-      Suite possible : plus de documents, et sur d'autres notions.
+      Mode de quiz « Même erreur ? » (deux situations de décors différents). Suite possible : plus de documents.
 - [ ] Profil par compétences : notions, raisonnement, calibration, vérification, transfert ; reconnaître, construire,
       changer d'avis.
-- [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord).
+- [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
+      tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat ».
 - [ ] Désinformation et loi de Brandolini : prolonger l'existant.
 - [ ] Découvrir, s'entraîner, combiner, transférer : par les parcours.
 - [ ] Raisonnement ouvert et collectif.
@@ -59,5 +61,5 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 
 ## Reprise
 
-- Contrôle instable à corriger : « recherche : le fait sourcé ouvre le guide sur son cas » (tests/_test.html) échoue
+- Contrôle instable (corrigé le 7 décembre 2026 : minuteur en plus de requestAnimationFrame) : « recherche : le fait sourcé ouvre le guide sur son cas » (tests/_test.html) échoue
   parfois à 1280 px en intégration continue (page restée en haut), passe à la relance. Vu sur les PR #180 et #182.
