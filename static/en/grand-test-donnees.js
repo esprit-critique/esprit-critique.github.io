@@ -3319,7 +3319,7 @@
 ["SOCIETE_GT",["so-musees-gratuits",6],"Either museums stay paid or they close for lack of money: there is no other option."],
 ["SOCIETE_GT",["so-notes-primaire",1],"Should numerical marks be abolished in primary school?"],
 ["SOCIETE_GT",["so-notes-primaire",2],"Detailed comments can tell the child what they can do and what they need to work on, better than a number."],
-["SOCIETE_GT",["so-notes-primaire",3],"Marks are outdated: it’s the 21st century."],
+["SOCIETE_GT",["so-notes-primaire",3],"Schools have always given marks: that proves they are useful."],
 ["SOCIETE_GT",["so-notes-primaire",5],"A mark is easy for families to read and makes it quick to spot a pupil in difficulty."],
 ["SOCIETE_GT",["so-notes-primaire",6],"Without marks, children will make no effort at all, and it will be the end of school."],
 ["SOCIETE_GT",["so-lycee-9h",1],"Should lessons start later in upper-secondary school, around 9 a.m.?"],

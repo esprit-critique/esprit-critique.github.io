@@ -643,6 +643,7 @@ f.onload = async () => {
       visibles("[data-suivant]")[0].click(); await pause(3);
     }
     ok("latérale : quatre sites jugés, recherches comptées", vue().querySelector(".grand-score").textContent.replace(/\s/g, "") === "4/4" && /pour les 4 sites/i.test(vue().textContent) && /Wineburg/.test(vue().textContent));
+    ok("latérale : temps moyen de vérification et loi de Brandolini au bilan", /en moyenne \d+ secondes/.test(vue().textContent.replace(/[\u00a0\u202f]/g, " ")) && /Brandolini/.test(vue().textContent));
     // « Et ce site-ci ? » : un vrai cas sourcé du site ; « Elle ne dit pas tout à fait cela » propose le signalement
     const ceSite = vue().querySelector(".verification-source");
     const espacesSimples = t => t.replace(/[\u00a0\u202f]/g, " ");
