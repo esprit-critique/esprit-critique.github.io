@@ -954,6 +954,9 @@ const BIAIS = [
       "Une équipe de direction très unie valide un plan de rachat en une heure ; personne ne demande d'avis extérieur, et un membre qui doute garde ses réserves pour lui."],
     parade: "Désigner un « avocat du diable », recueillir les avis de façon anonyme, faire parler le responsable en dernier, consulter des experts extérieurs.",
     source: "Irving Janis (1972), « Victims of Groupthink ». Analyse notamment du débarquement de la baie des Cochons (1961), décidé par l'administration Kennedy malgré des doutes que plusieurs participants avaient tus en réunion.",
+    // Cas et source contre-vérifiés le 7 décembre 2026 : tests/propositions-cas-celebres-11.md
+    celebre: "En juin 2020, Wirecard, entreprise munichoise de paiement entrée au DAX en 2018, reconnaît que 1,9 milliard d'euros inscrits sur des comptes fiduciaires n'existent probablement pas, puis fait faillite. En 2023, la juriste Katja Langenbucher relit les témoignages recueillis par la commission d'enquête du Bundestag avec la grille de la pensée de groupe d'Irving Janis. Elle y voit de l'autocensure et une pression sur les dissidents : en 2017, une membre du conseil de surveillance, très réservée sur le futur directeur financier, vote pour lui ; seule à s'y opposer, elle aurait commis, dit-elle, « une rupture de confiance ». Elle y voit aussi un « gardien de l'esprit » : le PDG, Markus Braun, refuse de chercher hors de l'entreprise un directeur des opérations, l'entreprise étant « si unique ». Langenbucher présente ces témoignages comme une illustration, non comme une preuve.",
+    celebreSource: "Katja Langenbucher, « Gruppendenken und Corporate Governance – illustriert am Beispiel des Wirecard-Skandals », JuristenZeitung, 2023",
     distinction: ["biais:conformisme", "La pensée de groupe est un échec collectif de délibération ; le conformisme, l'alignement d'une personne sur l'avis majoritaire."],
     lies: ["biais:conformisme", "biais:autorite"]
   },
@@ -1903,6 +1906,9 @@ const SOPHISMES = [
       "« Ce traitement fonctionne, car ceux qui le suivent vont mieux ; et ceux qui vont mieux le doivent forcément à ce traitement. »"],
     parade: "Demander une justification indépendante de la conclusion : « Comment le sait-on sans supposer d'abord que c'est vrai ? »",
     source: "Décrit par Aristote dans les Premiers Analytiques (livre II, chapitre 16). En français, « pétition de principe » signifie « demander d'accorder le principe ».",
+    // Cas et source contre-vérifiés le 7 décembre 2026 : tests/propositions-cas-celebres-11.md
+    celebre: "En 1641, René Descartes publie ses « Méditations », suivies des objections de plusieurs savants et de ses réponses. Le théologien Antoine Arnauld se demande comment Descartes évite de raisonner en cercle : selon Descartes, nous ne sommes sûrs que ce que nous percevons clairement et distinctement est vrai que parce que Dieu existe ; mais nous ne sommes sûrs que Dieu existe que parce que nous le percevons clairement. La règle servirait ainsi à se prouver elle-même. Descartes répond en distinguant la perception présente d'une évidence et le souvenir de l'avoir perçue. Ce « cercle cartésien » a suscité une abondante littérature ; selon le philosophe Lex Newman, la plupart des spécialistes jugent aujourd'hui que Descartes n'y tombe pas.",
+    celebreSource: "Antoine Arnauld, Quatrièmes objections aux « Méditations » de Descartes (1641) ; Lex Newman, « Descartes’ Epistemology », Stanford Encyclopedia of Philosophy, 2023",
     distinction: ["sophismes:question-piege", "La pétition de principe suppose la conclusion dans les prémisses d'un argument ; la question piège glisse une présupposition dans une question."],
     lies: ["sophismes:question-piege"]
   },
@@ -1968,6 +1974,9 @@ const SOPHISMES = [
       "« Il faut respecter la loi. La loi du plus fort est une loi. Donc il faut respecter la loi du plus fort. »"],
     parade: "Demander la définition précise du terme et vérifier qu'elle reste la même dans tout le raisonnement.",
     source: "Décrit par Aristote dans les Réfutations sophistiques (chapitre 4, sophismes « liés au langage »).",
+    // Cas et source contre-vérifiés le 7 décembre 2026 : tests/propositions-cas-celebres-11.md
+    celebre: "Au IIIe siècle av. J.-C., en Chine, Gongsun Long, de l'« école des noms », soutient qu'« un cheval blanc n'est pas un cheval ». L'un de ses arguments : qui demande un cheval peut recevoir un cheval brun ou noir ; qui demande un cheval blanc, non ; un cheval blanc n'est donc pas un cheval. Pour le philosophe Chris Fraser, la lecture la plus naturelle est que le raisonnement joue sans cesse sur deux sens de « être » : « être identique à » (la catégorie « cheval blanc » n'est pas la catégorie « cheval », ce qui est vrai) et « faire partie de » (un cheval blanc est bien un cheval). Son contemporain Xunzi range déjà cette thèse parmi les mauvais usages des noms. D'autres spécialistes lisent pourtant l'argument autrement, comme un vrai problème philosophique.",
+    celebreSource: "Chris Fraser, « School of Names », Stanford Encyclopedia of Philosophy, 2024",
     distinction: ["sophismes:definition-persuasive", "L'équivoque fait glisser un mot d'un sens à l'autre au cours d'un raisonnement ; la définition persuasive impose d'emblée un nouveau sens à un mot chargé de valeur."],
     lies: ["sophismes:composition", "sophismes:definition-persuasive", "sophismes:continuum"]
   },
