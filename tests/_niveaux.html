@@ -117,6 +117,7 @@ f.onload = async () => {
     ok("premier passage : question au niveau 1", /Question 1 \/ 10 · niveau 1/.test(vue2().textContent));
     vue2().querySelectorAll(".puces-niveau .puce")[2].click();
     await pause(30);
+    ok("niveau 2 choisi : l'adresse le suit, pour être partagée", w.location.hash === "#chiffres/monde/2");
     ok("niveau 2 choisi : mémorisé et affiché", ev("niveauAtelier")("monde").mode === "choisi" && ev("niveauAtelier")("monde").niveau === 2 && /niveau 2/.test(vue2().querySelector(".quiz-entete").textContent) && vue2().querySelectorAll(".puces-niveau .puce")[2].getAttribute("aria-pressed") === "true");
     const niveauxPoses = [];
     for (let k = 0; k < 10; k++) {
@@ -129,6 +130,11 @@ f.onload = async () => {
     }
     ok("niveau choisi : questions de niveau 2 tant qu'il en reste (" + niveauxPoses.join(",") + ")", niveauxPoses.length === 10 && niveauxPoses.filter(n => n === 2).length >= 9);
     ok("bilan : niveau de la partie et réponses par niveau", /Partie jouée au niveau 2/.test(vue2().textContent) && /Réponses justes par niveau/.test(vue2().textContent));
+    // Adresse d'un niveau : #chiffres/monde/3 ouvre l'atelier au niveau 3, choisi comme par sa puce
+    w.location.hash = "accueil"; await attendre(() => vue2() && vue2().id === "vue-accueil");
+    w.location.hash = "chiffres/monde/3"; await attendre(() => vue2() && !!vue2().querySelector(".puces-niveau .puce"));
+    ok("adresse d'un niveau : #chiffres/monde/3 ouvre l'atelier au niveau 3", ev("niveauAtelier")("monde").niveau === 3 && /niveau 3/.test(vue2().querySelector(".quiz-entete").textContent));
+    vue2().querySelectorAll(".puces-niveau .puce")[2].click(); await pause(30);
     const r3 = ev("resultatAtelier")("monde");
     ok("bilan : partie enregistrée au niveau 2, anciens résultats conservés", r3.niveaux[2] && r3.niveaux[2].n === 1 && r3.niveaux[1].record === 8 && r3.n === 3);
     w.location.hash = "portrait"; await pause(150);

@@ -945,3 +945,9 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
   URSS (homme de paille, Gerovitch, The Russian Review, 2001). Écarté à l'intégration : Fukushima (pensée de groupe),
   appuyé seulement sur un court article d'actes d'un doctorant qui juge son analyse « encore au stade de la
   vérification ». 61 fiches ont un cas. Point 7 à poursuivre au fil des lots (pistes écartées en fin de fichier).
+
+### Priorité 3 : adresses dédiées (7 décembre 2026)
+
+- Choix du propriétaire : niveau d'atelier et Planche de Galton par thème. `#tests/<id>/<n>` (ou `#chiffres/…`) ouvre
+  l'atelier au niveau n, choisi comme par sa puce ; choisir une puce met l'adresse à jour (`history.replaceState`).
+  La Planche de Galton d'un thème avait déjà son adresse, `#chiffres/melange/<thème>`.
