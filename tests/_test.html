@@ -117,6 +117,8 @@ f.onload = async () => {
     ok("2 700 tirages de leurres sans notion proche ni doublon", problemes === 0 && tailles.size === 1 && tailles.has(4));
 
     // ---------- Quiz ----------
+    // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)
+    w.eval("PART_SAINES = 0; nouvelleSerie()");
     await aller("quiz");
     ok("quiz : 7 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 7);
     // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
@@ -623,7 +625,8 @@ f.onload = async () => {
     ok("situations saines : 30 fiches, chacune différente des autres situations de la fiche", ficheSaines.length === 30
       && ficheSaines.every(r => r.fiche.saine.explication && ![r.fiche.cas, r.fiche.cas2, ...r.fiche.casSup].includes(r.fiche.saine.cas)));
     // Une situation saine jouée : « aucune erreur » est juste ; la notion ressemblante ne bouge pas dans les boîtes
-    w.eval(`effacer("vigilance"); effacer("quizEnCours"); quiz.mode = "tout"; nouvelleSerie(); const rA = INDEX.get("biais:ancrage"); quiz.serie[0] = questionSaine(rA.type, rA.fiche); quiz.index = 0; quiz.bonnes = 0`);
+    // La révision ci-dessus a posé une échéance hors bornes (d: -100000), que l'enregistrement suivant écrirait : remise à 0
+    w.eval(`if (memoire["biais:ancrage"]) memoire["biais:ancrage"].d = 0; effacer("vigilance"); effacer("quizEnCours"); quiz.mode = "tout"; nouvelleSerie(); const rA = INDEX.get("biais:ancrage"); quiz.serie[0] = questionSaine(rA.type, rA.fiche); quiz.index = 0; quiz.bonnes = 0`);
     const memAncrage = JSON.stringify(w.eval('memoire["biais:ancrage"]') || null);
     await aller("accueil"); await aller("quiz");
     const repondre = async k => {
@@ -780,7 +783,9 @@ f.onload = async () => {
     const validee = w.validerSauvegarde(JSON.parse(JSON.stringify(avantImport.cles)));
     const perdues = Object.keys(avantImport.cles).filter(c => JSON.stringify(validee.valides[c]) !== JSON.stringify(avantImport.cles[c]));
     ok("sauvegarde : la progression du banc passe la validation sans perte (" + Object.keys(avantImport.cles).length + " clés)", !perdues.length && validee.ecartees === 0,
-      perdues.map(c => c + " : " + JSON.stringify(avantImport.cles[c]).slice(0, 200)).join(" | "));
+      perdues.map(c => c + " : " + (avantImport.cles[c] && typeof avantImport.cles[c] === "object" && !Array.isArray(avantImport.cles[c])
+        ? Object.keys(avantImport.cles[c]).filter(k => JSON.stringify((validee.valides[c] || {})[k]) !== JSON.stringify(avantImport.cles[c][k])).map(k => k + "=" + JSON.stringify(avantImport.cles[c][k])).join(", ")
+        : JSON.stringify(avantImport.cles[c]).slice(0, 200))).join(" | "));
   } catch (e) {
     lignes.push("EXCEPTION " + e.message + "\n" + e.stack);
   }

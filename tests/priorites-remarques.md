@@ -18,7 +18,8 @@ Décisions du 7 décembre 2026 : piège annoncé à l'ouverture, sans faux fait,
 lien « Signaler une erreur » ; une réponse défendable vaut un demi-point, avec une explication qualitative soignée ;
 environ une question saine sur huit, placée au hasard (ni position ni nombre fixes par série).
 
-- [ ] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout.
+- [x] Réponses « aucun biais » dans le quiz, pour ne pas apprendre à voir des biais partout : 30 situations saines,
+      une chance sur huit par question, bloc « Vigilance » du portrait.
 - [ ] Accepter une seconde réponse défendable quand deux notions voisines conviennent.
 - [x] Message « Vérifiez-nous » et exercice où l'on vérifie soi-même un cas du site (sans faux fait caché) : piège
       « Le saviez-vous ? » à l'accueil, « Et ce site-ci ? » dans la Lecture latérale.
@@ -41,12 +42,3 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [ ] Relecture de la traduction par un anglophone.
 - [x] Lien « Signaler une erreur » (pied de page, fiches, guide, piège, Lecture latérale).
 
-## Reprise (7 décembre 2026, arrêt à la limite d'usage)
-
-Point 4 en cours sur la branche `situations-saines` (commit de travail, pas de PR) : 30 situations saines intégrées
-(champ `saine` des fiches, FR et EN, contre-vérifiées dans `tests/propositions-situations-saines.md`), option
-« aucune erreur » en dernier, une chance sur huit par question (`PART_SAINES`), clé `vigilance`, bloc « Vigilance » du
-portrait, traductions faites. Restent 3 échecs de banc à corriger : `ateliers` « portrait : page affichée (15 cartes) »
-(le bloc Vigilance ajoute une carte : mettre le compte à jour) ; `test` « sauvegarde … sans perte (25 clés) » et
-« sauvegardes automatiques … » (probablement la nouvelle clé `vigilance` ou la forme de `memoire` : lire le détail du
-rapport). Puis bancs complets, PR, CI, fusion. Ensuite point 5 (demi-point, explication qualitative), puis 7.
