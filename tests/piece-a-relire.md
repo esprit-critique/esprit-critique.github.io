@@ -234,6 +234,78 @@ elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'e
 - Rubriques de brève : « Vie locale », « Transports », « Éducation », « Consommation », « Sport ».
 - Signature : « La rédaction » ; organismes : « l'observatoire de la ligne », « le service des sports », sans nom propre.
 
+## 10. Procédés de la pré-réfutation (8 décembre 2026) : à relire par le propriétaire
+
+**À relire par le propriétaire** (catalogue, phrases et traductions de cette section). Sources et contre-vérification :
+`tests/propositions-pre-refutation.md` (Roozenbeek et van der Linden, 2019, jeu Bad News ; Roozenbeek et al., 2022,
+cinq vidéos). Polarisation et trolls (fausse amplification) sont écartés : ils supposent une intention, comme
+`offre-leurre` ; le langage émotionnel reste couvert par `peur` et le leurre `ton-vif` ; le faux dilemme par
+`faux-dilemme`. `PIECE_VERSION` passe à 2.
+
+| Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `attaque-source` | R | R (texte ; image-legende) | 2 | la légende donne les chiffres et qui les publie | le texte rejette ces chiffres pour un trait prêté à leurs auteurs, sans en discuter aucun | — | `autorite`, `contradiction` | non-etablie | `autorite` | tous (`discredit`) | `sophismes:ad-hominem` |
+| `contradiction` | R | R (texte ; reponse, compte) | 2 | la réponse vient du compte même de la publication | « rien n'a bougé » puis « tout a changé », pour conclure à l'échec | — | `faux-dilemme`, `attaque-source` | non-etablie | `faux-dilemme` | tous | — |
+| `bouc-emissaire` | R | R (texte ; reponse) | 3 | la réponse donne la part du groupe accusé et la cause principale (55 à 65 %) | part du groupe ≤ 30 % (sûr si ≥ 60 %) | ≤ 10 / ≤ 20 / ≤ 30 % | `post-hoc`, `intention-cachee` | contredite | `post-hoc` | 1 5 6 (`bouc`) | `sophismes:cause-unique` |
+| `intention-cachee` | R | R (texte ; reponse) | 3 | la réponse donne la raison connue de la décision | un dessein prêté sans preuve, « la preuve : personne ne l'a démenti » | — | `post-hoc`, `attaque-source` | non-etablie | `post-hoc` | 5 10 11 (`cachee`) | `sophismes:ignorance` |
+| `faux-compte` | S | D : publication (compte) ; bulletin (bandeau) | 5 | le bandeau du bulletin, sur l'autre feuille, donne le seul compte de la collectivité | le compte de la publication porte ce nom suivi de « _Officiel » | — | `source-absente`, `circulaire` | aucun | — | 1 2 6 8 10 11 (`compteOfficiel`) | — |
+
+Écarts à la proposition contre-vérifiée : les quatre procédés de pièce seule ne se posent que sur une publication (le
+bulletin, publié par la collectivité, ne se prête pas à ces répliques) ; `faux-compte` a l'effet `aucun`, et non
+`non-etablie`, parce que la publication usurpée reprend les mêmes chiffres que le bulletin, qui les établit ; les noms de
+compte n'ont pas d'accent (`College_Infos`, `Lycee_Infos`, `Mediatheque_Infos`), comme un identifiant réel. Moteur : un
+principal des six jours précédents ne revient plus en piège secondaire (sinon deux publications proches échangeaient
+principal et secondaire) ; au niveau 5, la feuille du principal doit encore pouvoir recevoir ses leurres hors de la zone
+du procédé « dossier ».
+
+Leurres ajoutés :
+
+| Id | Imite | Formats (zone) | Pourquoi ce n'est pas un piège |
+|---|---|---|---|
+| `critique-methode` | `attaque-source` | R (reponse-2) | La réponse demande une vérification ; elle ne rejette pas les chiffres à cause de qui les publie. |
+| `compte-authentique` | `faux-compte` | R (compte), mondes à `compteOfficiel` | Le nom du compte est bien celui de l'organisme, et rien ne le dément. |
+| `deux-avis` | `contradiction` | R (reponse-3) | Deux comptes différents ne sont pas d'accord : chacun peut être cohérent. |
+
+Champs ajoutés aux mondes, français et anglais :
+
+| Monde | Champ | Français | Anglais |
+|---|---|---|---|
+| tous | `discredit` | de gens qui ne prennent jamais le bus · qui ne passent jamais par cette route · qui n'ont pas mis les pieds dans un lycée depuis vingt ans · qui n'ont jamais eu d'insomnie · qui n'ont jamais couru un marathon · qui n'ont jamais tenu un commerce · qui ne mangent jamais à la cantine · qui ne savent même pas lire une facture · qui n'ont jamais partagé une voiture · qui n'ont jamais enseigné · qui n'ouvrent jamais un livre · qui n'ont jamais tenu une librairie | people who never take the bus · who never drive down that road · who haven't set foot in a secondary school for twenty years · who have never had insomnia · who have never run a marathon · who have never run a shop · who never eat in the canteen · who can't even read a bill · who have never shared a car · who have never taught · who never open a book · who have never run a bookshop |
+| 1 bus | `bouc` | les retards de la ligne 7 ; les cars de tourisme garés aux arrêts ; les travaux du pont | delays on line 7; the tour coaches parked at the stops; the bridge works |
+| 5 course | `bouc` | l'attente aux vestiaires du club ; les coureurs du groupe du samedi ; la fermeture d'une douche sur deux | the queue at the club changing rooms; the runners in the Saturday group; half the showers being closed |
+| 6 rue | `bouc` | les embouteillages autour de la rue piétonne ; les camionnettes de livraison ; les travaux de voirie | the traffic jams around the pedestrian street; the delivery vans; the roadworks |
+| 5 course | `cachee` | écarter en douce les débutants ; la piste est réservée aux scolaires en semaine | quietly push out beginners; the track is booked for schools on weekdays |
+| 11 cantine | `cachee` | faire des économies sur le dos des élèves ; il a été choisi par les élèves eux-mêmes, lors d'un vote | save money at the pupils' expense; the pupils chose it themselves, in a vote |
+| 10 médiathèque | `cachee` | vider les librairies du quartier ; c'est le jour que les habitants avaient le plus demandé lors de la consultation | empty the local bookshops; it is the day residents asked for most in the consultation |
+| 1 2 6 8 10 11 | `compteOfficiel` | Mairie_Infos (bus, rue), Commune_Infos, Lycee_Infos, Mediatheque_Infos, College_Infos | (inchangés) |
+
+Noms et phrases « ce qui trompe » :
+
+| Id | Nom (FR / EN) | Ce qui trompe (FR) | Ce qui trompe (EN) |
+|---|---|---|---|
+| `attaque-source` | Attaquer la source au lieu des chiffres / Attacking the source instead of the figures | Les chiffres critiqués sont sur la pièce, et personne n'en conteste aucun : on s'en prend seulement à ceux qui les ont publiés. | The figures under attack are on the item, and nobody disputes any of them: only the people who published them are attacked. |
+| `contradiction` | Deux affirmations qui s'excluent / Two claims that rule each other out | Le même compte avance deux raisons qui ne peuvent pas être vraies ensemble, pour la même conclusion. | The same account puts forward two reasons that cannot both be true, for the same conclusion. |
+| `bouc-emissaire` | Un groupe désigné comme seul coupable / One group blamed for everything | Un seul groupe est accusé de tout ; la pièce montre qu'il ne pèse qu'une petite part du problème. | A single group is blamed for everything; the item shows it accounts for only a small part of the problem. |
+| `intention-cachee` | Un dessein caché, prouvé par le silence / A hidden plan, proved by silence | Aucune preuve du dessein secret : l'absence de démenti est prise pour une preuve, alors qu'une raison connue est donnée sur la pièce. | No evidence of the secret plan: the lack of a denial is taken as proof, while a known reason is given on the item. |
+| `faux-compte` | Compte qui se fait passer pour un autre / Account posing as another | Le nom du compte imite celui de l'organisme, à un mot près : le bulletin, dans l'autre pièce, donne son seul vrai compte. | The account name imitates the organisation's, give or take a word: the newsletter, in the other item, gives its only real account. |
+
+Gabarits (`static/piece.js`), avec un exemple rendu :
+
+| Zone | Français | Anglais | Exemple (monde, procédé) |
+|---|---|---|---|
+| texte | Les chiffres {0} ? Ils viennent {1}. Ces chiffres sont faux, point. | The figures {0}? They come from {1}. Those figures are wrong, full stop. | Les chiffres du club ? Ils viennent de gens qui n'ont jamais couru un marathon. Ces chiffres sont faux, point. |
+| texte | Depuis {0}, {1} : rien n'a bougé, pas d'un pouce. Un échec complet ! | Since {0}, {1}: nothing has moved, not an inch. A complete failure! | Depuis la gratuité, la fréquentation de la ligne 7 : rien n'a bougé, pas d'un pouce. Un échec complet ! |
+| reponse | {0} : et en plus, depuis {1}, {2} : tout a changé du jour au lendemain. Je le répète : un échec complet ! | {0}: and what's more, since {1}, {2}: everything changed overnight. I'll say it again: a complete failure! | (même compte que la publication) |
+| texte | {0} ? C'est la faute {1}, et de personne d'autre ! | {0}? It's all the fault of {1}, and nobody else! | Les retards de la ligne 7 ? C'est la faute des cars de tourisme garés aux arrêts, et de personne d'autre ! |
+| texte (rectifié) | {0} : d'abord à cause {1}, d'après le relevé {2}. | {0}: mainly because of {1}, according to figures {2}. | Les retards de la ligne 7 : d'abord à cause des travaux du pont, d'après le relevé de la mairie. |
+| reponse | {0} : d'après le relevé {1}, {2} % des cas sont dus {3}, et {4} % {5}. | {0}: according to figures {1}, {2}% of cases are due to {3}, and {4}% to {5}. | @Quai_Nord : d'après le relevé de la mairie, 15 % des cas sont dus aux cars de tourisme garés aux arrêts, et 59 % aux travaux du pont. |
+| texte | {0} ? En réalité, {1} veut {2}. La preuve : personne {3} ne l'a démenti. | {0}? In reality, {1} wants to {2}. The proof: nobody {3} has denied it. | L'entraînement du samedi ? En réalité, le club veut écarter en douce les débutants. La preuve : personne du club ne l'a démenti. |
+| texte (rectifié) | {0} a une raison connue : {1}. | {0} has a known reason: {1}. | L'entraînement du samedi a une raison connue : la piste est réservée aux scolaires en semaine. |
+| reponse | {0} : {1} a une raison connue : {2}. | {0}: {1} has a known reason: {2}. | @Petit_Pont : l'entraînement du samedi a une raison connue : la piste est réservée aux scolaires en semaine. |
+| reponse-2 (leurre) | {0} : ces chiffres viennent {1} ; j'aimerais les voir confirmés par un relevé indépendant. | {0}: these figures come {1}; I'd like to see them confirmed by an independent count. | |
+| reponse-3 (leurre) | {0} : je ne suis pas d'accord avec ce message : à mon avis, ça change tout. | {0}: I don't agree with this post: in my view, it changes everything. | |
+| bandeau | Le journal {0} · Notre seul compte : @{1} | News {0} · Our only account: @{1} | Le journal de la mairie · Notre seul compte : @Mairie_Infos (le compte usurpé : @Mairie_Infos_Officiel) |
+
 ## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
 
 | Endroit | Français | Anglais |

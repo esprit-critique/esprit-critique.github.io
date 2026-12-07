@@ -1,5 +1,15 @@
 # Propositions : procédés issus de la pré-réfutation (inoculation)
 
+> **Bilan de la contre-vérification (7 décembre 2026)** : 11 éléments examinés. **3 validés** (1.2, 1.3, partie 2),
+> **7 à corriger** (1.1, 1.4, 3.1, 3.2, 3.3, 3.4, 3.5), **1 rejeté** (3.6 `fausse-foule`, déplacé dans « Écartés »).
+> Toutes les citations et tous les chiffres de la partie 1 ont été retrouvés mot pour mot dans les sources primaires
+> (nature.com, PMC, dépôt de Cambridge). Points principaux : la phrase 1.4 omettait que l'effet de Bad News est discuté
+> (Modirrousta-Galian et Higham, 2023) ; `faux-compte` n'était pas décidable (deux comptes qui s'accusent, sans
+> repère indépendant) et était classé au niveau 2 en famille S ; l'exemple de `contradiction` se conciliait (la
+> version rectifiée le montrait) ; `intention-cachee` accusait d'un arrangement, c'est-à-dire d'une corruption
+> (criminalité, exclue par D3) ; `bouc-emissaire` visait les livreurs (métier exposé en France) ; l'anglais doit
+> reprendre les termes déjà fixés par `static/en/dico-piece-donnees.js` (« line 7 », « free fares », « speed sign »).
+
 Pour « Pièces à expertiser » (`static/piece-donnees.js`, `PIECE_PROCEDES`). Priorité 3, « Désinformation et loi de
 Brandolini », point 2 (`tests/priorites-remarques.md`). Rédigé le 7 décembre 2026. Rien n'est encore dans `static/`.
 
@@ -37,6 +47,9 @@ Lu sur la source primaire (accès libre) : https://www.nature.com/articles/s4159
     criticism (…), or by denying accusations of wrongdoing altogether »
   - trolls : « it means deliberately inciting a reaction from a target audience by using bait » ; la liste des
     références associe au sixième badge « trolling people online (…) and false amplification (NATO StratCom, 2017) ».
+    [Corrigé par la contre-vérification : ce n'est pas la liste des références, mais l'introduction, qui énumère les
+    six techniques avec leurs références : « (6) trolling people online (Griffiths, 2014 ; …) and false amplification
+    (NATO StratCom, 2017) ».]
 - **Échantillon** : « We conducted a large-scale evaluation of the game with N = 15,151 participants in a pre-post
   gameplay design. » Paires avant-après complètes : « n = 14,266 completed paired pre-post responses (the exact sample
   size and response rate differed slightly depending on the question, ranging from n = 14,163 to n = 14,266) ».
@@ -55,6 +68,19 @@ Lu sur la source primaire (accès libre) : https://www.nature.com/articles/s4159
   several key demographics and not representative of any population ») ; durée non mesurée (les auteurs proposent
   de « model the rate of decay of the initial inoculation effect » dans des travaux futurs).
 
+Contre-vérification : À CORRIGER. Relu sur https://www.nature.com/articles/s41599-019-0279-9 (Palgrave Commun 5, 65,
+2019 ; la revue s'appelle aujourd'hui Humanities and Social Sciences Communications) : les six techniques, les
+définitions des badges, N = 15 151, n = 14 266 (14 163 à 14 266), la liste « impersonation, conspiracy, and
+discrediting », la polarisation après coup (N = 1770, n = 855 appariés, d = −0,16), les moyennes et les d de −0,36,
+−0,35 et −0,30, l'échelle de 1 à 7 (« standard 7-point scale (1 = unreliable, 7 = reliable) ») et les trois limites
+y sont mot pour mot. « Effets petits à moyens » reprend les auteurs (« may indicate a small to moderate effect »). Seule
+correction : l'emplacement de la mention « false amplification » (voir la note entre crochets ci-dessus). Source
+indépendante sur la portée des résultats : Modirrousta-Galian et Higham (2023), J Exp Psychol Gen 152(9), 2411-2437,
+résumé lu sur PubMed (PMID 36996156, via eutils.ncbi.nlm.nih.gov) : en réanalysant cinq études de Bad News et Go Viral!,
+« Bad News and Go Viral! did not improve discrimination, but rather elicited more "false" responses to all news
+items » : la baisse de fiabilité mesurée en 2019 peut venir d'une méfiance générale. À dire partout où l'on cite
+l'étude (voir 1.4).
+
 ### 1.2 Suites qui comblent ces limites (Bad News)
 
 - **Groupe témoin** : Basol, Roozenbeek, van der Linden (2020). « Good News about Bad News ». *Journal of Cognition*
@@ -69,6 +95,16 @@ Lu sur la source primaire (accès libre) : https://www.nature.com/articles/s4159
   « remains stable for at least 3 months » ; sans eux, « significant decay over a 2-month time period so that the
   long-term inoculation effect was no longer significant ». Seconde source concordante : page des publications du
   département de psychologie d'Oxford (https://www.psy.ox.ac.uk/publications/1564291), à rouvrir.
+
+Contre-vérification : VALIDÉ. Basol et al. relu sur PMC6952868 (J Cogn 2020;3(1):2, doi 10.5334/joc.91) : la phrase du
+résumé est mot pour mot (elle continue : « and crucially, also increases people's level of confidence in their own
+judgments »). Maertens et al. relu sur le dépôt de Cambridge (accepted version, DOI 10.1037/xap0000315, vol. 27) :
+151, 194 et 170, groupe témoin Tetris, « remains stable for at least 3 months » avec tests répétés, « significant decay
+over a 2-month time period so that the long-term inoculation effect was no longer significant » sans eux : exact. La
+source primaire suffit ; la page d'Oxford ne s'ouvre pas en lecture automatique (919 octets, sans le résumé) et n'est
+pas nécessaire : retirer « à rouvrir ». Nuance indépendante, à garder en tête : la réanalyse de Modirrousta-Galian et
+Higham (2023, voir 1.1) vise ce type d'essais (« pre-post designs (…) most of the time also including a control group
+who played an irrelevant game (Tetris) ») ; le résumé ne dit pas lesquelles des cinq études il réanalyse.
 
 ### 1.3 Roozenbeek et al. (2022), cinq vidéos
 
@@ -98,6 +134,14 @@ https://doi.org/10.1126/sciadv.abo6254 ; lu en texte intégral sur https://pmc.n
   `static/debattre.js`, explication « Repérer sans tout soupçonner » du débat truqué, avec la critique de
   Modirrousta-Galian et Higham (2023). Aucune correction à y faire.
 
+Contre-vérification : VALIDÉ. Relu sur PMC9401631 (Sci Adv 2022;8(34):eabo6254 ; auteurs Roozenbeek, van der Linden,
+Goldberg, Rathje, Lewandowsky) : les cinq techniques et leurs définitions, n = 6464 et n = 22 632, le choix des deux
+vidéos pour YouTube, d = 0,28 à 0,68, « about 5% on average », « 16 of 20 outcome measures », la fenêtre de 24 heures
+(médiane 18,4 h), les deux exemples d'items et le financement Google Jigsaw y sont mot pour mot. Le d = 0,62 cité en
+3.3 est bien celui de l'incohérence (table 1, étude 2, reconnaissance). La phrase de `static/debattre.js` (ligne 1098)
+reprend fidèlement ces chiffres. Source indépendante : Modirrousta-Galian et Higham (2023, résumé PubMed), déjà cité
+par le site à côté de cette étude.
+
 ### 1.4 Phrase proposée pour le tableau des procédés ou l'article du guide
 
 FR : « Plusieurs procédés de ce tableau viennent de la recherche sur la « pré-réfutation » : montrer d'avance une
@@ -109,6 +153,27 @@ EN: “Several tricks in this table come from research on ‘prebunking’: show
 a harmless form, helps people recognise it later. After playing the game Bad News, players rated misleading posts as
 less reliable (over 14,000 volunteer players, no control group; Roozenbeek and van der Linden, 2019); trials with a
 control group confirmed the effect, which fades within two months without a reminder (Maertens et al., 2021).”
+
+Contre-vérification : À CORRIGER. Chaque chiffre est exact (voir 1.1 et 1.2), mais la phrase présente l'effet comme
+acquis alors qu'il est discuté : Modirrousta-Galian et Higham (2023, J Exp Psychol Gen 152(9), résumé lu sur PubMed,
+PMID 36996156) concluent, en réanalysant cinq études, que Bad News et Go Viral! « did not improve discrimination, but
+rather elicited more "false" responses to all news items ». Le site le dit déjà dans `static/debattre.js` ; la phrase
+doit le dire aussi. Deuxième écart : sans tests répétés, l'effet « n'était plus significatif » après deux mois, ce
+qui n'est pas tout à fait « s'estompe » ; et « Plusieurs procédés de ce tableau viennent de… » ne sera vrai qu'une fois
+les procédés intégrés. Phrase corrigée :
+
+FR : « Plusieurs procédés de ce tableau s'inspirent de la recherche sur la « pré-réfutation » : montrer d'avance une
+technique de manipulation, sous une forme inoffensive, pour aider à la reconnaître ensuite. Après le jeu Bad News,
+plus de 14 000 joueurs volontaires jugeaient des messages trompeurs moins fiables (sans groupe témoin ; Roozenbeek et
+van der Linden, 2019) ; des essais avec groupe témoin ont retrouvé l'effet, qui n'était plus significatif au bout de
+deux mois sans rappel (Maertens et al., 2021). Ce résultat est discuté : selon une réanalyse, ces jeux rendent surtout
+plus méfiant envers toutes les nouvelles, sans mieux distinguer le vrai du faux (Modirrousta-Galian et Higham, 2023). »
+EN: “Several tricks in this table draw on research on ‘prebunking’: showing a manipulation technique in advance, in a
+harmless form, to help people recognise it later. After playing the game Bad News, over 14,000 volunteer players rated
+misleading posts as less reliable (no control group; Roozenbeek and van der Linden, 2019); trials with a control group
+found the effect again, but it was no longer significant after two months without a reminder (Maertens et al., 2021).
+This finding is debated: according to a reanalysis, such games mainly make people more suspicious of all news, without
+improving their ability to tell true from false (Modirrousta-Galian and Higham, 2023).”
 
 ---
 
@@ -128,6 +193,18 @@ control group confirmed the effect, which fades within two months without a remi
 
 Mentions : aucune nouvelle mention exigée (`PIECE_MENTIONS`) n'est proposée.
 
+Contre-vérification : VALIDÉ. Contrôlé dans `static/piece-donnees.js` et `static/donnees.js` : `peur` (« Appel à la
+peur », fiche `sophismes:emotion`), leurre `ton-vif` (« Le ton est vif, mais le fait est exact et aucune conclusion
+n'en est tirée »), `faux-dilemme`, `popularite` (« « Tout le monde le fait » », qui `requiert: "produit"`) existent ;
+aucun procédé `attaque-source`, `faux-compte`, `contradiction`, `bouc-emissaire`, `intention-cachee` ; les fiches
+`ad-hominem`, `cause-unique`, `ignorance`, `popularite`, `emotion` (« peur, pitié, colère, culpabilité »), `faux-dilemme`,
+`endogroupe` et `faux-consensus` existent ; aucune fiche « incohérence », « bouc émissaire » ni « complot ». Le rejet
+de la polarisation suit bien le précédent `offre-leurre` (`tests/piece-journal.md`). Deux fiches voisines non citées,
+sans conséquence : `sophismes:genetique` (juger une idée d'après son origine, dont l'attaque personnelle « est un cas
+particulier ») et `sophismes:tu-quoque` (à ne pas confondre avec `contradiction` : le tu quoque rejette un argument
+parce que son auteur ne l'applique pas, la contradiction est entre deux affirmations). La ligne « Trolls » est sans
+objet après le rejet de 3.6.
+
 ---
 
 ## 3. Procédés proposés
@@ -139,7 +216,7 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
 
 ```js
 "attaque-source": { nom: "Attaquer la source au lieu des chiffres", famille: "R", niveau: 2, effet: "non-etablie", fiche: "sophismes:ad-hominem",
-  formats: { reseau: ["texte", "image-chiffre"], bulletin: ["citation", "chiffres"] }, voisins: ["autorite", "faux-dilemme"], incompatibles: ["autorite"],
+  formats: { reseau: ["texte", "image-chiffre"] }, voisins: ["autorite", "faux-dilemme"], incompatibles: ["autorite"],
   trompe: "Les chiffres critiqués sont sur la pièce, et personne n'en conteste aucun : on s'en prend seulement à celui qui les a publiés." },
 ```
 
@@ -165,12 +242,32 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
 - Prudence : la fiche `ad-hominem` rappelle que l'attaque est pertinente quand la crédibilité de la personne est
   l'objet du débat (témoignage). Les gabarits ne visent donc que des chiffres publiés, vérifiables sur la page.
 
+Contre-vérification : À CORRIGER. Rattachement exact : badge « discrediting » (2019, « attacking or delegitimising the
+source of the criticism ») et « ad hominem attacks » (2022), relus. Fiche `sophismes:ad-hominem` existante et
+pertinente ; la « Prudence » reprend fidèlement son `mecanisme` (« L'attaque est seulement pertinente lorsque la
+crédibilité personnelle est l'objet même du débat, par exemple pour un témoignage »). Famille R au niveau 2 : permise
+par `PIECE_NIVEAUX`. Pas de doublon. Corrections :
+1. Format `bulletin` retiré (bloc corrigé) : sa zone `chiffres` porte les chiffres de la collectivité, pas ceux des
+   critiques ; le `trompe` (« Les chiffres critiqués sont sur la pièce ») y serait faux. L'exemple du radar passe donc
+   en publication : FR « Les relevés du collectif de riverains ? Ce sont ceux qui roulent trop vite. Leurs chiffres ne
+   valent rien. » EN: “The residents’ group’s readings? They’re the ones who drive too fast. Their figures are
+   worthless.”
+2. Anglais : reprendre les termes de `static/en/dico-piece-donnees.js` (« line 7 », « free fares », « ridership »,
+   « the speed sign ») ; premier exemple EN : “The ridership figures from the passengers’ association? These are
+   people who never take the bus. Those figures are wrong, full stop.”
+3. Les gabarits ont besoin d'un auteur de la critique (« l'association des usagers », « le collectif de riverains ») :
+   champ de monde à ajouter, avec `requiert`, ou formule générique.
+Suggestion non bloquante : `faux-dilemme` est un voisin peu plausible pour « Nommer » ; `contradiction` (3.3), autre
+procédé de réponse polémique, le serait davantage.
+
 ### 3.2 faux-compte
 
 ```js
-"faux-compte": { nom: "Compte qui se fait passer pour un autre", famille: "S", niveau: 2, effet: "non-etablie", fiche: null, requiert: "compteOfficiel",
-  formats: { reseau: ["compte", "reponse"] }, voisins: ["source-absente", "autorite"], incompatibles: ["attaque-source"],
-  trompe: "Le nom du compte imite celui de l'organisme, à un caractère près ; le vrai compte, en réponse, dément." },
+// Corrigé par la contre-vérification : procédé « dossier » (niveau 5), le vrai nom étant donné par l'autre feuille
+"faux-compte": { nom: "Compte qui se fait passer pour un autre", famille: "S", niveau: 5, effet: "non-etablie", fiche: null, requiert: "compteOfficiel", formats: {},
+  dossier: { a: { reseau: "compte" }, b: { bulletin: "bandeau" } },
+  voisins: ["source-absente", "circulaire"], incompatibles: [],
+  trompe: "Le nom du compte imite celui de l'organisme, à un mot près : l'autre pièce donne le vrai nom." },
 ```
 
 - Source : badge « impersonation » (2019) : « posing as a real person or organisation by mimicking their appearance,
@@ -190,6 +287,29 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
   met en doute sans preuve. FR : « Le nom du compte est bien celui de l'organisme, et rien sur la pièce ne le
   dément. » EN: “The account name is the organisation’s own, and nothing on the item contradicts it.”
 - D3 : un organisme fictif, aucune imitation de l'interface d'un service existant (pas de badge de certification).
+
+Contre-vérification : À CORRIGER. Rattachement exact : badge « impersonation » (2019), citation et d = −0,36 relus ;
+c'est bien le plus fort des quatre effets mesurés (−0,36, −0,35, −0,30, −0,16). Pas de doublon. Mais tel que rédigé,
+le piège n'est pas décidable, et le format est faux :
+1. **Décidabilité.** `@Mairie_Ligne7` affirme que `@Mairie_Ligne_7` n'est pas le vrai compte ; rien sur la page ne
+   dit lequel des deux dit vrai (l'imposteur pourrait écrire la même réponse). C'est parole contre parole, comme le
+   leurre `compte-authentique`, où un tiers « met en doute sans preuve ». Il faut un repère indépendant des deux
+   comptes. Correction retenue (bloc corrigé) : procédé « dossier » de niveau 5, sur le modèle de `circulaire` et
+   `citation-tronquee` ; la feuille A est la publication du faux compte, la feuille B le bulletin municipal, dont le
+   bandeau donne le seul compte de la collectivité. Cela restreint le procédé aux mondes `collectivite`. Variante si
+   l'on veut le garder en pièce seule : niveau 3 (et non 2, voir le point 2), à condition qu'une zone hors des deux
+   comptes porte le vrai nom ; aucune zone actuelle de `reseau` ne s'y prête.
+2. **Niveau.** Famille S au niveau 2 : `PIECE_NIVEAUX[2].familles` vaut G, C, R ; `pieceProcedesNiveau` (`static/piece.js`) ne l'aurait
+   jamais tiré avant le niveau 3 (point 6 de la partie 4, désormais tranché).
+3. **Noms.** Abandonner l'écart d'un seul tiret bas (`Mairie_Ligne7` / `Mairie_Ligne_7`) : un lecteur d'écran peut lire
+   les deux noms de la même façon, et l'exemple contredit la règle posée juste après. Seul l'ajout d'un mot est sûr :
+   `compteOfficiel: ["Mairie_Ligne7", "Mairie_Ligne7_Info"]`. Piège FR : « @Mairie_Ligne7_Info : La gratuité de la
+   ligne 7 prendra fin le mois prochain. » EN: “@Mairie_Ligne7_Info: Free fares on line 7 end next month.” (termes
+   de `static/en/dico-piece-donnees.js`). La « réponse-preuve » devient le bandeau du bulletin : FR « Notre seul
+   compte : @Mairie_Ligne7 » ; EN “Our only account: @Mairie_Ligne7”.
+4. Leurre `compte-authentique` : même repère (le nom du compte est celui que donne le bulletin) ; sa phrase reste juste.
+5. `incompatibles: ["attaque-source"]` n'avait pas de raison (le moteur sépare déjà les zones) : retiré ; voisin
+   `autorite` remplacé par `circulaire`, autre procédé de dossier de la famille S.
 
 ### 3.3 contradiction
 
@@ -213,6 +333,23 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
   disagree: each of them can be consistent.”
 - Fiche liée : aucune. Une fiche « Incohérence » (« Arguments contradictoires ») serait à proposer à part, sourcée,
   si le propriétaire le souhaite.
+
+Contre-vérification : À CORRIGER. Rattachement exact : « the use of incoherent or mutually exclusive arguments » et
+d = 0,62 (table 1, étude 2, reconnaissance), relus sur PMC9401631. Famille R au niveau 2 : permise. Pas de doublon
+(ni procédé ni fiche ; `sophismes:tu-quoque` est autre chose). Zones `texte`, `reponse`, `citation`,
+`phrase-changement` : existantes ; le moteur interdit déjà deux pièges sur une même zone (`piecePiegesTires`). Mais
+l'exemple ne tient pas : « la ligne 7 roule à vide » et « les bus sont si bondés qu'on ne peut plus monter » peuvent
+être vrais ensemble, et la version rectifiée le montre elle-même (pleins aux heures de pointe, vides le reste du
+temps). Un joueur attentif aurait raison de ne rien signaler. Il faut deux affirmations sur la même mesure, la même
+période, qui s'excluent :
+- Piège, FR : texte : « La gratuité n'a pas attiré un seul voyageur de plus. » ; réponse du même compte : « La
+  gratuité a fait exploser la fréquentation : les bus sont saturés. Bref, c'est un échec. »
+  EN: text: “Free fares haven’t brought in a single extra passenger.” Reply from the same account: “Free fares have
+  sent ridership through the roof: the buses are packed. In short, it’s a failure.”
+- Rectifiée, FR : « Depuis la gratuité, la fréquentation de la ligne 7 a augmenté, et les bus sont pleins aux heures
+  de pointe. » EN: “Since fares became free, ridership on line 7 has risen, and the buses are full at rush hour.”
+Termes anglais repris de `static/en/dico-piece-donnees.js` (« line 7 », « free fares », « ridership »). Le leurre
+`deux-avis` est juste et décidable (deux noms de compte différents).
 
 ### 3.4 bouc-emissaire
 
@@ -240,6 +377,24 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
   cause la seule. EN: with `post-hoc`, a coincidence in time is taken for a cause; here, a minor cause is made the
   only one.
 
+Contre-vérification : À CORRIGER. Rattachement exact : « scapegoating individuals or groups », d = 0,28 (le plus
+faible des cinq), relus. Fiche `sophismes:cause-unique` existante et pertinente (« Attribuer un phénomène complexe à
+une seule cause »). Famille R au niveau 3 : permise ; intensité « moyenne » au niveau 3, cohérente avec les 12 % de
+l'exemple (≤ 20 %). Pas de doublon. Le bloc de code peut rester tel quel. Corrections :
+1. **D3.** Les livreurs sont un métier, souvent précaire, déjà au centre de débats sensibles en France ; la règle
+   écrite juste au-dessus (« jamais […] un métier stigmatisé ») les exclut elle-même. Et l'exemple glissait des
+   « livreurs » (titre) aux « véhicules garés en double file » (chiffre). Remplacer par un groupe sans enjeu, nommé
+   de la même façon dans le titre et le chiffre : `bouc: ["les cars de tourisme stationnés aux arrêts de bus", "les
+   travaux du pont"]` ; dans la liste d'exemples, « livreurs » devient « cars de tourisme ».
+2. **Décidabilité de « contredite ».** « La faute aux livreurs » peut se lire « ils y sont pour quelque chose », ce
+   que 12 % ne contredit pas. Le titre doit affirmer la cause unique : FR titre « Retards de la ligne 7 : tout est la
+   faute des cars de tourisme » ; phrase-chiffre « Selon le relevé de l'exploitant, 12 % des retards sont dus aux cars
+   de tourisme stationnés aux arrêts de bus, 70 % aux travaux du pont. » EN: headline “Line 7 delays: it’s all the tour
+   coaches’ fault”; figure sentence: “According to the operator’s log, 12% of delays are caused by tour coaches
+   stopping at bus stops, 70% by the bridge works.” Rectifiée : FR « Retards de la ligne 7 : les travaux du pont,
+   première cause » ; EN “Line 7 delays: bridge works the main cause”.
+3. Anglais : « line 7 » et non « route 7 » (`static/en/dico-piece-donnees.js`).
+
 ### 3.5 intention-cachee
 
 ```js
@@ -262,24 +417,22 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
 - Prudence D3 : uniquement des organismes du monde fictif (conseil, club, éditeur, fabricant), jamais un groupe
   social, et sans trait antisémite ou autre motif complotiste réel (« élites », « banquiers », « mondialistes »).
 
-### 3.6 fausse-foule (facultatif)
-
-```js
-"fausse-foule": { nom: "Une foule de comptes qui n'en font qu'un", famille: "S", niveau: 4, effet: "non-etablie", fiche: "sophismes:popularite",
-  formats: { reseau: ["texte", "reponse", "reponse-2", "reponse-3"] }, voisins: ["popularite", "faux-compte"], incompatibles: ["popularite"],
-  trompe: "Le texte invoque le soutien de « tout le monde », mais les réponses répètent le même message, mot pour mot, depuis des comptes aux noms en série." },
-```
-
-- Source : sixième badge (2019), « trolling people online (…) and false amplification » ; **non testé** dans l'étude
-  de 2019 (seuls usurpation, complot, discrédit et polarisation l'ont été).
-- Preuve sur la page : trois réponses identiques, de comptes `Quai_Nord_01`, `Quai_Nord_02`, `Quai_Nord_03`, et un
-  texte qui en tire « tout le monde est d'accord ».
-- Piège, FR : texte « Regardez les réponses : tout le monde veut la fin de la gratuité. » ; réponses : « Fin de la
-  gratuité, maintenant ! » (×3). EN: text “Look at the replies: everyone wants free travel to end.” Replies: “End free
-  travel now!” (×3).
-- Doute : des messages identiques ne prouvent pas une seule main (des gens copient-collent un slogan) ; la conclusion
-  reste non établie par `popularite` de toute façon. Si le propriétaire juge la distinction trop fine, ne garder que
-  `popularite` et ajouter ce cas à ses gabarits.
+Contre-vérification : À CORRIGER. Rattachement exact : définition du badge « conspiracy » et d = −0,35, relus. Fiche
+`sophismes:ignorance` existante et pertinente (« Conclure qu'une affirmation est vraie parce qu'on n'a pas prouvé
+qu'elle est fausse »). Famille R au niveau 3 : permise. Pas de doublon. La forme retenue est bien décidable : on juge
+l'argument (le silence pris pour preuve), jamais l'existence du complot ; l'effet « non établie » est juste. Mais
+l'exemple viole D3 : « un arrangement entre trois conseillers et le fabricant » est une accusation de corruption
+(criminalité, sujet exclu), visant des élus. Remplacer par un dessein caché sans délit, dans un monde non politique
+(monde `course`, format `reseau`) :
+- Piège, FR : « Le club a mis l'entraînement le samedi pour écarter en douce les débutants. La preuve : personne au
+  bureau du club ne l'a démenti. » ; réponse : « L'entraînement est passé au samedi parce que la piste est réservée
+  aux scolaires en semaine. » EN: “The club moved training to Saturday to quietly push out beginners. The proof:
+  nobody on the club committee has denied it.” Reply: “Training moved to Saturday because the track is booked for
+  schools on weekdays.”
+- Rectifiée, FR : « L'entraînement a lieu le samedi, la piste étant réservée aux scolaires en semaine. » EN:
+  “Training takes place on Saturdays, as the track is booked for schools on weekdays.”
+Ajouter à la « Prudence D3 » : ni corruption, ni fraude, ni aucun acte illégal prêté au groupe ; éviter les élus.
+`incompatibles` : `faux-compte` peut rester ou partir (il est devenu un procédé « dossier », jamais tiré avec celui-ci).
 
 ---
 
@@ -299,3 +452,40 @@ champs nouveaux d'un monde sont signalés par `requiert` ; un monde sans ce cham
    et `rotation` ; relecture des textes de la pièce par le propriétaire (`RELECTURE_PIECE`).
 6. Le niveau 2 n'admet que les familles G, C, R (`PIECE_NIVEAUX`) : `faux-compte` (S) n'y paraîtrait qu'à partir du
    niveau 3, ou il faut le classer en R. À trancher.
+
+Note de la contre-vérification sur cette partie : point 1, `fausse-foule` est rejeté (voir « Écartés ») ;
+`faux-compte` devient un procédé « dossier » (niveau 5), dont les voisins sont `source-absente` et `circulaire`.
+Point 2 : le champ `bouc` prend les cars de tourisme (3.4). Point 6 : tranché, `faux-compte` reste en famille S, au
+niveau 5 (3.2).
+
+---
+
+## Écartés
+
+### 3.6 fausse-foule (facultatif)
+
+```js
+"fausse-foule": { nom: "Une foule de comptes qui n'en font qu'un", famille: "S", niveau: 4, effet: "non-etablie", fiche: "sophismes:popularite",
+  formats: { reseau: ["texte", "reponse", "reponse-2", "reponse-3"] }, voisins: ["popularite", "faux-compte"], incompatibles: ["popularite"],
+  trompe: "Le texte invoque le soutien de « tout le monde », mais les réponses répètent le même message, mot pour mot, depuis des comptes aux noms en série." },
+```
+
+- Source : sixième badge (2019), « trolling people online (…) and false amplification » ; **non testé** dans l'étude
+  de 2019 (seuls usurpation, complot, discrédit et polarisation l'ont été).
+- Preuve sur la page : trois réponses identiques, de comptes `Quai_Nord_01`, `Quai_Nord_02`, `Quai_Nord_03`, et un
+  texte qui en tire « tout le monde est d'accord ».
+- Piège, FR : texte « Regardez les réponses : tout le monde veut la fin de la gratuité. » ; réponses : « Fin de la
+  gratuité, maintenant ! » (×3). EN: text “Look at the replies: everyone wants free travel to end.” Replies: “End free
+  travel now!” (×3).
+- Doute : des messages identiques ne prouvent pas une seule main (des gens copient-collent un slogan) ; la conclusion
+  reste non établie par `popularite` de toute façon. Si le propriétaire juge la distinction trop fine, ne garder que
+  `popularite` et ajouter ce cas à ses gabarits.
+
+Contre-vérification : REJETÉ. La source est exacte (introduction de 2019 : « (6) trolling people online (…) and false
+amplification (NATO StratCom, 2017) ») et la technique n'a pas été testée en 2019, comme le dit la proposition. Mais
+le procédé n'est pas décidable sur la page : trois messages identiques de comptes aux noms en série ne prouvent pas
+une seule main (la proposition le reconnaît), et conclure à une « foule fabriquée » suppose une intention, ce que le
+précédent `offre-leurre` exclut (`tests/piece-journal.md`). À l'étape « Nommer », `popularite` serait une réponse
+aussi juste : deux bonnes réponses pour un même piège. En outre, le procédé `popularite` `requiert: "produit"` et n'a
+pour gabarit `reseau` que le `texte` : y ajouter ce cas (option donnée par la proposition) demanderait de revoir ce
+`requiert`. La provocation (« bait ») reste écartée, à juste titre.
