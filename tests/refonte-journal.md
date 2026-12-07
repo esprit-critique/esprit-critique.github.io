@@ -926,3 +926,5 @@ mettre la phrase de présentation du site dans le guide ; finir ce qui restait.
 - SECURITE.md, « Ce qu'il y a à protéger » : disait qu'aucune donnée n'est envoyée et qu'il n'existe aucune base de
   données, alors que la synchronisation facultative (Cloudflare Worker + D1) est décrite plus bas et dans la politique
   de confidentialité. Phrase corrigée le 7 décembre 2026.
+- Notes du 7 décembre 2026 (priorité 3, `tests/priorites-remarques.md`) : créer des adresses dédiées aux exercices les
+  plus intéressants ; simplifier la découverte du site.
