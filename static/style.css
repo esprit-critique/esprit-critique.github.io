@@ -798,6 +798,8 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 
 .actions { display: flex; gap: 8px; margin-top: 16px; }
 .actions .bouton { flex: 1; }
+/* Un lien posé à côté d'un bouton s'aligne sur son milieu, pas sur son haut */
+.actions .lien-signaler { align-self: center; }
 
 .grand-score { font-family: var(--titre); font-size: clamp(64px, 2vw + 56px, 80px); line-height: 1; margin: 8px 0 8px; animation: score 0.45s var(--courbe) both; }
 @keyframes score { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
