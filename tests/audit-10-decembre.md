@@ -28,7 +28,7 @@ déjà faites sont sur la branche `correctifs-audit` (PR suivant #209).
 - [x] 14. Saines affaiblies : `ad-hominem` (assemblée), `couts-irrecuperables` (« que ce prix »), `illusion-controle`
       (frère qui n'a jamais joué) ; Ms/Mrs Lindqvist et builder/contractor en anglais.
 - [x] 15. `optionsSophisme` : un biais seul parmi les choix. La paire de leurres a le même type de voisine.
-- [ ] 15 bis. « Notion → situation » : la situation qui partage le plus de mots avec le nom gagne à 43 %.
+- [x] 15 bis. (11 décembre : leurres pris parmi les plus proches en mots ; banc) « Notion → situation » : la situation qui partage le plus de mots avec le nom gagne à 43 %.
 - [ ] Non vérifié : réponse enregistrée d'une pièce du jour jouée avant la mise à jour de « Chiffrer » (options
       changées sans hausse de `PIECE_VERSION`) : le bouton choisi peut ne plus se retrouver à la reprise, ce jour-là.
 
