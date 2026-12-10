@@ -866,9 +866,16 @@ function pieceOptionsNommer(piece, zone) {
   if (N.choix === "famille") return melanger(permis.filter(p => PIECE_PROCEDES[p].famille === PIECE_PROCEDES[impose].famille), alea);
   const choix = [impose];
   PIECE_PROCEDES[impose].voisins.filter(v => permis.includes(v)).slice(0, N.voisins).forEach(v => choix.push(v));
-  for (const p of [...melanger(pourRole, alea), ...melanger(permis, alea)]) {
+  // Chaque leurre amène aussi ses voisins, autant que le procédé imposé : sinon la seule grappe de voisins désignait la
+  // bonne réponse (« l'option la plus reliée » : 39 % au niveau 3 et 54 % au niveau 4, pour 20 et 17 % au hasard)
+  // Premier passage : les leurres qui ont un voisin libre et ne sont pas voisins du procédé imposé ; puis les autres
+  const candidats = [...melanger(pourRole, alea), ...melanger(permis, alea)], libres = p => PIECE_PROCEDES[p].voisins.filter(v => permis.includes(v) && !choix.includes(v));
+  const lie = p => PIECE_PROCEDES[p].voisins.includes(impose) || PIECE_PROCEDES[impose].voisins.includes(p);
+  for (const premier of [true, false]) for (const p of candidats) {
     if (choix.length >= N.choix) break;
-    if (!choix.includes(p)) choix.push(p);
+    if (choix.includes(p) || premier && (!N.voisins || lie(p) || !libres(p).length)) continue;
+    choix.push(p);
+    libres(p).slice(0, N.voisins).forEach(v => { if (choix.length < N.choix) choix.push(v); });
   }
   return melanger(choix, alea);
 }

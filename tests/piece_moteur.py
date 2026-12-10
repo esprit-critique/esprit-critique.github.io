@@ -102,6 +102,9 @@ PILOTE = r"""
       if (o.length !== N.choix || new Set(o).size !== o.length) res.options.push(["taille", n, o.length]);
       if (z.etat === "piegee" && !o.includes(z.procede)) res.options.push(["absent", n, z.procede]);
       if (z.etat === "piegee" && PIECE_PROCEDES[z.procede].voisins.filter(v => pieceProcedesNiveau(n).includes(v)).slice(0, N.voisins).some(v => !o.includes(v))) res.options.push(["voisin", n, z.procede]);
+      // Les leurres ont aussi leurs voisins : la seule grappe de voisins ne doit pas désigner la bonne réponse
+      const lie = (a, b) => PIECE_PROCEDES[a].voisins.includes(b) || PIECE_PROCEDES[b].voisins.includes(a);
+      if (z.etat === "piegee" && N.voisins && o.some(a => a !== z.procede && lie(a, z.procede)) && !o.some(a => a !== z.procede && !lie(a, z.procede) && o.some(b => b !== a && lie(a, b)))) res.options.push(["grappe", n, z.procede]);
     });
   };
   // Non-ambiguïté : pièces libres, 3 000 graines par niveau

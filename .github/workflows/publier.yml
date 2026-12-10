@@ -18,17 +18,15 @@ jobs:
   verifier:
     uses: ./.github/workflows/verifier.yml
 
+  # Dépôt de l'archive, puis déploiement dans une autre tâche (modèle de GitHub Pages) : dans la même tâche,
+  # deploy-pages cherchait l'archive une seconde après son dépôt et ne la trouvait pas (trois échecs le 10 décembre 2026)
   publier:
     needs: verifier
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: write
-      id-token: write
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     steps:
       # Actions désignées par l'empreinte de leur commit (une étiquette comme v7 peut être déplacée) ; version en commentaire
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,5 +37,18 @@ jobs:
         with:
           path: static
           include-hidden-files: true   # static/.well-known/security.txt (fichiers cachés exclus par défaut depuis la v4)
+
+  deployer:
+    needs: publier
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
       - id: deploiement
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
