@@ -620,6 +620,9 @@ function instancesSyllogisme(f) {
     if (f.forme === "exclusion") liste.push(f.credible ? { a: m, b: s.b, c: autreGroupe.c } : { a: m, b: autreGroupe.sous[si].b, c: g.c });
     if (f.forme === "moyen") liste.push(f.credible ? { a: m, b: s.b, c: g.c } : { a: m, b: soeur.b, c: g.c });
     if (f.forme === "certains") liste.push(f.credible ? { a: m, b: s.b, c: g.c } : { a: m, b: soeur.b, c: g.c });
+    // certainsValide : a sujet de la deuxième phrase et de la conclusion, b terme commun ; jamaisInvalide : b sujet de la conclusion
+    if (f.forme === "certainsValide") liste.push(f.credible ? { a: s.b, b: m, c: g.c } : { a: s.b, b: m, c: autreGroupe.c });
+    if (f.forme === "jamaisInvalide") liste.push(f.credible ? { a: m, b: s.b, c: soeur.b } : { a: m, b: g.c, c: soeur.b });
   })));
   return liste;
 }
@@ -739,11 +742,15 @@ const GENERATEURS_GT = {
     if (f.forme === "exclusion") { premisses = [tous(x.a) + " sont des " + x.b[0] + ".", "Les " + x.b[0] + " ne sont jamais des " + x.c[0] + "."]; conclusion = "Donc les " + x.a[0] + " ne sont jamais des " + x.c[0] + "."; }
     if (f.forme === "moyen") { premisses = [tous(x.a) + " sont des " + x.c[0] + ".", tous(x.b) + " sont des " + x.c[0] + "."]; conclusion = "Donc " + tous(x.a).toLowerCase() + " sont des " + x.b[0] + "."; }
     if (f.forme === "certains") { premisses = [tous(x.a) + " sont des " + x.c[0] + ".", certains(x.c) + " sont des " + x.b[0] + "."]; conclusion = "Donc " + certains(x.a).toLowerCase() + " sont des " + x.b[0] + "."; }
+    if (f.forme === "certainsValide") { premisses = [tous(x.b) + " sont des " + x.c[0] + ".", certains(x.a) + " sont des " + x.b[0] + "."]; conclusion = "Donc " + certains(x.a).toLowerCase() + " sont des " + x.c[0] + "."; }
+    if (f.forme === "jamaisInvalide") { premisses = [tous(x.a) + " sont des " + x.b[0] + ".", "Les " + x.a[0] + " ne sont jamais des " + x.c[0] + "."]; conclusion = "Donc les " + x.b[0] + " ne sont jamais des " + x.c[0] + "."; }
     const explications = {
       chaine: "Si tous les premiers sont inclus dans les seconds, et les seconds dans les troisièmes, les premiers le sont forcément dans les troisièmes : le raisonnement est valide, quel que soit le sujet.",
       exclusion: "Si tous les premiers sont dans un ensemble qui n'a rien de commun avec un troisième, les premiers n'ont rien de commun avec lui non plus : le raisonnement est valide, quel que soit le sujet.",
       moyen: "Deux groupes peuvent appartenir au même grand ensemble sans que l'un soit inclus dans l'autre : le raisonnement n'est pas valide, même quand la conclusion est vraie.",
-      certains: "Les « certains » dont parle la deuxième phrase ne sont peut-être pas ceux de la première : le raisonnement n'est pas valide, même quand la conclusion est vraie."
+      certains: "Les « certains » dont parle la deuxième phrase ne sont peut-être pas ceux de la première : le raisonnement n'est pas valide, même quand la conclusion est vraie.",
+      certainsValide: "Les « certains » de la deuxième phrase font partie d'un groupe entièrement inclus dans un troisième : ceux-là au moins y sont aussi, et le raisonnement est valide, quel que soit le sujet.",
+      jamaisInvalide: "Le groupe le plus large peut contenir d'autres membres, qui, eux, font partie du troisième : le raisonnement n'est pas valide, même quand la conclusion est vraie."
     };
     const croyance = f.credible ? "La conclusion paraît " + (f.credible ? "vraie" : "fausse") + " ; " : "La conclusion paraît fausse ; ";
     return {
@@ -1040,7 +1047,16 @@ function choisirInstance(f, memoire, alea) {
 function choisirFamilles(familles, n, equilibre, alea) {
   const melangees = melanger(familles, alea);
   if (!equilibre) return melangees.slice(0, n);
-  const groupes = [melangees.filter(f => f[equilibre]), melangees.filter(f => !f[equilibre])];
+  // Dans chaque groupe, crédibles et non crédibles alternent (raisonnements) : l'écart de crédibilité se mesure à
+  // validité égale. Les deux groupes commencent par la même crédibilité : l'express (deux raisonnements) a ainsi
+  // toujours un item où forme et croyance s'accordent et un où elles s'opposent, de difficulté totale constante.
+  // Sans champ « credible », l'ordre mélangé reste tel quel. Aucun tirage de plus.
+  const debut = melangees.length ? melangees[0].credible : undefined;
+  const alterner = g => {
+    const a = g.filter(f => f.credible === debut), b = g.filter(f => f.credible !== debut);
+    return a.flatMap((f, k) => k < b.length ? [f, b[k]] : [f]).concat(b.slice(a.length));
+  };
+  const groupes = [melangees.filter(f => f[equilibre]), melangees.filter(f => !f[equilibre])].map(alterner);
   const choisies = [];
   for (let k = 0; choisies.length < n && (groupes[0].length || groupes[1].length); k++) {
     const g = groupes[k % 2].length ? groupes[k % 2] : groupes[1 - k % 2];
