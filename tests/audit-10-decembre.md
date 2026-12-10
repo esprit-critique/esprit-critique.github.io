@@ -23,13 +23,13 @@ déjà faites sont sur la branche `correctifs-audit` (PR suivant #209).
       gardés. À expliquer dans l'article du guide sur la maîtrise si des joueurs s'en étonnent.
 - [x] 12. (11 décembre : 15 positions de plus, 10 par niveau ; banc) « Reformuler » : 5 positions par niveau, épuisées en une partie ; critère du niveau 3 (acier proche de la
       fidèle) pas tenu. Écrire 5 à 10 positions de plus par niveau, avec acier proche de la fidèle au niveau 3.
-- [ ] 13. Saines encore plus longues que les fautives (probabilité 0,81) : raccourcir, ou allonger des fautives, et
+- [ ] 13. (12 décembre : mesuré à 0,62 pour les biais et 0,82 pour les sophismes ; leurs détails les font tenir, à raccourcir seulement avec relecture) Saines encore plus longues que les fautives (probabilité 0,81) : raccourcir, ou allonger des fautives, et
       resserrer le test de `tests/_test.html`.
 - [x] 14. Saines affaiblies : `ad-hominem` (assemblée), `couts-irrecuperables` (« que ce prix »), `illusion-controle`
       (frère qui n'a jamais joué) ; Ms/Mrs Lindqvist et builder/contractor en anglais.
 - [x] 15. `optionsSophisme` : un biais seul parmi les choix. La paire de leurres a le même type de voisine.
 - [x] 15 bis. (11 décembre : leurres pris parmi les plus proches en mots ; banc) « Notion → situation » : la situation qui partage le plus de mots avec le nom gagne à 43 %.
-- [ ] Non vérifié : réponse enregistrée d'une pièce du jour jouée avant la mise à jour de « Chiffrer » (options
+- [x] Non vérifié (12 décembre : sans objet, la pièce n'est pas publiée, `PIECE_VISIBLE` vaut false : aucun joueur n'a de réponse enregistrée) : réponse enregistrée d'une pièce du jour jouée avant la mise à jour de « Chiffrer » (options
       changées sans hausse de `PIECE_VERSION`) : le bouton choisi peut ne plus se retrouver à la reprise, ce jour-là.
 
 ## Audit de sécurité
