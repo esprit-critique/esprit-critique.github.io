@@ -140,6 +140,14 @@ f.onload = async () => {
         hors += w.eval("choisirOptions")("biais", f, Math.random, x => retenues.has(x)).filter(x => x !== f && !retenues.has(x)).length;
         sans += w.eval("choisirOptions")("biais", f, Math.random).filter(x => x !== f && !retenues.has(x)).length;
       }
+      // Deux onglets : la carte du jour déjà jouée ailleurs n'est pas réenregistrée (audit, T6)
+      const auj = w.eval("aujourdHui()"), avantVf = w.localStorage.getItem("vfJour");
+      w.localStorage.setItem("vfJour", JSON.stringify({ j: auj, id: "x", r: true }));
+      const ailleurs = w.eval("dejaJoueAilleurs")("vfJour", m => m.j);
+      w.localStorage.setItem("vfJour", JSON.stringify({ j: auj - 1, id: "x", r: true }));
+      const hier = w.eval("dejaJoueAilleurs")("vfJour", m => m.j);
+      if (avantVf === null) w.localStorage.removeItem("vfJour"); else w.localStorage.setItem("vfJour", avantVf);
+      ok("deux onglets : la carte du jour déjà jouée ailleurs est reconnue (pas celle de la veille)", ailleurs && !hier);
       ok("Vu ailleurs : leurres pris d'abord parmi les notions bien retenues", hors < 0.6 * sans, hors + " leurres non retenus avec préférence, " + sans + " sans");
     }
 

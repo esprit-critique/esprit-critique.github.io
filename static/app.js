@@ -313,6 +313,7 @@ function afficherAccueilSobre(zone) {
   } else if (!dejaRepondu) {
     carte.appendChild(el("p", "surtitre", "Situation du jour"));
     rendreQuestion(carte, q, null, option => {
+      if (dejaJoueAilleurs("jour", m => m.jour)) return;
       ecrire("jour", { jour: aujourdHui(), choix: option.id });
       enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
       gagner("situation-jour", option === q.fiche);
@@ -1311,6 +1312,7 @@ function afficherAccueil() {
   // Situation du jour : la même pour tout le monde, une par jour
   carteJour.appendChild(el("p", "surtitre", "Situation du jour"));
   rendreQuestion(carteJour, q, dejaRepondu, option => {
+    if (dejaJoueAilleurs("jour", m => m.jour)) return;
     ecrire("jour", { jour: aujourdHui(), choix: option.id });
     enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
     gagner("situation-jour", option === q.fiche);
@@ -1467,6 +1469,10 @@ function programmeDuJour(cartes) {
 }
 
 // Carte « Vrai ou faux du jour » de l'accueil
+// Carte du jour déjà jouée dans un autre onglet (la page affichée date d'avant) : la réponse enregistrée est gardée ;
+// la remplacer permettait de rejouer en connaissant la correction et comptait la notion deux fois (audit, T6)
+function dejaJoueAilleurs(cle, jourDe) { const m = lire(cle, null); return !!m && jourDe(m) === aujourdHui(); }
+
 // Le vrai ou faux du jour (aussi écarté du défi du même jour et des jours voisins)
 function vraiFauxDuJour(jour) {
   return jour >= ROTATION_DEPUIS ? tirerSansRemise(VRAI_FAUX, 1, jour, 29)[0] : VRAI_FAUX[Math.floor(generateur(jour * 104729 + 3)() * VRAI_FAUX.length)];
@@ -1482,6 +1488,7 @@ function carteVraiFauxDuJour() {
   const boutons = [["Vrai", true], ["Faux", false]].map(([texte, valeur]) => {
     const b = el("button", "choix", texte);
     b.addEventListener("click", () => {
+      if (dejaJoueAilleurs("vfJour", m => m.j)) return focusSur(corriger(valeur).querySelector(".verdict"));
       ecrire("vfJour", { j: jour, id: a.id, r: valeur });
       gagner("vf-jour", valeur === a.vrai);
       gagnerTroisCartes();

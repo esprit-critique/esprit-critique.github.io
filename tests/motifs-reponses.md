@@ -49,7 +49,7 @@ Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de
 - [x] T4. Synchronisation : plafonds du jour propres à chaque appareil (`coffre.js`, fusion de `compteurs`).
 - [x] T5. Niveau choisi librement : « Homme d'acier » obtenu par une partie abandonnée (`cloreAbandon`) ; multiplicateur
       de points au niveau 5 même à 50 %.
-- [ ] T6. Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
+- [x] T6. (11 décembre : réponse déjà enregistrée gardée) Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
 - [ ] T7. Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
 - [ ] T8. Séries non sauvegardées (« Même erreur ? », « Notion → situation », chrono) : on abandonne les mauvaises.
 - [ ] T9. Import : boîtes > 5 et grade hors de `GRADES` acceptés (risque assumé, bornes à ajouter).

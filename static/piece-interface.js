@@ -488,6 +488,9 @@ function pieceEnregistrer(e) {
   // maîtrise et distinctions (audit du 10 décembre 2026). Comme une archive : sans effet. g : « <niveau>-<graine> »
   const g = e.origine === "libre" ? e.cle.slice("libre-".length) : undefined;
   if (g && lire("pieces", []).some(x => x && x.o === "libre" && x.g === g)) return;
+  // Pièce du jour déjà enregistrée dans un autre onglet : la seconde réponse, faite en connaissant la première
+  // correction, l'aurait remplacée (audit du 10 décembre 2026, T6)
+  if (e.origine === "jour") { const m = lire("pieceJour", null); if (m && m.jour === p.jour && typeof m.note === "number") return; }
   const marques = new Set(e.ordre);
   const pieges = p.zones.filter(z => z.etat === "piegee"), leurres = p.zones.filter(z => z.etat === "leurre");
   ecrire("pieces", [...lire("pieces", []), { j: aujourdHui(), n: p.niveau, v: PIECE_VERSION, o: e.origine, ...(g ? { g } : {}), note: r.note, e: r.exact, c: e.certitude,
