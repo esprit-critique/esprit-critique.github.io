@@ -41,7 +41,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
       « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
       Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR #203) ; cinq procédés de pré-réfutation dans les
-      pièces, relus par le propriétaire (PR #202). Reste : niveaux de preuve, aveugle et placebo, lire une étude.
+      pièces, relus par le propriétaire (PR #202). Fait le 10 décembre 2026 : niveaux de preuve, niveau 3 de « Qui doit
+      prouver ? » (tests/propositions-niveaux-preuve.md, contre-vérifié). Reste : aveugle et placebo, lire une étude.
       Écarté : corrélation et causalité dans « Problèmes classiques » (déjà exercées par le Grand test et « Douter
       juste »).
 - [x] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
@@ -111,7 +112,7 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   tests/clarte-ateliers.md). Tranché et intégré depuis : statuts des citations (PR #203), étiquettes de
   l'Impartialité (PR #200), sources de « Décès par jour » et de son-eau (PR #203), Brandolini (PR #200, #202).
 - 10 décembre 2026. Reste à faire, dans l'ordre conseillé :
-  1. Méthode scientifique : niveaux de preuve (sans relecture des pièces), puis aveugle et placebo, puis lire une
+  1. Méthode scientifique : niveaux de preuve (fait le 10 décembre 2026), puis aveugle et placebo, puis lire une
      étude (ces deux-là dans les pièces : relecture du propriétaire).
   2. Raisonnement ouvert et collectif (à définir avec le propriétaire).
   3. Plus de situations saines proches des fautives (dernière priorité ; contre-vérification).

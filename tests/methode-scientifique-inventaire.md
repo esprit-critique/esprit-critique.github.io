@@ -21,7 +21,8 @@ Priorité 3 : « exercices de méthode scientifique dans les ateliers existants 
    (avec une version honnête en leurre). Données de la pièce relues par le propriétaire : à lui soumettre.
 2. Biais de publication : variante de « fabriquer » (vingt laboratoires, seuls les résultats significatifs publiés).
 3. Réplication : dans « fabriquer », « Répliquer avec de nouvelles données » (le résultat disparaît).
-4. Niveaux de preuve : un niveau de « qui-prouve » (classer anecdote, étude observationnelle, essai, méta-analyse).
+4. Niveaux de preuve : un niveau de « qui-prouve » (classer anecdote, étude observationnelle, essai, méta-analyse). Fait
+   (10 décembre 2026) : niveau 3, « Quelle preuve pèse le plus ? », 14 situations.
 5. Prédiction annoncée avant l'essai : niveau de « regle-246 ».
 6. Corrélation et causalité sur des données : niveau de « correlation » (cause, cause inverse, facteur commun, hasard).
 7. Lire une étude en entier (taille de l'effet, population, conclusion trop large) : niveau de « piece ».
