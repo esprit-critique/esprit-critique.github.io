@@ -481,93 +481,95 @@ const REPARATIONS = [
 //   paille : une version déformée, plus extrême ou plus faible, facile à réfuter
 //   acier  : la version la plus forte que l'auteur accepterait encore (meilleures raisons, objections prévues)
 //   hors   : une reformulation qui parle d'autre chose
+// niveau : 1, l'homme de paille est grossier ; 2, il reste plausible ; 3, il est subtil, ou la version d'acier est proche
+// de la fidèle (décision du 10 décembre 2026 : des niveaux, pour que le badge « Homme d'acier » soit atteignable)
 
 const REFORMULATIONS = [
-  { id: "devoirs", auteur: "Hélène, professeure des écoles",
+  { id: "devoirs", niveau: 2, auteur: "Hélène, professeure des écoles",
     position: "Je donne peu de devoirs écrits à mes élèves de CM1. À la maison, certains ont un parent pour les aider, d'autres non : les devoirs creusent les écarts. Je préfère qu'ils lisent un quart d'heure chaque soir.",
     fidele: "Elle limite les devoirs écrits parce que l'aide à la maison est inégale, et leur préfère un quart d'heure de lecture quotidienne.",
     paille: "Elle pense que les enfants n'ont pas à travailler en dehors de l'école : les devoirs ne serviraient qu'à fatiguer les familles le soir, et elle les supprimerait volontiers dans toutes les classes.",
     acier: "Le travail à la maison profite surtout aux enfants aidés ; mieux vaut un exercice que tous peuvent faire seuls, comme la lecture, qui entretient aussi un apprentissage essentiel.",
     hors: "Elle trouve que les programmes de CM1 sont trop chargés, et qu'on demande aux enfants d'apprendre trop de choses en une seule année." },
-  { id: "voiture-electrique", auteur: "Marc, garagiste",
+  { id: "voiture-electrique", niveau: 3, auteur: "Marc, garagiste",
     position: "Je conseille une voiture électrique aux clients qui roulent surtout en ville et peuvent recharger chez eux. Pour ceux qui font souvent de longs trajets sans borne sur leur route, je reste plus prudent.",
     fidele: "Il recommande l'électrique pour un usage urbain avec recharge à domicile, et reste réservé pour les longs trajets mal équipés en bornes.",
     paille: "Il pense que les voitures électriques ne servent à rien dès qu'on sort de la ville, et qu'il vaut mieux les déconseiller à presque tous ses clients.",
     acier: "L'intérêt d'une voiture électrique dépend de l'usage : excellent en ville avec une recharge à domicile, plus incertain quand les longs trajets dépendent de bornes rares ; le conseil part donc des trajets réels.",
     hors: "Il trouve que les voitures électriques coûtent trop cher à l'achat, et que les aides publiques ne compensent pas l'écart de prix avec une voiture à essence de même gamme, même en comptant plusieurs années d'entretien." },
-  { id: "reunions", auteur: "Sofia, cheffe d'équipe",
+  { id: "reunions", niveau: 2, auteur: "Sofia, cheffe d'équipe",
     position: "Je voudrais supprimer la réunion d'équipe du vendredi. La moitié des points pourrait passer par écrit, et elle tombe au moment où chacun essaie de finir sa semaine.",
     fidele: "Elle veut supprimer la réunion du vendredi, parce qu'une bonne partie peut se faire par écrit et qu'elle tombe mal.",
     paille: "Elle veut supprimer toutes les réunions d'équipe et faire passer tout le travail par messages écrits, même les décisions qui demandent une vraie discussion.",
     acier: "Une réunion ne se justifie que pour ce qui demande vraiment un échange : si la moitié des points du vendredi peuvent se traiter par écrit, il vaut mieux les traiter ainsi et libérer un créneau où chacun a besoin de se concentrer.",
     hors: "Elle trouve que l'équipe travaille trop le vendredi, et voudrait que chacun puisse partir plus tôt en fin de semaine." },
-  { id: "potager", auteur: "Bernard, jardinier amateur",
+  { id: "potager", niveau: 3, auteur: "Bernard, jardinier amateur",
     position: "Je n'utilise plus d'engrais chimique dans mon potager. Le compost suffit pour les légumes que je fais pousser, et je n'ai pas vu de différence de récolte depuis trois ans.",
     fidele: "Il a remplacé l'engrais chimique par du compost dans son potager, sans constater de baisse de récolte en trois ans.",
     paille: "Il pense que les engrais chimiques sont du poison pour la terre comme pour ceux qui mangent les légumes, et que toute l'agriculture devrait s'en passer au plus vite, comme lui l'a fait dans son potager.",
     acier: "Pour un potager familial, le compost apporte assez de nutriments : trois ans de récoltes comparables le suggèrent, même si une seule parcelle ne permet pas de généraliser.",
     hors: "Il pense que les légumes du marché sont moins bons que ceux de son potager, parce qu'ils sont cueillis trop tôt et transportés trop loin." },
-  { id: "velo-ecole", auteur: "Nadia, mère d'élève",
+  { id: "velo-ecole", niveau: 1, auteur: "Nadia, mère d'élève",
     position: "J'aimerais que l'école organise des rangs à vélo le matin, encadrés par des parents. Beaucoup d'enfants habitent à moins de deux kilomètres, et les voitures devant l'école rendent le carrefour dangereux.",
     fidele: "Elle propose des trajets à vélo encadrés par des parents, parce que beaucoup d'enfants habitent près de l'école et que les voitures rendent le carrefour dangereux.",
     paille: "Elle veut interdire aux parents d'amener leurs enfants en voiture et obliger toutes les familles à venir à vélo, quelles que soient la distance et la météo.",
     acier: "Pour des enfants qui habitent à moins de deux kilomètres, un trajet à vélo encadré est faisable et retire des voitures d'un carrefour dangereux ; l'encadrement répond à l'objection de la sécurité.",
     hors: "Elle trouve que les enfants ne font pas assez de sport à l'école, et voudrait davantage d'heures d'éducation physique dans la semaine, avec des activités en plein air comme le vélo ou la course d'orientation." },
-  { id: "lecture-ecran", auteur: "Yann, libraire",
+  { id: "lecture-ecran", niveau: 3, auteur: "Yann, libraire",
     position: "Je ne dis pas que les liseuses sont mauvaises. Mais pour les longs textes difficiles, beaucoup de mes clients me disent mieux retenir sur papier, et j'ai la même impression.",
     fidele: "Il n'est pas contre les liseuses, mais lui et beaucoup de ses clients ont l'impression de mieux retenir les textes longs et difficiles sur papier.",
     paille: "Il pense que lire sur écran abîme la mémoire, et qu'il faudrait déconseiller les liseuses à tous les lecteurs.",
     acier: "Pour les textes longs et exigeants, plusieurs lecteurs, dont lui, ont l'impression de mieux retenir sur papier ; c'est une raison de garder ce support pour ce type de lecture, en attendant des mesures plus solides que des impressions.",
     hors: "Il pense que les librairies sont menacées par la vente en ligne, et que les lecteurs devraient acheter leurs livres en magasin." },
-  { id: "chien", auteur: "Inès, propriétaire d'un chien",
+  { id: "chien", niveau: 2, auteur: "Inès, propriétaire d'un chien",
     position: "Je laisse mon chien sans laisse au parc seulement tôt le matin, quand il est presque vide. Il revient au rappel, et je le rattache dès qu'un enfant ou un autre chien arrive.",
     fidele: "Elle détache son chien au parc seulement quand il est presque vide, parce qu'il obéit au rappel, et le rattache dès que quelqu'un arrive.",
     paille: "Elle pense que les chiens devraient pouvoir courir librement partout, dans les parcs comme dans les rues, et que les règles sur la laisse ne servent qu'à gêner les maîtres responsables.",
     acier: "Laisser un chien obéissant courir dans un parc presque vide ne fait guère courir de risque, à condition de le rattacher dès que d'autres usagers arrivent : c'est ce qu'elle fait.",
     hors: "Elle trouve que le parc n'est pas assez entretenu, avec des pelouses abîmées et trop peu de poubelles." },
-  { id: "fast-fashion", auteur: "Claire, couturière",
+  { id: "fast-fashion", niveau: 3, auteur: "Claire, couturière",
     position: "J'achète moins de vêtements qu'avant, mais de meilleure qualité. Une veste bien cousue dure dix ans ; trois vestes bon marché qui se déforment en un an finissent par coûter plus cher.",
     fidele: "Elle achète moins mais mieux, parce qu'un vêtement solide dure longtemps et revient finalement moins cher que plusieurs vêtements bon marché.",
     paille: "Elle pense que les gens qui achètent des vêtements bon marché gaspillent leur argent, et que tout le monde devrait se mettre à acheter des vêtements de marque, quels que soient ses moyens.",
     acier: "Sur la durée, un vêtement solide peut coûter moins cher que plusieurs vêtements fragiles ; c'est vrai pour qui peut avancer la somme et choisit des pièces qu'il portera longtemps.",
     hors: "Elle trouve que les vêtements sont mal taillés aujourd'hui, et qu'on ne trouve plus de tailles adaptées à toutes les morphologies." },
-  { id: "sieste", auteur: "Paul, directeur d'une PME",
+  { id: "sieste", niveau: 1, auteur: "Paul, directeur d'une PME",
     position: "J'ai aménagé une salle de repos où chacun peut faire une sieste de vingt minutes après le déjeuner. Je n'oblige personne, mais plusieurs salariés disent être plus efficaces l'après-midi.",
     fidele: "Il propose, sans l'imposer, une salle pour une courte sieste, et plusieurs salariés s'en disent plus efficaces l'après-midi.",
     paille: "Il veut que ses salariés dorment au travail, et pense qu'une sieste devrait faire partie de la journée de chacun.",
     acier: "Proposer une courte sieste, sans l'imposer, ne coûte presque rien et peut aider ceux qui sont fatigués l'après-midi ; ses salariés le disent, même si leurs témoignages ne valent pas une mesure.",
     hors: "Il trouve que les pauses déjeuner sont trop courtes dans son entreprise, et voudrait les allonger d'une demi-heure pour que chacun puisse manger tranquillement et sortir prendre l'air avant de reprendre." },
-  { id: "cantine-bio", auteur: "M. Diallo, cuisinier de cantine",
+  { id: "cantine-bio", niveau: 2, auteur: "M. Diallo, cuisinier de cantine",
     position: "Je préfère acheter des légumes à des producteurs de la région, même s'ils ne sont pas tous bio. Ils sont cueillis plus mûrs, et je peux aller voir comment ils sont cultivés.",
     fidele: "Il privilégie les légumes de producteurs de la région, bio ou non, parce qu'ils sont plus mûrs et qu'il peut voir comment ils sont cultivés.",
     paille: "Il pense que le bio ne sert à rien, et que les labels ne sont qu'un argument de vente pour des légumes plus chers.",
     acier: "Pour une cantine, la fraîcheur et la possibilité de vérifier soi-même les pratiques d'un producteur proche peuvent compter davantage qu'un label : c'est un choix de qualité, qui ne s'oppose pas au bio.",
     hors: "Il trouve que les enfants ne mangent pas assez de légumes à la cantine, et qu'ils en laissent une bonne partie dans leur assiette." },
-  { id: "jeux-video", auteur: "Amina, mère de deux enfants",
+  { id: "jeux-video", niveau: 2, auteur: "Amina, mère de deux enfants",
     position: "Mes enfants jouent aux jeux vidéo le week-end, une heure par jour. Je ne trouve pas ça mauvais en soi ; ce que je surveille, c'est que ça ne remplace ni le sommeil ni les amis.",
     fidele: "Elle autorise une heure de jeu par jour le week-end, sans juger les jeux mauvais, en veillant à ce qu'ils ne prennent pas la place du sommeil et des amis.",
     paille: "Elle laisse ses enfants jouer sans limite aux jeux vidéo, persuadée qu'ils ne font aucun mal, et ne voit pas pourquoi elle surveillerait ce qu'ils y font ou le temps qu'ils y passent.",
     acier: "Le temps de jeu compte moins que ce qu'il remplace : une heure le week-end est raisonnable tant que le sommeil et les amis n'en pâtissent pas.",
     hors: "Elle trouve que les jeux vidéo sont trop chers, surtout les nouveautés qui sortent avant les fêtes." },
-  { id: "marche-pied", auteur: "Léon, retraité",
+  { id: "marche-pied", niveau: 1, auteur: "Léon, retraité",
     position: "Je fais mes courses à pied plutôt qu'en voiture quand c'est à moins d'un kilomètre. Ça me fait marcher, et je ne cherche plus de place pour me garer.",
     fidele: "Il fait à pied les courses qui sont à moins d'un kilomètre de chez lui, parce que cela le fait marcher et lui évite de chercher une place pour se garer.",
     paille: "Il pense que la voiture est inutile en ville, et que tout le monde devrait faire ses courses à pied.",
     acier: "Pour des courses toutes proches, la marche est souvent plus simple que la voiture, une fois compté le stationnement, et elle fait bouger régulièrement.",
     hors: "Il trouve que les magasins de son quartier ferment trop tôt le soir pour ceux qui travaillent." },
-  { id: "notes", auteur: "Hugo, professeur de collège",
+  { id: "notes", niveau: 1, auteur: "Hugo, professeur de collège",
     position: "En sixième, je remplace certaines notes par des appréciations détaillées. Les élèves lisent la note et ignorent le commentaire ; sans note, ils lisent enfin ce qu'il faut corriger.",
     fidele: "Il remplace certaines notes de sixième par des appréciations, parce que sans note les élèves lisent enfin les commentaires.",
     paille: "Il veut supprimer les notes à l'école et ne plus évaluer les élèves du tout, en sixième comme dans les autres classes.",
     acier: "Un commentaire ne sert que s'il est lu ; si la note détourne l'attention du commentaire, la retirer sur certains devoirs aide l'élève à savoir quoi corriger, sans renoncer à l'évaluer ailleurs.",
     hors: "Il trouve que les classes de sixième sont trop chargées pour qu'un professeur puisse suivre chaque élève." },
-  { id: "voisins", auteur: "Mme Garnier, habitante d'un immeuble",
+  { id: "voisins", niveau: 3, auteur: "Mme Garnier, habitante d'un immeuble",
     position: "Je propose une boîte d'échange de livres dans le hall. Ça ne coûte rien, et plusieurs voisins m'ont dit avoir des cartons de livres qu'ils ne relisent pas.",
     fidele: "Elle propose une boîte d'échange de livres dans le hall, gratuite, parce que des voisins ont des livres dont ils ne se servent plus.",
     paille: "Elle veut transformer le hall en bibliothèque, avec des étagères sur tous les murs et des fauteuils pour lire sur place.",
     acier: "Une boîte d'échange ne coûte rien, donne une seconde vie aux livres que plusieurs voisins n'utilisent plus, et peut se retirer facilement si elle pose problème.",
     hors: "Elle trouve que le hall de l'immeuble est trop sombre, et voudrait que le syndic remplace les ampoules par un éclairage plus puissant, qui s'allume dès qu'on entre." },
-  { id: "transports", auteur: "Fatou, habitante d'un quartier périphérique",
+  { id: "transports", niveau: 1, auteur: "Fatou, habitante d'un quartier périphérique",
     position: "Je voudrais un bus le dimanche dans notre quartier. Beaucoup d'habitants n'ont pas de voiture, et sans bus ils ne peuvent pas rendre visite à leur famille ce jour-là.",
     fidele: "Elle demande un bus le dimanche parce que beaucoup d'habitants sans voiture ne peuvent pas, sinon, voir leur famille ce jour-là.",
     paille: "Elle veut que les bus circulent partout et à toute heure, y compris la nuit et dans les rues les moins fréquentées, quel qu'en soit le coût pour la commune et quel que soit le nombre de passagers.",
@@ -838,16 +840,22 @@ PICTOS.bulles = '<path d="M4 8h26v16H16l-7 6v-6H4z" class="fond"/><path d="M4 8h
 const cleSophisme = id => "sophismes:" + id;
 const ficheSophisme = id => INDEX.get(cleSophisme(id)).fiche;
 
-// Quatre noms proposés pour une réplique fautive : la bonne réponse, sa voisine (champ distinction)
-// et deux sophismes de la même catégorie
+// Quatre noms proposés pour une réplique fautive : la bonne réponse et sa voisine (champ distinction), puis une autre
+// paire de voisins, sans lien avec la première. Avec deux leurres isolés, la seule paire de voisins désignait la bonne
+// réponse (audit des motifs, 10 décembre 2026 : 51 % au lieu de 25 %). Repli : deux leurres, si aucune paire ne convient.
 function optionsSophisme(id) {
   const fiche = ficheSophisme(id);
   const voisine = INDEX.get(fiche.distinction[0]);
-  const exclues = new Set([cleSophisme(id), fiche.distinction[0]]);
+  const exclues = new Set([cleSophisme(id), fiche.distinction[0], ...(PROCHES.get(cleSophisme(id)) || []), ...(PROCHES.get(fiche.distinction[0]) || [])]);
+  const option = cle => ({ cle, fiche: INDEX.get(cle).fiche, type: INDEX.get(cle).type });
+  const paire = melanger(SOPHISMES).map(f => [cleSophisme(f.id), f.distinction && f.distinction[0]])
+    // Même type de voisine que la bonne réponse : un biais seul dans « Quel sophisme ? » s'éliminait, et désignait sinon
+    // sa paire (la bonne réponse si la voisine de celle-ci est un biais ; deux leurres sinon). Audit du 10 décembre 2026
+    .find(([a, b]) => b && INDEX.has(b) && !exclues.has(a) && !exclues.has(b) && INDEX.get(b).type === (voisine && voisine.type));
   const memeCategorie = melanger(SOPHISMES.filter(f => f.categorie === fiche.categorie && !exclues.has(cleSophisme(f.id))));
   const autres = melanger(SOPHISMES.filter(f => !exclues.has(cleSophisme(f.id)) && f.categorie !== fiche.categorie));
-  const leurres = [...memeCategorie, ...autres].slice(0, 2).map(f => ({ cle: cleSophisme(f.id), fiche: f, type: "sophismes" }));
-  return melanger([{ cle: cleSophisme(id), fiche, type: "sophismes" }, { cle: fiche.distinction[0], fiche: voisine.fiche, type: voisine.type }, ...leurres]);
+  const leurres = paire ? paire.map(option) : [...memeCategorie, ...autres].slice(0, 2).map(f => option(cleSophisme(f.id)));
+  return melanger([option(cleSophisme(id)), option(fiche.distinction[0]), ...leurres]);
 }
 
 // Lien vers la fiche d'un sophisme
@@ -1120,7 +1128,7 @@ EXPERIENCES.push(
         concl: "Conclusion abandonnée"
       };
       // Niveaux : 1 et 2, réparer ; 3, trouver d'abord la prémisse cachée dont dépend l'argument ; 4, le sophisme n'est
-      // plus annoncé : le reconnaître (parmi trois, dont son voisin, ou « Aucun »), puis réparer ; 5, le reconnaître,
+      // plus annoncé : le reconnaître (parmi quatre, dont son voisin, ou « Aucun »), puis réparer ; 5, le reconnaître,
       // trouver la prémisse cachée, puis réparer. Chaque étape compte pour une part égale. Aux niveaux 4 et 5, environ
       // une question sur cinq est un argument qui tient (PIEGES_REPARER) : la bonne réponse est alors « Aucun ».
       const niveauDe = x => NIVEAU_1_REPARATIONS.includes(x.s) && !x.id ? 1 : 2;
@@ -1179,12 +1187,10 @@ EXPERIENCES.push(
         // Niveaux 4 et 5 : reconnaître le sophisme, parmi quatre dont son voisin ; la note dit ce qui les sépare
         const etapeIdentifier = suite => {
           zone.appendChild(el("p", "consigne", x.piege ? "Quel sophisme commet-il, s'il en commet un ?" : "D'abord : quel sophisme commet-il, s'il en commet un ?"));
-          // Trois sophismes (le bon, ou celui auquel le piège ressemble, et sa voisine en font partie), puis « Aucun »
+          // Quatre sophismes en deux paires de voisins (le bon, ou celui auquel le piège ressemble, avec sa voisine), puis
+          // « Aucun ». Avec trois, la seule paire de voisins restante désignait la bonne réponse (audit des motifs)
           const cible = x.piege ? x.ressemble : x.s;
-          const gardes = new Set([cleSophisme(cible), ficheSophisme(cible).distinction[0]]);
-          const quatre = optionsSophisme(cible);
-          const retiree = quatre.find(o => !gardes.has(o.cle));
-          const options = [...quatre.filter(o => o !== retiree), { cle: "aucun", fiche: { nom: T("Aucun : l'argument tient") } }];
+          const options = [...optionsSophisme(cible), { cle: "aucun", fiche: { nom: T("Aucun : l'argument tient") } }];
           const boutonsS = options.map((o, k) => {
             const b = boutonChoix(o.fiche.nom, k);
             b.addEventListener("click", () => {
@@ -1280,7 +1286,12 @@ EXPERIENCES.push(
         "acier-paille": "L'homme de paille change la position au lieu de la renforcer : il la rend plus extrême ou plus faible, et l'auteur ne la reconnaîtrait pas.",
         "fidele-paille": "L'homme de paille ressemble à la position, mais il la grossit : l'auteur ne la reconnaîtrait pas."
       };
-      derouler(zone, tirerNouveaux("reformuler", REFORMULATIONS, 5), (x, zone, fini) => {
+      // Juste : les deux questions réussies (fidèle puis acier) ; c'est ce qui fait monter le niveau
+      deroulerNiveaux(zone, {
+        id: "reformuler", n: 5, libelle: "Position", estJuste: r => r === 2, points: r => r, max: 2,
+        relancer: () => EXPERIENCES.find(e => e.id === "reformuler").lancer(zone),
+        tirer: niveau => tirerSelonNiveau("reformuler", REFORMULATIONS, 1, niveau)[0]
+      }, (x, zone, fini) => {
         zone.appendChild(el("p", "consigne", x.auteur));
         zone.appendChild(el("p", "cas", "« " + x.position + " »"));
         const options = melanger(["fidele", "paille", "acier", "hors"]);
@@ -1329,7 +1340,7 @@ EXPERIENCES.push(
           "L'homme d'acier va plus loin : discuter la meilleure version d'une position. Si elle résiste, on a appris quelque chose ; si elle tombe, la critique est solide."
         ], [["#guide/debattre", "Débattre honnêtement (règles de Rapoport)"], ["#sophismes/homme-de-paille", "Homme de paille"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(e => e.id === "reformuler").lancer(zone));
-      }, "Position", { id: "reformuler", points: r => Number(r) || 0, max: 2 });
+      });
     }
   },
   // ---------------------------------------------------------------

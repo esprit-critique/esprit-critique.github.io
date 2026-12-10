@@ -322,6 +322,12 @@ def main(sortie):
                 faux_c.append((o["format"], q, rep))
     ok(f"verdicts recalculés par l'oracle ({len(r['oracle'])} pièces)", not faux_v, faux_v[:4])
     ok("réponses de « Chiffrer » recalculées par l'oracle, et présentes parmi les choix", not faux_c, faux_c[:4])
+    # Audit des motifs (10 décembre 2026) : la bonne valeur ne doit pas se reconnaître à son rang parmi les choix triés
+    rangs = [sorted(q["options"]).index(q["reponse"]) for o in r["oracle"] for q in o["chiffrer"] if q["options"]]
+    part = max(rangs.count(k) for k in range(4)) / len(rangs) if rangs else 1
+    ok(f"« Chiffrer » à choix : aucun rang ne domine parmi les choix triés ({len(rangs)} questions, rang le plus fréquent {part:.0%})", len(rangs) >= 20 and part < 0.5, part)
+    hors = [q for o in r["oracle"] for q in o["chiffrer"] if q["options"] and q["type"] in ("remise", "abandon") and not all(0 <= x <= 100 for x in q["options"])]
+    ok("« Chiffrer » à choix : remises et taux d'abandon proposés entre 0 et 100 %", not hors, hors[:3])
 
     # 6. Notation (brief, § 5.2)
     for c in [c for c in r["notation"] if c.get("manque")]:

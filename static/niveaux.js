@@ -174,7 +174,10 @@ function deroulerNiveaux(zone, options, afficher, bilan) {
     niveaux.push(niveau);
     afficher(element, zone, (resultat, conteneur) => {
       resultats.push(resultat);
-      if (!melange) ecrire("partieEnCours", { id, niveau: niveauDePartie(niveaux), debut: aujourdHui(), reponses: resultats.length, justes: resultats.filter(estJuste).length, sur: n });
+      // Même échelle que le bilan (options.points, options.max, comme le suivi de derouler()) : un abandon noté sur 5
+      // dans un historique sur 10 faisait plus que doubler la maîtrise (audit du 10 décembre 2026, « Reformuler »)
+      const pts = options.points || (r => estJuste(r) ? 1 : 0), max = options.max || 1;
+      if (!melange) ecrire("partieEnCours", { id, niveau: niveauDePartie(niveaux), debut: aujourdHui(), reponses: resultats.length, justes: resultats.reduce((a, r) => a + pts(r), 0), sur: n * max });
       niveau = suivreReponse(id, estJuste(resultat));
       const suite = i === n - 1 ? (melange ? "Question suivante" : "Voir le bilan") : "Suivant";
       (conteneur || zone).appendChild(boutonSuivant(suite, () => { i++; etape(); }));

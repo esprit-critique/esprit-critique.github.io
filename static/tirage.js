@@ -311,17 +311,29 @@ function afficherDefiLibre(texte, scoreAmi) {
   const commencer = el("button", "bouton", "Commencer");
   commencer.type = "button";
   commencer.addEventListener("click", () => {
+    // Marqué dès le début, et non au bilan : sinon on lisait les corrections, on quittait avant la fin et on rejouait le
+    // même défi à 10/10 (audit du 10 décembre 2026). Les marques les plus anciennes sont purgées pour que « uniques »
+    // reste sous sa borne d'import (2 000) : l'import n'en garde que les premières, et les « une fois » récents sauteraient
+    const e = lire("lucidite", {}), u = { ...(e.uniques || {}) }, debut = "defi-libre-debut|" + graine;
+    const dejaCommence = !!(u[debut] || u["defi-libre|" + graine]);
+    if (!u[debut]) {
+      u[debut] = aujourdHui();
+      const defis = Object.keys(u).filter(k => k.startsWith("defi-libre")).sort((a, b) => u[a] - u[b]);
+      defis.slice(0, Math.max(0, defis.length - 600)).forEach(k => delete u[k]);
+      ecrire("lucidite", { ...e, uniques: u });
+    }
     const jeu = el("div");
     carte.replaceChildren();
     carte.append(el("p", "surtitre", T("Défi libre n° {0}", graine)), jeu);
     derouler(jeu, questionsDuDefi(0, graine), questionDeDefi, resultats => {
       const score = resultats.filter(Boolean).length;
       noterActivite();
-      const bloque = gainBloque(lire("lucidite", {}), "defi-libre", aujourdHui());
-      const points = gagner("defi-libre", score);
+      const dejaPaye = dejaCommence || !!(lire("lucidite", {}).uniques || {})["defi-libre|" + graine];
+      const bloque = !dejaPaye && gainBloque(lire("lucidite", {}), "defi-libre", aujourdHui(), String(graine));
+      const points = dejaPaye ? 0 : gagner("defi-libre", score, String(graine));
       carte.replaceChildren();
       carte.append(el("p", "surtitre", T("Défi libre n° {0}", graine)), el("p", "grand-score", score + " / 10"));
-      const lignePts = lignePoints(points, bloque, "deux défis libres par jour au plus.");
+      const lignePts = (dejaPaye && !modeSobre() ? el("p", "source", "Pas de points pour cette partie : ce défi a déjà été commencé une fois. Un autre défi libre, oui.") : lignePoints(points, bloque, "deux défis libres par jour au plus."));
       if (lignePts) carte.appendChild(lignePts);
       if (ami !== null) carte.appendChild(el("p", "source", score > ami ? T("Défi relevé : vous faites mieux que le score à battre ({0} / 10).", ami)
         : score === ami ? T("Égalité avec le score à battre ({0} / 10).", ami) : T("Le score à battre tient bon : {0} / 10.", ami)));

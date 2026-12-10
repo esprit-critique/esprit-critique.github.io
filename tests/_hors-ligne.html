@@ -36,12 +36,24 @@ const MARQUEUR = "marqueur-prive-7f3a";
     for (let k = 0; k < 40 && (await absents(FICHIERS)).length; k++) await pause(250);
     ok("après une visite de la version anglaise, les " + FICHIERS.length + " fichiers sont dans le cache", !(await absents(FICHIERS)).length, (await absents(FICHIERS)).join(", "));
     cadre.remove();
+    // Adresse sans barre finale, redirigée par le serveur (« en » vers « en/ ») : le service worker la laissait en échec
+    const cadre2 = document.createElement("iframe");
+    let charge = false;
+    cadre2.addEventListener("load", () => { charge = true; });
+    cadre2.src = "en";
+    document.body.appendChild(cadre2);
+    for (let k = 0; k < 40 && !charge; k++) await pause(250);
+    let finale = "";
+    try { finale = cadre2.contentWindow.location.pathname; } catch (e) { finale = "inaccessible"; }
+    ok("une adresse redirigée (en → en/) s'ouvre avec le service worker", /\/en\/$/.test(finale), finale);
+    cadre2.remove();
     ok("un seul cache, celui de la version courante", (await caches.keys()).join() === CACHE, (await caches.keys()).join());
     console.log("PRET");
     // Attend que le serveur soit coupé : la sonde, inconnue du cache, échoue alors
     let coupe = false;
     for (let k = 0; k < 60 && !coupe; k++) {
-      try { await fetch("sw.js?sonde=" + Date.now() + k, { cache: "no-store" }); await pause(250); } catch (e) { coupe = true; }
+      // Adresse inexistante : le service worker range ses copies sans paramètres, « sw.js?sonde » retrouverait sw.js
+      try { await fetch("sonde-" + Date.now() + k, { cache: "no-store" }); await pause(250); } catch (e) { coupe = true; }
     }
     ok("serveur coupé (la sonde échoue)", coupe);
     const resultats = await Promise.all(FICHIERS.map(async f => {

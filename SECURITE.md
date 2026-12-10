@@ -94,8 +94,10 @@ contenu chiffré et sa version. Tout ce qui revient du serveur est déchiffré p
 un contenu qui ne se déchiffre pas, ou plus ancien que la dernière version connue, est refusé sans toucher aux données
 locales. Deux appareils sont fusionnés clé par clé (union, maximum, fusion à trois des compteurs), jamais écrasés.
 
-**Un serveur compromis** peut effacer un coffre ou resservir une copie plus ancienne de ce coffre (refusée si sa
-version est inférieure à la dernière connue de l'appareil, mais pas pour un appareil qui n'a jamais synchronisé) ; il
+**Un serveur compromis** peut effacer un coffre ou resservir une copie plus ancienne de ce coffre : la version
+comparée à la dernière connue de l'appareil vient du serveur, en clair, et ne protège donc que d'un serveur honnête
+mais en retard (audit du 10 décembre 2026). L'effet reste borné : la fusion se fait par union, maximum et
+horodatages, et une copie ancienne n'efface pas ce que l'appareil a déjà ; il
 ne peut ni lire le contenu (AES-GCM, clé jamais envoyée), ni en forger un (le chiffrement est authentifié), ni déplacer
 un contenu d'un coffre à un autre (donnée associée). Il voit, comme tout hébergeur, l'adresse IP des requêtes, leur
 taille et leurs dates.
@@ -137,7 +139,18 @@ mot de passe faible à ralentir, et l'offre gratuite limite le calcul à 10 ms p
   jour, ni la série. Un saut en avant ne se détecte pas hors ligne : il montre à l'avance les éléments du jour visé,
   mais se paie ensuite, chaque jour réel comptant pour ce seul jour jusqu'à ce que la date le rattrape. Un jour vu à
   plus d'un an en avant est ignoré, pour qu'une horloge remise à une date absurde ne fige pas le site ; un fichier
-  importé ne change pas ce jour.
+  importé ne change pas ce jour. Conséquence assumée (audit du 10 décembre 2026) : un saut de plus d'un an, joué jour
+  par jour puis annulé, ne se paie pas ; points, séries, boîtes et distinctions gagnés ainsi restent. Comme la console,
+  c'est une manipulation de l'appareil, non une façon de jouer ; purger les données « du futur » risquerait d'effacer
+  celles d'un visiteur dont l'horloge s'est seulement déréglée.
+- **Origine partagée** : le site est servi sur `esprit-critique.github.io`, l'origine de tous les dépôts de
+  l'organisation publiés sur Pages (`esprit-critique.github.io/<dépôt>/`). Un autre dépôt publié lirait
+  `localStorage` et IndexedDB (dont le code de synchronisation). Règle : ne publier aucun autre dépôt de l'organisation
+  sur Pages (ou passer à un domaine propre) ; réglages conseillés : `members_can_create_pages` désactivé, double
+  authentification exigée dans l'organisation (audit du 10 décembre 2026).
+- **Pages statiques encadrables** : les fiches générées, les pages fixes et la 404 ne chargent pas `app.js`, donc pas
+  `refuserEncadrement()`. Elles ne contiennent que du texte et des liens ; le lien vers l'application mène à une page
+  qui, elle, refuse l'encadrement.
 - **Pas de rapport de violation de la CSP** : `report-uri` est ignoré en balise `meta`, et le site n'a pas de serveur.
 - **Synchronisation** : le code est gardé en clair dans IndexedDB (voir plus haut) ; la limitation des créations de
   coffres et des écritures de chaque coffre est approximative (locale à chaque centre de données) ; un abus peut donc

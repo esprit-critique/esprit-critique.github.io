@@ -1,7 +1,7 @@
 // sw.js : mode hors ligne. Stratégie « réseau d'abord » : en ligne, on sert toujours la version publiée (et l'on met
 // le cache à jour) ; hors ligne, on sert la dernière version enregistrée. Seuls les fichiers du site sont mis en cache.
 // À chaque nouveau fichier du site : l'ajouter à FICHIERS et changer le numéro de version du cache.
-const CACHE = "esprit-critique-v77";
+const CACHE = "esprit-critique-v78";
 // Liste lue en JSON par les bancs (_test, _grand-test, _hors-ligne) : pas de commentaire à l'intérieur. Version anglaise :
 // la page et ses dictionnaires (liste complète : python3 tests/en/controle.py).
 const FICHIERS = [
@@ -56,13 +56,20 @@ self.addEventListener("fetch", e => {
   // reprendre sa copie HTTP, que GitHub Pages déclare valable 10 minutes : sans cela, une publication restait invisible
   // jusqu'à 10 minutes. Une navigation ne peut pas être recopiée avec des options : on la redemande par son adresse.
   const requete = e.request.mode === "navigate" ? new Request(e.request.url, { cache: "no-cache" }) : new Request(e.request, { cache: "no-cache" });
+  // Page visitée rangée sous son adresse sans paramètres : une copie par variante (« ?q=… ») faisait grossir le cache sans
+  // limite (audit de sécurité du 10 décembre 2026) ; le site ne lit aucun paramètre côté serveur. Les autres fichiers
+  // gardent le leur, qui porte leur version (« favicon.svg?v=3 », préchargé tel quel)
+  const cle = e.request.mode === "navigate" ? url.origin + url.pathname : e.request;
   e.respondWith(
     fetch(requete)
       .then(reponse => {
-        if (reponse.ok) { const copie = reponse.clone(); caches.open(CACHE).then(c => c.put(e.request, copie)); }
+        // Navigation redirigée (« /en » vers « /en/ » par GitHub Pages) : Chrome refuse une réponse redirigée servie à
+        // une navigation (ERR_FAILED) ; on renvoie la redirection elle-même, sans la mettre en cache
+        if (reponse.redirected && e.request.mode === "navigate") return Response.redirect(reponse.url, 301);
+        if (reponse.ok) { const copie = reponse.clone(); caches.open(CACHE).then(c => c.put(cle, copie)); }
         return reponse;
       })
       // Hors ligne : la copie enregistrée ; à défaut, la page d'accueil, mais seulement pour une navigation (jamais à la place d'un script)
-      .catch(() => caches.match(e.request, { ignoreSearch: false }).then(r => r || (e.request.mode === "navigate" ? caches.match(url.pathname.includes("/en/") ? "en/index.html" : "index.html") : Response.error())))
+      .catch(() => caches.match(e.request).then(r => r || caches.match(cle)).then(r => r || (e.request.mode === "navigate" ? caches.match(url.pathname.includes("/en/") ? "en/index.html" : "index.html") : Response.error())))
   );
 });

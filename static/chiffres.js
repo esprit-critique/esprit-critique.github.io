@@ -279,7 +279,7 @@ const JEUX = [
     titre: "Plus ou moins ?",
     resume: T("Dix duels entre {0} pays : population, revenu, espérance de vie, dépenses militaires, réfugiés… Données 2024-2025 de la Banque mondiale et du HCR. Quatre thèmes au choix.", PAYS.length),
     lancer(zone) {
-      const theme = lire("themePays", "tout");
+      const theme = themePaysValide();
       const indicateurs = [];
       deroulerNiveaux(zone, {
         id: "pays", n: 10, libelle: "Duel", relancer: () => JEUX.find(j => j.id === "pays").lancer(zone),
@@ -360,7 +360,7 @@ const JEUX = [
           "Données : Banque mondiale (World Development Indicators, dont les estimations du SIPRI et de l'OIT) et HCR, téléchargées en octobre 2026. Les duels ne comparent que des pays dont les valeurs sont suffisamment différentes."
         ], [["#biais/disponibilite", "Heuristique de disponibilité"], ["#biais/ancrage", "Effet d'ancrage"]]);
         zone.appendChild(el("p", "consigne", "Rejouer sur un thème"));
-        zone.appendChild(choixThemePays(zone, lire("themePays", "tout")));
+        zone.appendChild(choixThemePays(zone, themePaysValide()));
         boutonRejouer(zone, () => JEUX.find(j => j.id === "pays").lancer(zone));
       });
     }
@@ -456,7 +456,8 @@ const JEUX = [
           if (niveau >= 3 && i % 2 === 1) return { fermiDe: tirerSelonNiveau("grandeurs:fermi", FERMI, 1, 3, f => f.id, () => 3)[0] };
           return tirerSelonNiveau("grandeurs", GRANDEURS, 1, niveau)[0];
         },
-        estJuste: points => points >= 2   // moins d'un facteur 3
+        estJuste: points => points >= 2,   // moins d'un facteur 3
+        points: p => p, max: 3
       }, (q, zone, fini) => {
         if (q.fermiDe) return afficherFermi(q.fermiDe, zone, fini);
         if (q.classement) {
@@ -609,8 +610,9 @@ const JEUX = [
     titre: "Vrai ou faux ?",
     resume: "Douze affirmations, et pour chacune votre degré de certitude. Quand vous êtes sûr à 90 %, avez-vous raison 9 fois sur 10 ?",
     lancer(zone) {
-      // Six affirmations vraies et six fausses, dans un ordre aléatoire
-      const sens = melanger([true, true, true, true, true, true, false, false, false, false, false, false]);
+      // Vraie ou fausse à pile ou face, pour chaque affirmation. Toujours six et six (audit des motifs, 10 décembre
+      // 2026), on comptait ce qui était sorti : 64 % de bonnes réponses sans savoir, et la dernière était certaine
+      const sens = Array.from({ length: 12 }, () => Math.random() < 0.5);
       deroulerNiveaux(zone, {
         id: "vrai-faux", n: 12, libelle: "Affirmation", relancer: () => JEUX.find(j => j.id === "vrai-faux").lancer(zone),
         tirer: (niveau, i) => tirerSelonNiveau(sens[i] ? "vrai-faux:v" : "vrai-faux:f", VRAI_FAUX.filter(a => a.vrai === sens[i]), 1, niveau)[0],
@@ -1015,6 +1017,9 @@ function tirerDuelsCauses(n, options = {}) {
 
 // Indicateurs du jeu « Plus ou moins ? » : question posée et mise en forme des valeurs
 // Thèmes du jeu « Plus ou moins ? »
+// Thème enregistré, s'il existe encore : une sauvegarde importée peut en porter un inconnu, qui ne retenait aucun
+// indicateur et faisait planter l'atelier à chaque ouverture (audit de sécurité du 10 décembre 2026)
+const themePaysValide = () => { const t = lire("themePays", "tout"); return THEMES_PAYS.some(x => x[0] === t) ? t : "tout"; };
 const THEMES_PAYS = [["tout", "Tout"], ["population", "Population et territoire"], ["economie", "Économie et environnement"], ["geopolitique", "Géopolitique"]];
 
 // Milliards ou milliers de milliards de dollars, en clair

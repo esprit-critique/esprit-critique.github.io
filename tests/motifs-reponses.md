@@ -1,0 +1,61 @@
+# Répondre juste sans réfléchir : motifs relevés (10 décembre 2026)
+
+Audit demandé par le propriétaire : un agent a cherché, comme un joueur malin, les moyens de répondre juste en
+reconnaissant des motifs plutôt qu'en réfléchissant. Mesures sous Node, sur les vraies données. Classés du plus
+exploitable au moins exploitable ; à cocher au fil des corrections.
+
+- [x] 1. Pièce, « Chiffrer » à choix : la bonne valeur est toujours la 2e plus petite (`piece.js`, choix
+      `[r, r+d, r-d, r+2d]`) : 100 % au lieu de 25 %. Tirer la place de r ; incrémenter `PIECE_VERSION`.
+- [x] 2. Quiz : situations saines plus longues que toutes les fautives (sophismes : ≥ 261 caractères contre ≤ 238 ;
+      biais : ≥ 257, 6 fautives sur 102 au-delà) ; aucune saine entre guillemets. Série aveugle : 59,7 % au lieu
+      de 19,8 %. Raccourcir les saines ; banc de comparaison des longueurs.
+- [x] 3. Quiz : `choisirOptions` donne la bonne réponse, deux leurres de sa catégorie et un intrus (85 %) ; les
+      leurres peuvent être voisins entre eux (une option qui a une voisine parmi les autres est un leurre à 94 %).
+      46 % au lieu de 25 % sans lire. Équilibrer les catégories ; exclure les voisins entre leurres.
+- [ ] 4. Notions proches : 41 paires sur 64 non réciproques, la même notion gagne toujours : 73,6 %.
+- [ ] 5. « Vu ailleurs » : la bonne notion est forcément maîtrisée (boîte ≥ 3), pas les leurres : 72 à 93 % ;
+      « Quelque chose cloche » juste 75 % ; chaque document sain a un jumeau fautif.
+- [x] 6. Défi libre rejouable à l'identique (`#defi/<graine>`) : 10/10 et 20 points à chaque fois.
+- [x] 7. « Vrai ou faux ? » : toujours 6 vrais et 6 faux, comptables : 64,3 % ; la dernière est certaine.
+- [ ] 8. « Reformuler » : la fidèle reprend les mots de la position (14 sur 15) ; l'acier est souvent la 2e plus longue.
+- [ ] 9. Pièce : rôles piégés concentrés (axe de la figure 84 %, slogan 75 %…), « non établie » juste 51 à 60 %,
+      bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
+- [ ] 10. Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
+      1, 4, 7, 10 d'« Avant ou après ? ».
+- [ ] 11. Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
+- [ ] 12. « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
+- [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
+- [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).
+- [ ] 15. Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
+- [ ] 16. Mineurs : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
+      syllogismes du Grand test, réponse constante par famille (75 %) ; « Qui doit prouver ? », « celui qui
+      affirme » 38 % ; « Réparer », la conclusion abandonnée est toujours la plus courte ; `quizEnCours` écrit la
+      bonne réponse dans le localStorage (inhérent à un site statique).
+
+Sans effet mesurable : place de la bonne réponse (toujours mélangée), réponse la plus longue (MONDE, Grand test,
+« Réparer »), VRAI_FAUX et VF_GT (équilibrés), mots absolus, syllogismes de l'atelier, sites fictifs, longueur des
+répliques du débat, chrono (espérance négative), « Imprévisible », classes des zones de la pièce.
+
+Non vérifié : « Graphiques trompeurs » en entier, ateliers de `pratiques.js` hors « Qui doit prouver ? », Planche de
+Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de mesure : dossier temporaire de la session
+(non gardés).
+
+## Tricheur et détracteur (second passage, même jour)
+
+- [x] T1. Horloge (risque assumé, SECURITE.md corrigé) avancée de plus de 366 jours : `jourMax` effacé sans contrepartie (`app.js`, aujourdHui) ; points,
+      séries, boîtes 5 et distinctions gardés. Contredit `SECURITE.md` (« se paie ensuite »).
+- [x] T2. Pièce libre rejouable par l'adresse (`#piece/<niveau>-<graine>`) : maîtrise 1 000, distinctions, points.
+- [x] T3. Axe D du Grand test : un d′ traité comme une proportion (`progression.js`), maîtrise jusqu'à 4 387 sur 1 000.
+- [x] T4. Synchronisation : plafonds du jour propres à chaque appareil (`coffre.js`, fusion de `compteurs`).
+- [x] T5. Niveau choisi librement : « Homme d'acier » obtenu par une partie abandonnée (`cloreAbandon`) ; multiplicateur
+      de points au niveau 5 même à 50 %.
+- [ ] T6. Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
+- [ ] T7. Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
+- [ ] T8. Séries non sauvegardées (« Même erreur ? », « Notion → situation », chrono) : on abandonne les mauvaises.
+- [ ] T9. Import : boîtes > 5 et grade hors de `GRADES` acceptés (risque assumé, bornes à ajouter).
+- [ ] T10. Distinctions faciles par mémorisation (duels, 12 débats).
+- [x] D3. Parts de hasard (monde, classiques, qui-prouve, axe A ; graphiques et citations : à revoir) de la maîtrise fausses : monde (3 choix, c = 0,25), graphiques, classiques, citations,
+      qui-prouve (trop sévère), Grand test axe A (0,3125 réel). Calculer c sur les questions posées.
+- [ ] D4. Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
+      même famille » faux pour ad-hominem (`correctionPaire`).
+- [ ] D5. Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».

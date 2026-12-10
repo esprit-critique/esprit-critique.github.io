@@ -8,7 +8,7 @@
 // Grammaire d'un schéma :
 //   "entier" (0 à 10⁹), "jour" (numéro de jour, 0 à 10⁶), "nombre" (fini), "texte", "booleen", "paire" ([entier, entier]),
 //   "fiche" (clé d'une fiche existante, « biais:ancrage »), "id" (texte ou nombre), "libre" (toute valeur JSON bornée),
-//   ["liste", schéma, longueur max], ["dico", schéma, nombre de clés max, contrôle des clés ("fiche", "atelier") ?],
+//   ["liste", schéma, longueur max], ["dico", schéma, nombre de clés max, contrôle des clés ("fiche", "atelier", "jour") ?],
 //   { champ: schéma, …, "!": [champs obligatoires] } (objet : un champ invalide est retiré ; si c'est un champ obligatoire,
 //   tout l'objet est écarté, car le code le lit sans vérifier).
 
@@ -60,7 +60,7 @@ const SCHEMAS_SAUVEGARDE = {
   defiJour: { jour: "jour", score: "nombre" },
   pieceJour: { jour: "jour", niveau: "entier", v: "entier", note: "nombre", s: "texte", "!": ["jour", "note"],
     reponse: { o: ["liste", "id", 20], n: ["dico", "id", 20], m: ["liste", "id", 4], r: "booleen", c: "texte", x: ["liste", "nombre", 2], d: "libre" } },
-  pieces: ["liste", { j: "jour", n: "entier", v: "entier", o: "texte", note: "nombre", e: "booleen", c: "texte",
+  pieces: ["liste", { j: "jour", n: "entier", v: "entier", o: "texte", g: "texte", note: "nombre", e: "booleen", c: "texte",
     p: ["liste", "id", 8], t: ["liste", "id", 8], l: ["liste", "id", 8] }, 120],
   pieceBilan: { p: ["dico", ["liste", "entier", 4], 60], l: ["dico", ["liste", "entier", 2], 30] },
   chrono: ["dico", "nombre", 100],
@@ -73,8 +73,8 @@ const SCHEMAS_SAUVEGARDE = {
   grandTest: ["dico", "libre", 1000],
   reglages: { animations: "texte", sobre: "booleen", pause: "booleen" },
   fichesLues: ["liste", "fiche", 500],
-  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500], meilleure: "nombre", depuis: "jour", grade: "entier" },
-  lucidite: { total: "nombre", jours: ["dico", "nombre", 200], compteurs: ["dico", "libre", 200], uniques: ["dico", "nombre", 2000],
+  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500, "jour"], meilleure: "nombre", depuis: "jour", grade: "entier" },
+  lucidite: { total: "nombre", jours: ["dico", "nombre", 200, "jour"], compteurs: ["dico", "libre", 200], uniques: ["dico", "nombre", 2000],
     journal: ["liste", ["liste", "libre", 3], 60], rattrapage: "nombre", rattrapageVu: "booleen", cumuls: ["dico", "entier", 20] },
   distinctions: { obtenues: ["liste", "texte", 100], drapeaux: { embleme: "booleen", illusions: ["liste", "texte", 50], secrets: ["liste", "texte", 50] } },
   objectif: "entier",
@@ -88,6 +88,8 @@ const SCHEMAS_SAUVEGARDE = {
   // Situations saines et option « aucune erreur » du quiz (app.js, noterVigilance)
   vigilance: { s: "paire", m: "paire" },
   transfert: ["dico", { j: "jour", r: "entier", "!": ["j", "r"] }, 200],
+  // Mode « Même erreur ? » du quiz (app.js) : [paires vues, paires justes], comptées dans le transfert
+  memeErreur: "paire",
   profil: { pseudo: "texte", accueilFait: "booleen", piege: "texte", personnage: { forme: "texte", genre: "texte", equipement: "texte", fond: "texte" } },
   parcours: { actif: "texte", quiz: ["dico", "booleen", 50] }
 };
@@ -128,7 +130,11 @@ function nettoyerSauvegarde(schema, v, profondeur = 0, contexte = {}) {
       if (v === null || typeof v !== "object" || Array.isArray(v)) return undefined;
       const sortie = {};
       const ateliers = cles === "atelier" ? (contexte.ateliers = contexte.ateliers || sauvegardeAteliersConnus()) : null;
-      for (const [k, x] of Object.entries(v).slice(0, max)) {
+      // Clés « jour » : entiers sous leur forme canonique seulement. « toString », « 1e400 » ou « 01 » donnaient, lus
+      // comme des nombres, une entrée absente, et photographier() plantait à chaque chargement (audit de sécurité du
+      // 10 décembre 2026). Les clés entières s'énumèrent dans l'ordre croissant : on garde les plus récentes
+      const entrees = cles === "jour" ? Object.entries(v).filter(([k]) => /^(0|[1-9]\d{0,6})$/.test(k)).slice(-max) : Object.entries(v).slice(0, max);
+      for (const [k, x] of entrees) {
         if (SAUVEGARDE_INTERDITS.has(k) || k.length > 200) continue;
         if (cles === "fiche" && !INDEX.has(k)) continue;
         if (ateliers && !ateliers.has(k)) continue;

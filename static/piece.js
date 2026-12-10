@@ -835,8 +835,20 @@ function chiffrerPiece(piece, alea, mode) {
   q.tolerance = 2;
   q.options = null;
   if (mode === "choix") {
-    const r = q.reponse, d = Math.max(5, Math.round(Math.abs(r) / 2));
-    q.options = melanger([r, r + d, r - d, r + 2 * d === r ? r + 1 : r + 2 * d].filter((x, i, l) => l.indexOf(x) === i), alea);
+    // Quatre valeurs régulièrement espacées, la bonne à une place tirée au hasard : avec [r, r+d, r-d, r+2d], elle était
+    // toujours la deuxième plus petite (audit des motifs, 10 décembre 2026). Une remise ou un taux d'abandon reste entre
+    // 0 et 100, un écart de sondage entre -100 et 100 : une valeur impossible désignerait la bonne par élimination.
+    // Le hasard de la pièce n'est plus tiré après cette étape : le reste de la pièce ne change pas (PIECE_VERSION gardée)
+    // L'écart se resserre près d'une borne pour que les quatre places restent possibles : avec un écart fixe, un taux
+    // d'abandon bas tombait toujours en première place (81 %, audit du 10 décembre 2026). Un même écart pour toutes les
+    // places, sinon il désignerait la place. Près de 0, la bonne reste forcément la plus petite (inévitable)
+    const r = q.reponse, dBase = Math.max(5, Math.round(Math.abs(r) / 2));
+    const [min, max] = q.type === "remise" || q.type === "abandon" ? [0, 100] : q.type === "ecart-sondage" ? [-100, 100] : [-Infinity, Infinity];
+    const dMax = k => Math.min(dBase, k ? (r - min) / k : Infinity, k < 3 ? (max - r) / (3 - k) : Infinity);
+    const places = [0, 1, 2, 3].filter(k => dMax(k) >= 3);
+    const d = places.length ? Math.floor(Math.min(...places.map(dMax))) : dBase;
+    const k = places.length ? pieceChoix(alea, places) : 1;
+    q.options = melanger([0, 1, 2, 3].map(i => r + (i - k) * d), alea);
   }
   q.mesure = m.mesure;
   return [q];

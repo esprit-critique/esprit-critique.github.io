@@ -41,7 +41,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
       « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
       Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR #203) ; cinq procédés de pré-réfutation dans les
-      pièces, relus par le propriétaire (PR #202). Reste : niveaux de preuve, aveugle et placebo, lire une étude.
+      pièces, relus par le propriétaire (PR #202). Fait le 10 décembre 2026 : niveaux de preuve, niveau 3 de « Qui doit
+      prouver ? » (tests/propositions-niveaux-preuve.md, contre-vérifié). Reste : aveugle et placebo, lire une étude.
       Écarté : corrélation et causalité dans « Problèmes classiques » (déjà exercées par le Grand test et « Douter
       juste »).
 - [x] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
@@ -71,18 +72,18 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 ## Remarques du 10 décembre 2026 (captures iPhone), classées
 
 Priorité A, défauts à corriger d'abord :
-- [ ] Score face au hasard (fin de quiz) : « 10 sur 10 ou mieux » au score maximal, « environ moins d'une fois » ;
+- [x] Score face au hasard (fin de quiz) : « 10 sur 10 ou mieux » au score maximal, « environ moins d'une fois » ;
       pourcentages du tableau avec un point au lieu de la virgule (`toFixed`, graphiques.js).
-- [ ] Transfert : les séries « Même erreur ? » doivent compter dans la mesure du transfert (le portrait y renvoie,
-      mais ne compte que « Vu ailleurs »). Décision du propriétaire.
-- [ ] Pièces : « Vos records » collé aux deux boutons au-dessus (espacement).
-- [ ] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
+- [x] Transfert : les séries « Même erreur ? » doivent compter dans la mesure du transfert (le portrait y renvoie,
+      mais ne compte que « Vu ailleurs »). Décision du propriétaire. Fait : clé memeErreur [vues, justes].
+- [x] Pièces : « Vos records » collé aux deux boutons au-dessus (espacement).
+- [x] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
 
 Priorité B, ajouts décidés par le propriétaire :
-- [ ] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de
+- [x] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de
       niveaux. Décision : ajouter des niveaux à l'atelier (positions réparties par difficulté), garder la condition.
-- [ ] Quiz inverse : mode « Notion → situation » (la notion est donnée, choisir la situation qui l'illustre),
-      sous « Autres façons de jouer ».
+- [x] Quiz inverse : mode « Notion → situation » (la notion est donnée, choisir la situation qui l'illustre),
+      sous « Autres façons de jouer ». Fait : #quiz/inverse, leurres ni voisins ni défendables, hors des boîtes.
 
 Pas un défaut : flou en haut de l'écran dans le signet de l'écran d'accueil de l'iPhone, seulement quand le contenu
 défile sous la barre d'état (même comportement que Safari).
@@ -111,11 +112,16 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   tests/clarte-ateliers.md). Tranché et intégré depuis : statuts des citations (PR #203), étiquettes de
   l'Impartialité (PR #200), sources de « Décès par jour » et de son-eau (PR #203), Brandolini (PR #200, #202).
 - 10 décembre 2026. Reste à faire, dans l'ordre conseillé :
-  1. Méthode scientifique : niveaux de preuve (sans relecture des pièces), puis aveugle et placebo, puis lire une
+  1. Méthode scientifique : niveaux de preuve (fait le 10 décembre 2026), puis aveugle et placebo, puis lire une
      étude (ces deux-là dans les pièces : relecture du propriétaire).
   2. Raisonnement ouvert et collectif (à définir avec le propriétaire).
   3. Plus de situations saines proches des fautives (dernière priorité ; contre-vérification).
   4. Densité des fiches et des ateliers, si le besoin se confirme.
+  Avant tout cela : audits du 10 décembre 2026 (tests/audit-10-decembre.md) : sécurité S1, S2, S4 à S7 (code), S3, S8,
+  S10 (réglages GitHub du propriétaire) ; données 11 à 13 ; puis motifs ouverts de tests/motifs-reponses.md (prêts à
+  coder : n° 10, places des paires célèbres tirées au hasard dans « Avant ou après ? » et « Le nord est où ? »
+  (`i % 3` dans `tirerPaire…Niveau`) ; n° 5, leurres de « Vu ailleurs » pris aussi parmi les notions maîtrisées
+  (paramètre de préférence dans `choisirOptions`)). Ordre des fusions : #206, #207, #208, #209, puis correctifs-audit.
   Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
   Sans réponse du propriétaire : Cloudflare Web Analytics (changerait la CSP et la page Confidentialité) ; second bug
   de la page signalée le 7 décembre (oublié).

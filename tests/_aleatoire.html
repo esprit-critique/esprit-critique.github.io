@@ -101,6 +101,13 @@ f.onload = async () => {
       melange.valides.acquis.join() === "biais:ancrage,biais:halo" && Object.keys(melange.valides.memoire).join() === "biais:halo"
       && melange.valides.reperages.length === 2 && !("note" in melange.valides.reperages[0]) && !("fourchettes" in melange.valides) && melange.ecartees === 2);
 
+    // Clés de jour non canoniques (audit de sécurité du 10 décembre 2026 : le site plantait à chaque chargement)
+    const jours = V({ maitrise: { jours: { toString: [1], "1e400": [2], "01": [3], "12": [400, 1, 2, 3, 4, 5] }, meilleure: 0 }, lucidite: { total: 5, jours: { valueOf: 3, "7": 5 } } });
+    ok("validateur : seules les clés de jour canoniques sont gardées", Object.keys(jours.valides.maitrise.jours).join() === "12" && Object.keys(jours.valides.lucidite.jours).join() === "7",
+      JSON.stringify(jours.valides.maitrise) + " " + JSON.stringify(jours.valides.lucidite));
+    ok("maîtrise : une clé de jour abîmée déjà enregistrée est écartée sans erreur",
+      (() => { try { const e = w.eval("photographier")({ jours: { toString: [1], "01": 5, 3: [100] } }, 4, { globale: 200, domaines: {} }); return Object.keys(e.jours).join() === "3,4"; } catch (x) { return false; } })());
+
     // 1 000 sauvegardes déformées
     let echecs = [], vides = 0;
     for (let i = 0; i < N; i++) {
@@ -146,6 +153,19 @@ f.onload = async () => {
       if (erreurs.length) { echecs.push("#" + h + " : " + erreurs.join(" | ")); erreurs.length = 0; }
       if (echecs.length >= 10) break;
     }
+    // Noms hérités d'Object.prototype (audit de sécurité du 10 décembre 2026 : page vide)
+    for (const h of ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"]) {
+      w.location.hash = h;
+      await pause(30);
+      if (!pageAffichee(d)) vides++;
+      if (erreurs.length) { echecs.push("#" + h + " : " + erreurs.join(" | ")); erreurs.length = 0; }
+    }
+    // Thème de pays inconnu (sauvegarde importée) : l'atelier plantait à chaque ouverture
+    w.localStorage.setItem("themePays", JSON.stringify("inconnu"));
+    w.location.hash = "chiffres/pays";
+    await pause(300);
+    if (erreurs.length) { echecs.push("#chiffres/pays, thème inconnu : " + erreurs.join(" | ")); erreurs.length = 0; }
+    w.localStorage.removeItem("themePays");
     ok(N + " adresses aléatoires : aucune erreur JavaScript", !echecs.length, echecs.join("\n"));
     ok(N + " adresses aléatoires : une page s'affiche à chaque fois", vides === 0, vides + " page(s) vide(s)");
   } catch (e) {

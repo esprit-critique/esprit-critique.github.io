@@ -10,7 +10,7 @@
 // pourquoi en commentaire. Les parts de hasard sont déduites de la forme des questions (journal de la refonte, lot 4). Un banc échoue
 // si un atelier de tousLesAteliers() manque ici : tout jeu ajouté doit dire comment il compte.
 const MAITRISE_JEUX = {
-  monde: ["monde", "note", 0.25],   // quatre réponses par question
+  monde: ["monde", "note", 1 / 3],   // trois réponses par question (les 151 de MONDE ; 0,25 avant l'audit du 10 décembre 2026)
   mortalite: ["monde", "note", 0.5],   // deux causes de décès comparées
   pays: ["monde", "note", 0.5],   // duels entre deux pays
   nord: ["monde", "note", 0],   // position estimée librement sur une carte
@@ -35,7 +35,9 @@ const MAITRISE_JEUX = {
   wason: ["raisonner", "note", 0],   // choix de cartes combinatoire
   "regle-246": ["raisonner", "aucun", 0],   // expérience de découverte
   "monty-hall": ["raisonner", "aucun", 0],   // jeu de hasard : gagner ne mesure pas la force
-  classiques: ["raisonner", "note", 0.25],   // problèmes classiques à choix
+  // Problèmes classiques : à deux ou trois choix, en paires, ou à réponse chiffrée (hasard nul) selon le niveau. Part de
+  // hasard des problèmes de chaque niveau (audit du 10 décembre 2026 ; 0,35 partout surestimait le hasard aux niveaux 3-5)
+  classiques: ["raisonner", "note", [0.35, 0.29, 0.17, 0.11, 0.2]],
   depistage: ["raisonner", "note", 0],   // probabilité estimée librement
   anniversaires: ["raisonner", "aucun", 0],   // expérience à faire une fois
   logique: ["raisonner", "note", 0.5],   // valide ou non
@@ -54,7 +56,7 @@ const MAITRISE_JEUX = {
   reformuler: ["debattre", "note", 0.25],   // la reformulation fidèle
   "debat-a-deux": ["debattre", "aucun", 0],   // débat à deux
   bingo: ["debattre", "aucun", 0],   // bingo à imprimer
-  "qui-prouve": ["debattre", "note", 0.5],   // qui doit prouver
+  "qui-prouve": ["debattre", "note", 0.25],   // qui doit prouver : quatre réponses (0,5 avant l'audit, trop sévère)
   pyramide: ["debattre", "note", 0.14],   // sept niveaux du désaccord
   demonter: ["debattre", "note", 0.25],   // rôle de chaque phrase
   laterale: ["debattre", "note", 0.33],   // quelle source est fiable
@@ -93,7 +95,9 @@ function maitriseNotee(resultat, c, max = 3) {
     const h = (r.historique || []).filter(x => typeof x === "number" && isFinite(x));
     if (!h.length || !(r.sur > 0)) return;
     const reussite = borner(moyenneDe(h.slice(-PARTIES_MOYENNE)) / r.sur, 0, 1);
-    const q = Math.max(0, (reussite - c) / (1 - c));
+    // c peut varier selon le niveau (tableau indexé par niveau - 1) : les problèmes posés n'ont pas tous autant de choix
+    const cn = Array.isArray(c) ? (c[Number(L) - 1] ?? c[0]) : c;
+    const q = Math.max(0, (reussite - cn) / (1 - cn));
     const f = Math.min(1, (r.n || h.length) / PARTIES_CONFIANCE);
     const plafond = Number(L) ? plafondNiveau(Number(L), max) : 1000;
     meilleure = Math.max(meilleure, plafond * q * f);
@@ -197,10 +201,18 @@ function maitriseNotions(d, nbFiches) {
 }
 
 // Grand test : chaque axe du dernier test complet dont moins de la moitié des items avaient déjà été vus (même règle que
-// pour le niveau, grand-test.js) compte comme un jeu du domaine le plus proche. A à D : proportion de
-// réussite corrigée d'un hasard estimé à 1/4, pleine confiance à 10 items ; E (étalonnage) : score de Brier de la
+// pour le niveau, grand-test.js) compte comme un jeu du domaine le plus proche. A à C : proportion de
+// réussite corrigée du hasard (1/4 ; 0,3125 pour A, voir COMPOSITION_GT), pleine confiance à 10 items ; D : le d′ du discernement, ramené à la
+// proportion de réussite d'un observateur sans biais, Φ(d′/2), corrigée du hasard de 1/2 (traité comme une proportion,
+// un d′ de 2 donnait 2 333 sur 1 000 : audit du 10 décembre 2026) ; E (étalonnage) : score de Brier de la
 // certitude rapporté à 0,25, comme l'étalonnage du vrai ou faux (l'ancien excès de confiance, |certitude − réussite|,
 // s'annulait en se trompant exprès ; un test sans score de Brier ne compte pas pour E). F (exploratoire) ne compte pas.
+// Fonction de répartition de la loi normale centrée réduite (Abramowitz et Stegun, 7.1.26 : erreur < 1,5 × 10⁻⁷)
+function repartitionNormale(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const erf = 1 - t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x / 2);
+  return x >= 0 ? (1 + erf) / 2 : (1 - erf) / 2;
+}
 const AXES_GRAND_TEST = { A: "raisonner", B: "perception", C: "raisonner", D: "debattre", E: "confiance" };
 function maitriseGrandTest(d) {
   const tests = ((d.grandTest || {}).historiqueTests || []).filter(t => t && t.mode === "complet" && t.dateFin && t.scores
@@ -212,7 +224,10 @@ function maitriseGrandTest(d) {
     if (!s || typeof s.valeur !== "number") return;
     const f = Math.min(1, (s.n || 0) / 10);
     if (axe === "E") { if (typeof s.brier === "number") sortie[axe] = [domaine, 1000 * Math.max(0, 1 - s.brier / 0.25) * f]; return; }
-    sortie[axe] = [domaine, 1000 * Math.max(0, (s.valeur - 0.25) / 0.75) * f];
+    if (axe === "D") { sortie[axe] = [domaine, 1000 * Math.max(0, (repartitionNormale(s.valeur / 2) - 0.5) / 0.5) * f]; return; }
+    // Axe A du test complet : 4 calculs (hasard 0), 4 lectures à quatre choix (0,25), 8 jugements binaires (0,5) : 0,3125
+    const c = axe === "A" ? 0.3125 : 0.25;
+    sortie[axe] = [domaine, 1000 * Math.max(0, (s.valeur - c) / (1 - c)) * f];
   });
   return sortie;
 }
@@ -253,6 +268,8 @@ const JOURS_LISSAGE = 3;
 function photographier(etat, jour, m) {
   const e = { jours: {}, meilleure: 0, ...(etat || {}) };
   e.jours = { ...e.jours, [jour]: [m.globale, ...DOMAINES.map(([dom]) => m.domaines[dom])] };
+  // Clé qui n'est pas un jour, ou entrée qui n'est pas une liste (données d'avant la validation des clés) : écartée
+  Object.keys(e.jours).forEach(k => { if (!/^\d+$/.test(k) || !Array.isArray(e.jours[k])) delete e.jours[k]; });
   const cles = Object.keys(e.jours).map(Number).sort((a, b) => a - b);
   cles.slice(0, Math.max(0, cles.length - 400)).forEach(k => { delete e.jours[k]; });
   const derniers = Object.keys(e.jours).map(Number).sort((a, b) => a - b).slice(-JOURS_LISSAGE);
@@ -286,7 +303,9 @@ const SOURCES_LUCIDITE = {
   "vf-jour": { points: juste => 3 + (juste ? 2 : 0), parJour: 1 },
   "defi-jour": { points: score => 2 * score + 10, parJour: 1 },
   "trois-cartes": { points: () => 10, parJour: 1 },
-  "defi-libre": { points: score => 2 * score, parJour: 2 },
+  // Une fois par graine (audit des motifs, 10 décembre 2026) : un défi rejoué, corrections déjà lues, donnait 10/10.
+  // shortcut: une entrée de « uniques » par défi payé (deux par jour au plus), sans purge ; en purger si la clé grossit trop
+  "defi-libre": { points: score => 2 * score, parJour: 2, unique: true },
   "piece-jour": { points: note => 2 * note + 10, parJour: 1 },
   "piece-libre": { points: note => 2 * note, parJour: 2 },
   "piece-etalonnage": { points: p => p, parJour: 3 },
@@ -314,7 +333,7 @@ function gainBloque(etat, source, jour, cle = "") {
   const s = SOURCES_LUCIDITE[source], e = etat || {}, c = e.compteurs || {};
   if (!s) return false;
   const id = source + "|" + cle;
-  if (s.unique) return !!(e.uniques && e.uniques[id]);
+  if (s.unique && e.uniques && e.uniques[id]) return true;
   if (c.jour !== jour) return false;
   const compte = s.parJour ? source : s.parJourCle ? id : null;
   if (compte && (c[compte] || 0) >= (s.parJour || s.parJourCle)) return true;
@@ -407,7 +426,9 @@ const DISTINCTIONS = [
   ["sans-ancre", "Sans ancre", d => { const l = (d.ancrages || []).filter(a => a.h > 0 && a.b > 0).slice(-3); return l.length >= 3 && l.every(a => Math.abs(a.h / a.b - 1) < 0.1); }, "Un effet d'ancrage inférieur à 10 % à chacune de vos trois dernières parties.", "biais:ancrage"],
   ["p-005", "p < 0,05", d => !!(d.resultatsAteliers || {}).fabriquer, "« Fabriquer un résultat » terminé : voir comment on fabrique une découverte.", "#tests/fabriquer"],
   ["oreille-fine", "Oreille fine", d => { const l = (d.debats || []).slice(-3); return l.length >= 3 && l.every(x => x.d >= 2); }, "Une sensibilité d′ d'au moins 2 à chacun de vos trois derniers débats : une très bonne distinction entre sophismes et répliques recevables.", "#tests/debat-truque"],
-  ["homme-acier", "Homme d'acier", d => { const r = ((d.resultatsAteliers || {}).reformuler || {}).niveaux || {}; return !!(r[2] || r[3]); }, "« Reformuler sans trahir » terminé au niveau 2 ou plus.", "#tests/reformuler"],
+  // Une partie au moins à moitié réussie : une partie abandonnée est enregistrée aussi (cloreAbandon), ses questions
+  // restantes comptées comme manquées ; sa seule existence suffisait (audit du 10 décembre 2026)
+  ["homme-acier", "Homme d'acier", d => { const r = ((d.resultatsAteliers || {}).reformuler || {}).niveaux || {}; return [2, 3].some(n => r[n] && r[n].sur > 0 && r[n].record >= r[n].sur / 2); }, "« Reformuler sans trahir » réussi à moitié au moins, au niveau 2 ou plus.", "#tests/reformuler"],
   ["bingo", "Bingo", d => !!(d.bingo && BINGO_LIGNES.some(l => l.every(k => (d.bingo.cochees || []).includes(k)))), "Une ligne complète au bingo des sophismes.", "#tests/bingo"],
   ["sur-le-terrain", "Sur le terrain", d => (d.reperages || []).length >= 10 && joursDeReperage(d) >= 5, "Dix repérages notés, sur cinq jours différents au moins : l'esprit critique sert dans la vie courante.", "#accueil"],
   ["naturaliste", "Naturaliste", d => new Set((d.reperages || []).map(r => r.cle)).size >= 10 && joursDeReperage(d) >= 5, "Des repérages pour dix notions différentes, sur cinq jours différents au moins.", "#accueil"],

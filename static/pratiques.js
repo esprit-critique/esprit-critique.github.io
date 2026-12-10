@@ -518,7 +518,8 @@ function afficherBingo(zone, graine) {
 
 // ===================== Qui doit prouver ? =====================
 // Situations fictives. reponse : 0 celui qui affirme ; 1 celui qui doute ; 2 les deux, chacun pour ce qu'il affirme ;
-// 3 personne, c'est une question de goût.
+// 3 personne, c'est une question de goût. niveau (1 par défaut) : 2, il faut voir qu'un « doute » affirme le contraire,
+// qu'un résultat établi est contesté, ou démêler un goût d'un fait ; chaque niveau mêle les quatre réponses.
 const OPTIONS_PREUVE = ["Celui qui affirme", "Celui qui doute", "Les deux, chacun pour ce qu'il affirme", "Personne : c'est une affaire de goût"];
 const QUI_PROUVE = [
   { texte: "Léo : « Ce bracelet magnétique soulage les douleurs articulaires. » Julie : « J'en doute. »", reponse: 0,
@@ -527,7 +528,7 @@ const QUI_PROUVE = [
     explication: "Il s'agit de goûts : aucun des deux n'a de preuve à fournir, même si chacun peut donner ses raisons." },
   { texte: "Marc : « Le nouveau logiciel fait gagner une heure par jour. » Inès : « Faux, il en fait perdre une. »", reponse: 2,
     explication: "Inès ne se contente pas de douter : elle affirme le contraire. Chacun doit appuyer sa propre affirmation." },
-  { texte: "Un vendeur : « Prouvez-moi que ce complément ne marche pas, et je vous rembourse. »", reponse: 0,
+  { niveau: 2, texte: "Un vendeur : « Prouvez-moi que ce complément ne marche pas, et je vous rembourse. »", reponse: 0,
     explication: "Le vendeur renverse la charge de la preuve : c'est à lui, qui vante un effet, de le démontrer." },
   { texte: "Sami : « Il a plu toute la journée hier à Lyon. » Clara : « Je ne crois pas. »", reponse: 0,
     explication: "Sami affirme un fait vérifiable ; c'est à lui de le montrer, par exemple avec un relevé météo. Le doute de Clara n'affirme rien." },
@@ -537,7 +538,7 @@ const QUI_PROUVE = [
     explication: "Préférences esthétiques : il n'y a rien à prouver, seulement des goûts à échanger." },
   { texte: "Un élu : « Cette mesure a fait baisser les cambriolages de 30 %. » Un journaliste : « Sur quelles données ? »", reponse: 0,
     explication: "L'élu avance un chiffre et une cause : à lui de montrer les données et la méthode. La question du journaliste n'affirme rien." },
-  { texte: "Yasmine : « Ce médicament est efficace : il a passé un essai comparatif publié. » Karim : « Je pense que l'essai est truqué. »", reponse: 2,
+  { niveau: 2, texte: "Yasmine : « Ce médicament est efficace : il a passé un essai comparatif publié. » Karim : « Je pense que l'essai est truqué. »", reponse: 2,
     explication: "Chacun affirme quelque chose. Yasmine doit pouvoir montrer l'essai qu'elle cite. Karim ne se contente pas de douter : accuser de trucage est une affirmation, qu'il doit étayer à son tour." },
   { texte: "Ali : « Je pense que la réunion de demain va être annulée. » Rose : « Pourquoi ? »", reponse: 0,
     explication: "Une simple prévision, mais c'est quand même à Ali de dire sur quoi il s'appuie, s'il veut être cru." },
@@ -549,33 +550,111 @@ const QUI_PROUVE = [
     explication: "Le fabricant affirme une supériorité mesurable : à lui de publier les essais comparatifs. L'association n'affirme rien en le relevant." },
   { texte: "Zoé : « Ce vieux pont supportera le passage des camions. » Malik : « Non, il s'effondrera. »", reponse: 2,
     explication: "Malik ne doute pas seulement : il prédit l'effondrement. Chacun doit appuyer sa prédiction, par exemple sur un calcul de charge." },
-  { texte: "Inès : « Il existe une forme de vie sur d'autres planètes. » Bruno : « On ne peut pas l'affirmer aujourd'hui. »", reponse: 0,
+  { niveau: 2, texte: "Inès : « Il existe une forme de vie sur d'autres planètes. » Bruno : « On ne peut pas l'affirmer aujourd'hui. »", reponse: 0,
     explication: "Inès affirme une existence ; Bruno constate seulement qu'elle n'est pas démontrée. Ne pas croire n'est pas affirmer le contraire." },
-  { texte: "Hélène : « Le café de ce matin était meilleur que celui d'hier. » Karim : « Je les ai trouvés pareils. »", reponse: 3,
+  { niveau: 2, texte: "Hélène : « Le café de ce matin était meilleur que celui d'hier. » Karim : « Je les ai trouvés pareils. »", reponse: 3,
     explication: "Deux impressions de goût : aucune preuve à fournir, même si chacun peut dire ce qu'il a remarqué." },
-  { texte: "Le procureur : « L'accusé était sur les lieux du vol. » L'avocat de la défense : « Rien ne le prouve. »", reponse: 0,
+  { niveau: 2, texte: "Le procureur : « L'accusé était sur les lieux du vol. » L'avocat de la défense : « Rien ne le prouve. »", reponse: 0,
     explication: "C'est à l'accusation d'établir les faits : la défense n'a pas à prouver l'innocence de son client." },
-  { texte: "Le garagiste montre à Léon son pneu crevé, avec le clou planté dedans. Léon : « Je ne crois pas que ce soit ce clou. Prouvez-le. »", reponse: 1,
+  { niveau: 2, texte: "Le garagiste montre à Léon son pneu crevé, avec le clou planté dedans. Léon : « Je ne crois pas que ce soit ce clou. Prouvez-le. »", reponse: 1,
     explication: "Le garagiste a déjà montré sa preuve. Pour la refuser, Léon doit dire pourquoi elle ne vaudrait rien, ou proposer une autre cause." },
-  { texte: "Paul : « Ce médicament a été autorisé après des essais publiés. » Max : « Ces essais sont truqués. »", reponse: 2,
+  { niveau: 2, texte: "Paul : « Ce médicament a été autorisé après des essais publiés. » Max : « Ces essais sont truqués. »", reponse: 2,
     explication: "Paul peut montrer l'autorisation et les essais. Max ne se contente pas de douter : accuser de trucage est une affirmation, qu'il doit appuyer à son tour." },
   { texte: "Rose : « La vanille est meilleure que le chocolat. » Jules : « Prouve-le ! »", reponse: 3,
     explication: "Une préférence ne se prouve pas : exiger une preuve n'a pas de sens ici." },
   // Ajouts du 22 novembre 2026 (lot 2), contre-vérifiés par l'agent verificateur-sources
-  { texte: "Sarah partage une vidéo : « Voici les inondations d'hier dans notre ville. » Adam : « Cette vidéo a été tournée il y a cinq ans, dans un autre pays. »", reponse: 2,
+  { niveau: 2, texte: "Sarah partage une vidéo : « Voici les inondations d'hier dans notre ville. » Adam : « Cette vidéo a été tournée il y a cinq ans, dans un autre pays. »", reponse: 2,
     explication: "Chacun affirme une date et un lieu précis. Sarah doit pouvoir dire d'où vient la vidéo ; Adam, montrer l'original plus ancien." },
-  { texte: "Hugo : « Il n'y a aucun poisson dans cet étang. » Lou : « Qu'en sais-tu ? »", reponse: 0,
+  { niveau: 2, texte: "Hugo : « Il n'y a aucun poisson dans cet étang. » Lou : « Qu'en sais-tu ? »", reponse: 0,
     explication: "Affirmer une absence, c'est affirmer quelque chose : c'est à Hugo de dire sur quoi il s'appuie, une pêche, un inventaire. Lou ne fait que poser une question." },
-  { texte: "Un institut de géophysique annonce un séisme de magnitude 6, enregistré par des dizaines de stations dont les relevés sont publics. Un internaute : « Je n'y crois pas, prouvez-le. »", reponse: 1,
+  { niveau: 2, texte: "Un institut de géophysique annonce un séisme de magnitude 6, enregistré par des dizaines de stations dont les relevés sont publics. Un internaute : « Je n'y crois pas, prouvez-le. »", reponse: 1,
     explication: "Les preuves sont déjà là, publiques et concordantes. Pour les rejeter, l'internaute doit dire en quoi tous ces relevés seraient faux." },
   // Avalanches d'affirmations (loi de Brandolini, décision du 7 décembre 2026) : la charge de la preuve ne passe pas à
   // celui qui doute parce qu'on lui en lance beaucoup. Situations fictives
-  { texte: "Dans un débat, un invité enchaîne douze affirmations sur les éoliennes en deux minutes, puis lance à l'ingénieure en face : « Vous ne pouvez en réfuter aucune, donc j'ai raison. »", reponse: 0,
+  { niveau: 2, texte: "Dans un débat, un invité enchaîne douze affirmations sur les éoliennes en deux minutes, puis lance à l'ingénieure en face : « Vous ne pouvez en réfuter aucune, donc j'ai raison. »", reponse: 0,
     explication: "C'est à l'invité d'appuyer chacune de ses douze affirmations. Les réfuter toutes prendrait bien plus de temps qu'il n'en a fallu pour les lancer : c'est la loi de Brandolini. La riposte utile : demander la source de l'affirmation la plus importante, plutôt que courir après les douze." },
-  { texte: "Un service météorologique publie un siècle de relevés de température, concordants et consultables par tous. En une heure, un blogueur publie quinze objections et écrit : « Tant qu'on ne m'a pas répondu point par point, rien n'est prouvé. »", reponse: 1,
+  { niveau: 2, texte: "Un service météorologique publie un siècle de relevés de température, concordants et consultables par tous. En une heure, un blogueur publie quinze objections et écrit : « Tant qu'on ne m'a pas répondu point par point, rien n'est prouvé. »", reponse: 1,
     explication: "Les relevés sont publics et concordants : en les contestant, le blogueur affirme qu'ils sont faux, et c'est à lui de dire pourquoi. Exiger une réponse à chaque objection renverse la charge de la preuve : les écrire lui a pris une heure, y répondre prendrait des semaines (loi de Brandolini)." },
-  { texte: "Un adversaire d'Inès publie dix affirmations. Inès publie dix messages pour les démentir, chacun en affirmant le contraire. Le lendemain, l'adversaire en publie trente nouvelles.", reponse: 2,
+  { niveau: 2, texte: "Un adversaire d'Inès publie dix affirmations. Inès publie dix messages pour les démentir, chacun en affirmant le contraire. Le lendemain, l'adversaire en publie trente nouvelles.", reponse: 2,
     explication: "En démentant, Inès affirme à son tour : chacun doit appuyer ce qu'il avance. Mais démentir point par point est une course perdue d'avance (loi de Brandolini) : Inès gagnerait à rappeler que c'est à l'adversaire d'appuyer ses affirmations, et à n'en traiter qu'une, la plus importante, jusqu'au bout." },
+];
+
+// ===================== Niveau 3 : quelle preuve pèse le plus ? =====================
+// Deux éléments de preuve fictifs sur une même question (tests/propositions-niveaux-preuve.md, contre-vérifié le
+// 10 décembre 2026). reponse : 0 la preuve A ; 1 la preuve B ; 2 elles se valent ; 3 aucune ne permet de conclure.
+// La hiérarchie n'est pas appliquée mécaniquement : un essai mal fait, une autre population, une méta-analyse d'études
+// biaisées ou un critère intermédiaire la corrigent, sinon « l'essai gagne toujours » répondrait sans réfléchir.
+// Principes des explications :
+//   - hiérarchie pour juger l'effet d'un traitement : OCEBM 2011 Levels of Evidence, ligne « Does this intervention
+//     help? » (revue systématique d'essais randomisés ; essai randomisé ; cohorte non randomisée ; séries de cas,
+//     cas-témoins ; raisonnement sur le mécanisme), vérifié via Spahn et al. (2019), Critical Care 23 : 98, tableau 2,
+//     qui cite OCEBM Levels of Evidence Working Group (2011), et via le document introductif traduit (Howick et al.) ;
+//   - correction selon la qualité (risque de biais, incohérence, preuve indirecte, imprécision, biais de publication ;
+//     hausse notamment pour un effet très grand ou une relation dose-effet) : Balshem et al. (2011), J Clin Epidemiol
+//     64 : 401-406, et GRADE Handbook, tableaux 5.2 et 5.3 (Guyatt et al. 2008, BMJ 336 : 924, non lu en entier) ;
+//   - une revue systématique ne vaut que ses études (« a lens through which evidence is viewed ») : Murad et al. (2016),
+//     Evidence-Based Medicine 21 : 125-127 ;
+//   - sans groupe de comparaison, des témoignages ne mesurent pas un effet : Evans, Thornton, Chalmers, Glasziou,
+//     Testing Treatments, « What are fair tests of treatments? ».
+const OPTIONS_POIDS = ["La preuve A", "La preuve B", "Elles se valent", "Aucune ne permet de conclure"];
+const CONSIGNE_POIDS = "Choisissez « Aucune ne permet de conclure » quand aucune des deux ne suffit à trancher, même si l'une est moins faible que l'autre.";
+const PREUVES = [
+  { id: "tisane", sujet: "Une tisane guérit-elle le rhume plus vite ?", reponse: 1,
+    a: "Cent vingt clients disent avoir guéri en trois jours.",
+    b: "Un essai tire au sort 400 malades : tisane ou boisson au même goût, sans que personne sache laquelle. Guérison aussi rapide.",
+    explication: "Sans comparaison, cent vingt témoignages ne disent pas ce qui serait arrivé sans tisane : un rhume guérit souvent seul en quelques jours. L'essai à l'aveugle compare deux groupes semblables." },
+  { id: "migraine", sujet: "Ce médicament prévient-il la migraine ?", reponse: 1,
+    a: "Un essai tiré au sort, 30 patients, arrêté tôt, sans aveugle : il montre un effet.",
+    b: "Trois grands essais tirés au sort, en double aveugle, 6 000 patients en tout : aucun effet.",
+    explication: "Les deux sont des essais tirés au sort. Mais le premier est petit, ouvert et arrêté tôt : trois défauts qui gonflent les effets. Les trois grands essais en double aveugle pèsent bien plus." },
+  { id: "engrais", sujet: "Cet engrais donne-t-il plus de tomates ?", reponse: 1,
+    a: "En laboratoire, il double la croissance de cellules de tomate cultivées en boîte.",
+    b: "Dans vingt jardins tirés au sort, les plants traités ne donnent pas plus de tomates.",
+    explication: "La cellule en boîte n'est pas la plante au jardin : c'est une preuve indirecte. L'essai dans les jardins mesure directement ce qu'on veut savoir, la récolte." },
+  { id: "regime", sujet: "Ce régime protège-t-il le cœur ?", reponse: 1,
+    a: "Une méta-analyse de douze petites études sans groupe témoin, financées par le fabricant.",
+    b: "Un grand essai tiré au sort, indépendant, qui suit les participants cinq ans.",
+    explication: "Additionner douze études sans groupe témoin ne retire pas leur défaut : une méta-analyse ne vaut que ce que valent les études qu'elle réunit. L'essai tiré au sort pèse plus." },
+  { id: "vaccin", sujet: "Ce vaccin protège-t-il les enfants ?", reponse: 0,
+    a: "Une méta-analyse de dix essais tirés au sort, en double aveugle, 12 000 enfants en tout, aux résultats concordants.",
+    b: "Un essai tiré au sort, en double aveugle, sur 800 enfants.",
+    explication: "Ici, les études réunies sont bonnes et concordent : leur synthèse pèse plus qu'un seul essai du même type." },
+  { id: "tabac", sujet: "Fumer augmente-t-il le risque de cancer du poumon ?", reponse: 0,
+    a: "De grandes études de cohorte suivent des centaines de milliers de personnes : risque bien plus élevé chez les fumeurs, d'autant plus qu'ils fument.",
+    b: "Un médecin dit n'avoir jamais remarqué de lien chez ses patients.",
+    explication: "On ne tire pas au sort des fumeurs. Mais un effet très grand, qui croît avec la dose, relève la confiance qu'on accorde à des études d'observation. L'impression d'un praticien, sans comparaison ni comptage, ne pèse presque rien." },
+  { id: "somnifere", sujet: "Ce somnifère aide-t-il les personnes âgées à dormir ?", reponse: 3,
+    a: "Un essai tiré au sort, une seule nuit, sur des étudiants de 20 ans en bonne santé qui dorment bien.",
+    b: "Une étude de cohorte, 30 000 personnes de plus de 75 ans : ceux qui prennent le somnifère, souvent plus malades, ne dorment qu'un peu mieux.",
+    explication: "L'essai porte sur d'autres personnes, dans d'autres conditions, une seule nuit : il dit peu de la personne âgée qui en prend chaque soir. La cohorte porte sur la bonne population, mais sans tirage au sort : ceux qui prennent le somnifère diffèrent des autres, et l'effet est trop modeste pour écarter cette différence. Ni l'une ni l'autre ne tranche." },
+  { id: "meditation", sujet: "Cette application de méditation réduit-elle le stress ?", reponse: 2,
+    a: "Un essai tiré au sort, 500 salariés, application ou liste d'attente : stress un peu plus bas.",
+    b: "Un essai tiré au sort, 480 salariés, même protocole, dans une autre ville : même résultat.",
+    explication: "Deux essais de même plan et de même taille, qui concordent : aucun ne pèse plus que l'autre. Ensemble, ils pèsent plus que chacun ; tous deux comparent toutefois à une liste d'attente, sans aveugle, ce qui tend à gonfler l'effet." },
+  { id: "creme", sujet: "Cette crème atténue-t-elle les rides ?", reponse: 3,
+    a: "Des photos avant et après de dix clientes.",
+    b: "Un sondage : 90 % des acheteuses sont satisfaites.",
+    explication: "Des photos choisies et la satisfaction des acheteuses ne mesurent pas l'effet de la crème : aucune comparaison avec des personnes qui ne l'ont pas utilisée." },
+  { id: "tension", sujet: "Ce médicament contre l'hypertension évite-t-il des accidents ?", reponse: 1,
+    a: "Un essai tiré au sort montre qu'il baisse la tension de 10 mmHg.",
+    b: "Un essai tiré au sort, de même taille, montre qu'il réduit les accidents vasculaires cérébraux.",
+    explication: "La tension est un critère intermédiaire ; ce qu'on veut éviter, ce sont les accidents. Le second essai mesure directement ce qui compte." },
+  { id: "complement", sujet: "Ce complément améliore-t-il la mémoire ?", reponse: 0,
+    a: "Un essai tiré au sort, en double aveugle, 1 200 personnes, enregistré à l'avance : aucun effet.",
+    b: "Un professeur réputé explique pourquoi le complément devrait agir sur les neurones.",
+    explication: "Un mécanisme plausible n'est pas une preuve d'effet : le raisonnement sur le mécanisme est le dernier niveau de preuve, et la réputation de celui qui l'expose n'y change rien." },
+  { id: "lecture", sujet: "Cette nouvelle méthode de lecture fait-elle mieux que l'habituelle ?", reponse: 0,
+    a: "Une étude tire au sort quarante classes : nouvelle méthode ou méthode habituelle.",
+    b: "Une étude compare deux écoles qui ont choisi chacune leur méthode.",
+    explication: "Sans tirage au sort, les écoles qui choisissent la nouvelle méthode peuvent différer de bien d'autres façons. Le tirage au sort rend les deux groupes comparables." },
+  { id: "antidouleur", sujet: "Cet antidouleur soulage-t-il mieux qu'un placebo ?", reponse: 3,
+    a: "Une revue systématique de vingt essais, dont les résultats divergent fortement sans explication.",
+    b: "Un seul petit essai, ouvert, sans groupe placebo.",
+    explication: "La revue pèse un peu plus que l'essai, mais ses résultats divergent sans explication ; l'essai, ouvert et sans placebo, ne compare rien de sûr. Aucune ne permet de conclure." },
+  { id: "ecrans", sujet: "Les écrans le soir réduisent-ils le sommeil des adolescents ?", reponse: 0,
+    a: "Une grande cohorte suivie trois ans, qui tient compte des horaires et du milieu familial.",
+    b: "Une enquête d'un jour auprès de 200 adolescents volontaires.",
+    explication: "Même sans tirage au sort, une cohorte suivie dans le temps, qui tient compte des principaux facteurs, pèse plus qu'une photographie d'un jour sur des volontaires. Elle ne suffit pas pour autant à établir un effet des écrans." }
 ];
 
 // ===================== La pyramide du désaccord =====================
@@ -658,20 +737,32 @@ EXPERIENCES.push(
     couleur: "#3d6b4f",
     duree: "3 min",
     titre: "Qui doit prouver ?",
-    resume: "Dans un désaccord, qui doit apporter des preuves : celui qui affirme, celui qui doute, les deux, ou personne ? Dix situations.",
+    resume: "Dans un désaccord, qui doit apporter des preuves : celui qui affirme, celui qui doute, les deux, ou personne ? Au niveau 3, quelle preuve pèse le plus. Dix situations.",
     lancer(zone) {
-      // Dix situations sur vingt-six, les moins récemment vues d'abord : deux parties de suite ne se ressemblent plus
-      derouler(zone, tirerNouveaux("qui-prouve", QUI_PROUVE, 10, q => q.texte), (q, zone, fini) => {
-        zone.appendChild(el("p", "cas", q.texte));
-        zone.appendChild(el("p", "consigne", "Qui doit apporter des preuves ?"));
-        const boutons = OPTIONS_PREUVE.map((t, k) => {
+      // Niveaux 1 et 2 : qui doit prouver (QUI_PROUVE, les moins récemment vues d'abord) ; niveau 3 : quelle preuve
+      // pèse le plus (PREUVES), sur une clé de « vus » à part
+      deroulerNiveaux(zone, {
+        id: "qui-prouve", n: 10, libelle: "Situation", relancer: () => EXPERIENCES.find(x => x.id === "qui-prouve").lancer(zone),
+        tirer: niveau => niveau >= 3
+          ? Object.assign({ poids: true }, tirerSelonNiveau("qui-prouve:3", PREUVES, 1, 3, x => x.id, () => 3)[0])
+          : tirerSelonNiveau("qui-prouve", QUI_PROUVE, 1, niveau, q => q.texte)[0]
+      }, (q, zone, fini) => {
+        const options = q.poids ? OPTIONS_POIDS : OPTIONS_PREUVE;
+        if (q.poids) {
+          zone.appendChild(el("p", "consigne", q.sujet));
+          const pa = el("p", "cas"), pb = el("p", "cas");
+          pa.append(el("strong", null, T("Preuve A : ")), texteNoeud(q.a));
+          pb.append(el("strong", null, T("Preuve B : ")), texteNoeud(q.b));
+          zone.append(pa, pb, el("p", "consigne", "Quelle preuve pèse le plus ?"), el("p", "source", CONSIGNE_POIDS));
+        } else zone.append(el("p", "cas", q.texte), el("p", "consigne", "Qui doit apporter des preuves ?"));
+        const boutons = options.map((t, k) => {
           const b = boutonChoix(t, k);
           b.addEventListener("click", () => {
             boutons.forEach(x => { x.disabled = true; });
             boutons[q.reponse].classList.add("juste");
             if (k !== q.reponse) b.classList.add("faux");
             const retour = el("div", "retour-quiz");
-            retour.append(el("p", "verdict " + (k === q.reponse ? "juste" : "faux"), (k === q.reponse ? T("Juste : ") : T("Réponse : ")) + T(OPTIONS_PREUVE[q.reponse]).toLowerCase() + "."), paragraphe(q.explication));
+            retour.append(el("p", "verdict " + (k === q.reponse ? "juste" : "faux"), (k === q.reponse ? T("Juste : ") : T("Réponse : ")) + T(options[q.reponse]).toLowerCase() + "."), paragraphe(q.explication));
             zone.appendChild(retour);
             fini(k === q.reponse, retour);
           });
@@ -683,10 +774,11 @@ EXPERIENCES.push(
         ajouterExplication(zone, "La charge de la preuve", [
           "C'est à celui qui affirme d'apporter des preuves, pas aux autres de démontrer qu'il a tort. Douter n'est pas affirmer le contraire : celui qui dit « je n'en sais rien » n'a rien à prouver.",
           "Mais contester un résultat solidement établi, c'est affirmer quelque chose à son tour : il faut alors dire pourquoi les preuves existantes seraient fausses. Et pour une affaire de goût, il n'y a rien à prouver, seulement des raisons à échanger.",
-          "Face à une avalanche d'affirmations, ne courez pas après chacune : réfuter demande bien plus de temps que lancer (loi de Brandolini). Rappelez à qui revient la preuve, et examinez à fond l'affirmation la plus importante."
-        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#sophismes/brandolini", "Mitraillage d'arguments"], ["#guide/philosophie", "Outils philosophiques"]]);
+          "Face à une avalanche d'affirmations, ne courez pas après chacune : réfuter demande bien plus de temps que lancer (loi de Brandolini). Rappelez à qui revient la preuve, et examinez à fond l'affirmation la plus importante.",
+          "Toutes les preuves ne se valent pas. Pour juger un effet, une comparaison tirée au sort pèse plus qu'une observation, qui pèse plus que des témoignages ; mais un essai petit ou mal fait, une autre population ou des études discordantes font baisser ce classement. Une synthèse ne vaut que ce que valent les études qu'elle réunit."
+        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#sophismes/brandolini", "Mitraillage d'arguments"], ["#biais/regression-moyenne", "Régression vers la moyenne"], ["#sophismes/generalisation-hative", "Généralisation hâtive"], ["#guide/philosophie", "Outils philosophiques"]]);
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "qui-prouve").lancer(zone));
-      }, "Situation", { id: "qui-prouve" });
+      });
     }
   },
   // ---------------------------------------------------------------

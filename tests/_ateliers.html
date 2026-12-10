@@ -487,9 +487,26 @@ f.onload = async () => {
     // Niveau 4 : le sophisme n'est plus annoncé, « Aucun » est toujours proposé, et des arguments pièges tiennent
     w.localStorage.setItem("niveaux", JSON.stringify({ reparer: { niveau: 4, mode: "choisi" } }));
     await aller("accueil"); await aller("tests/reparer");
-    ok("réparer niveau 4 : trois sophismes et « Aucun »", visibles(".choix").length === 4 && /Aucun\s?: l.argument tient/.test(visibles(".choix")[3].textContent));
+    ok("réparer niveau 4 : quatre sophismes et « Aucun »", visibles(".choix").length === 5 && /Aucun\s?: l.argument tient/.test(visibles(".choix")[4].textContent));
     const finiRep4 = await jouer("#tests/reparer");
     ok("réparer niveau 4 : partie jusqu'au bilan", finiRep4 && textesSuspects().length === 0, textesSuspects().join());
+    // Qui doit prouver ? : niveau 3, quelle preuve pèse le plus (deux preuves, quatre réponses, consigne de « Aucune »)
+    w.localStorage.setItem("niveaux", JSON.stringify({ "qui-prouve": { niveau: 3, mode: "choisi" } }));
+    await aller("accueil"); await aller("tests/qui-prouve");
+    ok("qui-prouve niveau 3 : deux preuves, quatre réponses", /Preuve A/.test(vue().textContent) && /Preuve B/.test(vue().textContent) && visibles(".choix").length === 4 && /Aucune ne permet de conclure/.test(vue().textContent));
+    const PREUVES = w.eval("PREUVES"), repartitionQP = [0, 1, 2, 3].map(k => PREUVES.filter(x => x.reponse === k).length);
+    ok("qui-prouve niveau 3 : réponses A et B à égalité, aucune réponse majoritaire", repartitionQP[0] === repartitionQP[1] && Math.max(...repartitionQP) <= PREUVES.length / 2, repartitionQP.join());
+    ok("qui-prouve : niveaux 1 et 2 mêlent les quatre réponses", [1, 2].every(n => new Set(w.eval("QUI_PROUVE").filter(x => (x.niveau || 1) === n).map(x => x.reponse)).size === 4));
+    const finiQP = await jouer("#tests/qui-prouve");
+    ok("qui-prouve niveau 3 : partie jusqu'au bilan", finiQP && textesSuspects().length === 0, textesSuspects().join());
+    // Reformuler sans trahir : des niveaux (badge « Homme d'acier »), positions du niveau choisi
+    w.localStorage.setItem("niveaux", JSON.stringify({ reformuler: { niveau: 3, mode: "choisi" } }));
+    w.localStorage.removeItem("vus");
+    await aller("accueil"); await aller("tests/reformuler");
+    const auteursN3 = w.eval("REFORMULATIONS").filter(x => x.niveau === 3).map(x => x.auteur);
+    ok("reformuler niveau 3 : choix du niveau et position de niveau 3", !!vue().querySelector(".puces-niveau") && auteursN3.some(a => vue().textContent.includes(a)));
+    const finiRef = await jouer("#tests/reformuler");
+    ok("reformuler niveau 3 : partie jusqu'au bilan, niveau 3 enregistré", finiRef && !!((JSON.parse(w.localStorage.getItem("resultatsAteliers")).reformuler || {}).niveaux || {})[3]);
     w.localStorage.removeItem("niveaux");
     // Débat à deux avec cartes
     await aller("accueil"); await aller("tests/debat-a-deux");

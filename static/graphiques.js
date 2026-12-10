@@ -193,5 +193,5 @@ function graphiqueHasard(titre, probabilites, score, message) {
     s.appendChild(barre);
     s.appendChild(texteSvg(5 + k * larg + larg / 2, H - 6, String(k), { class: "graduation-graphique" + (k === score ? " score-joueur-texte" : ""), "text-anchor": "middle" }));
   });
-  return blocGraphique(titre, s, [T("Score"), T("Probabilité au hasard")], probabilites.map((p, k) => [k, (100 * p).toFixed(2) + PC]), null, message);
+  return blocGraphique(titre, s, [T("Score"), T("Probabilité au hasard")], probabilites.map((p, k) => [k, (100 * p).toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + PC]), null, message);
 }

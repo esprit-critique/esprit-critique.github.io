@@ -423,6 +423,10 @@ function resultatAtelier(id) {
 function afficherScore(zone, id, score, sur, texteScore, options) {
   const partie = PARTIES_EN_COURS[id];
   const niveau = partie ? niveauDePartie(partie.niveaux) : undefined;
+  // Ancien historique sans niveaux : migré avant de mesurer la maîtrise « avant ». Rangé au niveau 1 (plafond 500) par
+  // noterPartie, il comptait sinon avec le plafond de 1 000 : un 10/10 s'affichait comme une baisse (audit du 10 décembre)
+  const brut = lire("resultatsAteliers", {});
+  if (brut[id] && migrerResultat(brut[id]) !== brut[id]) ecrire("resultatsAteliers", { ...brut, [id]: migrerResultat(brut[id]) });
   const avant = maitriseAvant(id);
   const place = el("div");
   const r = noterPartie(id, score, sur, niveau, (points, bloque, limite) => { const l = lignePoints(points, bloque, limite); if (l) place.replaceWith(l); }, options);
@@ -875,12 +879,17 @@ function afficherPortrait() {
 
   // Compétences (priorité 3, note du propriétaire) : cinq compétences et trois gestes, lus dans les mesures existantes.
   // Quatre compétences reprennent la maîtrise des domaines du profil (progression.js, même échelle de 0 à 1 000) ; le
-  // transfert vient des documents « Vu ailleurs ». Sans mesure : « à mesurer », jamais un zéro qui passerait pour un score
+  // transfert vient des documents « Vu ailleurs » et des paires « Même erreur ? » du quiz. Sans mesure : « à mesurer », jamais un zéro qui passerait pour un score
   {
     const d = donneesProgression();
     const m = maitrises(d, tousLesAteliers().map(a => a.atelier.id), INDEX.size).domaines;
     const faits = typeof TRANSFERT === "undefined" ? [] : TRANSFERT.map(x => (d.transfert || {})[x.id]).filter(Boolean);
-    const transfert = faits.length >= 3 ? Math.round(1000 * faits.reduce((t, f) => t + Math.min(2, f.r), 0) / (2 * faits.length)) : 0;
+    // Un document vaut 2 (erreur nommée), une paire « Même erreur ? » juste aussi. Les paires sont corrigées du hasard
+    // (une chance sur deux : répondre au hasard donnait 500, comme une maîtrise moyenne), et les justes bornées par les
+    // vues (une sauvegarde importée [5, 9] donnait 1 800 / 1 000)
+    const [paires, pairesJustesBrutes] = d.memeErreur || [0, 0];
+    const pairesJustes = Math.max(0, 2 * Math.min(pairesJustesBrutes, paires) - paires);
+    const transfert = faits.length + paires >= 3 ? Math.round(1000 * (faits.reduce((t, f) => t + Math.min(2, f.r), 0) + 2 * pairesJustes) / (2 * (faits.length + paires))) : 0;
     const ligne = (nom, valeur, adresse) => {
       const li = el("li");
       li.append(lienVers(adresse, nom), texteNoeud(valeur ? T(" : {0} / 1 000", valeur) : T(" : à mesurer")));
@@ -1062,15 +1071,17 @@ function afficherPortrait() {
   // 11 ter. Transfert : documents « Vu ailleurs » de l'accueil (app.js, carteVuAilleurs), sur des notions bien retenues
   const transfert = typeof TRANSFERT === "undefined" ? [] : TRANSFERT.filter(d => lire("transfert", {})[d.id]).map(d => [d, lire("transfert", {})[d.id].r]);
   const fautifs = transfert.filter(([d]) => !d.saine), sains = transfert.filter(([d]) => d.saine);
-  if (transfert.length >= SEUIL_PORTRAIT) {
+  const [paires, pairesJustes] = lire("memeErreur", [0, 0]);
+  if (transfert.length + paires >= SEUIL_PORTRAIT) {
     const liste = el("ul", "liste-simple");
     liste.append(el("li", null, T("Erreurs reconnues et nommées : {0} sur {1}", fautifs.filter(x => x[1] === 2).length, fautifs.length)),
       el("li", null, T("Erreurs vues sans pouvoir les nommer : {0}", fautifs.filter(x => x[1] === 1).length)),
-      el("li", null, T("Documents sains reconnus : {0} sur {1}", sains.filter(x => x[1] === 2).length, sains.length)));
+      el("li", null, T("Documents sains reconnus : {0} sur {1}", sains.filter(x => x[1] === 2).length, sains.length)),
+      el("li", null, T("Paires « Même erreur ? » bien jugées : {0} sur {1}", Math.min(pairesJustes, paires), paires)));
     const bloc = el("div");
     bloc.append(liste, paragraphe("Reconnaître une notion hors de sa fiche, dans un message ou une publicité, des jours après l'avoir apprise : c'est le transfert, le but de tout entraînement.", "source"));
     ajouter("Transfert", "#8a5a2b", "#accueil", bloc);
-  } else ajouter("Transfert", "#8a5a2b", "#accueil", null, "Reconnaissez-vous les notions apprises quand elles surgissent ailleurs, sans être annoncées ? Les documents « Vu ailleurs » de l'accueil viennent avec les notions bien retenues.");
+  } else ajouter("Transfert", "#8a5a2b", "#accueil", null, "Reconnaissez-vous les notions apprises quand elles surgissent ailleurs, sans être annoncées ? Les documents « Vu ailleurs » de l'accueil viennent avec les notions bien retenues ; les séries « Même erreur ? » du quiz comptent aussi.");
 
   // 12. Repérer les sophismes (le débat truqué)
   const debats = lire("debats", []);

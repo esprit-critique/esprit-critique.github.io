@@ -47,7 +47,7 @@ EN_AJOUTER([
   ["« Fabriquer un résultat » terminé : voir comment on fabrique une découverte.", "“Manufacture a result” completed: seeing how a discovery is manufactured."],
   ["Oreille fine", "Keen ear"],
   ["Une sensibilité d′ d'au moins 2 à chacun de vos trois derniers débats : une très bonne distinction entre sophismes et répliques recevables.", "A sensitivity d′ of at least 2 in each of your last three debates: a very good distinction between fallacies and acceptable replies."],
-  ["« Reformuler sans trahir » terminé au niveau 2 ou plus.", "“Rephrase without betraying” completed at level 2 or above."],
+  ["« Reformuler sans trahir » réussi à moitié au moins, au niveau 2 ou plus.", "“Rephrase without betraying”: at least half right, at level 2 or above."],
   ["Bingo", "Bingo"],
   ["Une ligne complète au bingo des sophismes.", "A complete line in fallacy bingo."],
   ["Sur le terrain", "In the field"],
