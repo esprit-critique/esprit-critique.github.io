@@ -979,6 +979,9 @@ f.onload = async () => {
     ok("vrai ou faux : identifiants uniques", new Set(vf.map(x => x.id)).size === vf.length);
     ok("étalonnage : identifiants uniques", new Set(w.eval("ETALONNAGE").map(x => x.id)).size === w.eval("ETALONNAGE.length"));
     ok("monde : bonnes réponses dans les options", w.eval("MONDE").every(m => m.options[m.juste] !== undefined));
+    // Audit des motifs n° 16 : options rangées par valeur croissante ; la bonne n'était la plus petite que 19 fois sur 151
+    const rangsMonde = [0, 1, 2].map(k => w.eval("MONDE").filter(m => m.options.length === 3 && m.juste === k).length), nMonde = rangsMonde.reduce((a, b) => a + b, 0);
+    ok("monde : la bonne réponse n'est ni la plus petite, ni celle du milieu, ni la plus grande dans plus de 40 % des questions", rangsMonde.every(n => n <= 0.4 * nMonde), rangsMonde.join(" / "));
     const liens = w.eval("[...PROBLEMES, ...EXPERIENCES_PENSEE].flatMap(p => p.liens || []).map(l => l[0])").concat(
       [...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href")));
     const casses = liens.filter(h => {
