@@ -54,7 +54,7 @@ grep -v 'http-equiv="Content-Security-Policy"' static/index.html > static/_site.
 sed -e 's/^const GRAND_TEST_VISIBLE = false;$/const GRAND_TEST_VISIBLE = true;/' -e 's/^const GRAND_TEST_ESSAI = false;$/const GRAND_TEST_ESSAI = true;/' \
   static/grand-test.js > static/_grand-test-essai.js
 sed 's/src="grand-test.js"/src="_grand-test-essai.js"/' static/_site.html > static/_site-grand.html
-# Copie d'essai de la pièce du jour : PIECE_VISIBLE à true ; la version publiée garde false (vérifié par le banc « piece »)
+# Copie d'essai de la pièce du jour : PIECE_VISIBLE forcé à true (sans effet depuis que la pièce est publiée, où il vaut déjà true)
 sed 's/^const PIECE_VISIBLE = false;$/const PIECE_VISIBLE = true;/' static/piece.js > static/_piece-essai.js
 sed 's/src="piece.js"/src="_piece-essai.js"/' static/_site.html > static/_site-piece.html
 # Copie d'essai de la synchronisation : coffre pointé sur le serveur local (serveur/serveur-local.mjs) ; rien n'est modifié dans static/
