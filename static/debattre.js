@@ -1176,7 +1176,7 @@ EXPERIENCES.push(
         const { d } = dPrime(detections, sophismes, fausses, recevables);
         noterPartieEntiere("debat-truque", niveau, resultats.map(x => x.sophisme === x.alerte));
         const historique = lire("debats", []);
-        historique.push({ j: aujourdHui(), d: Number(d.toFixed(2)), det: detections, s: sophismes, fa: fausses, r: recevables });
+        historique.push({ j: aujourdHui(), d: Number(d.toFixed(2)), det: detections, s: sophismes, fa: fausses, r: recevables, id: debat.id });
         ecrire("debats", historique.slice(-30));
         afficherScore(zone, "debat-truque", justes, resultats.length);
         const liste = el("ul", "liste-simple");

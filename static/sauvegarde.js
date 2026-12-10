@@ -52,7 +52,7 @@ const SCHEMAS_SAUVEGARDE = {
   certitudeQuiz: "booleen",
   certitudes: ["dico", "paire", 10],
   erreursSures: ["liste", { cle: "fiche", j: "jour" }, 200],
-  debats: ["liste", { j: "jour", d: "nombre", det: "entier", s: "entier", fa: "entier", r: "entier" }, 200],
+  debats: ["liste", { j: "jour", d: "nombre", det: "entier", s: "entier", fa: "entier", r: "entier", id: "texte" }, 200],
   logique: ["liste", { j: "jour", l: "nombre", c: "nombre", rejet: "booleen", fautif: "booleen" }, 200],
   etudes: ["liste", { j: "jour" }, 200],
   previsions: ["liste", { id: "id", texte: "texte", p: "nombre", echeance: "jour", creee: "jour" }, 1000],

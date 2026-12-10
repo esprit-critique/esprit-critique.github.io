@@ -54,6 +54,12 @@ f.onload = async () => {
     const prev = (ecart, jours) => Array.from({ length: 10 }, (_, k) => ({ id: "p" + k, texte: "x", p: 90, issue: "oui", creee: 100 + (k % jours), echeance: 100 + (k % jours) + ecart }));
     const prevOk = l => ev("distinctionsObtenues")({ previsions: l, ateliers: [], aujourdhui: 200, categorieDe: () => "" }).includes("previsionniste");
     ok("audit A2 : « Prévisionniste » refusé pour des prévisions du jour même, ou faites en un seul jour ; accordé sinon", !prevOk(prev(0, 5)) && !prevOk(prev(7, 1)) && prevOk(prev(7, 5)));
+    // Motif T10 : « Oreille fine » seulement pour trois débats joués pour la première fois (rejouer des débats appris la donnait)
+    const oreille = l => ev("distinctionsObtenues")({ debats: l, ateliers: [], aujourdhui: 200, categorieDe: () => "" }).includes("oreille-fine");
+    const deb = (id, d = 2.5) => ({ j: 100, d, det: 4, s: 4, fa: 0, r: 8, id });
+    ok("motif T10 : « Oreille fine » pour trois nouveaux débats, pas pour un débat rejoué ni une partie sans id",
+      oreille([deb("a"), deb("b"), deb("c")]) && oreille([deb("a"), deb("b"), deb("c"), deb("d")]) && !oreille([deb("a"), deb("b"), deb("c"), deb("a")]) && !oreille([deb("b"), deb("b"), deb("c")])
+      && !oreille([deb("a"), deb("b"), deb(undefined)]) && !oreille([deb("a"), deb("b"), deb("c", 1.5)]));
     // Audit A4 : étalonnage par le score de Brier ; annoncer 50 % partout et répondre au hasard ne rapporte plus rien
     ok("audit A4 : « 50 % » partout avec moitié de réussite → 0 (l'ancien écart donnait 1 000)", Math.round(ev("maitriseEtalonnage")({ confiance: { 50: [40, 20] } })) === 0);
     ok("audit A4 : 99 % et toujours juste sur 40 réponses → 1 000 ; se tromper exprès en annonçant 70 % fait baisser", Math.round(ev("maitriseEtalonnage")({ confiance: { 99: [40, 40] } })) === 1000
