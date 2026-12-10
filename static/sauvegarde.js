@@ -22,7 +22,7 @@ const SCH_MONTY = { garder: "paire", changer: "paire", "!": ["garder", "changer"
 
 const SCHEMAS_SAUVEGARDE = {
   acquis: ["liste", "fiche", 500],
-  memoire: ["dico", { b: "entier", d: "jour", n: "entier", j: "entier" }, 500, "fiche"],
+  memoire: ["dico", { b: "boite", d: "jour", n: "entier", j: "entier" }, 500, "fiche"],
   records: ["dico", "nombre", 100],
   activite: ["liste", "jour", 2000],
   jour: { jour: "jour", choix: "id" },
@@ -73,7 +73,7 @@ const SCHEMAS_SAUVEGARDE = {
   grandTest: ["dico", "libre", 1000],
   reglages: { animations: "texte", sobre: "booleen", pause: "booleen" },
   fichesLues: ["liste", "fiche", 500],
-  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500, "jour"], meilleure: "nombre", depuis: "jour", grade: "entier" },
+  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500, "jour"], meilleure: "nombre", depuis: "jour", grade: "grade" },
   lucidite: { total: "nombre", jours: ["dico", "nombre", 200, "jour"], compteurs: ["dico", "libre", 200], uniques: ["dico", "nombre", 2000],
     journal: ["liste", ["liste", "libre", 3], 60], rattrapage: "nombre", rattrapageVu: "booleen", cumuls: ["dico", "entier", 20] },
   distinctions: { obtenues: ["liste", "texte", 100], drapeaux: { embleme: "booleen", illusions: ["liste", "texte", 50], secrets: ["liste", "texte", 50] } },
@@ -106,6 +106,9 @@ function nettoyerSauvegarde(schema, v, profondeur = 0, contexte = {}) {
   if (typeof schema === "string") switch (schema) {
     case "entier": return entier(0, 1e9);
     case "jour": return entier(0, 1e6);
+    // Bornes propres (audit du 10 décembre 2026, T9) : boîte de révision 0 à 5, rang d'un grade existant
+    case "boite": return entier(0, 5);
+    case "grade": return entier(0, typeof GRADES === "undefined" ? 1e9 : GRADES.length - 1);
     case "nombre": return typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 1e12 ? v : undefined;
     case "texte": return typeof v === "string" && v.length <= SAUVEGARDE_BORNES.texte ? v : undefined;
     case "booleen": return typeof v === "boolean" ? v : undefined;

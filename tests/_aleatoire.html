@@ -105,6 +105,9 @@ f.onload = async () => {
     const jours = V({ maitrise: { jours: { toString: [1], "1e400": [2], "01": [3], "12": [400, 1, 2, 3, 4, 5] }, meilleure: 0 }, lucidite: { total: 5, jours: { valueOf: 3, "7": 5 } } });
     ok("validateur : seules les clés de jour canoniques sont gardées", Object.keys(jours.valides.maitrise.jours).join() === "12" && Object.keys(jours.valides.lucidite.jours).join() === "7",
       JSON.stringify(jours.valides.maitrise) + " " + JSON.stringify(jours.valides.lucidite));
+    const bornes = V({ memoire: { "biais:halo": { b: 9, d: 1, n: 1, j: 1 }, "biais:ancrage": { b: 5, d: 1, n: 1, j: 1 } }, maitrise: { jours: {}, meilleure: 0, grade: 99 } });
+    ok("validateur : boîte au-delà de 5 et grade inexistant écartés", bornes.valides.memoire["biais:halo"].b === undefined && bornes.valides.memoire["biais:ancrage"].b === 5 && bornes.valides.maitrise.grade === undefined,
+      JSON.stringify(bornes.valides.memoire) + " " + JSON.stringify(bornes.valides.maitrise));
     ok("maîtrise : une clé de jour abîmée déjà enregistrée est écartée sans erreur",
       (() => { try { const e = w.eval("photographier")({ jours: { toString: [1], "01": 5, 3: [100] } }, 4, { globale: 200, domaines: {} }); return Object.keys(e.jours).join() === "3,4"; } catch (x) { return false; } })());
 
