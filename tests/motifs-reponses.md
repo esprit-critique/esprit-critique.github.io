@@ -50,12 +50,12 @@ Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de
 - [x] T5. Niveau choisi librement : « Homme d'acier » obtenu par une partie abandonnée (`cloreAbandon`) ; multiplicateur
       de points au niveau 5 même à 50 %.
 - [x] T6. (11 décembre : réponse déjà enregistrée gardée) Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
-- [ ] T7. Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
+- [x] T7. (11 décembre : tentative enregistrée dès le début) Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
 - [x] T8. (vérifié le 11 décembre : « Même erreur ? » est compté à chaque réponse, « Notion → situation » ne compte nulle part, le chrono garde un record maximal : abandonner n'apporte rien) Séries non sauvegardées (« Même erreur ? », « Notion → situation », chrono) : on abandonne les mauvaises.
 - [x] T9. (11 décembre : schémas « boite » et « grade ») Import : boîtes > 5 et grade hors de `GRADES` acceptés (risque assumé, bornes à ajouter).
 - [ ] T10. Distinctions faciles par mémorisation (duels, 12 débats).
 - [x] D3. Parts de hasard (monde, classiques, qui-prouve, axe A ; graphiques et citations : à revoir) de la maîtrise fausses : monde (3 choix, c = 0,25), graphiques, classiques, citations,
       qui-prouve (trop sévère), Grand test axe A (0,3125 réel). Calculer c sur les questions posées.
-- [ ] D4. Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
+- [x] D4. (11 décembre : « une seule tentative » vrai pour le défi du jour depuis T7 ; correctionPaire corrigée le 10 ; « on ne peut pas deviner » est un commentaire, juste pour le nombre et la place des saines) Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
       même famille » faux pour ad-hominem (`correctionPaire`).
 - [ ] D5. Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».

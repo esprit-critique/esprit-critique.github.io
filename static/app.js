@@ -1126,6 +1126,9 @@ function carteDefiDuJour() {
     // Partie en cours : le changement de jour (minuit, retour sur la page) attend qu'elle soit finie pour redessiner
     carte.classList.add("partie-en-cours");
     carte.append(el("p", "surtitre", "Défi du jour"), zone);
+    // La tentative compte dès le début (0 / 10 si la partie est quittée) : sinon, recharger la page après avoir lu les
+    // corrections permettait de rejouer le défi en connaissant les réponses (audit du 10 décembre 2026, T7)
+    ecrire("defiJour", { jour, score: 0 });
     derouler(zone, questionsDuDefi(jour), questionDeDefi, resultats => {
       carte.classList.remove("partie-en-cours");
       const score = resultats.filter(Boolean).length;
