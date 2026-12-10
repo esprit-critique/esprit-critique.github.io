@@ -68,6 +68,29 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       de Galton d'un thème avait déjà #chiffres/melange/<thème>) (lien direct partageable vers un exercice précis), à
       choisir selon la priorité (note du 7 décembre 2026).
 
+## Remarques du 10 décembre 2026 (captures iPhone), classées
+
+Priorité A, défauts à corriger d'abord :
+- [ ] Score face au hasard (fin de quiz) : « 10 sur 10 ou mieux » au score maximal, « environ moins d'une fois » ;
+      pourcentages du tableau avec un point au lieu de la virgule (`toFixed`, graphiques.js).
+- [ ] Transfert : les séries « Même erreur ? » doivent compter dans la mesure du transfert (le portrait y renvoie,
+      mais ne compte que « Vu ailleurs »). Décision du propriétaire.
+- [ ] Pièces : « Vos records » collé aux deux boutons au-dessus (espacement).
+- [ ] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
+
+Priorité B, ajouts décidés par le propriétaire :
+- [ ] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de
+      niveaux. Décision : ajouter des niveaux à l'atelier (positions réparties par difficulté), garder la condition.
+- [ ] Quiz inverse : mode « Notion → situation » (la notion est donnée, choisir la situation qui l'illustre),
+      sous « Autres façons de jouer ».
+
+Pas un défaut : flou en haut de l'écran dans le signet de l'écran d'accueil de l'iPhone, seulement quand le contenu
+défile sous la barre d'état (même comportement que Safari).
+
+Décisions du 10 décembre 2026 sur la liste restante : Cloudflare Web Analytics, plus tard ; second bug du 7 décembre,
+abandonné (le propriétaire le signalera s'il le revoit) ; « Raisonnement ouvert et collectif » centré sur « changer
+d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et cas célèbres variés gardés, à classer.
+
 ## Dernière priorité
 
 - [ ] Plus de situations saines, et plus proches des situations fautives : même décor, même tournure, une seule
