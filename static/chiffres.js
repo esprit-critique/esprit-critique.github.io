@@ -1616,7 +1616,7 @@ const NOMBRES_POINTS = { 1: [18, 22, 27, 33, 40, 48, 60, 75], 2: [40, 55, 75, 90
 function partiePoints(zone, avecRepere) {
   const niveau = niveauAtelier("points").niveau;
   const nombres = melanger(NOMBRES_POINTS[niveau]).map(n => n + Math.floor(Math.random() * 8));
-  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduit = animationsReduites();   // réglage du site et préférence du système (app.js)
   // Plus le niveau est haut, plus le nuage est dense et bref (1,5 s ; 1 s au niveau 3 et 4 ; 0,75 s au niveau 5)
   const duree = reduit ? 1500 : { 3: 1000, 4: 1000, 5: 750 }[niveau] || 1500;
   const ecartMinimal = niveau >= 3 ? 36 : 81;   // carré de la distance minimale entre deux points

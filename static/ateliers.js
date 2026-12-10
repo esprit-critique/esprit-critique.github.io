@@ -196,7 +196,7 @@ function montrer(retour) {
   const bas = retour.firstChild.getBoundingClientRect().bottom;
   const hauteurNav = window.innerWidth < 760 ? 70 : 0;
   if (bas > window.innerHeight - hauteurNav) {
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduit = animationsReduites();   // réglage du site et préférence du système (app.js)
     window.scrollBy({ top: bas - window.innerHeight + hauteurNav + 80, behavior: reduit ? "auto" : "smooth" });
     // Fin approximative du défilement doux : Safari ne l'interrompt pas quand remonter() défile ensuite
     if (!reduit) montrer.fin = performance.now() + 700;

@@ -245,7 +245,7 @@ function partieChrono(zone, options) {
     zone.append(el("p", "consigne", T("{0} : 60 secondes. Une bonne réponse rapporte 1 point, une erreur en retire 2.", T(options.titre))), b);
     return;
   }
-  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduit = animationsReduites();   // réglage du site et préférence du système (app.js)
   let score = 0, bonnes = 0, erreurs = 0, reste = 60, termine = false;
   const temps = el("p", "chrono-temps"), points = el("p", "chrono-points");
   const tete = el("div", "chrono-tete");
