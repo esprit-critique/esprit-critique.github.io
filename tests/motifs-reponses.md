@@ -18,7 +18,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 6. Défi libre rejouable à l'identique (`#defi/<graine>`) : 10/10 et 20 points à chaque fois.
 - [x] 7. « Vrai ou faux ? » : toujours 6 vrais et 6 faux, comptables : 64,3 % ; la dernière est certaine.
 - [x] 8. (11 décembre : 15 fidèles reformulées et 18 hommes de paille réécrits avec les mots de l'auteur, grossis ; fidèle la plus proche 4 fois sur 30 ; reste : l'acier est la 2e plus longue dans 17 cas sur 30, 57 % une fois le hors-sujet écarté) « Reformuler » : la fidèle reprend les mots de la position (14 sur 15) ; l'acier est souvent la 2e plus longue.
-- [ ] 9. (12 décembre, en partie : à « Nommer », chaque leurre amène ses voisins ; « l'option la plus reliée » passe de
+- [ ] 9. (10 décembre, en partie : à « Nommer », chaque leurre amène ses voisins ; « l'option la plus reliée » passe de
       39 à 17 % au niveau 3 (hasard 20 %) et de 54 à 29 % au niveau 4 (hasard 17 %) ; le reste vient du brief, qui veut
       deux voisins de la bonne réponse ; banc `piece-moteur`. Restent : rôles concentrés et « non établie » (52 % au niveau 3, 60 % au niveau 4), qui viennent des rôles et des effets du catalogue : à traiter avec sa relecture par le propriétaire. `PIECE_VERSION` gardé : la hausser changerait toutes les pièces, celle du jour comprise ; seule la reprise d'une pièce jouée le jour de la mise à jour peut montrer un nom choisi absent des choix) Pièce : rôles piégés concentrés (axe de la figure 84 %, slogan 75 %…), « non établie » juste 51 à 60 %,
       bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
@@ -29,7 +29,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
 - [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).
 - [x] 15. (11 décembre : une ouverture fallacieuse (football) et deux fins fallacieuses (cantine, bibliothèque)) Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
-- [ ] 16. Mineurs (11 décembre : MONDE rééquilibré, 49 / 53 / 49, banc. 12 décembre : « Réparer », conclusion
+- [ ] 16. Mineurs (11 décembre : MONDE rééquilibré, 49 / 53 / 49, banc. 10 décembre : « Réparer », conclusion
       abandonnée allongée (plus courte 12 fois sur 40 au lieu de 40, banc) ; « Qui doit prouver ? », chaque réponse deux
       ou trois fois par partie (banc) ; PROBLEMES, deux leurres prudents mais faux (coffrets, au moins un six). Restent :
       syllogismes du Grand test, où « jamais » est toujours valide et « certains » toujours invalide ; il faudrait une
