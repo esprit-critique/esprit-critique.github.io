@@ -741,11 +741,14 @@ EXPERIENCES.push(
     lancer(zone) {
       // Niveaux 1 et 2 : qui doit prouver (QUI_PROUVE, les moins récemment vues d'abord) ; niveau 3 : quelle preuve
       // pèse le plus (PREUVES), sur une clé de « vus » à part
+      // Chaque réponse revient deux ou trois fois par partie : « celui qui affirme » répondait à 38 % des situations, et
+      // le choisir toujours rapportait plus que le hasard
+      const plan = melanger([0, 1, 2, 3, 0, 1, 2, 3, ...melanger([0, 1, 2, 3]).slice(0, 2)]);
       deroulerNiveaux(zone, {
         id: "qui-prouve", n: 10, libelle: "Situation", relancer: () => EXPERIENCES.find(x => x.id === "qui-prouve").lancer(zone),
-        tirer: niveau => niveau >= 3
+        tirer: (niveau, i) => niveau >= 3
           ? Object.assign({ poids: true }, tirerSelonNiveau("qui-prouve:3", PREUVES, 1, 3, x => x.id, () => 3)[0])
-          : tirerSelonNiveau("qui-prouve", QUI_PROUVE, 1, niveau, q => q.texte)[0]
+          : tirerSelonNiveau("qui-prouve", QUI_PROUVE.filter(q => q.reponse === plan[i % plan.length]), 1, niveau, q => q.texte)[0] || tirerSelonNiveau("qui-prouve", QUI_PROUVE, 1, niveau, q => q.texte)[0]
       }, (q, zone, fini) => {
         const options = q.poids ? OPTIONS_POIDS : OPTIONS_PREUVE;
         if (q.poids) {

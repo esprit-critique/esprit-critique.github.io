@@ -424,6 +424,9 @@ f.onload = async () => {
     // ni par le vocabulaire (l'accusation disait presque toujours « sophisme »)
     const plusLongue = REP.filter(x => [x.autre[0], x.acc, x.concl].every(t => t.length < x.rep[0].length)).length;
     ok("réparer : la réparation n'est la plus longue que dans un tiers des cas au plus", plusLongue <= REP.length / 3, plusLongue + " / " + REP.length);
+    // La conclusion abandonnée était la plus courte 40 fois sur 40 : on l'écartait sans lire
+    const conclCourte = REP.filter(x => [x.rep[0], x.autre[0], x.acc].every(t => t.length > x.concl.length)).length;
+    ok("réparer : la conclusion abandonnée n'est la plus courte que dans un tiers des cas au plus", conclCourte <= REP.length / 3, conclCourte + " / " + REP.length);
     ok("réparer : aucune réécriture ne contient le mot « sophisme »", REP.every(x => ![x.rep[0], x.autre[0], x.acc, x.concl].some(t => /sophism/i.test(t))));
     const PIEGES = w.eval("PIEGES_REPARER"), idsS = new Set(w.eval("SOPHISMES").map(f => f.id));
     ok("réparer : au moins 8 arguments pièges, chacun proche d'un sophisme existant", PIEGES.length >= 8 && PIEGES.every(x => x.id && x.arg && x.pourquoi && idsS.has(x.ressemble)) && new Set(PIEGES.map(x => x.id)).size === PIEGES.length);
@@ -501,6 +504,17 @@ f.onload = async () => {
     ok("qui-prouve : niveaux 1 et 2 mêlent les quatre réponses", [1, 2].every(n => new Set(w.eval("QUI_PROUVE").filter(x => (x.niveau || 1) === n).map(x => x.reponse)).size === 4));
     const finiQP = await jouer("#tests/qui-prouve");
     ok("qui-prouve niveau 3 : partie jusqu'au bilan", finiQP && textesSuspects().length === 0, textesSuspects().join());
+    // Niveau 1 : chaque réponse deux ou trois fois par partie (« celui qui affirme » répondait à 38 % des situations)
+    w.localStorage.setItem("niveaux", JSON.stringify({ "qui-prouve": { niveau: 1, mode: "choisi" } }));
+    await aller("accueil"); await aller("tests/qui-prouve");
+    const bonnesQP = [];
+    for (let k = 0; k < 10 && visibles(".choix").length === 4; k++) {
+      visibles(".choix")[0].click(); await pause(20);
+      bonnesQP.push([...vue().querySelectorAll(".choix")].findIndex(b => b.classList.contains("juste")));
+      const s = visibles("[data-suivant]")[0]; if (s) { s.click(); await pause(20); }
+    }
+    const parReponse = [0, 1, 2, 3].map(r => bonnesQP.filter(x => x === r).length);
+    ok("qui-prouve niveau 1 : chaque réponse deux ou trois fois par partie", bonnesQP.length === 10 && parReponse.every(c => c >= 2 && c <= 3), parReponse.join());
     // Reformuler sans trahir : des niveaux (badge « Homme d'acier »), positions du niveau choisi
     // Audit du 10 décembre 2026 : dix positions par niveau (cinq s'épuisaient en une partie) ; la version fidèle n'est
     // pas celle qui reprend le plus de mots de la position (motif n° 8 : 14 fois sur 15)
