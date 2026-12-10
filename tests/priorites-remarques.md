@@ -71,12 +71,12 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 ## Remarques du 10 décembre 2026 (captures iPhone), classées
 
 Priorité A, défauts à corriger d'abord :
-- [ ] Score face au hasard (fin de quiz) : « 10 sur 10 ou mieux » au score maximal, « environ moins d'une fois » ;
+- [x] Score face au hasard (fin de quiz) : « 10 sur 10 ou mieux » au score maximal, « environ moins d'une fois » ;
       pourcentages du tableau avec un point au lieu de la virgule (`toFixed`, graphiques.js).
-- [ ] Transfert : les séries « Même erreur ? » doivent compter dans la mesure du transfert (le portrait y renvoie,
-      mais ne compte que « Vu ailleurs »). Décision du propriétaire.
-- [ ] Pièces : « Vos records » collé aux deux boutons au-dessus (espacement).
-- [ ] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
+- [x] Transfert : les séries « Même erreur ? » doivent compter dans la mesure du transfert (le portrait y renvoie,
+      mais ne compte que « Vu ailleurs »). Décision du propriétaire. Fait : clé memeErreur [vues, justes].
+- [x] Pièces : « Vos records » collé aux deux boutons au-dessus (espacement).
+- [x] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
 
 Priorité B, ajouts décidés par le propriétaire :
 - [ ] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de

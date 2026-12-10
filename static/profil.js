@@ -1345,8 +1345,15 @@ function blocFaceAuHasard(score, n, p) {
   const auMoins = auMoinsAuHasard(score, n, p);
   const bloc = el("div", "face-au-hasard");
   const sur1000 = auMoins * 1000;
-  const phrase = sur1000 >= 10 ? T("En répondant au hasard, on obtient {0} sur {1} ou mieux environ {2} fois sur 100.", score, n, Math.round(auMoins * 100))
-    : T("En répondant au hasard, on obtient {0} sur {1} ou mieux environ {2} fois sur 1 000 ({3} %).", score, n, sur1000 < 1 ? T("moins d'une") : Math.round(sur1000), (auMoins * 100).toLocaleString(LOCALE, { maximumFractionDigits: 2 }));
+  // Score maximal : « ou mieux » n'a pas de sens ; en dessous d'une fois sur 1 000, « environ » non plus
+  const pc = (auMoins * 100).toLocaleString(LOCALE, { maximumSignificantDigits: 2 });
+  const phrase = score < n
+    ? (sur1000 >= 10 ? T("En répondant au hasard, on obtient {0} sur {1} ou mieux environ {2} fois sur 100.", score, n, Math.round(auMoins * 100))
+      : sur1000 >= 1 ? T("En répondant au hasard, on obtient {0} sur {1} ou mieux environ {2} fois sur 1 000 ({3} %).", score, n, Math.round(sur1000), pc)
+      : T("En répondant au hasard, on obtient {0} sur {1} ou mieux moins d'une fois sur 1 000 ({2} %).", score, n, pc))
+    : (sur1000 >= 10 ? T("En répondant au hasard, on obtient {0} sur {1} environ {2} fois sur 100.", score, n, Math.round(auMoins * 100))
+      : sur1000 >= 1 ? T("En répondant au hasard, on obtient {0} sur {1} environ {2} fois sur 1 000 ({3} %).", score, n, Math.round(sur1000), pc)
+      : T("En répondant au hasard, on obtient {0} sur {1} moins d'une fois sur 1 000 ({2} %).", score, n, pc));
   // Seuils usuels de 5 % et 1 % : en dessous, le hasard seul explique mal le score
   const message = auMoins < 0.01 ? T("Le hasard seul n'explique presque jamais un tel score.") : auMoins < 0.05 ? T("Le hasard seul explique rarement un tel score.")
     : T("Ce score reste à la portée du hasard : à lui seul, il ne prouve pas encore un savoir-faire.");

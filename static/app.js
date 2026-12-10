@@ -104,10 +104,10 @@ INDEX.forEach(({ fiche }, cle) => {
 const $ = id => document.getElementById(id);
 
 // Typographie française (pas appliquée à la page anglaise) : espace fine insécable avant ; : ! ? % » et après «,
-// pour que la ponctuation ne se retrouve jamais seule en début de ligne
+// pour que la ponctuation ne se retrouve jamais seule en début de ligne ; espace insécable avant « € »
 function typo(texte) {
   if (LANGUE === "en") return String(texte); // anglais : ponctuation sans espace fine, milliers avec virgule
-  return String(texte).replace(/ ([;:!?%»])/g, " $1").replace(/« /g, "« ").replace(/(\d) (?=\d{3}\b)/g, "$1 ");
+  return String(texte).replace(/ ([;:!?%»])/g, " $1").replace(/ €/g, " €").replace(/« /g, "« ").replace(/(\d) (?=\d{3}\b)/g, "$1 ");
 }
 
 // Crée un élément HTML avec une classe et un texte (textContent : aucun risque d'injection)
@@ -226,14 +226,14 @@ const CLES_SAUVEGARDE = [
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
   "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "devinHabitudes", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
-  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance", "transfert"
+  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance", "transfert", "memeErreur"
 ];
 
 // Forme attendue de chaque clé, pour vérifier une sauvegarde importée : une valeur d'une autre forme
 // (un texte à la place d'un tableau…) bloquerait le site au chargement suivant. Elle est donc ignorée.
 const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit", "imprevisible",
-    "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces"],
+    "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces", "memeErreur"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
     "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance", "transfert"],
   nombre: ["objectif", "jourMax"],
@@ -2318,6 +2318,7 @@ function afficherQuiz() {
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
     // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
     if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || q.paire || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    if (q.paire) { const [n, k] = lire("memeErreur", [0, 0]); ecrire("memeErreur", [n + 1, k + (juste ? 1 : 0)]); }
     if (certitude) noterCertitude(q.saine || q.paire || demi ? null : cle, certitude, juste || demi);
     compteur.textContent = nombreBonnes(quiz.bonnes);
     sauverQuizEnCours();

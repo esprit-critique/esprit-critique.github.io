@@ -235,11 +235,13 @@ f.onload = async () => {
     ok("même erreur : 10 paires de deux situations différentes, deux réponses", serieM.length === 10 && serieM.every(q => q.paire && q.paire.cas && q.paire.cas !== q.cas && q.options.length === 2));
     ok("même erreur : jamais une paire de notions voisines", serieM.every(q => q.paire.fiche === q.fiche || !(w.eval("PROCHES").get(w.eval("cleFiche")(q.type, q.fiche)) || new Set()).has(w.eval("cleFiche")(q.type, q.paire.fiche))));
     ok("même erreur : situations A et B affichées", vue().querySelectorAll(".carte .cas").length >= 2 && /Situation B/.test(vue().textContent));
+    w.eval('effacer("memeErreur")');
     const memAvantM = JSON.stringify(w.eval("memoire"));
     const attendueM = w.eval("reponseAttendue(quiz.serie[0])");
     [...vue().querySelectorAll(".choix")].find(b => b.textContent.includes(attendueM.nom)).click();
     vue().querySelectorAll(".certitude [data-niveau]")[0].click();
     ok("même erreur : bonne réponse corrigée avec la ou les notions, sans toucher aux boîtes", /Bonne réponse/.test(vue().querySelector(".verdict").textContent) && vue().querySelectorAll(".retour-quiz a[href^='#biais/'], .retour-quiz a[href^='#sophismes/']").length >= 1 && JSON.stringify(w.eval("memoire")) === memAvantM);
+    ok("même erreur : la paire compte pour le transfert (memeErreur)", w.localStorage.getItem("memeErreur") === "[1,1]");
     await aller("quiz/tout");
     // Paragraphe d'analyse du portrait (analysePortrait) : trois profils types et le texte attendu pour chacun
     const PROFILS_PORTRAIT = {

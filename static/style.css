@@ -391,7 +391,8 @@ main { min-height: 100svh; }
 /* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais · Social ») */
 :is(.etiquette, .resultat-genre, .surtitre, .tirage-libelle, .programme-etat, .etape-etat, .pdj-etiquette, .pdj-rubrique, .pdj-intertitre)::first-letter { text-transform: uppercase; }
 
-h3.titre-bloc {
+/* .carte h2 (marge nulle) l'emporterait sinon : « Vos records » des pièces collé aux boutons */
+h3.titre-bloc, .carte h2.titre-bloc {
   font-family: var(--titre);
   font-size: 21px;
   margin: 28px 0 12px;
