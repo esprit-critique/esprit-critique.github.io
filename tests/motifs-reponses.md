@@ -22,7 +22,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
       bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
 - [x] 10. (en partie : places tirées au hasard ; l'événement « surprenant » reste souvent le plus récent, c'est le propos de ces paires) Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
       1, 4, 7, 10 d'« Avant ou après ? ».
-- [ ] 11. Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
+- [x] 11. (11 décembre : statuts répartis par partie, 3/3/1/1, part de hasard 0,375 ; l'indice « auteur à qui l'on prête tout » reste, il fait partie de ce que le jeu enseigne) Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
 - [x] 12. (11 décembre : paire « différentes » choisie la plus ressemblante, mots et forme ; banc) « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
 - [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
 - [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).

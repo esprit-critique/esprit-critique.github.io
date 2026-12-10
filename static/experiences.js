@@ -1268,9 +1268,13 @@ const EXPERIENCES = [
     lancer(zone) {
       const statuts = [["authentique", "Authentique : la formule est de lui"], ["empruntee", "Empruntée : il reprenait une formule plus ancienne"], ["deformee", "Déformée : l'original est différent"], ["apocryphe", "Inventée ou mal attribuée"]];
       const verdicts = { authentique: "Authentique.", empruntee: "Empruntée.", deformee: "Déformée.", apocryphe: "Inventée ou mal attribuée." };
+      // Statuts répartis dans la partie (3 authentiques, 3 inventées, 1 déformée, 1 empruntée, dans un ordre tiré) : tirées
+      // au hasard, près de la moitié étaient authentiques, et répondre toujours « Authentique » donnait 48 % (audit des
+      // motifs, n° 11). Aucune réponse fixe ne dépasse plus 3 sur 8 ; à défaut de citation du statut prévu, une autre
+      const plan = melanger(["authentique", "authentique", "authentique", "apocryphe", "apocryphe", "apocryphe", "deformee", "empruntee"]);
       deroulerNiveaux(zone, {
         id: "citations", n: 8, libelle: "Citation", relancer: () => EXPERIENCES.find(e => e.id === "citations").lancer(zone),
-        tirer: niveau => tirerSelonNiveau("citations", CITATIONS, 1, niveau)[0]
+        tirer: (niveau, i) => tirerSelonNiveau("citations", CITATIONS.filter(c => c.statut === plan[i % plan.length]), 1, niveau)[0] || tirerSelonNiveau("citations", CITATIONS, 1, niveau)[0]
       }, (c, zone, fini) => {
         zone.appendChild(el("blockquote", "citation", "« " + c.texte + " »"));
         zone.appendChild(el("p", "auteur-citation", T("— attribuée à {0}", T(c.auteur))));
