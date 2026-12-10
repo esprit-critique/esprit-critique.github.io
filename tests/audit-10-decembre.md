@@ -58,3 +58,9 @@ l'agent, résumé ici).
       désactiver `members_can_create_pages` ; exiger la double authentification. À noter dans `SECURITE.md`.
 - [ ] S9. Pages statiques encadrables (pas d'`app.js`) : impact faible, à noter dans `SECURITE.md`.
 - [ ] S10. Activer les mises à jour de sécurité Dependabot.
+
+## Version anglaise
+
+Balayage de `/en/` dans Chrome (10 décembre 2026, 40 min, environ 60 pages et 40 clics par page) : aucun texte
+français affiché. Le bug signalé (explication française en anglais) n'a pas été reproduit ; contrôles statiques
+(`tests/en/controle.py`) : OK. À rouvrir si le propriétaire retrouve la page.
