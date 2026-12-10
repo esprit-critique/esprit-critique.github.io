@@ -117,6 +117,11 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   2. Raisonnement ouvert et collectif (à définir avec le propriétaire).
   3. Plus de situations saines proches des fautives (dernière priorité ; contre-vérification).
   4. Densité des fiches et des ateliers, si le besoin se confirme.
+  Avant tout cela : audits du 10 décembre 2026 (tests/audit-10-decembre.md) : sécurité S1, S2, S4 à S7 (code), S3, S8,
+  S10 (réglages GitHub du propriétaire) ; données 11 à 13 ; puis motifs ouverts de tests/motifs-reponses.md (prêts à
+  coder : n° 10, places des paires célèbres tirées au hasard dans « Avant ou après ? » et « Le nord est où ? »
+  (`i % 3` dans `tirerPaire…Niveau`) ; n° 5, leurres de « Vu ailleurs » pris aussi parmi les notions maîtrisées
+  (paramètre de préférence dans `choisirOptions`)). Ordre des fusions : #206, #207, #208, #209, puis correctifs-audit.
   Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
   Sans réponse du propriétaire : Cloudflare Web Analytics (changerait la CSP et la page Confidentialité) ; second bug
   de la page signalée le 7 décembre (oublié).

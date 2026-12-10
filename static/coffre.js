@@ -103,6 +103,8 @@ const REGLES_FUSION = {
   chrono: (a, b) => parCle(a, b, Math.max),
   resultatsAteliers: (a, b) => parCle(a, b, (x, y) => ({ ...plusJoue(x, y), record: Math.max(x.record ?? -Infinity, y.record ?? -Infinity) })),
   confiance: troisVoies, fourchettes: troisVoies, certitudes: troisVoies, duels: troisVoies, pieceBilan: troisVoies,
+  // Compteurs [vues, justes] : sans règle, la version la plus récente l'emportait et les parties de l'autre appareil se perdaient
+  memeErreur: troisVoies, vigilance: troisVoies,
   // Pièce du jour : le jour le plus récent, et à jour égal l'entrée qui a une note ; résultats : union, les 120 derniers
   pieceJour: (a, b) => (b && (!a || b.jour > a.jour || (b.jour === a.jour && typeof a.note !== "number" && typeof b.note === "number")) ? b : a),
   pieces: (a, b) => { const vus = new Map(); [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].forEach(x => vus.set(JSON.stringify(x), x)); return [...vus.values()].sort((x, y) => (x.j || 0) - (y.j || 0)).slice(-120); },
@@ -114,12 +116,14 @@ const REGLES_FUSION = {
   maitrise: (a, b) => ({ ...(a || {}), jours: { ...((b || {}).jours || {}), ...((a || {}).jours || {}) }, meilleure: Math.max((a || {}).meilleure || 0, (b || {}).meilleure || 0) })
 };
 
-// Compteurs des plafonds du jour (lucidite.compteurs) : le jour le plus récent ; au même jour, le plus grand compte de
+// Compteurs des plafonds du jour (lucidite.compteurs) : ceux de l'appareil ; au même jour, le plus grand compte de
 // chaque clé. Gardés de l'appareil seul, ils laissaient chaque appareil (ou fenêtre privée) gagner tous les plafonds du
 // jour (audit du 10 décembre 2026). Le maximum et non la somme : chaque synchronisation renverrait sinon ses propres parties.
 function fusionnerCompteurs(a, b) {
   const x = a && typeof a === "object" ? a : {}, y = b && typeof b === "object" ? b : {};
-  if (x.jour !== y.jour) return (y.jour || 0) > (x.jour || 0) ? { ...y } : { ...x };
+  // Jours différents : les compteurs locaux. Le jour est celui de l'appareil ; avec deux fuseaux horaires, prendre le
+  // plus récent remettait à zéro, à chaque synchronisation, les compteurs de l'appareil resté la veille
+  if (x.jour !== y.jour) return { ...x };
   const sortie = { ...x };
   for (const [k, v] of Object.entries(y)) if (k !== "jour" && typeof v === "number" && !(v <= (sortie[k] || 0))) sortie[k] = v;
   return sortie;

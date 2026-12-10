@@ -456,7 +456,8 @@ const JEUX = [
           if (niveau >= 3 && i % 2 === 1) return { fermiDe: tirerSelonNiveau("grandeurs:fermi", FERMI, 1, 3, f => f.id, () => 3)[0] };
           return tirerSelonNiveau("grandeurs", GRANDEURS, 1, niveau)[0];
         },
-        estJuste: points => points >= 2   // moins d'un facteur 3
+        estJuste: points => points >= 2,   // moins d'un facteur 3
+        points: p => p, max: 3
       }, (q, zone, fini) => {
         if (q.fermiDe) return afficherFermi(q.fermiDe, zone, fini);
         if (q.classement) {

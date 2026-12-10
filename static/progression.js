@@ -35,7 +35,9 @@ const MAITRISE_JEUX = {
   wason: ["raisonner", "note", 0],   // choix de cartes combinatoire
   "regle-246": ["raisonner", "aucun", 0],   // expérience de découverte
   "monty-hall": ["raisonner", "aucun", 0],   // jeu de hasard : gagner ne mesure pas la force
-  classiques: ["raisonner", "note", 0.35],   // problèmes classiques à choix : deux ou trois options, 35 % au hasard en moyenne (audit)
+  // Problèmes classiques : à deux ou trois choix, en paires, ou à réponse chiffrée (hasard nul) selon le niveau. Part de
+  // hasard des problèmes de chaque niveau (audit du 10 décembre 2026 ; 0,35 partout surestimait le hasard aux niveaux 3-5)
+  classiques: ["raisonner", "note", [0.35, 0.29, 0.17, 0.11, 0.2]],
   depistage: ["raisonner", "note", 0],   // probabilité estimée librement
   anniversaires: ["raisonner", "aucun", 0],   // expérience à faire une fois
   logique: ["raisonner", "note", 0.5],   // valide ou non
@@ -93,7 +95,9 @@ function maitriseNotee(resultat, c, max = 3) {
     const h = (r.historique || []).filter(x => typeof x === "number" && isFinite(x));
     if (!h.length || !(r.sur > 0)) return;
     const reussite = borner(moyenneDe(h.slice(-PARTIES_MOYENNE)) / r.sur, 0, 1);
-    const q = Math.max(0, (reussite - c) / (1 - c));
+    // c peut varier selon le niveau (tableau indexé par niveau - 1) : les problèmes posés n'ont pas tous autant de choix
+    const cn = Array.isArray(c) ? (c[Number(L) - 1] ?? c[0]) : c;
+    const q = Math.max(0, (reussite - cn) / (1 - cn));
     const f = Math.min(1, (r.n || h.length) / PARTIES_CONFIANCE);
     const plafond = Number(L) ? plafondNiveau(Number(L), max) : 1000;
     meilleure = Math.max(meilleure, plafond * q * f);

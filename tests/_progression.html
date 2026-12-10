@@ -23,7 +23,7 @@ f.onload = async () => {
     w.localStorage.clear();
     const MJ = ev("MAITRISE_JEUX"), ateliers = ev("tousLesAteliers()").map(a => a.atelier.id);
     ok("table des jeux : chaque atelier y figure (" + ateliers.length + " ateliers)", ateliers.every(id => MJ[id]), ateliers.filter(id => !MJ[id]).join(", "));
-    ok("table des jeux : domaines, types et parts de hasard valides", Object.values(MJ).every(([d, t, c]) => ["monde", "confiance", "perception", "raisonner", "debattre", "melange"].includes(d) && ["note", "mesure", "aucun"].includes(t) && c >= 0 && c < 1));
+    ok("table des jeux : domaines, types et parts de hasard valides", Object.values(MJ).every(([d, t, c]) => ["monde", "confiance", "perception", "raisonner", "debattre", "melange"].includes(d) && ["note", "mesure", "aucun"].includes(t) && [].concat(c).every(x => x >= 0 && x < 1)));
 
     // ---------- Maîtrise d'un jeu noté ----------
     const noteNiveau = (L, reussite, parties = 5) => ({ niveaux: { [L]: { n: parties, sur: 20, historique: Array(parties).fill(20 * reussite) } } });
@@ -171,10 +171,10 @@ f.onload = async () => {
     [e, p] = gain(e, "fiche-lue", 0, 5, "biais:ancrage"); const l1 = p;
     [e, p] = gain(e, "fiche-lue", 0, 9, "biais:ancrage");
     ok("plafond : une fiche lue rapporte une seule fois", l1 === 2 && p === 0);
-    // Synchronisation : les plafonds du jour consommés sur un autre appareil comptent (maximum par clé, jour le plus récent)
+    // Synchronisation : les plafonds du jour consommés sur un autre appareil comptent (maximum par clé, au même jour)
     const fc = ev("fusionnerCompteurs");
     ok("synchronisation : compteurs du jour fusionnés", JSON.stringify(fc({ jour: 5, chrono: 1, quiz: 2 }, { jour: 5, chrono: 3 })) === JSON.stringify({ jour: 5, chrono: 3, quiz: 2 })
-      && fc({ jour: 4, chrono: 3 }, { jour: 5, quiz: 1 }).jour === 5 && fc({ jour: 6 }, { jour: 5, quiz: 9 }).quiz === undefined && fc(undefined, null).jour === undefined);
+      && fc({ jour: 4, chrono: 3 }, { jour: 5, quiz: 1 }).jour === 4 && fc({ jour: 6 }, { jour: 5, quiz: 9 }).quiz === undefined && fc(undefined, null).jour === undefined);
     // Audit des motifs : un défi libre rejoué (même graine) ne rapporte plus, deux défis par jour au plus
     const defis = [];
     for (const [g, j] of [["111", 40], ["111", 40], ["222", 40], ["333", 40], ["111", 41], ["444", 41]]) { [e, p] = gain(e, "defi-libre", 10, j, g); defis.push(p); }

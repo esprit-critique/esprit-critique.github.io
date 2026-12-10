@@ -361,7 +361,7 @@ JEUX.push(
       // Le r affiché est toujours calculé exactement sur les points dessinés, valeur extrême comprise.
       deroulerNiveaux(zone, {
         id: "correlation", n: 8, libelle: "Nuage", relancer: () => JEUX.find(j => j.id === "correlation").lancer(zone),
-        estJuste: x => Math.abs(x.estime - x.reel) <= 0.1,
+        estJuste: x => Math.abs(x.estime - x.reel) <= 0.1, points: x => x.points, max: 2,
         tirer: niveau => {
           const signeAuHasard = Math.random() < 0.3 ? -1 : 1;
           if (niveau === 1) return { cible: signeAuHasard * melanger([0.05, 0.3, 0.6, 0.9])[0], n: 70 };

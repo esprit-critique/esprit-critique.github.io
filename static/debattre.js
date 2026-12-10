@@ -849,7 +849,9 @@ function optionsSophisme(id) {
   const exclues = new Set([cleSophisme(id), fiche.distinction[0], ...(PROCHES.get(cleSophisme(id)) || []), ...(PROCHES.get(fiche.distinction[0]) || [])]);
   const option = cle => ({ cle, fiche: INDEX.get(cle).fiche, type: INDEX.get(cle).type });
   const paire = melanger(SOPHISMES).map(f => [cleSophisme(f.id), f.distinction && f.distinction[0]])
-    .find(([a, b]) => b && INDEX.has(b) && !exclues.has(a) && !exclues.has(b));
+    // Même type de voisine que la bonne réponse : un biais seul dans « Quel sophisme ? » s'éliminait, et désignait sinon
+    // sa paire (la bonne réponse si la voisine de celle-ci est un biais ; deux leurres sinon). Audit du 10 décembre 2026
+    .find(([a, b]) => b && INDEX.has(b) && !exclues.has(a) && !exclues.has(b) && INDEX.get(b).type === (voisine && voisine.type));
   const memeCategorie = melanger(SOPHISMES.filter(f => f.categorie === fiche.categorie && !exclues.has(cleSophisme(f.id))));
   const autres = melanger(SOPHISMES.filter(f => !exclues.has(cleSophisme(f.id)) && f.categorie !== fiche.categorie));
   const leurres = paire ? paire.map(option) : [...memeCategorie, ...autres].slice(0, 2).map(f => option(cleSophisme(f.id)));
@@ -1286,7 +1288,7 @@ EXPERIENCES.push(
       };
       // Juste : les deux questions réussies (fidèle puis acier) ; c'est ce qui fait monter le niveau
       deroulerNiveaux(zone, {
-        id: "reformuler", n: 5, libelle: "Position", estJuste: r => r === 2,
+        id: "reformuler", n: 5, libelle: "Position", estJuste: r => r === 2, points: r => r, max: 2,
         relancer: () => EXPERIENCES.find(e => e.id === "reformuler").lancer(zone),
         tirer: niveau => tirerSelonNiveau("reformuler", REFORMULATIONS, 1, niveau)[0]
       }, (x, zone, fini) => {

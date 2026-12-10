@@ -233,7 +233,7 @@
     distinction: "Loss aversion is the general principle; the endowment effect is one consequence of it, applied to objects we own."
   },
   "biais:couts-irrecuperables": {
-    saine: { cas: "Thanh and Marc have rebuilt the walls and frame of a barn. The roof will cost €9,000; without it the barn will decay, with it the barn will be worth far more. They decide to finish.",
+    saine: { cas: "Thanh and Marc have rebuilt the walls and frame of a barn. The roof will cost €9,000; without it the barn will decay, with it the barn will be worth far more than that. They decide to finish.",
       explication: "Their decision rests on what remains to be paid and what they will get for it, not on what they have already spent. It would have been the sunk cost fallacy had they carried on “so as not to have paid for the frame for nothing”, when finishing would cost more than it brings in." },
     nom: "Sunk cost fallacy",
     autresNoms: "Concorde effect, Biais des coûts irrécupérables",
@@ -542,7 +542,7 @@
     distinction: "The Barnum effect comes from the vagueness of a description, which suits almost everyone; confirmation bias, from the way we select favourable information."
   },
   "biais:illusion-controle": {
-    saine: { cas: "At the fair, you must hit the centre of a dartboard three times. Daniel, who has played darts in a club for five years, insists on throwing instead of his brother: “My chances are better.”",
+    saine: { cas: "At the fair, you must hit the centre of a dartboard three times. Daniel, who has played darts in a club for five years, insists on throwing instead of his brother, who has never played: “My chances are better.”",
       explication: "In darts, skill matters, and Daniel has been practising for years: his influence on the outcome is real. The illusion of control would have meant believing he stands a better chance by throwing himself in a game of pure chance, such as a lottery wheel or dice." },
     nom: "Illusion of control",
     autresNoms: "Illusion de contrôle",
@@ -881,8 +881,8 @@
     distinction: "Overprecision concerns the width of margins of error, in beginners and experts alike; the Dunning-Kruger effect, the overestimation of their level by the least competent."
   },
   "sophismes:ad-hominem": {
-    saine: { cas: "Mr Benali says the roof was well redone. Ms Lindqvist points out that he is the builder’s brother-in-law and asks for an inspection before paying, without saying the work is bad.",
-      explication: "Mrs Lindqvist flags a relevant conflict of interest, since the meeting would otherwise have to take Mr Benali at his word, and she asks for a check rather than drawing a conclusion. An ad hominem would have meant declaring the work poor because Mr Benali is the contractor’s brother-in-law." },
+    saine: { cas: "At the residents’ meeting, Mr Benali says the roof was well redone. Ms Lindqvist points out that he is the contractor’s brother-in-law and asks for an inspection before paying, without saying the work is bad.",
+      explication: "Ms Lindqvist flags a relevant conflict of interest, since the meeting would otherwise have to take Mr Benali at his word, and she asks for a check rather than drawing a conclusion. An ad hominem would have meant declaring the work poor because Mr Benali is the contractor’s brother-in-law." },
     nom: "Personal attack",
     autresNoms: "Ad hominem, Argumentum ad hominem, Attaque personnelle",
     etymologie: "Ad hominem: from Latin ad, marking direction, and hominem, “man”: aimed at the person one is arguing with.",

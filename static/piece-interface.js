@@ -23,7 +23,8 @@ function afficherPiece(id) {
   const auj = aujourdHui(), jourArchive = archive ? Number(archive[1]) : null;
   const archiveValide = jourArchive !== null && jourArchive < auj && jourArchive >= Math.max(PIECE_JOUR_UN, auj - PIECE_ARCHIVES);
   const origine = libre ? "libre" : archiveValide ? "archive" : "jour";
-  const cle = origine === "libre" ? "libre-" + id : origine === "archive" ? "archive-" + jourArchive : "jour-" + auj;
+  // Forme canonique : « 3-042 » est la même pièce que « 3-42 », et la protection contre le rejeu la payait de nouveau
+  const cle = origine === "libre" ? "libre-" + libre[1] + "-" + Number(libre[2]) : origine === "archive" ? "archive-" + jourArchive : "jour-" + auj;
   if (!pieceEnCours || pieceEnCours.cle !== cle) {
     const memo = lire("pieceJour", null), dejaJouee = origine === "jour" && memo && memo.jour === auj;
     // Le niveau est figé à l'ouverture : celui de la pièce jouée, sinon celui du joueur
