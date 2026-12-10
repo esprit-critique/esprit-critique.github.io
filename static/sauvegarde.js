@@ -8,7 +8,7 @@
 // Grammaire d'un schéma :
 //   "entier" (0 à 10⁹), "jour" (numéro de jour, 0 à 10⁶), "nombre" (fini), "texte", "booleen", "paire" ([entier, entier]),
 //   "fiche" (clé d'une fiche existante, « biais:ancrage »), "id" (texte ou nombre), "libre" (toute valeur JSON bornée),
-//   ["liste", schéma, longueur max], ["dico", schéma, nombre de clés max, contrôle des clés ("fiche", "atelier") ?],
+//   ["liste", schéma, longueur max], ["dico", schéma, nombre de clés max, contrôle des clés ("fiche", "atelier", "jour") ?],
 //   { champ: schéma, …, "!": [champs obligatoires] } (objet : un champ invalide est retiré ; si c'est un champ obligatoire,
 //   tout l'objet est écarté, car le code le lit sans vérifier).
 
@@ -73,8 +73,8 @@ const SCHEMAS_SAUVEGARDE = {
   grandTest: ["dico", "libre", 1000],
   reglages: { animations: "texte", sobre: "booleen", pause: "booleen" },
   fichesLues: ["liste", "fiche", 500],
-  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500], meilleure: "nombre", depuis: "jour", grade: "entier" },
-  lucidite: { total: "nombre", jours: ["dico", "nombre", 200], compteurs: ["dico", "libre", 200], uniques: ["dico", "nombre", 2000],
+  maitrise: { jours: ["dico", ["liste", "nombre", 10], 500, "jour"], meilleure: "nombre", depuis: "jour", grade: "entier" },
+  lucidite: { total: "nombre", jours: ["dico", "nombre", 200, "jour"], compteurs: ["dico", "libre", 200], uniques: ["dico", "nombre", 2000],
     journal: ["liste", ["liste", "libre", 3], 60], rattrapage: "nombre", rattrapageVu: "booleen", cumuls: ["dico", "entier", 20] },
   distinctions: { obtenues: ["liste", "texte", 100], drapeaux: { embleme: "booleen", illusions: ["liste", "texte", 50], secrets: ["liste", "texte", 50] } },
   objectif: "entier",
@@ -130,7 +130,11 @@ function nettoyerSauvegarde(schema, v, profondeur = 0, contexte = {}) {
       if (v === null || typeof v !== "object" || Array.isArray(v)) return undefined;
       const sortie = {};
       const ateliers = cles === "atelier" ? (contexte.ateliers = contexte.ateliers || sauvegardeAteliersConnus()) : null;
-      for (const [k, x] of Object.entries(v).slice(0, max)) {
+      // Clés « jour » : entiers sous leur forme canonique seulement. « toString », « 1e400 » ou « 01 » donnaient, lus
+      // comme des nombres, une entrée absente, et photographier() plantait à chaque chargement (audit de sécurité du
+      // 10 décembre 2026). Les clés entières s'énumèrent dans l'ordre croissant : on garde les plus récentes
+      const entrees = cles === "jour" ? Object.entries(v).filter(([k]) => /^(0|[1-9]\d{0,6})$/.test(k)).slice(-max) : Object.entries(v).slice(0, max);
+      for (const [k, x] of entrees) {
         if (SAUVEGARDE_INTERDITS.has(k) || k.length > 200) continue;
         if (cles === "fiche" && !INDEX.has(k)) continue;
         if (ateliers && !ateliers.has(k)) continue;

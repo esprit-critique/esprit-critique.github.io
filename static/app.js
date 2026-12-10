@@ -2520,8 +2520,10 @@ function bilanSeance(zone) {
 // Le bouton « retour » du navigateur fonctionne, et chaque page a son propre lien.
 
 // La pièce du jour (piece-interface.js) n'a de route que si son drapeau est levé : sinon #piece est une adresse inconnue
-const ONGLET_DE = { ...(PIECE_VISIBLE ? { piece: "accueil" } : {}), parcours: "parcours", profil: "profil", accueil: "accueil", biais: "fiches", sophismes: "fiches", cartes: "fiches", quiz: "quiz", ateliers: "ateliers", chiffres: "ateliers", tests: "ateliers", portrait: "ateliers", guide: "guide", bingo: "ateliers" };
-const SECTION_DE = { ...(PIECE_VISIBLE ? { piece: "vue-piece" } : {}), parcours: "vue-parcours", profil: "vue-profil", accueil: "vue-accueil", biais: "vue-fiches", sophismes: "vue-fiches", cartes: "vue-fiches", quiz: "vue-quiz", ateliers: "vue-ateliers", chiffres: "vue-chiffres", tests: "vue-tests", portrait: "vue-portrait", guide: "vue-guide", bingo: "vue-tests" };
+// Sans prototype : « #constructor » ou « #toString » trouvaient sinon une valeur héritée d'Object.prototype et
+// donnaient une page vide, ni accueil ni « Cette page n'existe pas » (audit de sécurité du 10 décembre 2026)
+const ONGLET_DE = Object.assign(Object.create(null), { ...(PIECE_VISIBLE ? { piece: "accueil" } : {}), parcours: "parcours", profil: "profil", accueil: "accueil", biais: "fiches", sophismes: "fiches", cartes: "fiches", quiz: "quiz", ateliers: "ateliers", chiffres: "ateliers", tests: "ateliers", portrait: "ateliers", guide: "guide", bingo: "ateliers" });
+const SECTION_DE = Object.assign(Object.create(null), { ...(PIECE_VISIBLE ? { piece: "vue-piece" } : {}), parcours: "vue-parcours", profil: "vue-profil", accueil: "vue-accueil", biais: "vue-fiches", sophismes: "vue-fiches", cartes: "vue-fiches", quiz: "vue-quiz", ateliers: "vue-ateliers", chiffres: "vue-chiffres", tests: "vue-tests", portrait: "vue-portrait", guide: "vue-guide", bingo: "vue-tests" });
 let precedent = { vue: null, id: null, titre: "" };
 // Partie d'atelier quittée pour lire une carte : { adresse, titre, defilement }. Elle reste dans sa section, masquée ;
 // y revenir (lien en tête de la carte, ou bouton Retour) la retrouve au même point au lieu de la relancer de zéro.

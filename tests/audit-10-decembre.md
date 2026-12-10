@@ -38,25 +38,25 @@ Aucune faille critique ni exécution de code possible. CSP, Trusted Types, impor
 adresses hostiles, liens externes, pages générées, workflows et réglages du dépôt : sains (détail dans le rapport de
 l'agent, résumé ici).
 
-- [ ] S1. Important. Sauvegarde piégée qui casse tout le site, durablement : `maitrise.jours` accepte des clés non
+- [x] S1. Important. Sauvegarde piégée qui casse tout le site, durablement : `maitrise.jours` accepte des clés non
       canoniques (`"toString"`, `"1e400"`, `"01"`) ; `photographier` (`progression.js`) plante à chaque chargement.
       Correction : dico de jours qui ne garde que les clés entières canoniques (`maitrise.jours`, `lucidite.jours`,
       autres dicos par jour) ; ajouter ces clés au banc `aleatoire`.
-- [ ] S2. Important. `themePays` inconnu : « Plus ou moins ? » plante (`chiffres.js`, `retenus` vide). N'accepter que
+- [x] S2. Important. `themePays` inconnu : « Plus ou moins ? » plante (`chiffres.js`, `retenus` vide). N'accepter que
       `THEMES_PAYS` ; borner de même `modeQuiz`, `typeFiches`, `theme`, `reglages.animations`, `parcours.actif`.
 - [ ] S3. Important (réglage GitHub, propriétaire). Signalement privé des failles désactivé alors que `security.txt`,
       `SECURITY.md` et `SECURITE.md` y renvoient : Settings → Code security → Private vulnerability reporting.
-- [ ] S4. Adresses `#constructor`, `#__proto__`, `#toString`… : page vide (`app.js`, `ONGLET_DE[vue]` hérité).
+- [x] S4. Adresses `#constructor`, `#__proto__`, `#toString`… : page vide (`app.js`, `ONGLET_DE[vue]` hérité).
       `Object.hasOwn`.
-- [ ] S5. Service worker : `/en` et `/biais` (sans barre finale) ne s'ouvrent plus une fois le service worker installé
+- [x] S5. Service worker : `/en` et `/biais` (sans barre finale) ne s'ouvrent plus une fois le service worker installé
       (réponse redirigée servie à une navigation). `redirect: "manual"` ou `Response.redirect` ; `/en` au banc
       `hors-ligne`.
-- [ ] S6. Service worker : cache sans limite (une entrée par variante d'adresse, `?q=…`). Clé `origin + pathname`.
-- [ ] S7. Synchronisation : la version qui refuse un retour en arrière vient du serveur en clair. La mettre dans le
+- [x] S6. Service worker : cache sans limite (une entrée par variante d'adresse, `?q=…`). Clé `origin + pathname`.
+- [x] S7. Synchronisation : la version qui refuse un retour en arrière vient du serveur en clair. La mettre dans le
       contenu chiffré (ou la donnée associée), ou reformuler `SECURITE.md`.
-- [ ] S8. Origine partagée `esprit-critique.github.io` : ne jamais publier un autre dépôt de l'organisation sur Pages ;
+- [x] S8 (noté dans SECURITE.md ; réglages GitHub au propriétaire). Origine partagée `esprit-critique.github.io` : ne jamais publier un autre dépôt de l'organisation sur Pages ;
       désactiver `members_can_create_pages` ; exiger la double authentification. À noter dans `SECURITE.md`.
-- [ ] S9. Pages statiques encadrables (pas d'`app.js`) : impact faible, à noter dans `SECURITE.md`.
+- [x] S9. Pages statiques encadrables (pas d'`app.js`) : impact faible, à noter dans `SECURITE.md`.
 - [ ] S10. Activer les mises à jour de sécurité Dependabot.
 
 ## Version anglaise

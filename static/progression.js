@@ -268,6 +268,8 @@ const JOURS_LISSAGE = 3;
 function photographier(etat, jour, m) {
   const e = { jours: {}, meilleure: 0, ...(etat || {}) };
   e.jours = { ...e.jours, [jour]: [m.globale, ...DOMAINES.map(([dom]) => m.domaines[dom])] };
+  // Clé qui n'est pas un jour, ou entrée qui n'est pas une liste (données d'avant la validation des clés) : écartée
+  Object.keys(e.jours).forEach(k => { if (!/^\d+$/.test(k) || !Array.isArray(e.jours[k])) delete e.jours[k]; });
   const cles = Object.keys(e.jours).map(Number).sort((a, b) => a - b);
   cles.slice(0, Math.max(0, cles.length - 400)).forEach(k => { delete e.jours[k]; });
   const derniers = Object.keys(e.jours).map(Number).sort((a, b) => a - b).slice(-JOURS_LISSAGE);
