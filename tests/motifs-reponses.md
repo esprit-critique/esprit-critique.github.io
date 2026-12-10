@@ -27,7 +27,13 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
 - [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).
 - [x] 15. (11 décembre : une ouverture fallacieuse (football) et deux fins fallacieuses (cantine, bibliothèque)) Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
-- [ ] 16. Mineurs (11 décembre : MONDE rééquilibré, 49 / 53 / 49, banc ; le reste ouvert) : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
+- [ ] 16. Mineurs (11 décembre : MONDE rééquilibré, 49 / 53 / 49, banc. 12 décembre : « Réparer », conclusion
+      abandonnée allongée (plus courte 12 fois sur 40 au lieu de 40, banc) ; « Qui doit prouver ? », chaque réponse deux
+      ou trois fois par partie (banc) ; PROBLEMES, deux leurres prudents mais faux (coffrets, au moins un six). Restent :
+      syllogismes du Grand test, où « jamais » est toujours valide et « certains » toujours invalide ; il faudrait une
+      forme valide en « certains » et une invalide en « jamais », donc de nouvelles relations dans `TAXONOMIE_GT` et le
+      générateur anglais : refonte du Grand test, à décider avec le propriétaire. « Réparer » : l'autre sophisme
+      reste la plus longue réécriture 27 fois sur 40 (indice plus faible : il écarte une option fausse)) : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
       syllogismes du Grand test, réponse constante par famille (75 %) ; « Qui doit prouver ? », « celui qui
       affirme » 38 % ; « Réparer », la conclusion abandonnée est toujours la plus courte ; `quizEnCours` écrit la
       bonne réponse dans le localStorage (inhérent à un site statique).
