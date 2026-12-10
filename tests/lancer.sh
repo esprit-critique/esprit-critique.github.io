@@ -79,6 +79,8 @@ while read -r largeur theme; do
       [ "$PREMIERE" = "$largeur-$theme" ] || continue
       rapport="tests/rapports/$banc.txt" ;;
     esac
+    # Un banc qui plante sans écrire son rapport ne doit pas être jugé sur celui de la fois précédente
+    rm -f "$rapport"
     if [ "$banc" = synchro ]; then   # Playwright, deux navigateurs et le Worker servi en local sur une base en mémoire
       node serveur/essai.mjs > "$rapport.serveur" 2>&1 && r1="0 échec" || r1="ÉCHEC"
       node serveur/serveur-local.mjs 8787 > /dev/null 2>&1 &

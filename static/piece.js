@@ -11,6 +11,9 @@ const PIECE_VISIBLE = true;
 const PIECE_VERSION = 2;
 // Premier jour de la pièce du jour (17 novembre 2026) : la pièce n° 1
 const PIECE_JOUR_UN = 20774;
+// Premier jour où le choix du procédé principal équilibre les verdicts (pieceChoixRotation) : les pièces des jours
+// d'avant, déjà jouées, restent identiques
+const PIECE_JOUR_EQUILIBRE = 20800;
 
 // ===================== Hasard reproductible =====================
 function pieceHash(texte) {
@@ -71,7 +74,9 @@ function pieceChoixDuJour(jour, niveau) {
   const m = pieceChoixMemoire[niveau] || (pieceChoixMemoire[niveau] = { jour: PIECE_DEBUT_ROTATION, attente: null, dernier: {}, choix: {}, rangs: {} });
   if (!m.attente) m.attente = melanger(pieceProcedesNiveau(niveau), pieceAlea("attente", niveau));
   while (m.jour <= jour) {
-    const c = pieceChoixRotation(m.jour, niveau, m.attente, m.dernier, m.choix[m.jour - 1]);
+    if (m.jour >= PIECE_JOUR_EQUILIBRE) m.effets = m.effets || {};
+    const c = pieceChoixRotation(m.jour, niveau, m.attente, m.dernier, m.choix[m.jour - 1], m.effets);
+    if (c.principal && m.effets) m.effets[PIECE_PROCEDES[c.principal].effet] = (m.effets[PIECE_PROCEDES[c.principal].effet] || 0) + 1;
     // Procédés principaux des six jours précédents : évités en pièges secondaires (jamais deux fois le même ensemble en 7 jours)
     c.recents = [1, 2, 3, 4, 5, 6].map(k => m.choix[m.jour - k] && m.choix[m.jour - k].principal).filter(Boolean);
     if (c.principal) m.dernier[c.principal] = m.jour;
@@ -82,7 +87,10 @@ function pieceChoixDuJour(jour, niveau) {
   }
   return m.choix[jour];
 }
-function pieceChoixRotation(jour, niveau, attente, dernier, veille) {
+// Part visée de chaque effet parmi les procédés principaux (à partir de PIECE_JOUR_EQUILIBRE) : sans elle, la rotation
+// suivait le catalogue (19 procédés « non établie » sur 31) et ce verdict devenait la réponse à tenter
+const PIECE_PART_EFFETS = { "non-etablie": 0.4, contredite: 0.4, aucun: 0.2 }, PIECE_AVANCE_EFFET = 25;
+function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
   const saine = pieceSaine(jour, niveau), formats = pieceFormatsNiveau(niveau);
   const rf = pieceRotation(formats, jour, "format", niveau), format = rf.perm[rf.pos];
   const liste = pieceMondesDu(jour), rm = pieceRotation(liste.map(m => m.id), jour, "monde", niveau);
@@ -92,7 +100,18 @@ function pieceChoixRotation(jour, niveau, attente, dernier, veille) {
   if (!saine) {
     // Le plus ancien (jamais servi d'abord, dans l'ordre d'attente), parmi les procédés possibles avec ce format
     const possibles = attente.filter(p => pieceProcedeCompatible(p, format) && mondes.some(m => pieceMondePossible(m, format, niveau, p)));
-    principal = possibles.reduce((a, p) => ((dernier[p] ?? -Infinity) < (dernier[a] ?? -Infinity) ? p : a), possibles[0]);
+    // Avance d'attente pour l'effet le plus en retard sur sa part visée : le plus ancien gagne encore, mais un procédé
+    // de cet effet, absent depuis 14 jours au moins, compte PIECE_AVANCE_EFFET jours de plus. Dès qu'un procédé attend
+    // depuis 50 jours, la rotation simple reprend : chacun revient dans les 60 jours, aucun ne revient avant 7.
+    let avance = () => 0;
+    const age = p => jour - (dernier[p] ?? -Infinity);
+    if (effets && !possibles.some(p => age(p) >= 50)) {
+      const retard = e => (effets[e] || 0) / PIECE_PART_EFFETS[e], effet = p => PIECE_PROCEDES[p].effet;
+      const e = [...new Set(possibles.map(effet))].sort((a, b) => retard(a) - retard(b))[0];
+      avance = p => effet(p) === e && age(p) >= 14 ? PIECE_AVANCE_EFFET : 0;
+    }
+    const attendu = p => (dernier[p] ?? -Infinity) - avance(p);
+    principal = possibles.reduce((a, p) => (attendu(p) < attendu(a) ? p : a), possibles[0]);
   }
   const monde = mondes.find(m => pieceMondePossible(m, format, niveau, principal));
   return { saine, principal, format, monde: monde.id };
@@ -525,7 +544,8 @@ function construirePiece(niveau, jour, graine, choix, libre = false) {
   // Plusieurs essais, tous déterministes : on garde le premier qui respecte la composition du niveau
   for (let essai = 0; essai < 40; essai++) {
     const alea = pieceAlea("piece", graine, essai);
-    const pieges = choix.saine ? [] : piecePiegesTires(niveau, format, monde, alea, choix.principal ? [choix.principal] : [], choix.recents);
+    const pieges = choix.saine ? [] : piecePiegesTires(niveau, format, monde, alea, choix.principal ? [choix.principal] : [], choix.recents,
+      { contredire: (libre || jour >= PIECE_JOUR_EQUILIBRE) && !!choix.principal && PIECE_PROCEDES[choix.principal].effet === "non-etablie" });
     const piece = essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, choix.rang);
     if (piece) return piece;
   }
@@ -540,8 +560,10 @@ function piecePiegesTires(niveau, format, monde, alea, imposes, recents, options
   const roles = q => PIECE_PROCEDES[q].formats[format];
   const candidats = melanger(pieceProcedesNiveau(niveau).filter(p => pieceProcedeCompatible(p, format) && pieceMondeCompatible(monde, format, [p])
     && !roles(p).some(r => reserve.includes(r)) && (!options.profil || pieceProfil([p]) === "tendance" || pieceProfil([p]) === options.profil)), alea);
-  // Les procédés principaux des jours précédents passent en dernier
-  if (recents) candidats.sort((a, b) => recents.includes(a) - recents.includes(b));
+  // Les procédés principaux des jours précédents passent en dernier. Avec « contredire » (principal qui rend la
+  // conclusion non établie), un piège qui la contredit passe d'abord : « non établie » ne devient pas la réponse à tenter.
+  const rang = p => (recents && recents.includes(p) ? 2 : 0) + (options.contredire && PIECE_PROCEDES[p].effet !== "contredite" ? 1 : 0);
+  candidats.sort((a, b) => rang(a) - rang(b));
   for (const p of candidats) {
     if (pieges.length >= voulu) break;
     // Un principal des jours précédents ne revient pas en piège secondaire : avec un seul candidat possible (publication
