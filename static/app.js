@@ -471,14 +471,19 @@ function statistiques() {
 // catégorie ; deux leurres d'une autre). Aucune paire de notions proches parmi les quatre. Audit des motifs (10 décembre
 // 2026) : avec trois réponses d'une catégorie et un intrus, on écartait l'intrus sans lire ; et deux leurres voisins
 // entre eux se désignaient l'un l'autre comme leurres (46 % de bonnes réponses sans lire la situation).
-function choisirOptions(type, fiche, alea = Math.random) {
+// prefere (facultatif) : fiche → vrai pour les leurres à prendre d'abord, à règles égales
+function choisirOptions(type, fiche, alea = Math.random, prefere = null) {
   const proche = (a, b) => (PROCHES.get(cleFiche(type, a)) || new Set()).has(cleFiche(type, b)) || (PROCHES.get(cleFiche(type, b)) || new Set()).has(cleFiche(type, a));
   const choix = [fiche];
   const admissible = f => !choix.includes(f) && choix.every(o => !proche(o, f));
-  const prendre = (liste, n) => { const pris = []; for (const f of melanger(liste, alea)) if (pris.length < n && admissible(f)) { choix.push(f); pris.push(f); } return pris; };
+  const ordonner = liste => { const l = melanger(liste, alea); return prefere ? [...l.filter(prefere), ...l.filter(f => !prefere(f))] : l; };
+  const prendre = (liste, n) => { const pris = []; for (const f of ordonner(liste)) if (pris.length < n && admissible(f)) { choix.push(f); pris.push(f); } return pris; };
   const autres = TYPES[type].fiches.filter(f => f !== fiche);
   prendre(autres.filter(f => f.categorie === fiche.categorie), 1);
-  for (const c of melanger([...new Set(autres.map(f => f.categorie))].filter(c => c !== fiche.categorie), alea)) {
+  const categories = melanger([...new Set(autres.map(f => f.categorie))].filter(c => c !== fiche.categorie), alea);
+  // Avec une préférence : d'abord les catégories qui comptent le plus de notions préférées (tri stable : hasard gardé à égalité)
+  if (prefere) { const n = c => autres.filter(f => f.categorie === c && prefere(f)).length; categories.sort((x, y) => Math.min(2, n(y)) - Math.min(2, n(x))); }
+  for (const c of categories) {
     const pris = prendre(autres.filter(f => f.categorie === c), 2);
     if (pris.length === 2) break;
     pris.forEach(f => choix.splice(choix.indexOf(f), 1));   // une catégorie seule à un leurre recréerait un intrus
@@ -1542,7 +1547,10 @@ function carteVuAilleurs(choisi) {
     // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
     boutons.forEach(b => { b.disabled = true; });
     carte.appendChild(el("p", "consigne", "Laquelle ?"));
-    const options = choisirOptions(type, fiche, generateur(jour));
+    // Leurres pris d'abord parmi les notions bien retenues (boîte 3 ou plus), comme la bonne : sinon la seule notion
+    // maîtrisée des quatre était la réponse (72 à 93 %, audit des motifs du 10 décembre 2026)
+    const memoire = lire("memoire", {});
+    const options = choisirOptions(type, fiche, generateur(jour), f => ((memoire[cleFiche(type, f)] || {}).b || 0) >= 3);
     focusSur(options.map(o => bouton(o.nom, () => finir(o === fiche ? 2 : 1)))[0]);
     bouton("Je ne saurais pas la nommer", () => finir(1));
   });

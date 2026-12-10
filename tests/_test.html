@@ -129,6 +129,19 @@ f.onload = async () => {
       ok("situations saines (" + t + ") : longueur médiane sous le 9e décile des fautives", med(saines) <= fautives[Math.floor(0.9 * (fautives.length - 1))], med(saines) + " / " + fautives[Math.floor(0.9 * (fautives.length - 1))]);
     }
     ok("leurres du quiz : deux notions par catégorie dans au moins 95 % des tirages", deuxParCat < 0.05 * 30 * INDEX.size, deuxParCat);
+    // « Vu ailleurs » : leurres pris d'abord parmi les notions préférées (bien retenues), comme la bonne réponse
+    {
+      const fiches = w.eval("TYPES").biais.fiches, retenues = new Set(fiches.filter((f, k) => k % 2 === 0));
+      // Comparé au tirage sans préférence (environ la moitié hors des retenues) : les voisinages (PROCHES) et l'équilibre
+      // des catégories laissent passer quelques leurres non retenus
+      let hors = 0, sans = 0;
+      for (let k = 0; k < 200; k++) {
+        const f = fiches[(2 * k) % fiches.length];
+        hors += w.eval("choisirOptions")("biais", f, Math.random, x => retenues.has(x)).filter(x => x !== f && !retenues.has(x)).length;
+        sans += w.eval("choisirOptions")("biais", f, Math.random).filter(x => x !== f && !retenues.has(x)).length;
+      }
+      ok("Vu ailleurs : leurres pris d'abord parmi les notions bien retenues", hors < 0.6 * sans, hors + " leurres non retenus avec préférence, " + sans + " sans");
+    }
 
     // ---------- Quiz ----------
     // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)

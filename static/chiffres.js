@@ -377,11 +377,14 @@ const JEUX = [
     resume: "Rome ou New York, Lima ou Miami : laquelle est la plus au nord, la plus à l'est ? Notre carte mentale aligne ce qui ne l'est pas.",
     lancer(zone) {
       const exclus = new Set();
+      // Places des paires célèbres tirées au hasard (même nombre qu'avant : une question sur trois) : aux questions 1, 4, 7
+      // et 10, on savait lesquelles étaient célèbres (audit des motifs, 10 décembre 2026)
+      const rang = melanger([...Array(10).keys()]);
       deroulerNiveaux(zone, {
         id: "nord", n: 10, relancer: () => JEUX.find(j => j.id === "nord").lancer(zone),
         estJuste: justeOuPresque,
         // Niveaux 3 à 5 : classer quatre, cinq puis six villes
-        tirer: (niveau, i) => (niveau >= 3 && tirerClassementVilles(TAILLE_CLASSEMENT[niveau])) || tirerPaireVillesNiveau(niveau, i, exclus)
+        tirer: (niveau, i) => (niveau >= 3 && tirerClassementVilles(TAILLE_CLASSEMENT[niveau])) || tirerPaireVillesNiveau(niveau, rang[i], exclus)
       }, (q, zone, fini) => {
         if (q.classement) {
           zone.appendChild(el("p", "cas", q.sens === "nord" ? "Classez ces villes du nord au sud." : "Classez ces villes d'ouest en est."));
@@ -541,13 +544,16 @@ const JEUX = [
     resume: "Dix paires d'événements historiques : lequel a eu lieu en premier ? Certaines paires bousculent notre sens du temps.",
     lancer(zone) {
       const exclus = new Set();
+      // Places tirées au hasard, comme dans « Le nord est où ? » : paires célèbres et paires ordinaires aux mêmes numéros
+      // de question à chaque partie, et l'événement « surprenant » d'une paire célèbre est souvent le plus récent
+      const rang = melanger([...Array(10).keys()]);
       deroulerNiveaux(zone, {
         id: "chronologie", n: 10, libelle: "Paire", relancer: () => JEUX.find(j => j.id === "chronologie").lancer(zone),
         estJuste: justeOuPresque,
         // Niveaux 3 à 5 : placer quatre, cinq puis six événements dans l'ordre, rapprochés dans le temps ; une question sur
         // trois reste une paire au repère plus net, pour que la partie ne se joue pas seulement sur des dates voisines
-        tirer: (niveau, i) => (niveau >= 3 && i % 3 === 1 && tirerPaireOrdinaireChronologie(exclus))
-          || (niveau >= 3 && tirerClassementChronologie(TAILLE_CLASSEMENT[niveau])) || tirerPaireChronologieNiveau(niveau, i, exclus)
+        tirer: (niveau, i) => (niveau >= 3 && rang[i] % 3 === 1 && tirerPaireOrdinaireChronologie(exclus))
+          || (niveau >= 3 && tirerClassementChronologie(TAILLE_CLASSEMENT[niveau])) || tirerPaireChronologieNiveau(niveau, rang[i], exclus)
       }, (paire, zone, fini) => {
         if (paire.classement) {
           zone.appendChild(el("p", "cas", "Classez ces événements du plus ancien au plus récent."));
