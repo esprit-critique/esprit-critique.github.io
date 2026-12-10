@@ -148,6 +148,18 @@ f.onload = async () => {
       const hier = w.eval("dejaJoueAilleurs")("vfJour", m => m.j);
       if (avantVf === null) w.localStorage.removeItem("vfJour"); else w.localStorage.setItem("vfJour", avantVf);
       ok("deux onglets : la carte du jour déjà jouée ailleurs est reconnue (pas celle de la veille)", ailleurs && !hier);
+      // Audit des motifs n° 12 et 15 bis : la ressemblance de surface ne désigne plus la réponse
+      {
+        const R = w.eval("ressemblanceSurface");
+        let justesM = 0, nM = 0, justesI = 0, nI = 0;
+        for (let k = 0; k < 30; k++) {
+          const serie = w.eval("serieMemeErreur()"), seuil = serie.map(q => R(q.cas, q.paire.cas)).sort((x, y) => x - y)[Math.floor(serie.length / 2)];
+          serie.forEach(q => { nM++; if ((R(q.cas, q.paire.cas) >= seuil) === (q.paire.fiche === q.fiche)) justesM++; });
+          w.eval("serieInverse()").forEach(q => { nI++; const n = q.fiche.nom + " " + q.fiche.definition; if (q.options.reduce((m, o) => R(n, o.nom) > R(n, m.nom) ? o : m) === q.juste) justesI++; });
+        }
+        ok("Même erreur ? : « plus de mots communs → même erreur » sous 62 %", justesM / nM < 0.62, Math.round(100 * justesM / nM) + " %");
+        ok("Notion → situation : « la plus proche en mots » sous 35 %", justesI / nI < 0.35, Math.round(100 * justesI / nI) + " %");
+      }
       ok("Vu ailleurs : leurres pris d'abord parmi les notions bien retenues", hors < 0.6 * sans, hors + " leurres non retenus avec préférence, " + sans + " sans");
     }
 

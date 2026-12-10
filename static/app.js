@@ -2095,6 +2095,18 @@ function defendablePour(type, f, cas, autre) {
   const e = typeof DEFENDABLES !== "undefined" && DEFENDABLES[cleFiche(type, f) + "#" + (situationsDe(f).indexOf(cas) + 1)];
   return !!e && e[0] === cleFiche(type, autre);
 }
+// Ressemblance de surface entre deux textes : part des mots de quatre lettres ou plus en commun (Jaccard), plus un
+// bonus si les deux ont la même forme (citation entre guillemets, ou récit). Sert à choisir des leurres qui ressemblent
+// autant que la bonne réponse : sinon les mots communs et la forme désignaient la réponse (audit des motifs, n° 12)
+const motsDeSurface = t => new Set(String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{4,}/g) || []);
+const estCitationSurface = t => /^[«"“]/.test(String(t).trim());
+function ressemblanceSurface(a, b) {
+  const x = motsDeSurface(a), y = motsDeSurface(b);
+  let n = 0;
+  x.forEach(m => { if (y.has(m)) n++; });
+  return (x.size + y.size - n ? n / (x.size + y.size - n) : 0) + (estCitationSurface(a) === estCitationSurface(b) ? 0.1 : 0);
+}
+
 function serieMemeErreur() {
   const situationsUtiles = f => situationsDe(f).filter(Boolean);
   return melanger([...INDEX.values()].filter(r => situationsUtiles(r.fiche).length >= 2)).slice(0, TAILLE_SERIE).map(({ type, fiche }) => {
@@ -2104,9 +2116,11 @@ function serieMemeErreur() {
       const proches = PROCHES.get(cleFiche(type, fiche)) || new Set();
       const autres = TYPES[type].fiches.filter(f => f !== fiche && !proches.has(cleFiche(type, f)));
       const famille = autres.filter(f => f.categorie === fiche.categorie);
-      const f2 = melanger(famille.length ? famille : autres)[0];
-      const casF2 = melanger(situationsUtiles(f2)).find(c => !defendablePour(type, f2, c, fiche));
-      if (casF2 && !defendablePour(type, fiche, cas, f2)) paire = { fiche: f2, cas: casF2 };
+      // Parmi quelques situations d'autres fiches, celle qui ressemble le plus à la première (mots, forme) : deux
+      // situations d'une même fiche se ressemblent, et « peu de mots communs → différentes » se devinait (72 %)
+      const candidats = melanger(famille.length ? famille : autres).slice(0, 6)
+        .flatMap(f2 => situationsUtiles(f2).filter(c => !defendablePour(type, f2, c, fiche) && !defendablePour(type, fiche, cas, f2)).map(c => ({ fiche: f2, cas: c })));
+      if (candidats.length) paire = candidats.reduce((m, c) => ressemblanceSurface(cas, c.cas) > ressemblanceSurface(cas, m.cas) ? c : m);
     }
     return { type, fiche, cas, paire, options: [MEME_ERREUR, ERREURS_DIFFERENTES], consigne: CONSIGNE_MEME };
   });
@@ -2121,9 +2135,12 @@ function serieInverse() {
   const utiles = f => situationsDe(f).filter(Boolean);
   const voisines = (type, a, b) => (PROCHES.get(cleFiche(type, a)) || new Set()).has(cleFiche(type, b));
   return melanger([...INDEX.values()]).slice(0, TAILLE_SERIE).map(({ type, fiche }) => {
-    const leurres = melanger(TYPES[type].fiches.filter(f => f !== fiche && !voisines(type, fiche, f) && !voisines(type, f, fiche)))
+    // Leurres pris parmi les situations qui partagent le plus de mots avec le nom et la définition (six meilleures sur
+    // douze tirées, puis trois au hasard) : la situation la plus proche en mots était la bonne dans 43 % des cas
+    const notion = fiche.nom + " " + fiche.definition;
+    const leurres = melanger(melanger(TYPES[type].fiches.filter(f => f !== fiche && !voisines(type, fiche, f) && !voisines(type, f, fiche)))
       .map(f => ({ nom: melanger(utiles(f)).find(c => !defendablePour(type, f, c, fiche)), fiche: f }))
-      .filter(o => o.nom).slice(0, 3);
+      .filter(o => o.nom).slice(0, 12).sort((x, y) => ressemblanceSurface(notion, y.nom) - ressemblanceSurface(notion, x.nom)).slice(0, 6)).slice(0, 3);
     const juste = { nom: melanger(utiles(fiche))[0], fiche };
     return { type, fiche, inverse: true, juste, cas: fiche.definition, options: melanger([juste, ...leurres]), consigne: CONSIGNE_INVERSE };
   });

@@ -84,6 +84,8 @@ f.onload = async () => {
     // Axe E : score de Brier ; un écart nul obtenu en se trompant exprès (Brier 0,25) ne rapporte rien
     // Axe D : un d′, borné à 1 000 (un d′ de 2 donnait 2 333) ; d′ = 2 → Φ(1) = 0,841 → 683
     const gtD = d => Math.round(ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { D: { valeur: d, n: 24 } } }] } }).D[1]);
+    ok("d′ nul sans discrimination (toujours la même réponse, nombres inégaux), positif sinon", ev("dPrime")(0, 5, 0, 7).d === 0 && ev("dPrime")(5, 5, 7, 7).d === 0
+      && ev("detectionSignal")(9, 9, 6, 6).d === 0 && ev("dPrime")(4, 5, 1, 7).d > 1);
     ok("grand test, axe D : le d′ ramené à une proportion (0 → 0, 2 → 683, 3,54 → 923)", gtD(0) === 0 && gtD(2) === 683 && gtD(3.54) === 923, [gtD(0), gtD(2), gtD(3.54)].join());
     const gtE = ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { E: { valeur: 0, n: 30, brier: 0.25 } } }] } });
     const gtAncien = ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { E: { valeur: 0, n: 30 } } }] } });

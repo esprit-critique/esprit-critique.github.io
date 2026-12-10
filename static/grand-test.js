@@ -397,7 +397,8 @@ function detectionSignal(vraisJugesVrais, nVrais, fauxJugesVrais, nFaux) {
   if (!gtEntier(nVrais, 1, 1000) || !gtEntier(nFaux, 1, 1000) || !gtEntier(vraisJugesVrais, 0, nVrais) || !gtEntier(fauxJugesVrais, 0, nFaux)) return null;
   const h = tauxCorrige(vraisJugesVrais, nVrais), f = tauxCorrige(fauxJugesVrais, nFaux);
   const zh = phiInverse(h), zf = phiInverse(f);
-  return { d: zh - zf, c: -(zh + zf) / 2, h, f };
+  // Taux bruts égaux (toujours « vrai », toujours « faux »…) : d′ nul, comme dPrime() (debattre.js, audit D5)
+  return { d: vraisJugesVrais * nFaux === fauxJugesVrais * nVrais ? 0 : zh - zf, c: -(zh + zf) / 2, h, f };
 }
 
 // d′ et c avec leurs plages : vrais et faux rééchantillonnés séparément. jugements : [{ vrai, repondVrai }]

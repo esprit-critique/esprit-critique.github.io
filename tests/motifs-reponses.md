@@ -22,12 +22,12 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
       bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
 - [x] 10. (en partie : places tirées au hasard ; l'événement « surprenant » reste souvent le plus récent, c'est le propos de ces paires) Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
       1, 4, 7, 10 d'« Avant ou après ? ».
-- [ ] 11. Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
-- [ ] 12. « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
+- [x] 11. (11 décembre : statuts répartis par partie, 3/3/1/1, part de hasard 0,375 ; l'indice « auteur à qui l'on prête tout » reste, il fait partie de ce que le jeu enseigne) Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
+- [x] 12. (11 décembre : paire « différentes » choisie la plus ressemblante, mots et forme ; banc) « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
 - [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
 - [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).
-- [ ] 15. Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
-- [ ] 16. Mineurs : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
+- [x] 15. (11 décembre : une ouverture fallacieuse (football) et deux fins fallacieuses (cantine, bibliothèque)) Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
+- [ ] 16. Mineurs (11 décembre : MONDE rééquilibré, 49 / 53 / 49, banc ; le reste ouvert) : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
       syllogismes du Grand test, réponse constante par famille (75 %) ; « Qui doit prouver ? », « celui qui
       affirme » 38 % ; « Réparer », la conclusion abandonnée est toujours la plus courte ; `quizEnCours` écrit la
       bonne réponse dans le localStorage (inhérent à un site statique).
@@ -58,4 +58,4 @@ Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de
       qui-prouve (trop sévère), Grand test axe A (0,3125 réel). Calculer c sur les questions posées.
 - [x] D4. (11 décembre : « une seule tentative » vrai pour le défi du jour depuis T7 ; correctionPaire corrigée le 10 ; « on ne peut pas deviner » est un commentaire, juste pour le nombre et la place des saines) Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
       même famille » faux pour ad-hominem (`correctionPaire`).
-- [ ] D5. Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».
+- [x] D5. (11 décembre : d′ nul sans discrimination ; transfert corrigé le 10 ; vigilance : à expliquer, pas de score unique) Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».
