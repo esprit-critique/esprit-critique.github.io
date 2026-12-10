@@ -66,8 +66,8 @@ const DEBATS = [
         pourquoi: "La ressemblance ne porte pas sur l'essentiel : une cantine scolaire a des obligations d'équilibre alimentaire et un public qui ne choisit pas son établissement." },
       { qui: "M. Diallo", texte: "Je propose un essai sur un trimestre, en pesant les restes les jours avec et sans viande. On saura ce que les élèves mangent vraiment.", sophisme: null,
         pourquoi: "Une proposition de mesure, qui permettra de trancher par les faits." },
-      { qui: "Bernard", texte: "Ça me paraît mal parti, mais je veux bien voir les pesées. Ce que je refuse, c'est qu'on décide sans demander aux familles.", sophisme: null,
-        pourquoi: "Sceptique, mais il accepte la mesure et avance une exigence de méthode : c'est recevable." },
+      { qui: "Bernard", texte: "Je veux bien voir les pesées. Mais la plupart des parents que je connais sont contre : c'est bien la preuve que c'est une mauvaise idée.", sophisme: "popularite",
+        pourquoi: "Que des parents de son entourage soient contre ne dit rien de l'intérêt de ce repas : c'est justement ce que l'essai, et un questionnaire aux familles, permettront d'établir." },
       { qui: "Claire", texte: "D'accord pour un questionnaire aux familles en même temps que l'essai.", sophisme: null,
         pourquoi: "Un accord sur la démarche : rien de fallacieux." }
     ]
@@ -172,8 +172,8 @@ const DEBATS = [
     titre: "Sélectionner les enfants dès 8 ans ?",
     contexte: "Réunion d'un club de football amateur. Gilles, le président, veut former des équipes par niveau dès 8 ans ; Sandrine, mère d'un joueur, s'y oppose. Mehdi est éducateur au club.",
     repliques: [
-      { qui: "Sandrine", texte: "Mon fils de 8 ans rentre en pleurant quand il ne joue que cinq minutes. Je préfère que tous les enfants jouent autant.", sophisme: null,
-        pourquoi: "Un témoignage et une préférence, présentés comme tels : c'est un élément légitime du débat." },
+      { qui: "Sandrine", texte: "Mon fils de 8 ans rentre en pleurant quand il ne joue que cinq minutes. Qui, ici, peut vouloir faire pleurer des enfants de 8 ans ?", sophisme: "emotion",
+        pourquoi: "Son témoignage était recevable, mais la question finale culpabilise ceux qui ne sont pas d'accord au lieu de dire pourquoi des temps de jeu égaux vaudraient mieux : l'émotion remplace la raison." },
       { qui: "Gilles", texte: "Tous les vrais clubs sélectionnent leurs joueurs dès le plus jeune âge.", sophisme: null,
         pourquoi: "Une affirmation générale, discutable, mais pas encore un sophisme : on peut la vérifier en cherchant des contre-exemples." },
       { qui: "Sandrine", texte: "Le club de Saint-Martin ne fait aucune sélection avant 12 ans, et trois de ses anciens joueurs sont aujourd'hui en centre de formation.", sophisme: null,
@@ -225,8 +225,8 @@ const DEBATS = [
         pourquoi: "Une information concrète, qui répond à l'objection." },
       { qui: "Yann", texte: "Je propose un essai le premier dimanche de chaque mois, avec un comptage des entrées.", sophisme: null,
         pourquoi: "Un essai mesurable : rien de fallacieux." },
-      { qui: "René", texte: "Je reste sceptique sur le coût, mais je ne m'opposerai pas à un essai limité.", sophisme: null,
-        pourquoi: "Recevable : il maintient son objection tout en acceptant de voir les résultats." }
+      { qui: "René", texte: "Faites votre essai. Mais après un dimanche par mois, ce sera tous les dimanches, puis les jours fériés, et bientôt les agents n'auront plus un seul jour de repos.", sophisme: "pente-glissante",
+        pourquoi: "Il prédit une suite de conséquences de plus en plus graves sans en justifier aucune : un essai d'un dimanche par mois, avec des volontaires qui gardent un jour de repos en semaine, n'y mène pas." }
     ]
   },
   {

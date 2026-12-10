@@ -26,7 +26,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 12. (11 décembre : paire « différentes » choisie la plus ressemblante, mots et forme ; banc) « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
 - [x] 13. `optionsSophisme` (débat truqué, « Réparer » 4-5) : la bonne réponse et sa voisine toujours proposées : 51 %.
 - [x] 14. Barème (gardé : règle propre, « Au hasard » optimal sous 1/3 ; le gain venait des motifs 2 et 3) : « Au hasard » ne coûte jamais rien (`BAREME_QUIZ.hasard = [4, 0]`).
-- [ ] 15. Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
+- [x] 15. (11 décembre : une ouverture fallacieuse (football) et deux fins fallacieuses (cantine, bibliothèque)) Débat truqué : la première réplique est toujours recevable ; bords recevables, milieu sophisme : 66 %.
 - [ ] 16. Mineurs : MONDE, valeur du milieu 46 % (33 %) ; PROBLEMES, « on ne peut pas conclure » 53 % ;
       syllogismes du Grand test, réponse constante par famille (75 %) ; « Qui doit prouver ? », « celui qui
       affirme » 38 % ; « Réparer », la conclusion abandonnée est toujours la plus courte ; `quizEnCours` écrit la
