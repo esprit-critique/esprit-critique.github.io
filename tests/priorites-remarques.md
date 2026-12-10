@@ -40,12 +40,13 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat » ;
       prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
       « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
-      Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR citations-empruntee) ; cinq procédés de
-      pré-réfutation dans les pièces, relus par le propriétaire (PR #202). Reste : aveugle et placebo, niveaux de
-      preuve, lire une étude.
-- [ ] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
-      (« Qui doit prouver ? », trois avalanches ; temps de vérification au bilan de la lecture latérale). Point 2 en cours
-      (propositions sourcées : tests/propositions-pre-refutation.md) : fait, PR #202.
+      Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR #203) ; cinq procédés de pré-réfutation dans les
+      pièces, relus par le propriétaire (PR #202). Reste : niveaux de preuve, aveugle et placebo, lire une étude.
+      Écarté : corrélation et causalité dans « Problèmes classiques » (déjà exercées par le Grand test et « Douter
+      juste »).
+- [x] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
+      (« Qui doit prouver ? », trois avalanches ; temps de vérification au bilan de la lecture latérale). Point 2 fait
+      (PR #202, propositions sourcées : tests/propositions-pre-refutation.md).
       Existant : fiche brandolini, réplique d'Antoine dans le débat truqué, « Réparer l'argument », citations, lecture
       latérale, hameçonnage, pièces. Proposition du 7 décembre 2026, à valider par le propriétaire :
       1. « Démonter » ou « Réparer l'argument », un niveau « avalanche » : face à dix affirmations d'un coup, choisir la
@@ -84,7 +85,14 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - Contrôle instable (corrigé le 7 décembre 2026 : minuteur en plus de requestAnimationFrame) : « recherche : le fait sourcé ouvre le guide sur son cas » (tests/_test.html) échoue
   parfois à 1280 px en intégration continue (page restée en haut), passe à la relance. Vu sur les PR #180 et #182.
 - 7 décembre 2026, soir. Clarté : situations du quiz (PR #197) et énoncés des ateliers (27 corrections sur 32,
-  tests/clarte-ateliers.md). À trancher par le propriétaire : statuts des citations (Authentique / Déformée /
-  Inventée), étiquettes de sophisme de l'Impartialité (Grand test), sources de « Décès par jour » et de son-eau.
-  Prochains lots proposés : désinformation et Brandolini (contenu sourcé, contre-vérification), raisonnement ouvert et
-  collectif, suite de la méthode scientifique (tests/methode-scientifique-inventaire.md).
+  tests/clarte-ateliers.md). Tranché et intégré depuis : statuts des citations (PR #203), étiquettes de
+  l'Impartialité (PR #200), sources de « Décès par jour » et de son-eau (PR #203), Brandolini (PR #200, #202).
+- 10 décembre 2026. Reste à faire, dans l'ordre conseillé :
+  1. Méthode scientifique : niveaux de preuve (sans relecture des pièces), puis aveugle et placebo, puis lire une
+     étude (ces deux-là dans les pièces : relecture du propriétaire).
+  2. Raisonnement ouvert et collectif (à définir avec le propriétaire).
+  3. Plus de situations saines proches des fautives (dernière priorité ; contre-vérification).
+  4. Densité des fiches et des ateliers, si le besoin se confirme.
+  Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
+  Sans réponse du propriétaire : Cloudflare Web Analytics (changerait la CSP et la page Confidentialité) ; second bug
+  de la page signalée le 7 décembre (oublié).
