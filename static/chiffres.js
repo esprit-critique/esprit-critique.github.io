@@ -609,8 +609,9 @@ const JEUX = [
     titre: "Vrai ou faux ?",
     resume: "Douze affirmations, et pour chacune votre degré de certitude. Quand vous êtes sûr à 90 %, avez-vous raison 9 fois sur 10 ?",
     lancer(zone) {
-      // Six affirmations vraies et six fausses, dans un ordre aléatoire
-      const sens = melanger([true, true, true, true, true, true, false, false, false, false, false, false]);
+      // Vraie ou fausse à pile ou face, pour chaque affirmation. Toujours six et six (audit des motifs, 10 décembre
+      // 2026), on comptait ce qui était sorti : 64 % de bonnes réponses sans savoir, et la dernière était certaine
+      const sens = Array.from({ length: 12 }, () => Math.random() < 0.5);
       deroulerNiveaux(zone, {
         id: "vrai-faux", n: 12, libelle: "Affirmation", relancer: () => JEUX.find(j => j.id === "vrai-faux").lancer(zone),
         tirer: (niveau, i) => tirerSelonNiveau(sens[i] ? "vrai-faux:v" : "vrai-faux:f", VRAI_FAUX.filter(a => a.vrai === sens[i]), 1, niveau)[0],

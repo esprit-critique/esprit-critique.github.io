@@ -60,7 +60,7 @@ const SCHEMAS_SAUVEGARDE = {
   defiJour: { jour: "jour", score: "nombre" },
   pieceJour: { jour: "jour", niveau: "entier", v: "entier", note: "nombre", s: "texte", "!": ["jour", "note"],
     reponse: { o: ["liste", "id", 20], n: ["dico", "id", 20], m: ["liste", "id", 4], r: "booleen", c: "texte", x: ["liste", "nombre", 2], d: "libre" } },
-  pieces: ["liste", { j: "jour", n: "entier", v: "entier", o: "texte", note: "nombre", e: "booleen", c: "texte",
+  pieces: ["liste", { j: "jour", n: "entier", v: "entier", o: "texte", g: "texte", note: "nombre", e: "booleen", c: "texte",
     p: ["liste", "id", 8], t: ["liste", "id", 8], l: ["liste", "id", 8] }, 120],
   pieceBilan: { p: ["dico", ["liste", "entier", 4], 60], l: ["dico", ["liste", "entier", 2], 30] },
   chrono: ["dico", "nombre", 100],

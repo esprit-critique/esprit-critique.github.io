@@ -137,7 +137,10 @@ mot de passe faible à ralentir, et l'offre gratuite limite le calcul à 10 ms p
   jour, ni la série. Un saut en avant ne se détecte pas hors ligne : il montre à l'avance les éléments du jour visé,
   mais se paie ensuite, chaque jour réel comptant pour ce seul jour jusqu'à ce que la date le rattrape. Un jour vu à
   plus d'un an en avant est ignoré, pour qu'une horloge remise à une date absurde ne fige pas le site ; un fichier
-  importé ne change pas ce jour.
+  importé ne change pas ce jour. Conséquence assumée (audit du 10 décembre 2026) : un saut de plus d'un an, joué jour
+  par jour puis annulé, ne se paie pas ; points, séries, boîtes et distinctions gagnés ainsi restent. Comme la console,
+  c'est une manipulation de l'appareil, non une façon de jouer ; purger les données « du futur » risquerait d'effacer
+  celles d'un visiteur dont l'horloge s'est seulement déréglée.
 - **Pas de rapport de violation de la CSP** : `report-uri` est ignoré en balise `meta`, et le site n'a pas de serveur.
 - **Synchronisation** : le code est gardé en clair dans IndexedDB (voir plus haut) ; la limitation des créations de
   coffres et des écritures de chaque coffre est approximative (locale à chaque centre de données) ; un abus peut donc

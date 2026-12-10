@@ -8,6 +8,7 @@ EN_AJOUTER([
   ["établie par ce qu'elle montre", "supported by what it shows"],
   ["non établie, mais peut-être vraie", "not supported, but possibly true"],
   ["contredite par la pièce elle-même", "contradicted by the item itself"],
+  ["Pièce libre déjà jouée : sans point", "Free item already played: no points"],
   ["Pièce libre · document fictif", "Free item · fictional document"],
   ["Archives : sans point", "Archive: no points"],
   ["Document fictif, peut-être truqué", "Fictional document, possibly doctored"],

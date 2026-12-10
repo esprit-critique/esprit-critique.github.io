@@ -107,16 +107,28 @@ f.onload = async () => {
 
     // ---------- Leurres du quiz : jamais une notion proche ----------
     const choisirOptions = w.eval("choisirOptions"), PROCHES = w.eval("PROCHES");
-    let problemes = 0, tailles = new Set();
+    let problemes = 0, deuxParCat = 0, tailles = new Set();
     for (const [cle, { type, fiche }] of INDEX) {
       for (let k = 0; k < 30; k++) {
         const opts = choisirOptions(type, fiche);
         tailles.add(opts.length);
         if (!opts.includes(fiche) || new Set(opts).size !== 4) problemes++;
-        if (opts.some(o => o !== fiche && (PROCHES.get(cle) || new Set()).has(type + ":" + o.id))) problemes++;
+        if (opts.some(o => opts.some(x => x !== o && (PROCHES.get(type + ":" + x.id) || new Set()).has(type + ":" + o.id)))) problemes++;
+        // Deux catégories, deux notions chacune : ni intrus à écarter, ni catégorie majoritaire
+        const parCat = {}; opts.forEach(o => { parCat[o.categorie] = (parCat[o.categorie] || 0) + 1; });
+        if (Object.values(parCat).some(x => x !== 2)) deuxParCat++;
       }
     }
     ok("2 700 tirages de leurres sans notion proche ni doublon", problemes === 0 && tailles.size === 1 && tailles.has(4));
+    // Audit des motifs : les situations saines ne se reconnaissent pas à leur longueur (elles étaient toutes plus longues
+    // que les fautives) : leur médiane reste sous le 9e décile des situations fautives du même type
+    for (const t of ["biais", "sophismes"]) {
+      const fiches = w.eval("TYPES")[t].fiches, med = a => a.sort((x, y) => x - y)[Math.floor((a.length - 1) / 2)];
+      const saines = fiches.filter(f => f.saine).map(f => f.saine.cas.length);
+      const fautives = fiches.flatMap(f => [f.cas, f.cas2, ...(f.casSup || [])]).filter(Boolean).map(x => x.length).sort((x, y) => x - y);
+      ok("situations saines (" + t + ") : longueur médiane sous le 9e décile des fautives", med(saines) <= fautives[Math.floor(0.9 * (fautives.length - 1))], med(saines) + " / " + fautives[Math.floor(0.9 * (fautives.length - 1))]);
+    }
+    ok("leurres du quiz : deux notions par catégorie dans au moins 95 % des tirages", deuxParCat < 0.05 * 30 * INDEX.size, deuxParCat);
 
     // ---------- Quiz ----------
     // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)

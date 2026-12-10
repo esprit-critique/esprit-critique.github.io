@@ -840,16 +840,20 @@ PICTOS.bulles = '<path d="M4 8h26v16H16l-7 6v-6H4z" class="fond"/><path d="M4 8h
 const cleSophisme = id => "sophismes:" + id;
 const ficheSophisme = id => INDEX.get(cleSophisme(id)).fiche;
 
-// Quatre noms proposés pour une réplique fautive : la bonne réponse, sa voisine (champ distinction)
-// et deux sophismes de la même catégorie
+// Quatre noms proposés pour une réplique fautive : la bonne réponse et sa voisine (champ distinction), puis une autre
+// paire de voisins, sans lien avec la première. Avec deux leurres isolés, la seule paire de voisins désignait la bonne
+// réponse (audit des motifs, 10 décembre 2026 : 51 % au lieu de 25 %). Repli : deux leurres, si aucune paire ne convient.
 function optionsSophisme(id) {
   const fiche = ficheSophisme(id);
   const voisine = INDEX.get(fiche.distinction[0]);
-  const exclues = new Set([cleSophisme(id), fiche.distinction[0]]);
+  const exclues = new Set([cleSophisme(id), fiche.distinction[0], ...(PROCHES.get(cleSophisme(id)) || []), ...(PROCHES.get(fiche.distinction[0]) || [])]);
+  const option = cle => ({ cle, fiche: INDEX.get(cle).fiche, type: INDEX.get(cle).type });
+  const paire = melanger(SOPHISMES).map(f => [cleSophisme(f.id), f.distinction && f.distinction[0]])
+    .find(([a, b]) => b && INDEX.has(b) && !exclues.has(a) && !exclues.has(b));
   const memeCategorie = melanger(SOPHISMES.filter(f => f.categorie === fiche.categorie && !exclues.has(cleSophisme(f.id))));
   const autres = melanger(SOPHISMES.filter(f => !exclues.has(cleSophisme(f.id)) && f.categorie !== fiche.categorie));
-  const leurres = [...memeCategorie, ...autres].slice(0, 2).map(f => ({ cle: cleSophisme(f.id), fiche: f, type: "sophismes" }));
-  return melanger([{ cle: cleSophisme(id), fiche, type: "sophismes" }, { cle: fiche.distinction[0], fiche: voisine.fiche, type: voisine.type }, ...leurres]);
+  const leurres = paire ? paire.map(option) : [...memeCategorie, ...autres].slice(0, 2).map(f => option(cleSophisme(f.id)));
+  return melanger([option(cleSophisme(id)), option(fiche.distinction[0]), ...leurres]);
 }
 
 // Lien vers la fiche d'un sophisme
@@ -1122,7 +1126,7 @@ EXPERIENCES.push(
         concl: "Conclusion abandonnée"
       };
       // Niveaux : 1 et 2, réparer ; 3, trouver d'abord la prémisse cachée dont dépend l'argument ; 4, le sophisme n'est
-      // plus annoncé : le reconnaître (parmi trois, dont son voisin, ou « Aucun »), puis réparer ; 5, le reconnaître,
+      // plus annoncé : le reconnaître (parmi quatre, dont son voisin, ou « Aucun »), puis réparer ; 5, le reconnaître,
       // trouver la prémisse cachée, puis réparer. Chaque étape compte pour une part égale. Aux niveaux 4 et 5, environ
       // une question sur cinq est un argument qui tient (PIEGES_REPARER) : la bonne réponse est alors « Aucun ».
       const niveauDe = x => NIVEAU_1_REPARATIONS.includes(x.s) && !x.id ? 1 : 2;
@@ -1181,12 +1185,10 @@ EXPERIENCES.push(
         // Niveaux 4 et 5 : reconnaître le sophisme, parmi quatre dont son voisin ; la note dit ce qui les sépare
         const etapeIdentifier = suite => {
           zone.appendChild(el("p", "consigne", x.piege ? "Quel sophisme commet-il, s'il en commet un ?" : "D'abord : quel sophisme commet-il, s'il en commet un ?"));
-          // Trois sophismes (le bon, ou celui auquel le piège ressemble, et sa voisine en font partie), puis « Aucun »
+          // Quatre sophismes en deux paires de voisins (le bon, ou celui auquel le piège ressemble, avec sa voisine), puis
+          // « Aucun ». Avec trois, la seule paire de voisins restante désignait la bonne réponse (audit des motifs)
           const cible = x.piege ? x.ressemble : x.s;
-          const gardes = new Set([cleSophisme(cible), ficheSophisme(cible).distinction[0]]);
-          const quatre = optionsSophisme(cible);
-          const retiree = quatre.find(o => !gardes.has(o.cle));
-          const options = [...quatre.filter(o => o !== retiree), { cle: "aucun", fiche: { nom: T("Aucun : l'argument tient") } }];
+          const options = [...optionsSophisme(cible), { cle: "aucun", fiche: { nom: T("Aucun : l'argument tient") } }];
           const boutonsS = options.map((o, k) => {
             const b = boutonChoix(o.fiche.nom, k);
             b.addEventListener("click", () => {

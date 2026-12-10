@@ -82,6 +82,9 @@ f.onload = async () => {
     ok("notions : 90 notions en boîte 5 donnent 800 sans duels", ev("maitriseNotions")({ memoire: Object.fromEntries(Array.from({ length: 90 }, (_, k) => ["x" + k, { b: 5 }])) }, 90) === 800);
     const gt = ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { A: { valeur: 1, n: 20 }, B: { valeur: 0.25, n: 20 }, E: { valeur: 0, n: 30, brier: 0 }, F: { valeur: 0.9, n: 10 } } }] } });
     // Axe E : score de Brier ; un écart nul obtenu en se trompant exprès (Brier 0,25) ne rapporte rien
+    // Axe D : un d′, borné à 1 000 (un d′ de 2 donnait 2 333) ; d′ = 2 → Φ(1) = 0,841 → 683
+    const gtD = d => Math.round(ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { D: { valeur: d, n: 24 } } }] } }).D[1]);
+    ok("grand test, axe D : le d′ ramené à une proportion (0 → 0, 2 → 683, 3,54 → 923)", gtD(0) === 0 && gtD(2) === 683 && gtD(3.54) === 923, [gtD(0), gtD(2), gtD(3.54)].join());
     const gtE = ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { E: { valeur: 0, n: 30, brier: 0.25 } } }] } });
     const gtAncien = ev("maitriseGrandTest")({ grandTest: { historiqueTests: [{ mode: "complet", dateFin: "2026-11-01T00:00:00Z", scores: { E: { valeur: 0, n: 30 } } }] } });
     ok("Grand test, axe E : Brier de 0,25 → 0 malgré un écart nul ; un ancien test sans Brier ne compte pas pour E", gtE.E[1] === 0 && !gtAncien.E, JSON.stringify([gtE, gtAncien]));
@@ -168,6 +171,15 @@ f.onload = async () => {
     [e, p] = gain(e, "fiche-lue", 0, 5, "biais:ancrage"); const l1 = p;
     [e, p] = gain(e, "fiche-lue", 0, 9, "biais:ancrage");
     ok("plafond : une fiche lue rapporte une seule fois", l1 === 2 && p === 0);
+    // Synchronisation : les plafonds du jour consommés sur un autre appareil comptent (maximum par clé, jour le plus récent)
+    const fc = ev("fusionnerCompteurs");
+    ok("synchronisation : compteurs du jour fusionnés", JSON.stringify(fc({ jour: 5, chrono: 1, quiz: 2 }, { jour: 5, chrono: 3 })) === JSON.stringify({ jour: 5, chrono: 3, quiz: 2 })
+      && fc({ jour: 4, chrono: 3 }, { jour: 5, quiz: 1 }).jour === 5 && fc({ jour: 6 }, { jour: 5, quiz: 9 }).quiz === undefined && fc(undefined, null).jour === undefined);
+    // Audit des motifs : un défi libre rejoué (même graine) ne rapporte plus, deux défis par jour au plus
+    const defis = [];
+    for (const [g, j] of [["111", 40], ["111", 40], ["222", 40], ["333", 40], ["111", 41], ["444", 41]]) { [e, p] = gain(e, "defi-libre", 10, j, g); defis.push(p); }
+    ok("défi libre : une fois par graine, deux par jour (20, 0, 20, 0, 0, 20)", defis.join() === "20,0,20,0,0,20", defis.join());
+    ok("défi libre : la graine déjà payée est signalée bloquée", ev("gainBloque")(e, "defi-libre", 42, "111") && !ev("gainBloque")(e, "defi-libre", 42, "555"));
     // Audit A8 : plafonds ajoutés
     const chrono = [];
     for (let k = 0; k < 4; k++) { [e, p] = gain(e, "chrono", 20, 30, "quiz"); chrono.push(p); }

@@ -73,6 +73,7 @@ EN_AJOUTER([
   ["Situation A : ", "Situation A: "],
   ["Situation B : ", "Situation B: "],
   ["Deux notions de la même famille, qui se ressemblent en surface : ce qui compte est la structure du raisonnement.", "Two concepts from the same family, alike on the surface: what counts is the structure of the reasoning."],
+  ["Deux erreurs différentes : ce qui compte est la structure du raisonnement, pas le décor.", "Two different errors: what matters is the structure of the reasoning, not the setting."],
   ["Dans la réalité : ", "In real life: "],
   ["Trouver l'indice", "Find the clue"],
   ["Touchez le passage qui trahit la notion.", "Tap the passage that gives the concept away."],

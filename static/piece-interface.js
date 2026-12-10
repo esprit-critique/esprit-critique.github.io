@@ -36,7 +36,8 @@ function afficherPiece(id) {
   const p = pieceEnCours.piece;
   const tete = el("div", "pdj-tete");
   const vueOrigine = pieceEnCours.origine;
-  tete.append(el("p", "surtitre", vueOrigine === "libre" ? "Pièce libre · document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"),
+  const libreRejouee = vueOrigine === "libre" && lire("pieces", []).some(x => x && x.o === "libre" && x.g === pieceEnCours.cle.slice("libre-".length)) && !pieceEnCours.resultat;
+  tete.append(el("p", "surtitre", libreRejouee ? "Pièce libre déjà jouée : sans point" : vueOrigine === "libre" ? "Pièce libre · document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"),
     el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"));
   // Pas de phrase grise sous le titre : la barre d'étapes (Repérer, Nommer…) et sa consigne disent quoi faire
   const mise = el("div", "pdj-mise");
@@ -482,9 +483,13 @@ const pieceSignes = r => "●".repeat(r.F) + "○".repeat(r.P - r.F) + "×".repe
 function pieceEnregistrer(e) {
   const p = e.piece, r = e.resultat;
   if (e.origine === "archive") return;   // les archives se rejouent sans point, sans série, sans maîtrise
+  // Pièce libre déjà jouée (même adresse) : rejouée en connaissant la contre-expertise, elle donnait 10/10, points,
+  // maîtrise et distinctions (audit du 10 décembre 2026). Comme une archive : sans effet. g : « <niveau>-<graine> »
+  const g = e.origine === "libre" ? e.cle.slice("libre-".length) : undefined;
+  if (g && lire("pieces", []).some(x => x && x.o === "libre" && x.g === g)) return;
   const marques = new Set(e.ordre);
   const pieges = p.zones.filter(z => z.etat === "piegee"), leurres = p.zones.filter(z => z.etat === "leurre");
-  ecrire("pieces", [...lire("pieces", []), { j: aujourdHui(), n: p.niveau, v: PIECE_VERSION, o: e.origine, note: r.note, e: r.exact, c: e.certitude,
+  ecrire("pieces", [...lire("pieces", []), { j: aujourdHui(), n: p.niveau, v: PIECE_VERSION, o: e.origine, ...(g ? { g } : {}), note: r.note, e: r.exact, c: e.certitude,
     p: pieges.map(z => z.procede), t: pieges.filter(z => marques.has(z.id)).map(z => z.procede), l: leurres.filter(z => marques.has(z.id)).map(z => z.leurre) }].slice(-120));
   // Compteurs cumulés : par procédé [rencontres, trouvés, manqués, manqués en étant sûr], par leurre [rencontres, touchés]
   const bilan = lire("pieceBilan", {}), bp = bilan.p || {}, bl = bilan.l || {};

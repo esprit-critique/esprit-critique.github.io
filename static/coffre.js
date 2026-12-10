@@ -110,9 +110,20 @@ const REGLES_FUSION = {
     { total: (a || {}).total, jours: (a || {}).jours, cumuls: (a || {}).cumuls },
     { total: (b || {}).total, jours: (b || {}).jours, cumuls: (b || {}).cumuls },
     { total: (base || {}).total, jours: (base || {}).jours, cumuls: (base || {}).cumuls }),
-    uniques: { ...((b || {}).uniques || {}), ...((a || {}).uniques || {}) } }),
+    uniques: { ...((b || {}).uniques || {}), ...((a || {}).uniques || {}) }, compteurs: fusionnerCompteurs((a || {}).compteurs, (b || {}).compteurs) }),
   maitrise: (a, b) => ({ ...(a || {}), jours: { ...((b || {}).jours || {}), ...((a || {}).jours || {}) }, meilleure: Math.max((a || {}).meilleure || 0, (b || {}).meilleure || 0) })
 };
+
+// Compteurs des plafonds du jour (lucidite.compteurs) : le jour le plus récent ; au même jour, le plus grand compte de
+// chaque clé. Gardés de l'appareil seul, ils laissaient chaque appareil (ou fenêtre privée) gagner tous les plafonds du
+// jour (audit du 10 décembre 2026). Le maximum et non la somme : chaque synchronisation renverrait sinon ses propres parties.
+function fusionnerCompteurs(a, b) {
+  const x = a && typeof a === "object" ? a : {}, y = b && typeof b === "object" ? b : {};
+  if (x.jour !== y.jour) return (y.jour || 0) > (x.jour || 0) ? { ...y } : { ...x };
+  const sortie = { ...x };
+  for (const [k, v] of Object.entries(y)) if (k !== "jour" && typeof v === "number" && !(v <= (sortie[k] || 0))) sortie[k] = v;
+  return sortie;
+}
 
 // local, distant, base : { cles: { cle: valeur }, horodatages: { cle: ms } }
 function fusionnerProgressions(local, distant, base) {

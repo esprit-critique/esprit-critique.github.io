@@ -175,7 +175,8 @@ function jourAppareil() {
 // à zéro ni les plafonds du jour, ni les cartes du jour, ni la série : le site reste sur le dernier jour vu jusqu'à ce
 // que la date réelle le rattrape. Un saut en avant ne se détecte pas hors ligne, mais il se paie ensuite : tant que la
 // date réelle n'a pas rejoint le jour atteint, tous les jours comptent pour ce seul jour (SECURITE.md). Un jour vu à
-// plus d'un an en avant (horloge remise à une date absurde) est ignoré, pour ne jamais figer le site durablement.
+// plus d'un an en avant (horloge remise à une date absurde) est ignoré, pour ne jamais figer le site durablement : un tel
+// saut, lui, ne se paie pas (risque assumé, SECURITE.md).
 function aujourdHui() {
   const j = jourAppareil(), max = lire("jourMax", 0);
   if (!Number.isInteger(max) || max > j + 366) { ecrire("jourMax", j); return j; }
@@ -466,14 +467,24 @@ function statistiques() {
 
 // ===================== Questions (quiz et situation du jour) =====================
 
-// Quatre réponses : la bonne et trois leurres du même type, dont deux de la même catégorie
-// si possible. Les notions proches de la bonne réponse sont exclues.
+// Quatre réponses : la bonne et trois leurres du même type, deux à deux par catégorie (la bonne et un leurre de sa
+// catégorie ; deux leurres d'une autre). Aucune paire de notions proches parmi les quatre. Audit des motifs (10 décembre
+// 2026) : avec trois réponses d'une catégorie et un intrus, on écartait l'intrus sans lire ; et deux leurres voisins
+// entre eux se désignaient l'un l'autre comme leurres (46 % de bonnes réponses sans lire la situation).
 function choisirOptions(type, fiche, alea = Math.random) {
-  const proches = PROCHES.get(cleFiche(type, fiche)) || new Set();
-  const candidates = TYPES[type].fiches.filter(f => f !== fiche && !proches.has(cleFiche(type, f)));
-  const memeCategorie = melanger(candidates.filter(f => f.categorie === fiche.categorie), alea).slice(0, 2);
-  const autres = melanger(candidates.filter(f => !memeCategorie.includes(f)), alea);
-  return melanger([fiche, ...memeCategorie, ...autres].slice(0, 4), alea);
+  const proche = (a, b) => (PROCHES.get(cleFiche(type, a)) || new Set()).has(cleFiche(type, b)) || (PROCHES.get(cleFiche(type, b)) || new Set()).has(cleFiche(type, a));
+  const choix = [fiche];
+  const admissible = f => !choix.includes(f) && choix.every(o => !proche(o, f));
+  const prendre = (liste, n) => { const pris = []; for (const f of melanger(liste, alea)) if (pris.length < n && admissible(f)) { choix.push(f); pris.push(f); } return pris; };
+  const autres = TYPES[type].fiches.filter(f => f !== fiche);
+  prendre(autres.filter(f => f.categorie === fiche.categorie), 1);
+  for (const c of melanger([...new Set(autres.map(f => f.categorie))].filter(c => c !== fiche.categorie), alea)) {
+    const pris = prendre(autres.filter(f => f.categorie === c), 2);
+    if (pris.length === 2) break;
+    pris.forEach(f => choix.splice(choix.indexOf(f), 1));   // une catégorie seule à un leurre recréerait un intrus
+  }
+  prendre(autres, 4 - choix.length);   // repli : catégories trop petites
+  return melanger(choix, alea);
 }
 
 function creerQuestion(type, fiche, alea = Math.random) {
@@ -700,7 +711,10 @@ function correctionPaire(q, juste) {
     return p;
   };
   if (meme) elements.push(ligne(T("Les deux situations : "), q.fiche), el("p", "source", "Deux décors différents, une même structure : c'est elle qu'il faut reconnaître, pas le décor."));
-  else elements.push(ligne(T("Situation A : "), q.fiche), ligne(T("Situation B : "), q.paire.fiche), el("p", "source", "Deux notions de la même famille, qui se ressemblent en surface : ce qui compte est la structure du raisonnement."));
+  else elements.push(ligne(T("Situation A : "), q.fiche), ligne(T("Situation B : "), q.paire.fiche), el("p", "source", q.paire.fiche.categorie === q.fiche.categorie
+    ? "Deux notions de la même famille, qui se ressemblent en surface : ce qui compte est la structure du raisonnement."
+    // Repli de serieMemeErreur quand toute la famille est voisine (ad hominem) : l'autre notion vient d'une autre famille
+    : "Deux erreurs différentes : ce qui compte est la structure du raisonnement, pas le décor."));
   return elements;
 }
 
