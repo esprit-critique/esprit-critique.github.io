@@ -184,7 +184,7 @@ f.onload = async () => {
     const sansRep = idsSoph.filter(i => !REP.some(x => x.s === i));
     ok("réparations : " + REP.length + " exercices, chaque sophisme couvert, identifiants uniques", !sansRep.length && new Set(REP.map(x => x.id || x.s)).size === REP.length, sansRep.join(", "));
     ok("réparations : « autre sophisme » valide et différent", REP.every(x => idsSoph.includes(x.autre[1]) && x.autre[1] !== x.s && x.rep[0] && x.rep[1] && x.acc && x.concl), REP.filter(x => !idsSoph.includes(x.autre[1]) || x.autre[1] === x.s).map(x => x.s).join(", "));
-    ok("reformulations : 15 positions à quatre versions distinctes", REF.length === 15 && REF.every(x => new Set([x.fidele, x.paille, x.acier, x.hors]).size === 4 && x.position && x.auteur));
+    ok("reformulations : 30 positions au moins, à quatre versions distinctes", REF.length >= 30 && REF.every(x => new Set([x.fidele, x.paille, x.acier, x.hors]).size === 4 && x.position && x.auteur));
     ok("débat à deux : 30 sujets à deux camps", SUJ.length === 30 && SUJ.every(x => x.length === 3 && x[1] !== x[2]));
     const optionsOk = idsSoph.every(i => { const o = w.eval("optionsSophisme")(i); return o.length === 4 && new Set(o.map(x => x.cle)).size === 4 && o.some(x => x.cle === "sophismes:" + i); });
     ok("débats : quatre noms proposés, dont la bonne réponse, pour chaque sophisme", optionsOk);
@@ -314,6 +314,8 @@ f.onload = async () => {
     for (const id of ["pays", "nord", "chronologie"]) {
       w.localStorage.setItem("niveaux", JSON.stringify({ [id]: { niveau: 3, mode: "choisi" } }));
       await aller("accueil"); await aller("chiffres/" + id);
+      // « Avant ou après ? » : une question sur trois, à une place tirée au hasard, est une paire au repère net
+      for (let k = 0; k < 20 && !vue().querySelector(".classement li"); k++) { await aller("accueil"); await aller("chiffres/" + id); }
       ok(id + " niveau 3 : classement de quatre éléments, boutons ↑ ↓", vue().querySelectorAll(".classement li").length === 4 && vue().querySelectorAll(".classement .bouton-pas").length === 8);
       const premier = vue().querySelector(".classement li .classement-nom").textContent;
       vue().querySelectorAll(".classement li")[0].querySelectorAll("button")[1].click();
@@ -500,6 +502,16 @@ f.onload = async () => {
     const finiQP = await jouer("#tests/qui-prouve");
     ok("qui-prouve niveau 3 : partie jusqu'au bilan", finiQP && textesSuspects().length === 0, textesSuspects().join());
     // Reformuler sans trahir : des niveaux (badge « Homme d'acier »), positions du niveau choisi
+    // Audit du 10 décembre 2026 : dix positions par niveau (cinq s'épuisaient en une partie) ; la version fidèle n'est
+    // pas celle qui reprend le plus de mots de la position (motif n° 8 : 14 fois sur 15)
+    {
+      const R = w.eval("REFORMULATIONS"), parNiveau = [1, 2, 3].map(n => R.filter(r => r.niveau === n).length);
+      const mots = t => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{4,}/g) || []);
+      const jac = (a, b) => { const x = mots(a), y = mots(b); let n = 0; x.forEach(m => y.has(m) && n++); return n / (x.size + y.size - n); };
+      const fideleProche = R.filter(r => ["paille", "acier", "hors"].every(k => jac(r.position, r.fidele) > jac(r.position, r[k]))).length;
+      ok("reformuler : au moins dix positions par niveau", parNiveau.every(n => n >= 10), parNiveau.join(" / "));
+      ok("reformuler : la fidèle est la plus proche en mots de la position dans moins d'un tiers des cas", fideleProche < R.length / 3, fideleProche + " sur " + R.length);
+    }
     w.localStorage.setItem("niveaux", JSON.stringify({ reformuler: { niveau: 3, mode: "choisi" } }));
     w.localStorage.removeItem("vus");
     await aller("accueil"); await aller("tests/reformuler");

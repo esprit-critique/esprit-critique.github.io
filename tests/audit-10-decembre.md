@@ -21,7 +21,7 @@ déjà faites sont sur la branche `correctifs-audit` (PR suivant #209).
 - [x] 10. `uniques` sans purge : purge des marques de défi libre (borne d'import 2 000, qui garde les premières).
 - [ ] 11. Baisse visible des maîtrises existantes (axe D surtout, −31 à −52 sur la globale) : grades et distinctions
       gardés. À expliquer dans l'article du guide sur la maîtrise si des joueurs s'en étonnent.
-- [ ] 12. « Reformuler » : 5 positions par niveau, épuisées en une partie ; critère du niveau 3 (acier proche de la
+- [x] 12. (11 décembre : 15 positions de plus, 10 par niveau ; banc) « Reformuler » : 5 positions par niveau, épuisées en une partie ; critère du niveau 3 (acier proche de la
       fidèle) pas tenu. Écrire 5 à 10 positions de plus par niveau, avec acier proche de la fidèle au niveau 3.
 - [ ] 13. Saines encore plus longues que les fautives (probabilité 0,81) : raccourcir, ou allonger des fautives, et
       resserrer le test de `tests/_test.html`.
