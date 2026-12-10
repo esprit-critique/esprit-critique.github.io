@@ -1,5 +1,7 @@
 # « La pièce du jour » : à relire
 
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions ; plus rien en attente.
+
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
 avec leur traduction anglaise. Les décisions qui fondent ces tableaux sont dans `tests/piece-journal.md`.
@@ -236,7 +238,7 @@ elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'e
 
 ## 10. Procédés de la pré-réfutation (8 décembre 2026) : relu par le propriétaire le 7 décembre 2026
 
-**À relire par le propriétaire** (catalogue, phrases et traductions de cette section). Sources et contre-vérification :
+**Relu par le propriétaire le 11 décembre 2026** (catalogue, phrases et traductions de cette section). Sources et contre-vérification :
 `tests/propositions-pre-refutation.md` (Roozenbeek et van der Linden, 2019, jeu Bad News ; Roozenbeek et al., 2022,
 cinq vidéos). Polarisation et trolls (fausse amplification) sont écartés : ils supposent une intention, comme
 `offre-leurre` ; le langage émotionnel reste couvert par `peur` et le leurre `ton-vif` ; le faux dilemme par

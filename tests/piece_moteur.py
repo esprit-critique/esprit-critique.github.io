@@ -123,7 +123,7 @@ PILOTE = r"""
       const pieges = p.zones.filter(z => z.etat === "piegee");
       jours.push({ j, format: p.feuilles ? p.feuilles.map(f => f.format).join("+") : p.format, monde: p.monde, procedes: pieges.map(z => z.procede).sort(), zones: p.zones.length + p.manques.length, manques: p.manques.length,
         leurres: p.zones.filter(z => z.etat === "leurre").length, intensites: pieges.map(z => z.intensite), familles: pieges.map(z => PIECE_PROCEDES[z.procede].famille),
-        chiffrer: p.chiffrer.map(q => q.options ? "choix" : "libre"), annonce: p.annonce, empreinte: p.zones.map(z => z.texte).join("|") });
+        chiffrer: p.chiffrer.map(q => q.options ? "choix" : "libre"), annonce: p.annonce, verdict: p.verdict, empreinte: p.zones.map(z => z.texte).join("|") });
       if (j % 3 === 0) res.oracle.push({ n, format: p.format, verite: { serie: p.verite.serie, annees: p.verite.annees, k: p.verite.k, prix: p.verite.prix, sondage: p.verite.sondage },
         effectif: (p.zones.find(z => z.role === "methode-effectif") || {}).d || null, barres: (p.zones.find(z => z.role === "barres") || {}).d || null, procedes: pieges.map(z => z.procede), manques: p.manques.map(m => m.id), verdict: p.verdict,
         chiffrer: p.chiffrer.map(q => ({ type: q.type, reponse: q.reponse, options: q.options })) });
@@ -302,6 +302,11 @@ def main(sortie):
         ok(f"niveau {n} : jamais le même ensemble de procédés à moins de 7 jours (pièces saines exceptées)", not proches, proches[:5])
         manque = [(J[i]["j"], p) for i in range(0, len(J) - 59) for p in permis if not any(p in d["procedes"] for d in J[i:i + 60])]
         ok(f"niveau {n} : chaque procédé permis ({len(permis)}) vu au moins une fois tous les 60 jours", not manque, manque[:5])
+        # Motif qui trahit : aucun verdict juste plus d'un jour sur deux (avant l'équilibrage : « non établie » 51 % au
+        # niveau 3, 60 % au niveau 4), compté à partir de PIECE_JOUR_EQUILIBRE
+        V = [d["verdict"] for d in J if d["j"] >= 20800]
+        part = max(V.count(v) for v in set(V)) / len(V) if V else 1
+        ok(f"niveau {n} : aucun verdict juste plus d'un jour sur deux ({round(100 * part)} % au plus, sur {len(V)} jours)", part <= 0.5)
         manque = [(J[i]["j"], f) for i in range(0, len(J) - 13) for f in formats if not any(d["format"] == f for d in J[i:i + 14])]
         ok(f"niveau {n} : chaque format permis ({len(formats)}) vu au moins une fois tous les 14 jours", not manque, manque[:5])
 
