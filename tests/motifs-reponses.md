@@ -20,7 +20,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 8. (11 décembre : 15 fidèles reformulées et 18 hommes de paille réécrits avec les mots de l'auteur, grossis ; fidèle la plus proche 4 fois sur 30 ; reste : l'acier est la 2e plus longue dans 17 cas sur 30, 57 % une fois le hors-sujet écarté) « Reformuler » : la fidèle reprend les mots de la position (14 sur 15) ; l'acier est souvent la 2e plus longue.
 - [ ] 9. (12 décembre, en partie : à « Nommer », chaque leurre amène ses voisins ; « l'option la plus reliée » passe de
       39 à 17 % au niveau 3 (hasard 20 %) et de 54 à 29 % au niveau 4 (hasard 17 %) ; le reste vient du brief, qui veut
-      deux voisins de la bonne réponse ; banc `piece-moteur`. Restent : rôles concentrés, « non établie ») Pièce : rôles piégés concentrés (axe de la figure 84 %, slogan 75 %…), « non établie » juste 51 à 60 %,
+      deux voisins de la bonne réponse ; banc `piece-moteur`. Restent : rôles concentrés et « non établie » (52 % au niveau 3, 60 % au niveau 4), qui viennent des rôles et des effets du catalogue : à traiter avec sa relecture par le propriétaire, avant `PIECE_VISIBLE`) Pièce : rôles piégés concentrés (axe de la figure 84 %, slogan 75 %…), « non établie » juste 51 à 60 %,
       bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
 - [x] 10. (en partie : places tirées au hasard ; l'événement « surprenant » reste souvent le plus récent, c'est le propos de ces paires) Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
       1, 4, 7, 10 d'« Avant ou après ? ».
