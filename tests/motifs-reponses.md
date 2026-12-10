@@ -12,15 +12,15 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 3. Quiz : `choisirOptions` donne la bonne réponse, deux leurres de sa catégorie et un intrus (85 %) ; les
       leurres peuvent être voisins entre eux (une option qui a une voisine parmi les autres est un leurre à 94 %).
       46 % au lieu de 25 % sans lire. Équilibrer les catégories ; exclure les voisins entre leurres.
-- [ ] 4. Notions proches : 41 paires sur 64 non réciproques, la même notion gagne toujours : 73,6 %.
-- [ ] 5. « Vu ailleurs » : la bonne notion est forcément maîtrisée (boîte ≥ 3), pas les leurres : 72 à 93 % ;
+- [x] 4. (11 décembre : paires jouées dans les deux sens, 14 situations inverses écartées après relecture, tests/paires-douteuses.md) Notions proches : 41 paires sur 64 non réciproques, la même notion gagne toujours : 73,6 %.
+- [x] 5. (en partie, 11 décembre : leurres pris d'abord parmi les notions retenues ; « Quelque chose cloche » et jumeaux restent) « Vu ailleurs » : la bonne notion est forcément maîtrisée (boîte ≥ 3), pas les leurres : 72 à 93 % ;
       « Quelque chose cloche » juste 75 % ; chaque document sain a un jumeau fautif.
 - [x] 6. Défi libre rejouable à l'identique (`#defi/<graine>`) : 10/10 et 20 points à chaque fois.
 - [x] 7. « Vrai ou faux ? » : toujours 6 vrais et 6 faux, comptables : 64,3 % ; la dernière est certaine.
-- [ ] 8. « Reformuler » : la fidèle reprend les mots de la position (14 sur 15) ; l'acier est souvent la 2e plus longue.
+- [x] 8. (11 décembre : 15 fidèles reformulées et 18 hommes de paille réécrits avec les mots de l'auteur, grossis ; fidèle la plus proche 4 fois sur 30 ; reste : l'acier est la 2e plus longue dans 17 cas sur 30, 57 % une fois le hors-sujet écarté) « Reformuler » : la fidèle reprend les mots de la position (14 sur 15) ; l'acier est souvent la 2e plus longue.
 - [ ] 9. Pièce : rôles piégés concentrés (axe de la figure 84 %, slogan 75 %…), « non établie » juste 51 à 60 %,
       bonne réponse seule option reliée à des voisins (72,7 % au niveau 4).
-- [ ] 10. Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
+- [x] 10. (en partie : places tirées au hasard ; l'événement « surprenant » reste souvent le plus récent, c'est le propos de ces paires) Paires célèbres : l'événement « Mort/Fin/Abolition… » est le plus récent (67 %) ; placées aux questions
       1, 4, 7, 10 d'« Avant ou après ? ».
 - [ ] 11. Citations : « Authentique » 48 % ; « auteur à qui l'on prête tout → Inventée » 60 %.
 - [ ] 12. « Même erreur ? » : mots communs → même fiche (69 %) ; une citation et un récit → différentes (72 %).
@@ -49,13 +49,13 @@ Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de
 - [x] T4. Synchronisation : plafonds du jour propres à chaque appareil (`coffre.js`, fusion de `compteurs`).
 - [x] T5. Niveau choisi librement : « Homme d'acier » obtenu par une partie abandonnée (`cloreAbandon`) ; multiplicateur
       de points au niveau 5 même à 50 %.
-- [ ] T6. Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
-- [ ] T7. Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
-- [ ] T8. Séries non sauvegardées (« Même erreur ? », « Notion → situation », chrono) : on abandonne les mauvaises.
-- [ ] T9. Import : boîtes > 5 et grade hors de `GRADES` acceptés (risque assumé, bornes à ajouter).
+- [x] T6. (11 décembre : réponse déjà enregistrée gardée) Deux onglets : pièce du jour, vrai-faux et situation du jour enregistrés deux fois.
+- [x] T7. (11 décembre : tentative enregistrée dès le début) Défi du jour rejouable en rechargeant (latent : caché tant que `PIECE_VISIBLE` est vrai).
+- [x] T8. (vérifié le 11 décembre : « Même erreur ? » est compté à chaque réponse, « Notion → situation » ne compte nulle part, le chrono garde un record maximal : abandonner n'apporte rien) Séries non sauvegardées (« Même erreur ? », « Notion → situation », chrono) : on abandonne les mauvaises.
+- [x] T9. (11 décembre : schémas « boite » et « grade ») Import : boîtes > 5 et grade hors de `GRADES` acceptés (risque assumé, bornes à ajouter).
 - [ ] T10. Distinctions faciles par mémorisation (duels, 12 débats).
 - [x] D3. Parts de hasard (monde, classiques, qui-prouve, axe A ; graphiques et citations : à revoir) de la maîtrise fausses : monde (3 choix, c = 0,25), graphiques, classiques, citations,
       qui-prouve (trop sévère), Grand test axe A (0,3125 réel). Calculer c sur les questions posées.
-- [ ] D4. Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
+- [x] D4. (11 décembre : « une seule tentative » vrai pour le défi du jour depuis T7 ; correctionPaire corrigée le 10 ; « on ne peut pas deviner » est un commentaire, juste pour le nombre et la place des saines) Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
       même famille » faux pour ad-hominem (`correctionPaire`).
 - [ ] D5. Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».

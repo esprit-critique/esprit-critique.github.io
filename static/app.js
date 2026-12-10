@@ -313,6 +313,7 @@ function afficherAccueilSobre(zone) {
   } else if (!dejaRepondu) {
     carte.appendChild(el("p", "surtitre", "Situation du jour"));
     rendreQuestion(carte, q, null, option => {
+      if (dejaJoueAilleurs("jour", m => m.jour)) return;
       ecrire("jour", { jour: aujourdHui(), choix: option.id });
       enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
       gagner("situation-jour", option === q.fiche);
@@ -471,14 +472,19 @@ function statistiques() {
 // catégorie ; deux leurres d'une autre). Aucune paire de notions proches parmi les quatre. Audit des motifs (10 décembre
 // 2026) : avec trois réponses d'une catégorie et un intrus, on écartait l'intrus sans lire ; et deux leurres voisins
 // entre eux se désignaient l'un l'autre comme leurres (46 % de bonnes réponses sans lire la situation).
-function choisirOptions(type, fiche, alea = Math.random) {
+// prefere (facultatif) : fiche → vrai pour les leurres à prendre d'abord, à règles égales
+function choisirOptions(type, fiche, alea = Math.random, prefere = null) {
   const proche = (a, b) => (PROCHES.get(cleFiche(type, a)) || new Set()).has(cleFiche(type, b)) || (PROCHES.get(cleFiche(type, b)) || new Set()).has(cleFiche(type, a));
   const choix = [fiche];
   const admissible = f => !choix.includes(f) && choix.every(o => !proche(o, f));
-  const prendre = (liste, n) => { const pris = []; for (const f of melanger(liste, alea)) if (pris.length < n && admissible(f)) { choix.push(f); pris.push(f); } return pris; };
+  const ordonner = liste => { const l = melanger(liste, alea); return prefere ? [...l.filter(prefere), ...l.filter(f => !prefere(f))] : l; };
+  const prendre = (liste, n) => { const pris = []; for (const f of ordonner(liste)) if (pris.length < n && admissible(f)) { choix.push(f); pris.push(f); } return pris; };
   const autres = TYPES[type].fiches.filter(f => f !== fiche);
   prendre(autres.filter(f => f.categorie === fiche.categorie), 1);
-  for (const c of melanger([...new Set(autres.map(f => f.categorie))].filter(c => c !== fiche.categorie), alea)) {
+  const categories = melanger([...new Set(autres.map(f => f.categorie))].filter(c => c !== fiche.categorie), alea);
+  // Avec une préférence : d'abord les catégories qui comptent le plus de notions préférées (tri stable : hasard gardé à égalité)
+  if (prefere) { const n = c => autres.filter(f => f.categorie === c && prefere(f)).length; categories.sort((x, y) => Math.min(2, n(y)) - Math.min(2, n(x))); }
+  for (const c of categories) {
     const pris = prendre(autres.filter(f => f.categorie === c), 2);
     if (pris.length === 2) break;
     pris.forEach(f => choix.splice(choix.indexOf(f), 1));   // une catégorie seule à un leurre recréerait un intrus
@@ -656,7 +662,9 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
     if (q.voisine) {
       const p = el("p", "distinction");
-      p.append(el("strong", null, "Ce qui les distingue : "), document.createTextNode(typo(q.fiche.distinction[1])));
+      // Le texte de la paire : celui de la fiche qui nomme l'autre (duel joué dans le sens inverse : celui de la voisine)
+      const versVoisine = q.fiche.distinction && (INDEX.get(q.fiche.distinction[0]) || {}).fiche === q.voisine.fiche;
+      p.append(el("strong", null, "Ce qui les distingue : "), document.createTextNode(typo((versVoisine ? q.fiche : q.voisine.fiche).distinction[1])));
       retour.appendChild(p);
       const liens = el("div", "voir-aussi");
       [[q.type, q.fiche], [q.voisine.type, q.voisine.fiche]].forEach(([t, f]) => liens.appendChild(lienVers("#" + t + "/" + f.id, f.nom)));
@@ -1120,6 +1128,9 @@ function carteDefiDuJour() {
     // Partie en cours : le changement de jour (minuit, retour sur la page) attend qu'elle soit finie pour redessiner
     carte.classList.add("partie-en-cours");
     carte.append(el("p", "surtitre", "Défi du jour"), zone);
+    // La tentative compte dès le début (0 / 10 si la partie est quittée) : sinon, recharger la page après avoir lu les
+    // corrections permettait de rejouer le défi en connaissant les réponses (audit du 10 décembre 2026, T7)
+    ecrire("defiJour", { jour, score: 0 });
     derouler(zone, questionsDuDefi(jour), questionDeDefi, resultats => {
       carte.classList.remove("partie-en-cours");
       const score = resultats.filter(Boolean).length;
@@ -1306,6 +1317,7 @@ function afficherAccueil() {
   // Situation du jour : la même pour tout le monde, une par jour
   carteJour.appendChild(el("p", "surtitre", "Situation du jour"));
   rendreQuestion(carteJour, q, dejaRepondu, option => {
+    if (dejaJoueAilleurs("jour", m => m.jour)) return;
     ecrire("jour", { jour: aujourdHui(), choix: option.id });
     enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
     gagner("situation-jour", option === q.fiche);
@@ -1462,6 +1474,10 @@ function programmeDuJour(cartes) {
 }
 
 // Carte « Vrai ou faux du jour » de l'accueil
+// Carte du jour déjà jouée dans un autre onglet (la page affichée date d'avant) : la réponse enregistrée est gardée ;
+// la remplacer permettait de rejouer en connaissant la correction et comptait la notion deux fois (audit, T6)
+function dejaJoueAilleurs(cle, jourDe) { const m = lire(cle, null); return !!m && jourDe(m) === aujourdHui(); }
+
 // Le vrai ou faux du jour (aussi écarté du défi du même jour et des jours voisins)
 function vraiFauxDuJour(jour) {
   return jour >= ROTATION_DEPUIS ? tirerSansRemise(VRAI_FAUX, 1, jour, 29)[0] : VRAI_FAUX[Math.floor(generateur(jour * 104729 + 3)() * VRAI_FAUX.length)];
@@ -1477,6 +1493,7 @@ function carteVraiFauxDuJour() {
   const boutons = [["Vrai", true], ["Faux", false]].map(([texte, valeur]) => {
     const b = el("button", "choix", texte);
     b.addEventListener("click", () => {
+      if (dejaJoueAilleurs("vfJour", m => m.j)) return focusSur(corriger(valeur).querySelector(".verdict"));
       ecrire("vfJour", { j: jour, id: a.id, r: valeur });
       gagner("vf-jour", valeur === a.vrai);
       gagnerTroisCartes();
@@ -1542,7 +1559,10 @@ function carteVuAilleurs(choisi) {
     // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
     boutons.forEach(b => { b.disabled = true; });
     carte.appendChild(el("p", "consigne", "Laquelle ?"));
-    const options = choisirOptions(type, fiche, generateur(jour));
+    // Leurres pris d'abord parmi les notions bien retenues (boîte 3 ou plus), comme la bonne : sinon la seule notion
+    // maîtrisée des quatre était la réponse (72 à 93 %, audit des motifs du 10 décembre 2026)
+    const memoire = lire("memoire", {});
+    const options = choisirOptions(type, fiche, generateur(jour), f => ((memoire[cleFiche(type, f)] || {}).b || 0) >= 3);
     focusSur(options.map(o => bouton(o.nom, () => finir(o === fiche ? 2 : 1)))[0]);
     bouton("Je ne saurais pas la nommer", () => finir(1));
   });
@@ -2017,20 +2037,46 @@ const SITUATIONS_DOUTEUSES = new Set([
   "sophismes:tu-quoque#1", "sophismes:tu-quoque#2"
 ]);
 
+// Sens inverse d'une paire non réciproque (Y contre X, quand X a Y pour voisine mais pas l'inverse) : situations de Y
+// qui conviendraient aussi à X, écartées après relecture (audit des motifs, 11 décembre 2026). Clé « Y#k>X ».
+const DUELS_INVERSES_DOUTEUX = new Set([
+  "sophismes:post-hoc#1>biais:regression-moyenne", "sophismes:post-hoc#2>biais:regression-moyenne",
+  "sophismes:generalisation-hative#1>biais:taille-echantillon", "sophismes:generalisation-hative#2>biais:taille-echantillon",
+  "biais:dotation#1>biais:aversion-perte", "biais:dotation#2>biais:aversion-perte",
+  "biais:aversion-perte#1>biais:statu-quo", "biais:aversion-perte#2>biais:statu-quo",
+  "biais:retrospectif#1>biais:resultat", "biais:disponibilite#1>biais:negativite",
+  "biais:confirmation#2>biais:raisonnement-motive", "biais:surprecision#2>biais:optimisme",
+  "sophismes:ad-hominem#1>sophismes:genetique", "sophismes:ad-hominem#2>sophismes:genetique"
+]);
+
 // Mode « Notions proches » : une situation de la fiche X, et deux réponses, X et sa voisine (champ distinction).
-// Une situation par fiche ; priorité aux paires jamais jouées ou souvent confondues.
+// Une paire se joue dans les deux sens : avec la seule voisine de X, X gagnait toujours sa paire quand la voisine ne
+// renvoyait pas à X (40 paires sur 64 : on répondait juste en retenant le gagnant de chaque paire, audit des motifs).
+// Priorité aux paires jamais jouées ou souvent confondues ; une situation ne revient pas deux fois dans une série.
 function serieDeDuels() {
   const duels = lire("duels", {});
-  const parFiche = [...INDEX.entries()].map(([cle, { type, fiche }]) => {
-    const voisine = fiche.distinction && INDEX.get(fiche.distinction[0]);
-    const situations = voisine ? [[fiche.cas, 1], [fiche.cas2, 2]].filter(([cas, k]) => cas && !SITUATIONS_DOUTEUSES.has(cle + "#" + k)) : [];
+  // clePaire : la fiche qui nomme l'autre, sous laquelle le résultat du duel est rangé (noterDuel)
+  const candidat = (cle, type, fiche, voisine, garder, clePaire = cle) => {
+    const situations = [[fiche.cas, 1], [fiche.cas2, 2]].filter(([cas, k]) => cas && !SITUATIONS_DOUTEUSES.has(cle + "#" + k) && garder(k));
     if (!situations.length) return null;
-    const [n, j] = duels[cle] || [0, 0];
+    const [n, j] = duels[clePaire] || [0, 0];
     return { cle, type, fiche, voisine, situations, poids: (n ? j / n : -0.5) + Math.random() * 1.2 };
-  }).filter(Boolean);
-  return parFiche.sort((a, b) => a.poids - b.poids).slice(0, TAILLE_SERIE).map(x => ({
+  };
+  const parFiche = [...INDEX.entries()].flatMap(([cle, { type, fiche }]) => {
+    const cleVoisine = fiche.distinction && fiche.distinction[0], voisine = cleVoisine && INDEX.get(cleVoisine);
+    if (!voisine) return [];
+    const direct = candidat(cle, type, fiche, voisine, () => true);
+    const reciproque = voisine.fiche.distinction && voisine.fiche.distinction[0] === cle;
+    const inverse = reciproque ? null : candidat(cleVoisine, voisine.type, voisine.fiche, { type, fiche },
+      k => !DUELS_INVERSES_DOUTEUX.has(cleVoisine + "#" + k + ">" + cle), cle);
+    return [direct, inverse].filter(Boolean);
+  });
+  const vues = new Set();
+  return parFiche.sort((a, b) => a.poids - b.poids)
+    .filter(x => (x.choisie = melanger(x.situations)[0][0]) && !vues.has(x.choisie) && vues.add(x.choisie))
+    .slice(0, TAILLE_SERIE).map(x => ({
     type: x.type, fiche: x.fiche, voisine: x.voisine,
-    cas: melanger(x.situations)[0][0],
+    cas: x.choisie,
     options: melanger([x.fiche, x.voisine.fiche]),
     consigne: CONSIGNE_DUEL
   }));
@@ -2370,7 +2416,8 @@ function afficherQuiz() {
     quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : (demi ? Math.round(pointsReponse(BAREME_QUIZ, certitude || "aucune", true) / 2) : pointsReponse(q.voisine || q.paire ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste));
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
     // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
-    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || q.paire || q.inverse || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    // Résultat rangé sous la fiche qui nomme l'autre (sa paire) : un duel joué dans le sens inverse compte pour la même paire
+    if (q.voisine) { noterDuel(q.fiche.distinction && (INDEX.get(q.fiche.distinction[0]) || {}).fiche === q.voisine.fiche ? cle : cleFiche(q.voisine.type, q.voisine.fiche), juste); noterActivite(); } else if (q.saine || q.paire || q.inverse || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
     if (q.paire) { const [n, k] = lire("memeErreur", [0, 0]); ecrire("memeErreur", [n + 1, k + (juste ? 1 : 0)]); }
     if (certitude) noterCertitude(q.saine || q.paire || q.inverse || demi ? null : cle, certitude, juste || demi);
     compteur.textContent = nombreBonnes(quiz.bonnes);
