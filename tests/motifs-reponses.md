@@ -58,4 +58,4 @@ Galton, illusions, « Le nord est où ? » sur les paires ordinaires. Scripts de
       qui-prouve (trop sévère), Grand test axe A (0,3125 réel). Calculer c sur les questions posées.
 - [x] D4. (11 décembre : « une seule tentative » vrai pour le défi du jour depuis T7 ; correctionPaire corrigée le 10 ; « on ne peut pas deviner » est un commentaire, juste pour le nombre et la place des saines) Textes contredits : « on ne peut pas deviner » (saines), « une seule tentative » (défi), « deux notions de la
       même famille » faux pour ad-hominem (`correctionPaire`).
-- [ ] D5. Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».
+- [x] D5. (11 décembre : d′ nul sans discrimination ; transfert corrigé le 10 ; vigilance : à expliquer, pas de score unique) Mesures sans repère de hasard : transfert (50 %), vigilance, d′ positif en répondant toujours « Recevable ».

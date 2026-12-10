@@ -980,6 +980,9 @@ function phiInverse(p) {
 // qui évite les taux de 0 ou de 1 : H = (détections + 0,5) / (sophismes + 1), F = (fausses alertes + 0,5) / (recevables + 1)
 function dPrime(detections, sophismes, faussesAlertes, recevables) {
   const h = tauxCorrige(detections, sophismes), f = tauxCorrige(faussesAlertes, recevables);
+  // Taux bruts égaux (toujours « Recevable », toujours « Sophisme »…) : aucune discrimination, d′ nul. La correction
+  // log-linéaire donnait sinon un d′ positif quand les deux nombres diffèrent (+0,15 pour 5 et 7, audit D5)
+  if (detections * recevables === faussesAlertes * sophismes) return { d: 0, h, f };
   return { d: phiInverse(h) - phiInverse(f), h, f };
 }
 
