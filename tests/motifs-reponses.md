@@ -12,7 +12,7 @@ exploitable au moins exploitable ; à cocher au fil des corrections.
 - [x] 3. Quiz : `choisirOptions` donne la bonne réponse, deux leurres de sa catégorie et un intrus (85 %) ; les
       leurres peuvent être voisins entre eux (une option qui a une voisine parmi les autres est un leurre à 94 %).
       46 % au lieu de 25 % sans lire. Équilibrer les catégories ; exclure les voisins entre leurres.
-- [ ] 4. Notions proches : 41 paires sur 64 non réciproques, la même notion gagne toujours : 73,6 %.
+- [x] 4. (11 décembre : paires jouées dans les deux sens, 14 situations inverses écartées après relecture, tests/paires-douteuses.md) Notions proches : 41 paires sur 64 non réciproques, la même notion gagne toujours : 73,6 %.
 - [x] 5. (en partie, 11 décembre : leurres pris d'abord parmi les notions retenues ; « Quelque chose cloche » et jumeaux restent) « Vu ailleurs » : la bonne notion est forcément maîtrisée (boîte ≥ 3), pas les leurres : 72 à 93 % ;
       « Quelque chose cloche » juste 75 % ; chaque document sain a un jumeau fautif.
 - [x] 6. Défi libre rejouable à l'identique (`#defi/<graine>`) : 10/10 et 20 points à chaque fois.

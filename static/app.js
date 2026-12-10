@@ -662,7 +662,9 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
     if (q.voisine) {
       const p = el("p", "distinction");
-      p.append(el("strong", null, "Ce qui les distingue : "), document.createTextNode(typo(q.fiche.distinction[1])));
+      // Le texte de la paire : celui de la fiche qui nomme l'autre (duel joué dans le sens inverse : celui de la voisine)
+      const versVoisine = q.fiche.distinction && (INDEX.get(q.fiche.distinction[0]) || {}).fiche === q.voisine.fiche;
+      p.append(el("strong", null, "Ce qui les distingue : "), document.createTextNode(typo((versVoisine ? q.fiche : q.voisine.fiche).distinction[1])));
       retour.appendChild(p);
       const liens = el("div", "voir-aussi");
       [[q.type, q.fiche], [q.voisine.type, q.voisine.fiche]].forEach(([t, f]) => liens.appendChild(lienVers("#" + t + "/" + f.id, f.nom)));
@@ -2035,20 +2037,46 @@ const SITUATIONS_DOUTEUSES = new Set([
   "sophismes:tu-quoque#1", "sophismes:tu-quoque#2"
 ]);
 
+// Sens inverse d'une paire non réciproque (Y contre X, quand X a Y pour voisine mais pas l'inverse) : situations de Y
+// qui conviendraient aussi à X, écartées après relecture (audit des motifs, 11 décembre 2026). Clé « Y#k>X ».
+const DUELS_INVERSES_DOUTEUX = new Set([
+  "sophismes:post-hoc#1>biais:regression-moyenne", "sophismes:post-hoc#2>biais:regression-moyenne",
+  "sophismes:generalisation-hative#1>biais:taille-echantillon", "sophismes:generalisation-hative#2>biais:taille-echantillon",
+  "biais:dotation#1>biais:aversion-perte", "biais:dotation#2>biais:aversion-perte",
+  "biais:aversion-perte#1>biais:statu-quo", "biais:aversion-perte#2>biais:statu-quo",
+  "biais:retrospectif#1>biais:resultat", "biais:disponibilite#1>biais:negativite",
+  "biais:confirmation#2>biais:raisonnement-motive", "biais:surprecision#2>biais:optimisme",
+  "sophismes:ad-hominem#1>sophismes:genetique", "sophismes:ad-hominem#2>sophismes:genetique"
+]);
+
 // Mode « Notions proches » : une situation de la fiche X, et deux réponses, X et sa voisine (champ distinction).
-// Une situation par fiche ; priorité aux paires jamais jouées ou souvent confondues.
+// Une paire se joue dans les deux sens : avec la seule voisine de X, X gagnait toujours sa paire quand la voisine ne
+// renvoyait pas à X (40 paires sur 64 : on répondait juste en retenant le gagnant de chaque paire, audit des motifs).
+// Priorité aux paires jamais jouées ou souvent confondues ; une situation ne revient pas deux fois dans une série.
 function serieDeDuels() {
   const duels = lire("duels", {});
-  const parFiche = [...INDEX.entries()].map(([cle, { type, fiche }]) => {
-    const voisine = fiche.distinction && INDEX.get(fiche.distinction[0]);
-    const situations = voisine ? [[fiche.cas, 1], [fiche.cas2, 2]].filter(([cas, k]) => cas && !SITUATIONS_DOUTEUSES.has(cle + "#" + k)) : [];
+  // clePaire : la fiche qui nomme l'autre, sous laquelle le résultat du duel est rangé (noterDuel)
+  const candidat = (cle, type, fiche, voisine, garder, clePaire = cle) => {
+    const situations = [[fiche.cas, 1], [fiche.cas2, 2]].filter(([cas, k]) => cas && !SITUATIONS_DOUTEUSES.has(cle + "#" + k) && garder(k));
     if (!situations.length) return null;
-    const [n, j] = duels[cle] || [0, 0];
+    const [n, j] = duels[clePaire] || [0, 0];
     return { cle, type, fiche, voisine, situations, poids: (n ? j / n : -0.5) + Math.random() * 1.2 };
-  }).filter(Boolean);
-  return parFiche.sort((a, b) => a.poids - b.poids).slice(0, TAILLE_SERIE).map(x => ({
+  };
+  const parFiche = [...INDEX.entries()].flatMap(([cle, { type, fiche }]) => {
+    const cleVoisine = fiche.distinction && fiche.distinction[0], voisine = cleVoisine && INDEX.get(cleVoisine);
+    if (!voisine) return [];
+    const direct = candidat(cle, type, fiche, voisine, () => true);
+    const reciproque = voisine.fiche.distinction && voisine.fiche.distinction[0] === cle;
+    const inverse = reciproque ? null : candidat(cleVoisine, voisine.type, voisine.fiche, { type, fiche },
+      k => !DUELS_INVERSES_DOUTEUX.has(cleVoisine + "#" + k + ">" + cle), cle);
+    return [direct, inverse].filter(Boolean);
+  });
+  const vues = new Set();
+  return parFiche.sort((a, b) => a.poids - b.poids)
+    .filter(x => (x.choisie = melanger(x.situations)[0][0]) && !vues.has(x.choisie) && vues.add(x.choisie))
+    .slice(0, TAILLE_SERIE).map(x => ({
     type: x.type, fiche: x.fiche, voisine: x.voisine,
-    cas: melanger(x.situations)[0][0],
+    cas: x.choisie,
     options: melanger([x.fiche, x.voisine.fiche]),
     consigne: CONSIGNE_DUEL
   }));
@@ -2388,7 +2416,8 @@ function afficherQuiz() {
     quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : (demi ? Math.round(pointsReponse(BAREME_QUIZ, certitude || "aucune", true) / 2) : pointsReponse(q.voisine || q.paire ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste));
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
     // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
-    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || q.paire || q.inverse || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    // Résultat rangé sous la fiche qui nomme l'autre (sa paire) : un duel joué dans le sens inverse compte pour la même paire
+    if (q.voisine) { noterDuel(q.fiche.distinction && (INDEX.get(q.fiche.distinction[0]) || {}).fiche === q.voisine.fiche ? cle : cleFiche(q.voisine.type, q.voisine.fiche), juste); noterActivite(); } else if (q.saine || q.paire || q.inverse || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
     if (q.paire) { const [n, k] = lire("memeErreur", [0, 0]); ecrire("memeErreur", [n + 1, k + (juste ? 1 : 0)]); }
     if (certitude) noterCertitude(q.saine || q.paire || q.inverse || demi ? null : cle, certitude, juste || demi);
     compteur.textContent = nombreBonnes(quiz.bonnes);

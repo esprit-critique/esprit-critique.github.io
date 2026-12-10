@@ -42,3 +42,14 @@ Les 166 autres situations ne conviennent qu'à leur fiche, au vu du texte « Ne 
 Quelques cas limites ont été gardés parce que la distinction de la fiche tranche explicitement :
 ancrage et veste barrée, statu quo et inscription automatique, raisonnement motivé et supporters,
 juste milieu et vaccin, tireur d'élite et Lincoln-Kennedy.
+
+## Duels dans le sens inverse (11 décembre 2026)
+
+Les 40 paires non réciproques (X nomme Y dans `distinction`, Y ne nomme pas X) se jouent aussi avec une situation de Y.
+Relues une à une : 14 situations de Y conviendraient aussi à X et sont écartées (`DUELS_INVERSES_DOUTEUX`, `app.js`) :
+post-hoc #1 et #2 (régression vers la moyenne : guérison ou sommeil qui reviennent seuls) ; généralisation hâtive #1 et
+#2 (taille de l'échantillon) ; dotation #1 et #2 (aversion à la perte) ; aversion à la perte #1 et #2 (statu quo) ;
+rétrospectif #1 (biais du résultat : le choix jugé d'après la défaite) ; disponibilité #1 (négativité) ;
+confirmation #2 (raisonnement motivé) ; excès de précision #2 (optimisme) ; attaque personnelle #1 et #2 (sophisme
+génétique). Le résultat d'un duel inverse est rangé sous la fiche qui nomme l'autre ; la correction affiche son texte
+« Ce qui les distingue ».

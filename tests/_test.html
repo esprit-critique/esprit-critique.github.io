@@ -245,7 +245,20 @@ f.onload = async () => {
     await aller("quiz/proches");
     const serieP = w.eval("quiz.serie");
     const douteuses = w.eval("SITUATIONS_DOUTEUSES");
-    ok("notions proches : 10 duels à deux réponses, X et sa voisine", serieP.length === 10 && serieP.every(q => q.options.length === 2 && q.options.includes(q.fiche) && q.options.includes(q.voisine.fiche) && q.fiche.distinction[0] === w.eval("cleFiche")(q.voisine.type, q.voisine.fiche)));
+    ok("notions proches : 10 duels à deux réponses, X et sa voisine", serieP.length === 10 && serieP.every(q => q.options.length === 2 && q.options.includes(q.fiche) && q.options.includes(q.voisine.fiche)
+      && (q.fiche.distinction[0] === w.eval("cleFiche")(q.voisine.type, q.voisine.fiche) || q.voisine.fiche.distinction[0] === w.eval("cleFiche")(q.type, q.fiche))));
+    // Audit des motifs : chaque paire se joue dans les deux sens (le même gagnant à chaque fois se retenait)
+    {
+      const gagnants = new Map();
+      for (let k = 0; k < 60; k++) w.eval("serieDeDuels()").forEach(q => {
+        const paire = [q.fiche.id, q.voisine.fiche.id].sort().join("|");
+        (gagnants.get(paire) || gagnants.set(paire, new Set()).get(paire)).add(q.fiche.id);
+      });
+      const deuxSens = [...gagnants.values()].filter(g => g.size === 2).length;
+      const inverses = w.eval("DUELS_INVERSES_DOUTEUX");
+      ok("notions proches : les paires se jouent dans les deux sens (sauf situations écartées)", deuxSens >= 0.7 * gagnants.size && [...inverses].every(x => w.eval("INDEX").has(x.split("#")[0]) && w.eval("INDEX").has(x.split(">")[1])),
+        deuxSens + " paires dans les deux sens sur " + gagnants.size);
+    }
     ok("notions proches : aucune situation douteuse", serieP.every(q => !douteuses.has(w.eval("cleFiche")(q.type, q.fiche) + "#" + (q.cas === q.fiche.cas ? 1 : 2))));
     ok("notions proches : situations douteuses toutes valides", [...douteuses].every(x => w.eval("INDEX").has(x.split("#")[0])));
     const memAvant = JSON.stringify(w.eval("memoire"));
