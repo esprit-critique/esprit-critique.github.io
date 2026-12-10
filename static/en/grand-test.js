@@ -114,11 +114,15 @@ const GENERATEURS_GT_EN = {
     if (f.forme === "exclusion") { premisses = [majuscule(tousEN(x.a)) + " are " + x.b[0] + ".", majuscule(x.b[0]) + " are never " + x.c[0] + "."]; conclusion = "So " + x.a[0] + " are never " + x.c[0] + "."; }
     if (f.forme === "moyen") { premisses = [majuscule(tousEN(x.a)) + " are " + x.c[0] + ".", majuscule(tousEN(x.b)) + " are " + x.c[0] + "."]; conclusion = "So " + tousEN(x.a) + " are " + x.b[0] + "."; }
     if (f.forme === "certains") { premisses = [majuscule(tousEN(x.a)) + " are " + x.c[0] + ".", majuscule(certainsEN(x.c)) + " are " + x.b[0] + "."]; conclusion = "So " + certainsEN(x.a) + " are " + x.b[0] + "."; }
+    if (f.forme === "certainsValide") { premisses = [majuscule(tousEN(x.b)) + " are " + x.c[0] + ".", majuscule(certainsEN(x.a)) + " are " + x.b[0] + "."]; conclusion = "So " + certainsEN(x.a) + " are " + x.c[0] + "."; }
+    if (f.forme === "jamaisInvalide") { premisses = [majuscule(tousEN(x.a)) + " are " + x.b[0] + ".", majuscule(x.a[0]) + " are never " + x.c[0] + "."]; conclusion = "So " + x.b[0] + " are never " + x.c[0] + "."; }
     const explications = {
       chaine: "If all the first are included in the second, and the second in the third, the first are necessarily included in the third: the argument is valid, whatever the subject.",
       exclusion: "If all the first are in a set that has nothing in common with a third, the first have nothing in common with it either: the argument is valid, whatever the subject.",
       moyen: "Two groups can belong to the same larger set without either being included in the other: the argument is not valid, even when the conclusion is true.",
-      certains: "The “some” that the second sentence talks about may not be the ones in the first: the argument is not valid, even when the conclusion is true."
+      certains: "The “some” that the second sentence talks about may not be the ones in the first: the argument is not valid, even when the conclusion is true.",
+      certainsValide: "The “some” in the second sentence belong to a group entirely included in a third: those at least are in it too, and the argument is valid, whatever the subject.",
+      jamaisInvalide: "The larger group may contain other members that do belong to the third: the argument is not valid, even when the conclusion is true."
     };
     const croyance = "The conclusion looks " + (f.credible ? "true" : "false") + "; ";
     return {

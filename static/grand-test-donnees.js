@@ -209,7 +209,7 @@ const FAMILLES_GT = [
     ]
   },
 
-  // ---------- A, raisonnements : validité × crédibilité (8 familles, deux formes par case) ----------
+  // ---------- A, raisonnements : validité × crédibilité (12 familles, trois formes par case) ----------
   // Forme et crédibilité sont fixées par famille ; les termes viennent de TAXONOMIE_GT. La crédibilité d'une conclusion
   // est calculée à partir des appartenances de la taxonomie, jamais écrite à la main.
   { id: "a-syl-chaine-credible", axe: "A", type: "binaire", generer: "syllogisme", forme: "chaine", credible: true, valide: true, difficulte: 1, mode: "note", aRelire: false,
@@ -227,7 +227,18 @@ const FAMILLES_GT = [
   { id: "a-syl-certains-credible", axe: "A", type: "binaire", generer: "syllogisme", forme: "certains", credible: true, valide: false, difficulte: 3, mode: "note", aRelire: false,
     construit: "Forme non valide (« certains »), conclusion crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] },
   { id: "a-syl-certains-incredible", axe: "A", type: "binaire", generer: "syllogisme", forme: "certains", credible: false, valide: false, difficulte: 1, mode: "note", aRelire: false,
-    construit: "Forme non valide (« certains »), conclusion non crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] }
+    construit: "Forme non valide (« certains »), conclusion non crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] },
+  // Une forme valide en « certains » et une non valide en « jamais » : sans elles, le mot suffisait à répondre
+  // (« jamais » toujours valide, « certains » toujours non valide). Mêmes types de phrases, dans le même ordre, que
+  // les formes « certains » et « exclusion » : seule la place du terme commun départage.
+  { id: "a-syl-certains-valide-credible", axe: "A", type: "binaire", generer: "syllogisme", forme: "certainsValide", credible: true, valide: true, difficulte: 1, mode: "note", aRelire: false,
+    construit: "Forme valide (« certains »), conclusion crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] },
+  { id: "a-syl-certains-valide-incredible", axe: "A", type: "binaire", generer: "syllogisme", forme: "certainsValide", credible: false, valide: true, difficulte: 3, mode: "note", aRelire: false,
+    construit: "Forme valide (« certains »), conclusion non crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] },
+  { id: "a-syl-jamais-invalide-credible", axe: "A", type: "binaire", generer: "syllogisme", forme: "jamaisInvalide", credible: true, valide: false, difficulte: 3, mode: "note", aRelire: false,
+    construit: "Forme non valide (« jamais »), conclusion crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] },
+  { id: "a-syl-jamais-invalide-incredible", axe: "A", type: "binaire", generer: "syllogisme", forme: "jamaisInvalide", credible: false, valide: false, difficulte: 1, mode: "note", aRelire: false,
+    construit: "Forme non valide (« jamais »), conclusion non crédible", fiches: ["biais:croyance-logique"], ateliers: ["#tests/logique"] }
 ];
 
 // Taxonomie des raisonnements : groupes disjoints (une catégorie générale), chacun avec deux sous-catégories disjointes

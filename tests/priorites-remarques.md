@@ -119,7 +119,7 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   4. Densité des fiches et des ateliers, si le besoin se confirme.
   État au 10 décembre 2026, soir (PR #212 à #215 fusionnées et publiées) : audit de sécurité fait sauf S3, S8, S10
   (réglages GitHub du propriétaire) ; audit des données fait sauf 13 (saines plus longues : 0,62 biais, 0,82 sophismes,
-  à raccourcir avec relecture) ; motifs : 16 en partie (reste les syllogismes du Grand test, refonte à décider) ; 9 en
+  à raccourcir avec relecture) ; motifs : 16 en partie (syllogismes du Grand test faits le 10 décembre au soir ; reste un indice faible de « Réparer ») ; 9 en
   partie (reste : rôles et « non établie » de la pièce, avec la relecture du catalogue) . T10 fait. Publication :
   dépôt et déploiement en deux tâches depuis #215 (trois échecs « No artifacts named github-pages » le 10).
   Historique : audits du 10 décembre 2026 (tests/audit-10-decembre.md) : sécurité S1, S2, S4 à S7 (code), S3, S8,

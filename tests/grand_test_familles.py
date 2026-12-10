@@ -237,6 +237,16 @@ if R:
         return valide == f["valide"] == x["juste"] and credible == f["credible"] == x["credible"]
     for f in familles:
         if f["generer"] == "syllogisme": verifier(f["id"], syllogisme)
+    # Motif qui trahit : aucun type de phrase (« tous », « jamais », « certains ») ne doit suffire à dire la validité
+    sortes = {}
+    for f in familles:
+        if f["generer"] == "syllogisme":
+            for x in f["instances"]:
+                for p in re.split(r"(?<=\.)\s+", x["texte"]):
+                    e = lire_enonce(p)
+                    if e: sortes.setdefault(e[0], set()).add(f["valide"])
+    ok("raisonnements : « tous », « jamais » et « certains » figurent dans des formes valides et non valides",
+       sorted(sortes) == ["certains", "jamais", "tous"] and all(v == {True, False} for v in sortes.values()), sortes)
     def taux(f, x):
         v = x["valeurs"]; post = v["prev"] * v["sens"] / (v["prev"] * v["sens"] + (100 - v["prev"]) * v["fp"]) * 100
         attendu_leurre = v["sens"] if f["id"] == "b-taux-base" else v["prev"]
@@ -332,6 +342,8 @@ if R:
             else:
                 if len(items("grandeur")) != 3 or len(items("drm")) != 1 or items("exposition") or items("angleMort"): fautes_banques.append((t, "express"))
             if sum(1 for f in syl if f["valide"]) * 2 != len(syl): fautes_equilibre.append(t)
+            # Complet : à validité égale, autant de conclusions crédibles que non crédibles (écart de crédibilité mesurable)
+            if sim["mode"] == "complet" and any(sum(1 for f in syl if f["valide"] == v and f["credible"]) * 2 != sum(1 for f in syl if f["valide"] == v) for v in (True, False)): fautes_equilibre.append((t, "crédibilité"))
             reutilisees = {m.split(" : ")[-1] for m in test["issues"] if "réutilisée" in m}
             reutil += len(reutilisees)
             for x in {x["instanceId"]: x for x in test["instances"]}.values():
@@ -353,7 +365,7 @@ if R:
         ok(nom + " : une seule instance par famille et par test", not fautes_fam, fautes_fam)
         ok(nom + " : quotas par strate respectés à chaque test", not fautes_quota, fautes_quota[:3])
         ok(nom + " : banques tirées comme prévu (effectifs, vrai / faux, lues puis notées, fourchettes corrigées ou différées)", not fautes_banques, fautes_banques[:5])
-        ok(nom + " : autant de raisonnements valides que non valides", not fautes_equilibre, fautes_equilibre)
+        ok(nom + " : autant de raisonnements valides que non valides, et de conclusions crédibles à validité égale", not fautes_equilibre, fautes_equilibre)
         ok(nom + " : déjà-vu et compteur de tests exacts, recalculés depuis l'historique", not fautes_vu, fautes_vu[:5])
         ok(nom + " : items entrelacés (pas de suite évitable de même strate)", not fautes_entrelacs, fautes_entrelacs[:5])
         ok(nom + " : difficulté visée stable d'un test à l'autre (écart ≤ 0,5)", max(difficultes) - min(difficultes) <= 0.5, (round(min(difficultes), 2), round(max(difficultes), 2)))
