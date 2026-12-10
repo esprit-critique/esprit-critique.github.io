@@ -490,6 +490,14 @@ f.onload = async () => {
     ok("réparer niveau 4 : trois sophismes et « Aucun »", visibles(".choix").length === 4 && /Aucun\s?: l.argument tient/.test(visibles(".choix")[3].textContent));
     const finiRep4 = await jouer("#tests/reparer");
     ok("réparer niveau 4 : partie jusqu'au bilan", finiRep4 && textesSuspects().length === 0, textesSuspects().join());
+    // Reformuler sans trahir : des niveaux (badge « Homme d'acier »), positions du niveau choisi
+    w.localStorage.setItem("niveaux", JSON.stringify({ reformuler: { niveau: 3, mode: "choisi" } }));
+    w.localStorage.removeItem("vus");
+    await aller("accueil"); await aller("tests/reformuler");
+    const auteursN3 = w.eval("REFORMULATIONS").filter(x => x.niveau === 3).map(x => x.auteur);
+    ok("reformuler niveau 3 : choix du niveau et position de niveau 3", !!vue().querySelector(".puces-niveau") && auteursN3.some(a => vue().textContent.includes(a)));
+    const finiRef = await jouer("#tests/reformuler");
+    ok("reformuler niveau 3 : partie jusqu'au bilan, niveau 3 enregistré", finiRef && !!((JSON.parse(w.localStorage.getItem("resultatsAteliers")).reformuler || {}).niveaux || {})[3]);
     w.localStorage.removeItem("niveaux");
     // Débat à deux avec cartes
     await aller("accueil"); await aller("tests/debat-a-deux");

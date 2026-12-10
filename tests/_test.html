@@ -122,10 +122,10 @@ f.onload = async () => {
     // Situations saines coupées : la série doit suivre dix notions (compte des révisions dues plus bas)
     w.eval("PART_SAINES = 0; nouvelleSerie()");
     await aller("quiz");
-    ok("quiz : 8 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 8);
+    ok("quiz : 9 modes", vue().querySelectorAll("#filtres-quiz .puce, .autres-modes .puce").length === 9);
     // Audit d'expérience (décembre 2026) : quatre puces visibles, les trois autres façons de jouer repliées
-    ok("quiz : Notions proches, Même erreur, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
-      && vue().querySelectorAll("details.autres-modes .puce").length === 4 && !vue().querySelector("details.autres-modes").open);
+    ok("quiz : Notions proches, Même erreur, Notion → situation, Réponse libre et Chrono repliés sous « Autres façons de jouer »", vue().querySelectorAll("#filtres-quiz .puce").length === 4
+      && vue().querySelectorAll("details.autres-modes .puce").length === 5 && !vue().querySelector("details.autres-modes").open);
     // Le monde en chiffres : un seul nombre précis parmi des valeurs rondes trahissait la bonne réponse (31 questions sur
     // 37, audit de décembre 2026) ; les leurres ont désormais la même précision qu'elle
     const seulPrecis = w.eval(`MONDE.filter(q => {
@@ -242,6 +242,20 @@ f.onload = async () => {
     vue().querySelectorAll(".certitude [data-niveau]")[0].click();
     ok("même erreur : bonne réponse corrigée avec la ou les notions, sans toucher aux boîtes", /Bonne réponse/.test(vue().querySelector(".verdict").textContent) && vue().querySelectorAll(".retour-quiz a[href^='#biais/'], .retour-quiz a[href^='#sophismes/']").length >= 1 && JSON.stringify(w.eval("memoire")) === memAvantM);
     ok("même erreur : la paire compte pour le transfert (memeErreur)", w.localStorage.getItem("memeErreur") === "[1,1]");
+    // ---------- Mode « Notion → situation » (quiz inverse) ----------
+    await aller("quiz/inverse");
+    const serieI = w.eval("quiz.serie"), voisinesI = w.eval("PROCHES"), cleI = w.eval("cleFiche");
+    ok("notion → situation : 10 questions, 4 situations distinctes, une seule de la notion, aucune voisine",
+      serieI.length === 10 && serieI.every(q => q.inverse && q.options.length === 4 && new Set(q.options.map(o => o.nom)).size === 4
+        && q.options.filter(o => o.fiche === q.fiche).length === 1 && q.options.includes(q.juste)
+        && q.options.every(o => o.fiche === q.fiche || !(voisinesI.get(cleI(q.type, q.fiche)) || new Set()).has(cleI(q.type, o.fiche)))));
+    ok("notion → situation : la notion et sa définition affichées", vue().textContent.includes(serieI[0].fiche.nom) && vue().querySelector(".carte .cas").textContent.length > 20);
+    const memAvantI = JSON.stringify(w.eval("memoire"));
+    const fauxI = w.eval("quiz.serie[0].options.findIndex(o => o !== quiz.serie[0].juste)");
+    vue().querySelectorAll(".carte .choix")[fauxI].click();
+    vue().querySelectorAll(".certitude [data-niveau]")[0].click();
+    ok("notion → situation : erreur corrigée par le numéro de la bonne situation et la notion choisie, sans toucher aux boîtes",
+      /Réponse attendue\s:\sla situation \d/.test(vue().querySelector(".verdict").textContent) && !!vue().querySelector(".retour-quiz a[href^='#biais/'], .retour-quiz a[href^='#sophismes/']") && JSON.stringify(w.eval("memoire")) === memAvantI);
     await aller("quiz/tout");
     // Paragraphe d'analyse du portrait (analysePortrait) : trois profils types et le texte attendu pour chacun
     const PROFILS_PORTRAIT = {

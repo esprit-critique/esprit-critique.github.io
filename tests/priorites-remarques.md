@@ -79,10 +79,10 @@ Priorité A, défauts à corriger d'abord :
 - [x] Pièces : « 2 026 €** » coupé avant le symbole euro (espace insécable entre le nombre, « € » et « ** »).
 
 Priorité B, ajouts décidés par le propriétaire :
-- [ ] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de
+- [x] Badge « Homme d'acier » impossible : il exige le niveau 2 de « Reformuler sans trahir », qui n'a pas de
       niveaux. Décision : ajouter des niveaux à l'atelier (positions réparties par difficulté), garder la condition.
-- [ ] Quiz inverse : mode « Notion → situation » (la notion est donnée, choisir la situation qui l'illustre),
-      sous « Autres façons de jouer ».
+- [x] Quiz inverse : mode « Notion → situation » (la notion est donnée, choisir la situation qui l'illustre),
+      sous « Autres façons de jouer ». Fait : #quiz/inverse, leurres ni voisins ni défendables, hors des boîtes.
 
 Pas un défaut : flou en haut de l'écran dans le signet de l'écran d'accueil de l'iPhone, seulement quand le contenu
 défile sous la barre d'état (même comportement que Safari).

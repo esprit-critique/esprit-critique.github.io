@@ -500,7 +500,7 @@ function avecAucuneErreur(q) {
 // et casSup). Elle figure parmi les propositions et vaut un demi-point, avec une explication qualitative ; elle ne
 // compte pas pour la mémoire de la notion attendue.
 function defendableDe(q) {
-  if (q.saine || q.voisine || q.libre || q.paire || typeof DEFENDABLES === "undefined") return null;
+  if (q.saine || q.voisine || q.libre || q.paire || q.inverse || typeof DEFENDABLES === "undefined") return null;
   const e = DEFENDABLES[cleFiche(q.type, q.fiche) + "#" + (situationsDe(q.fiche).indexOf(q.cas) + 1)];
   const r = e && INDEX.get(e[0]);
   return r && r.type === q.type ? { fiche: r.fiche, explication: e[1] } : null;
@@ -520,7 +520,7 @@ const nombreBonnes = n => Number.isInteger(n) ? pluriel(n, "bonne réponse", "bo
   : T(n < 2 ? "{0} bonne réponse" : "{0} bonnes réponses", LANGUE === "en" ? String(n) : String(n).replace(".", ","));
 
 // La réponse attendue : « aucune erreur » pour une situation saine, la notion sinon
-const reponseAttendue = q => q.paire ? (q.paire.fiche === q.fiche ? MEME_ERREUR : ERREURS_DIFFERENTES) : q.saine ? AUCUNE_ERREUR[q.type] : q.fiche;
+const reponseAttendue = q => q.inverse ? q.juste : q.paire ? (q.paire.fiche === q.fiche ? MEME_ERREUR : ERREURS_DIFFERENTES) : q.saine ? AUCUNE_ERREUR[q.type] : q.fiche;
 function questionSaine(type, fiche) {
   return avecAucuneErreur({ type, fiche, cas: fiche.saine.cas, options: choisirOptions(type, fiche), saine: true });
 }
@@ -570,7 +570,8 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
   if (q.libre) return rendreQuestionLibre(carte, q, reponseDejaDonnee, surReponse, actions);
   carte.style.setProperty("--c", "#2a8a5c");
   carte.appendChild(el("p", "consigne", q.consigne || TYPES[q.type].consigneQuiz));
-  if (q.paire) carte.append(el("p", "surtitre", "Situation A"), el("p", "cas", q.cas), el("p", "surtitre", "Situation B"), el("p", "cas", q.paire.cas));
+  if (q.inverse) carte.append(el("p", "surtitre", q.fiche.nom), el("p", "cas", q.cas));
+  else if (q.paire) carte.append(el("p", "surtitre", "Situation A"), el("p", "cas", q.cas), el("p", "surtitre", "Situation B"), el("p", "cas", q.paire.cas));
   else carte.appendChild(el("p", "cas", q.cas));
 
   const boutons = q.options.map((option, i) => {
@@ -630,6 +631,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     const retour = el("div", "retour-quiz");
     if (q.saine) retour.append(...correctionSaine(q, option, juste));
     else if (q.paire) retour.append(...correctionPaire(q, juste));
+    else if (q.inverse) retour.append(...correctionInverse(q, option, juste));
     else if (demi) retour.append(el("p", "verdict juste", T("Réponse défendable, un demi-point : {0}.", option.nom)), el("p", null, defendable.explication),
       el("p", "source", T("La réponse attendue : {0}. {1}", q.fiche.nom, q.fiche.definition)));
     else retour.append(
@@ -637,7 +639,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
       el("p", null, q.fiche.definition)
     );
     if (!q.saine && !q.paire) retour.appendChild(casReelQuiz(q.fiche));
-    if (!juste && !q.saine && !q.paire && !demi) retour.appendChild(el("p", "source", estAucuneErreur(option)
+    if (!juste && !q.saine && !q.paire && !q.inverse && !demi) retour.appendChild(el("p", "source", estAucuneErreur(option)
       ? "Vous n'avez pas vu d'erreur : il y en avait une, et c'est elle que la notion décrit."
       : T("Votre réponse, « {0} », désigne autre chose : {1}", option.nom, option.definition)));
     // Duel entre notions proches : ce qui les distingue, et les deux fiches
@@ -660,6 +662,19 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
   }
 
   if (reponseDejaDonnee) corriger(reponseDejaDonnee);
+}
+
+// Correction du mode « Notion → situation » : la situation attendue, par son numéro (la couleur seule ne suffit pas),
+// et la notion qu'illustrait la situation choisie
+function correctionInverse(q, option, juste) {
+  const rang = q.options.indexOf(q.juste) + 1;
+  const elements = [el("p", "verdict " + (juste ? "juste" : "faux"), juste ? T("Bonne réponse : la situation {0}.", rang) : T("Réponse attendue : la situation {0}.", rang))];
+  if (!juste) {
+    const p = el("p", "source");
+    p.append(texteNoeud(T("Celle que vous avez choisie illustre une autre notion : ")), lienVers("#" + q.type + "/" + option.fiche.id, option.fiche.nom), texteNoeud(". " + option.fiche.definition));
+    elements.push(p);
+  }
+  return elements;
 }
 
 // Correction d'une situation saine : pourquoi le raisonnement tient, et la notion à laquelle il ressemblait
@@ -1975,9 +1990,9 @@ function tirerAuHasard() {
 // ===================== Quiz =====================
 
 const TAILLE_SERIE = 10;
-const MODES_QUIZ = [["tout", "Tout"], ["biais", "Biais"], ["sophismes", "Sophismes"], ["reviser", "À réviser"], ["proches", "Notions proches"], ["meme", "Même erreur ?"], ["libre", "Réponse libre"], ["chrono", "Chrono 60 s"]];
+const MODES_QUIZ = [["tout", "Tout"], ["biais", "Biais"], ["sophismes", "Sophismes"], ["reviser", "À réviser"], ["proches", "Notions proches"], ["meme", "Même erreur ?"], ["inverse", "Notion → situation"], ["libre", "Réponse libre"], ["chrono", "Chrono 60 s"]];
 // Modes repliés sous « Autres façons de jouer » (afficherFiltresQuiz) : on y joue autrement, on n'y choisit pas quoi réviser
-const MODES_QUIZ_AUTRES = ["proches", "meme", "libre", "chrono"];
+const MODES_QUIZ_AUTRES = ["proches", "meme", "inverse", "libre", "chrono"];
 const NIVEAUX_CERTITUDE = [["sur", "Sûr"], ["plutot", "Plutôt sûr"], ["hasard", "Au hasard"]];
 
 // Situations exclues du mode « Notions proches » : elles conviennent aussi à la notion voisine,
@@ -2015,12 +2030,13 @@ const CONSIGNE_DUEL = "Laquelle de ces deux notions proches décrit la situation
 const MEME_ERREUR = { id: "meme", nom: "La même erreur", definition: "" };
 const ERREURS_DIFFERENTES = { id: "differentes", nom: "Deux erreurs différentes", definition: "" };
 const CONSIGNE_MEME = "Ces deux situations commettent-elles la même erreur ?";
+// La situation « cas » de la fiche f se défend-elle aussi comme exemple de « autre » (DEFENDABLES) ?
+function defendablePour(type, f, cas, autre) {
+  const e = typeof DEFENDABLES !== "undefined" && DEFENDABLES[cleFiche(type, f) + "#" + (situationsDe(f).indexOf(cas) + 1)];
+  return !!e && e[0] === cleFiche(type, autre);
+}
 function serieMemeErreur() {
   const situationsUtiles = f => situationsDe(f).filter(Boolean);
-  const defendablePour = (type, f, cas, autre) => {
-    const e = typeof DEFENDABLES !== "undefined" && DEFENDABLES[cleFiche(type, f) + "#" + (situationsDe(f).indexOf(cas) + 1)];
-    return !!e && e[0] === cleFiche(type, autre);
-  };
   return melanger([...INDEX.values()].filter(r => situationsUtiles(r.fiche).length >= 2)).slice(0, TAILLE_SERIE).map(({ type, fiche }) => {
     const [cas, casB] = melanger(situationsUtiles(fiche));
     let paire = { fiche, cas: casB };
@@ -2036,6 +2052,23 @@ function serieMemeErreur() {
   });
 }
 
+// Mode « Notion → situation » (décision du 10 décembre 2026) : le quiz à l'envers. La notion est donnée, nom et
+// définition ; une seule des quatre situations l'illustre. Les trois autres viennent de fiches du même type, ni voisines
+// (PROCHES, dans un sens ou dans l'autre) ni défendables pour elle (DEFENDABLES) : aucune ne peut aussi l'illustrer.
+// Hors des boîtes de révision et sans reprise après rechargement, comme « Même erreur ? ».
+const CONSIGNE_INVERSE = "Quelle situation illustre cette notion ?";
+function serieInverse() {
+  const utiles = f => situationsDe(f).filter(Boolean);
+  const voisines = (type, a, b) => (PROCHES.get(cleFiche(type, a)) || new Set()).has(cleFiche(type, b));
+  return melanger([...INDEX.values()]).slice(0, TAILLE_SERIE).map(({ type, fiche }) => {
+    const leurres = melanger(TYPES[type].fiches.filter(f => f !== fiche && !voisines(type, fiche, f) && !voisines(type, f, fiche)))
+      .map(f => ({ nom: melanger(utiles(f)).find(c => !defendablePour(type, f, c, fiche)), fiche: f }))
+      .filter(o => o.nom).slice(0, 3);
+    const juste = { nom: melanger(utiles(fiche))[0], fiche };
+    return { type, fiche, inverse: true, juste, cas: fiche.definition, options: melanger([juste, ...leurres]), consigne: CONSIGNE_INVERSE };
+  });
+}
+
 // ===================== Série de quiz en cours =====================
 // Gardée sur cet appareil (clé quizEnCours ; jamais synchronisée : CLES_APPAREIL, coffre.js), pour qu'un rechargement
 // ou une fermeture ne la perde plus : on la retrouve le même jour, à la question où on l'avait laissée (audit
@@ -2044,7 +2077,7 @@ function serieMemeErreur() {
 const situationsDe = f => [f.cas, f.cas2, ...(f.casSup || [])];
 let cleDeFiche = null;   // fiche → clé, construit à la première sauvegarde
 function sauverQuizEnCours() {
-  if (quiz.mode === "chrono" || quiz.mode === "meme" || !quiz.serie.length || quiz.index >= quiz.serie.length || !quiz.serie.some(q => q.reponse)) { effacer("quizEnCours"); return; }
+  if (quiz.mode === "chrono" || quiz.mode === "meme" || quiz.mode === "inverse" || !quiz.serie.length || quiz.index >= quiz.serie.length || !quiz.serie.some(q => q.reponse)) { effacer("quizEnCours"); return; }
   if (!cleDeFiche) cleDeFiche = new Map([...INDEX.entries()].map(([cle, r]) => [r.fiche, cle]));
   ecrire("quizEnCours", {
     j: aujourdHui(), mode: quiz.mode, index: quiz.index, bonnes: quiz.bonnes, points: (quiz.points || []).map(x => x || 0),
@@ -2063,7 +2096,7 @@ function sauverQuizEnCours() {
 // Rend vrai si une série du jour a été retrouvée ; une série illisible (fiche disparue…) est oubliée
 function reprendreQuizEnCours() {
   const s = lire("quizEnCours", null);
-  if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono" && m !== "meme"))) { effacer("quizEnCours"); return false; }
+  if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono" && m !== "meme" && m !== "inverse"))) { effacer("quizEnCours"); return false; }
   // Seulement la série du mode affiché (une séance n'est jamais écrite dans modeQuiz : elle se reprend telle quelle)
   if (s.mode !== quiz.mode && s.mode !== "seance") return false;
   const serie = (s.q || []).map(e => {
@@ -2128,6 +2161,12 @@ function nouvelleSerie() {
   quiz.pointsDonnes = false;
   if (quiz.mode === "seance") {
     quiz.serie = serieDeSeance();
+    quiz.index = 0;
+    quiz.bonnes = 0;
+    return;
+  }
+  if (quiz.mode === "inverse") {
+    quiz.serie = serieInverse();
     quiz.index = 0;
     quiz.bonnes = 0;
     return;
@@ -2317,9 +2356,9 @@ function afficherQuiz() {
     quiz.points[quiz.index] = q.libre ? (juste ? 12 : 0) : (demi ? Math.round(pointsReponse(BAREME_QUIZ, certitude || "aucune", true) / 2) : pointsReponse(q.voisine || q.paire ? BAREME_DUEL : BAREME_QUIZ, certitude || "aucune", juste));
     // Les duels n'entrent pas dans les boîtes de révision : un choix entre deux est trop facile
     // Une situation saine n'entre pas dans les boîtes : elle n'exerce pas la notion à laquelle elle ressemble
-    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || q.paire || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
+    if (q.voisine) { noterDuel(cle, juste); noterActivite(); } else if (q.saine || q.paire || q.inverse || demi) noterActivite(); else enregistrerReponse(cle, juste, certitude);
     if (q.paire) { const [n, k] = lire("memeErreur", [0, 0]); ecrire("memeErreur", [n + 1, k + (juste ? 1 : 0)]); }
-    if (certitude) noterCertitude(q.saine || q.paire || demi ? null : cle, certitude, juste || demi);
+    if (certitude) noterCertitude(q.saine || q.paire || q.inverse || demi ? null : cle, certitude, juste || demi);
     compteur.textContent = nombreBonnes(quiz.bonnes);
     sauverQuizEnCours();
   }, actions => {
@@ -2355,7 +2394,7 @@ function afficherBilan(zone) {
     quiz.pointsGagnes = gagner("quiz", totalSerie(quiz.points || []), String(Date.now()));
   }
   if (quiz.mode === "seance") { bilanSeance(zone); return; }
-  const ratees = quiz.serie.filter(q => q.paire ? q.reponse !== reponseAttendue(q) : !q.saine && q.reponse !== q.fiche && !(defendableDe(q) && q.reponse === defendableDe(q).fiche));
+  const ratees = quiz.serie.filter(q => q.paire || q.inverse ? q.reponse !== reponseAttendue(q) : !q.saine && q.reponse !== q.fiche && !(defendableDe(q) && q.reponse === defendableDe(q).fiche));
   const faussesAlertes = quiz.serie.filter(q => q.saine && q.reponse !== reponseAttendue(q));
   const records = lire("records", {});
   const ancien = records[quiz.mode];
@@ -2382,7 +2421,7 @@ function afficherBilan(zone) {
     carte.appendChild(el("p", "source", T("Meilleur score précédent dans ce mode : {0} / {1}.", ancien, TAILLE_SERIE)));
   }
   if (ratees.length > 0) {
-    carte.appendChild(el("p", "consigne", quiz.mode === "proches" || quiz.mode === "meme" ? "Paires à revoir" : "Reviendront demain"));
+    carte.appendChild(el("p", "consigne", quiz.mode === "proches" || quiz.mode === "meme" ? "Paires à revoir" : quiz.mode === "inverse" ? "Notions à revoir" : "Reviendront demain"));
     const ul = el("ul", "liste-simple");
     ratees.forEach(q => {
       const li = el("li");
@@ -2413,7 +2452,7 @@ function afficherBilan(zone) {
   // Votre score face au hasard (pas pour la réponse libre : rien à deviner). Après la liste à revoir : ce qui sert
   // à la prochaine séance d'abord, la lecture statistique du score ensuite
   if (quiz.mode !== "libre" && !modeSobre()) carte.appendChild(blocFaceAuHasard(Math.floor(quiz.bonnes), n, quiz.mode === "proches" || quiz.mode === "meme" ? 0.5 : 1 / ((quiz.serie[0] || {}).options || [1, 2, 3, 4]).length));
-  if (quiz.serie.some(q => !q.saine && q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
+  if (quiz.serie.some(q => !q.saine && !q.paire && !q.inverse && q.niveau === "sur" && q.reponse !== q.fiche) && quiz.mode !== "proches") {
     carte.appendChild(el("p", "source", "Les erreurs commises en étant sûr reviennent dès demain : on les corrige mieux que les autres (Butterfield et Metcalfe, 2001), mais elles réapparaissent si la correction est oubliée (Butler, Fazio et Marsh, 2011)."));
   }
 
