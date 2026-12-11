@@ -86,7 +86,10 @@ function pieceChoixDuJour(jour, niveau) {
   while (m.jour <= jour) {
     if (m.jour >= PIECE_JOUR_EQUILIBRE) m.effets = m.effets || {};
     const c = pieceChoixRotation(m.jour, niveau, m.attente, m.dernier, m.choix[m.jour - 1], m.effets);
-    if (c.principal && m.effets) m.effets[PIECE_PROCEDES[c.principal].effet] = (m.effets[PIECE_PROCEDES[c.principal].effet] || 0) + 1;
+    if (c.principal && m.effets) {
+      m.effets[PIECE_PROCEDES[c.principal].effet] = (m.effets[PIECE_PROCEDES[c.principal].effet] || 0) + 1;
+      (m.effets.roles = m.effets.roles || {})[c.format] = PIECE_PROCEDES[c.principal].formats[c.format][0];
+    }
     // Procédés principaux des six jours précédents : évités en pièges secondaires (jamais deux fois le même ensemble en 7 jours)
     c.recents = [1, 2, 3, 4, 5, 6].map(k => m.choix[m.jour - k] && m.choix[m.jour - k].principal).filter(Boolean);
     if (c.principal) m.dernier[c.principal] = m.jour;
@@ -99,7 +102,7 @@ function pieceChoixDuJour(jour, niveau) {
 }
 // Part visée de chaque effet parmi les procédés principaux (à partir de PIECE_JOUR_EQUILIBRE) : sans elle, la rotation
 // suivait le catalogue (19 procédés « non établie » sur 31) et ce verdict devenait la réponse à tenter
-const PIECE_PART_EFFETS = { "non-etablie": 0.4, contredite: 0.4, aucun: 0.2 }, PIECE_PART_EFFETS_N4 = { "non-etablie": 0.3, contredite: 0.5, aucun: 0.2 }, PIECE_AVANCE_EFFET = 25;
+const PIECE_PART_EFFETS = { "non-etablie": 0.4, contredite: 0.4, aucun: 0.2 }, PIECE_PART_EFFETS_N4 = { "non-etablie": 0.3, contredite: 0.5, aucun: 0.2 }, PIECE_AVANCE_ROLE = 20, PIECE_AVANCE_EFFET = 25;
 function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
   const saine = pieceSaine(jour, niveau), formats = pieceFormatsNiveau(niveau);
   const rf = pieceRotation(formats, jour, "format", niveau), format = rf.perm[rf.pos];
@@ -120,7 +123,10 @@ function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
       const parts = niveau === 4 ? PIECE_PART_EFFETS_N4 : PIECE_PART_EFFETS;
       const retard = e => (effets[e] || 0) / parts[e], effet = p => PIECE_PROCEDES[p].effet;
       const e = [...new Set(possibles.map(effet))].sort((a, b) => retard(a) - retard(b))[0];
-      avance = p => effet(p) === e && age(p) >= 14 ? PIECE_AVANCE_EFFET : 0;
+      // Et, à format égal, un procédé qui piège une autre zone que la dernière fois : sinon le texte d'une publication
+      // (10 procédés sur 11 le visent) ou le slogan d'une publicité désignaient le piège à coup presque sûr
+      const dernierRole = (effets.roles || {})[format], role = p => PIECE_PROCEDES[p].formats[format][0];
+      avance = p => (effet(p) === e && age(p) >= 14 ? PIECE_AVANCE_EFFET : 0) + (dernierRole && role(p) !== dernierRole && age(p) >= 7 ? PIECE_AVANCE_ROLE : 0);
     }
     const attendu = p => (dernier[p] ?? -Infinity) - avance(p);
     principal = possibles.reduce((a, p) => (attendu(p) < attendu(a) ? p : a), possibles[0]);
@@ -616,8 +622,19 @@ const pieceProfil = pieges => pieges.includes("fenetre") ? "fenetre" : pieges.in
 
 // options (dossier, niveau 5) : reserve, rôles gardés sains et affichés (le procédé « dossier » s'y posera) ;
 // verite, la vérité de l'autre feuille ; sansLeurreConclusion, la conclusion ne peut pas être un leurre
+// Poids d'un rôle de zone : nombre de procédés du niveau dont c'est la zone de piège dans ce format. Dès
+// PIECE_JOUR_EQUILIBRE, les leurres et les zones de complément vont d'abord aux rôles les plus lourds : sinon un tel
+// rôle n'apparaissait guère que piégé (l'axe de la figure 85 % des fois au niveau 1, le texte d'une publication 81 %
+// au niveau 4), et sa seule présence désignait le piège. Tri stable, sans tirage de plus : l'ordre mélangé départage.
+function piecePoidsRoles(niveau, format, jour) {
+  const poids = {};
+  pieceProcedesNiveau(niveau, jour).forEach(p => { const r = (PIECE_PROCEDES[p].formats[format] || [])[0]; if (r) poids[r] = (poids[r] || 0) + 1; });
+  return poids;
+}
 function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, rang, options = {}) {
   const N = PIECE_NIVEAUX[niveau], I = N.intensite;
+  const poids = libre || jour >= PIECE_JOUR_EQUILIBRE ? piecePoidsRoles(niveau, format, libre ? undefined : jour) : null;
+  const parPoids = (liste, role) => poids ? liste.sort((a, b) => (poids[role(b)] || 0) - (poids[role(a)] || 0)) : liste;
   const reserve = options.reserve || [], imposee = options.verite || null;
   const profil = imposee ? imposee.profil : pieceProfil(pieges);
   // Leurres : tirés avant la vérité, car « hausse réelle » demande une série en forte hausse
@@ -641,7 +658,7 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   // Une conclusion tolérée (manque qui change le verdict) ne peut pas être un leurre
   const conclusionToleree = manques.some(m => PIECE_MENTIONS[m.id].effet !== "aucun");
   const leurres = [];
-  for (const l of melanger(Object.keys(PIECE_LEURRES), alea)) {
+  for (const l of parPoids(melanger(Object.keys(PIECE_LEURRES), alea), x => PIECE_LEURRES[x].formats[format])) {
     if (leurres.length >= nbLeurres) break;
     const L = PIECE_LEURRES[l], role = L.formats[format];
     if (!role || rolesPieges.includes(role) || omis.has(role) || reserve.includes(role) || ((conclusionToleree || options.sansLeurreConclusion) && role === roleConclusion) || leurres.some(x => PIECE_LEURRES[x].formats[format] === role) || (L.requiert && !monde[L.requiert])) continue;
@@ -708,7 +725,7 @@ function essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, ra
   PIECE_FORMATS[format].cle.forEach(r => { if (pieceZoneDe(piece, r)) garder.add(r); });
   // Une mention omise compte dans les zones à examiner : c'est une case de plus à vérifier, vide
   const cible = pieceEntier(alea, N.zones[0], N.zones[1]) - omis.size;
-  for (const z of melanger(piece.zones, alea)) { if (garder.size >= cible) break; if (!omis.has(z.role)) garder.add(z.role); }
+  for (const z of parPoids(melanger(piece.zones, alea), z => z.role)) { if (garder.size >= cible) break; if (!omis.has(z.role)) garder.add(z.role); }
   if (garder.size + omis.size < N.zones[0] || garder.size + omis.size > N.zones[1]) return null;
   // Parties de figure non retenues comme zones : dessinées sans être touchables (un axe sans tracé ne se lirait pas).
   // Elles sont saines par construction (toute zone piégée, tolérée ou leurre est gardée).

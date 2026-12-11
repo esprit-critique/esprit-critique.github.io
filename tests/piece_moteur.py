@@ -287,6 +287,21 @@ JSON.stringify(res)
         ok("procédé daté : l'essai honnête dit alors que le groupe témoin ignore lequel est testé", d["honnete"])
     except Exception as e:
         ok("procédé daté", False, e)
+    # Motif qui trahit (motif 9) : une zone présente ne doit pas être presque toujours piégée. Exception connue : le texte
+    # d'une publication de réseau, où 10 procédés sur 11 posent leur piège (limite du catalogue)
+    PILOTE_ROLES = r"""
+const r = {};
+for (const n of [1, 2, 3, 4]) for (let j = 20800; j < 21165; j++) for (const z of pieceDuJour(j, n).zones) {
+  const k = n + " " + z.role; r[k] = r[k] || [0, 0]; r[k][0] += z.etat === "piegee" ? 1 : 0; r[k][1]++;
+}
+JSON.stringify(r)
+"""
+    try:
+        roles = node(PILOTE_ROLES)
+        trop = sorted((k, round(p / t, 2)) for k, (p, t) in roles.items() if t >= 20 and p / t > 2 / 3 and not k.endswith(" texte"))
+        ok("aucune zone (hors texte d'une publication) piégée plus de deux fois sur trois quand elle apparaît", not trop, trop[:5])
+    except Exception as e:
+        ok("zones piégées", False, e)
     ok("aucune génération en échec", not r["echecs"], r["echecs"][:5])
     ok("dossiers : un seul procédé « dossier » sur la première feuille, prouvé par la seconde ; une question par feuille", not r["dossier"], r["dossier"][:5])
     ok("manques : seulement aux niveaux qui en ont, sur une pièce piégée, jamais sur une zone de piège ; chaque mention exigée affichée ou omise",
