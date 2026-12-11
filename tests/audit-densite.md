@@ -32,3 +32,7 @@ Mesures faites sur les textes affichés (mots), pas sur l'écran.
 
 Recommandation : **C** d'abord (« Imprévisible ? » est quatre fois plus long que la médiane, et c'est un bilan, lu
 en fin de partie), puis **A** pour les 11 cas célèbres.
+**A fait** : les 11 cas célèbres de plus de 100 mots ramenés à 80-100 mots (le plus long : 104 contre 142), en
+français et en anglais ; chiffres, dates, noms et sources inchangés, seules des phrases de contexte retirées (procédure
+du test sida, tirage du Vietnam, « gardien de l'esprit » de Wirecard, réception soviétique de 1955, comparaison de
+Goldacre, Xunzi). Pages statiques des fiches régénérées.
