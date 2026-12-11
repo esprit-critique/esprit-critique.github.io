@@ -134,6 +134,8 @@
     distinction: "In survivorship bias, it is reality that has filtered the data: only the survivors remain visible. In cherry-picking, it is the person arguing who chooses them."
   },
   "biais:procureur": {
+    saine: { cas: "At a trial, an expert states that the blood found at the scene belongs to a group shared by 1% of the population, including the accused. The judge notes that hundreds of people in the town share it too: on its own, this clue is not enough.",
+      explication: "The judge does not confuse how rare the clue is with the probability of guilt: across a whole town, 1% is a lot of people. The prosecutor’s fallacy would have concluded a one-in-a-hundred chance of innocence." },
     nom: "Prosecutor’s fallacy",
     autresNoms: "Inversion of conditional probabilities, Sophisme du procureur",
     definition: "Confusing the probability of observing a piece of evidence if the accused is innocent with the probability that the accused is innocent given that evidence.",
@@ -150,6 +152,8 @@
     distinction: "Base rate neglect is the general error; the prosecutor’s fallacy is its courtroom form, which consists of inverting a conditional probability."
   },
   "biais:simpson": {
+    saine: { cas: "A journalist notes that the average salary of women in a company is lower than that of men. Before drawing any conclusion about pay for the same job, the journalist compares salaries department by department.",
+      explication: "An overall average can hide, or even reverse, what happens within each group, so the journalist looks at the groups before concluding. Simpson’s paradox traps whoever draws a job-by-job conclusion from the overall average alone." },
     nom: "Simpson’s paradox",
     autresNoms: "Yule-Simpson effect, Paradoxe de Simpson",
     etymologie: "Paradox: from Greek paradoxos, “contrary to common opinion”, from para, “beside”, and doxa, “opinion”.",
@@ -280,6 +284,8 @@
     distinction: "Loss aversion is the mechanism; status quo bias is one of its manifestations: changing exposes us to losses that weigh more than the gains."
   },
   "biais:dotation": {
+    saine: { cas: "At a car boot sale, Marc sells his lamp for €15, the price he would pay himself for an identical lamp.",
+      explication: "Marc values his lamp the same as an identical lamp he does not own: owning it does not inflate its price. The endowment effect would have led him to ask far more than he would pay." },
     nom: "Endowment effect",
     autresNoms: "Effet de dotation",
     definition: "Attaching more value to an object simply because you own it.",
@@ -296,6 +302,8 @@
     distinction: "The endowment effect arises from mere possession; the IKEA effect, from the effort invested in making or assembling."
   },
   "biais:leurre": {
+    saine: { cas: "A mobile operator offers three plans: 20 GB for €10, 50 GB for €18 and 60 GB for €19. Léa, who uses 15 GB a month, looks at her usage and takes the €10 plan.",
+      explication: "Léa chooses according to her actual need, without being drawn to the offer that the €18 option makes look like a bargain. The decoy effect would have pushed her towards the 60 GB plan at €19, which she has no use for." },
     nom: "Decoy effect",
     autresNoms: "Asymmetric dominance effect, Effet de leurre",
     definition: "Adding an option that is clearly inferior to one of the existing options makes that option more attractive.",
@@ -310,6 +318,8 @@
     distinction: "The decoy effect works by comparison with an added option; anchoring, by a starting number that steers an estimate."
   },
   "biais:ikea": {
+    saine: { cas: "At a workshop, participants fold clumsy origami figures. They attach the same value to them as other participants who were simply handed identical origami figures, folded by someone else.",
+      explication: "The participants add nothing to the value of their origami figures for the effort they put in: they rate them as highly as, and no higher than, those who were handed them ready-made. The IKEA effect would have led them to overvalue the figures because they made them themselves." },
     nom: "IKEA effect",
     autresNoms: "Effet IKEA",
     definition: "Attaching more value to an object that you have made or assembled yourself, even partially.",
@@ -326,6 +336,8 @@
     distinction: "The IKEA effect comes from the work invested; the endowment effect appears even for an object simply received."
   },
   "biais:resultat": {
+    saine: { cas: "Two surgeons make exactly the same decision, with the same information. The operation succeeds for one and fails for the other; the committee judges both decisions equally sound.",
+      explication: "The committee judges the decisions by the information the surgeons had, not by the outcome, which partly comes down to chance. Outcome bias would have blamed only the surgeon whose operation failed." },
     nom: "Outcome bias",
     autresNoms: "Biais du résultat",
     definition: "Judging the quality of a decision by its outcome, rather than by the information and reasoning available when it was made.",
@@ -342,6 +354,8 @@
     distinction: "Hindsight bias makes us believe the outcome was predictable; outcome bias makes us judge the decision good or bad according to that outcome. The two often go together."
   },
   "biais:omission": {
+    saine: { cas: "A disease kills 10 children in 10,000; the vaccine that would prevent it is fatal in 5 cases in 10,000. Some parents compare the two risks and vaccinate their child.",
+      explication: "The parents weigh the risk of acting and the risk of doing nothing in the same way: the vaccine halves the risk. Omission bias would have led them to refuse, as if harm caused by inaction counted for less." },
     nom: "Omission bias",
     autresNoms: "Biais d'omission",
     definition: "Judging a harmful action as worse than an equally harmful inaction, and preferring to do nothing when acting carries a risk.",
@@ -358,6 +372,8 @@
     distinction: "Status quo bias is a preference for the current state; omission bias is a judgement that makes a harmful action more blameworthy than a harmful inaction."
   },
   "biais:prevision-affective": {
+    saine: { cas: "Before the final, supporters predict that a defeat would sadden them for a day or two, after which they would hardly think about it. The team loses, and that is what happens.",
+      explication: "Their prediction is measured and turns out right: they exaggerate neither the intensity nor the duration of their disappointment. Impact bias would have made them predict weeks of low spirits." },
     nom: "Impact bias",
     autresNoms: "Affective forecasting error, Biais d'impact",
     definition: "Overestimating the intensity and duration of the emotions a future event will cause, whether happy or unhappy.",
@@ -390,6 +406,8 @@
     distinction: "Hindsight bias distorts the memory of what we predicted; the misinformation effect, the memory of what happened."
   },
   "biais:faux-souvenirs": {
+    saine: { cas: "During questioning, a witness is asked: “Did you see a weapon?” He says no, and says so again a few weeks later.",
+      explication: "The question presupposes nothing: it slips no object into the memory that was not there, and the testimony stays stable. The misinformation effect comes from a question that presupposes a detail, such as “the colour of the knife”." },
     nom: "Misinformation effect",
     autresNoms: "False memories, Effet de désinformation",
     definition: "Information received after an event alters the memory we keep of it.",
@@ -408,6 +426,8 @@
     distinction: "The misinformation effect alters the memory of the facts themselves; hindsight bias, the memory of what we thought before the outcome was known."
   },
   "biais:primaute": {
+    saine: { cas: "Two recruiters read the same report on a candidate, in two different orders. Each scores every point on a grid before deciding: they agree.",
+      explication: "By scoring each point separately, the recruiters give each the same weight, wherever it comes in the report. The primacy effect would have let the first points read carry the decision." },
     nom: "Primacy effect",
     autresNoms: "Effet de primauté",
     definition: "The first pieces of information received carry a disproportionate weight in the final impression.",
@@ -422,6 +442,8 @@
     distinction: "The primacy effect comes from the order of information; the halo effect, from the extension of a salient quality to other qualities."
   },
   "biais:negativite": {
+    saine: { cas: "After an annual review containing eight compliments and one criticism, Samir takes in the compliments as well as the criticism, and plans to work on the point criticised.",
+      explication: "Samir gives the compliments and the criticism the weight they have, and turns the criticism into something to improve. Negativity bias would have had him brooding over the single criticism and forgetting the eight compliments." },
     nom: "Negativity bias",
     autresNoms: "Biais de négativité",
     definition: "Giving more attention and weight to negative information, experiences and events than to positive ones of equal intensity.",
@@ -438,6 +460,8 @@
     distinction: "Negativity bias concerns the weight given to negative information; the availability heuristic, the frequency we estimate from ease of recall."
   },
   "biais:pic-fin": {
+    saine: { cas: "After two cold-water trials, one of 60 seconds and the other the same 60 seconds followed by 30 seconds in slightly less cold water, Lucie chooses to repeat the shorter one.",
+      explication: "Lucie counts all the pain endured: the second trial contains the first, plus 30 seconds of cold. The peak-end rule would have favoured the longer one, because of its less painful ending." },
     nom: "Peak-end rule",
     autresNoms: "Duration neglect, Règle du pic et de la fin",
     definition: "Judging a past experience mainly by its most intense moment and its end, with very little regard for its duration.",
@@ -454,6 +478,8 @@
     distinction: "The primacy effect gives more weight to the first information received; the peak-end rule, to the most intense moment and the last moments of a lived experience."
   },
   "biais:frequence": {
+    saine: { cas: "Pregnant, Sarah thinks she sees more pregnant women in her neighbourhood. She tells herself she probably notices them more now that she is pregnant herself, and does not conclude that there are more of them.",
+      explication: "Sarah puts her impression down to her attention, which has changed, not to the number of pregnant women. The frequency illusion would have led her to conclude that there are more of them." },
     nom: "Frequency illusion",
     autresNoms: "Baader-Meinhof phenomenon, Illusion de fréquence",
     definition: "Having noticed something for the first time, feeling that you meet it everywhere, and concluding that it has become more frequent.",
@@ -468,6 +494,8 @@
     distinction: "The availability heuristic estimates a frequency from ease of recall; the frequency illusion comes from a change of attention: we notice more of what we have just discovered."
   },
   "biais:cryptomnesie": {
+    saine: { cas: "A writer finds that several of his lines came to him too easily. He searches, finds a poem he read as a child, and credits it as a source.",
+      explication: "The writer is wary of an idea that feels too familiar and checks where it comes from before publishing it as his own. Cryptomnesia would have let him sincerely believe he had invented those lines." },
     nom: "Cryptomnesia",
     autresNoms: "Inadvertent plagiarism, Source amnesia, Cryptomnésie",
     definition: "Retrieving a memory without recognising it as one, and taking it for a new, personal idea.",
@@ -506,6 +534,8 @@
     distinction: "Confirmation bias concerns how information is sought and interpreted; belief bias, how the validity of a line of reasoning is assessed."
   },
   "biais:croyance-logique": {
+    saine: { cas: "“All mammals fly. Whales are mammals. Therefore whales fly.” A student judges the deduction valid, but the first premise false.",
+      explication: "The student separates the form of the reasoning, which is valid, from the truth of its premises, one of which is false. Belief bias would have made him call the reasoning invalid because its conclusion is absurd." },
     nom: "Belief bias",
     autresNoms: "Biais de croyance",
     definition: "Judging the validity of an argument by how plausible its conclusion is, not by its logical structure.",
@@ -520,6 +550,8 @@
     distinction: "Belief bias judges an argument valid or not according to whether its conclusion seems true; the fallacy fallacy judges a conclusion false because the argument defending it is bad."
   },
   "biais:verite-illusoire": {
+    saine: { cas: "An advertising slogan has claimed for years that a drink “boosts the immune system”. Inès looks for a study showing it, finds none, and does not take the claim for granted.",
+      explication: "Inès judges the claim by its evidence, not by how often she has heard it. The illusory truth effect would have led her to take it for granted through sheer repetition." },
     nom: "Illusory truth effect",
     autresNoms: "Effet de vérité illusoire",
     definition: "A repeated claim seems truer, regardless of its accuracy.",
@@ -536,6 +568,8 @@
     distinction: "Repeating a claim makes it more credible; mere exposure to a stimulus makes it more pleasant."
   },
   "biais:barnum": {
+    saine: { cas: "After an online test, Malik reads: “You enjoy the company of others, but you also need time alone.” He notices that almost anyone could recognise themselves in it.",
+      explication: "Malik sees that the portrait is vague enough to fit anyone, so it says nothing about him in particular. The Barnum effect would have made him find the portrait disturbingly accurate." },
     nom: "Barnum effect",
     autresNoms: "Forer effect, Subjective validation, Effet Barnum",
     definition: "Accepting as an accurate description of oneself a portrait vague enough, and general enough, to apply to almost everyone.",
@@ -570,6 +604,8 @@
     distinction: "The illusion of control concerns the ability to influence chance; the gambler’s fallacy, the supposed odds of a draw based on previous ones."
   },
   "biais:apophenie": {
+    saine: { cas: "An internet user reads that a record played backwards hides messages. He plays it backwards to friends without telling them what to listen for: none of them hears a message.",
+      explication: "With no transcript or hint, his friends hear the sound as it is, and nothing in it sounds like a message. Apophenia, reinforced by a transcript read beforehand, would have had them hearing words in noise." },
     nom: "Apophenia",
     autresNoms: "Pareidolia (for images and sounds), Apophénie",
     definition: "Perceiving meaningful patterns or connections in random or unrelated data.",
@@ -588,6 +624,8 @@
     distinction: "Apophenia is the spontaneous perception of a pattern; the Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument."
   },
   "biais:raisonnement-motive": {
+    saine: { cas: "A researcher examines two studies by the same criteria, one contradicting her theory, the other confirming it: she sets aside the second, which is weaker.",
+      explication: "She holds both studies to the same standard, whatever conclusion they support, even at the cost of losing support. Motivated reasoning would have had her spare the study that suits her." },
     nom: "Motivated reasoning",
     autresNoms: "Identity-protective cognition, Raisonnement motivé",
     definition: "Evaluating arguments and data so as to reach the conclusion one wants, rather than the one they support.",
@@ -620,6 +658,8 @@
     distinction: "Confirmation bias influences how we look for and read information; belief perseverance concerns the survival of a belief once its evidence has been discredited."
   },
   "biais:monde-juste": {
+    saine: { cas: "Hearing that a colleague has lost his savings in a scam, Gérard comments: “These swindlers fool even very careful people.”",
+      explication: "Gérard does not look to the victim for the cause of his misfortune: he knows these scams also catch careful people. The just-world hypothesis would have led him to say his colleague deserved it." },
     nom: "Just-world hypothesis",
     autresNoms: "Just-world belief, Croyance en un monde juste",
     definition: "Believing that everyone gets what they deserve, and concluding that victims are partly responsible for their fate.",
@@ -675,6 +715,8 @@
     distinction: "The halo effect extends the impression left by one quality to other qualities; the primacy effect gives more weight to the information received first."
   },
   "biais:faux-consensus": {
+    saine: { cas: "The day after an election, Valérie knows nobody who voted for the winner. She concludes that the people around her are not like the electorate as a whole.",
+      explication: "Valérie does not take her circle for a sample of the whole country: she draws a lesson about her circle from the gap. The false consensus effect would have led her to believe that most voters thought as she does." },
     nom: "False consensus effect",
     autresNoms: "Projection bias, Effet de faux consensus",
     definition: "Overestimating the proportion of people who share our opinions, tastes or behaviours.",
@@ -709,6 +751,8 @@
     distinction: "Conformity is individual: one person aligns with a group’s opinion. Groupthink is collective: a whole group decides badly, for lack of critical examination."
   },
   "biais:pensee-groupe": {
+    saine: { cas: "Before a product launch, engineers point out a safety flaw. Management postpones the launch and collects everyone’s objections anonymously.",
+      explication: "Management examines the warning instead of dismissing it, and lets everyone voice a doubt without seeming disloyal. Groupthink would have put consensus and the schedule before examining the flaw." },
     nom: "Groupthink",
     autresNoms: "Pensée de groupe",
     definition: "In a close-knit group, the search for consensus takes precedence over critical examination of the options, leading to poor decisions.",
@@ -761,6 +805,8 @@
     distinction: "The mere exposure effect concerns what we like; the illusory truth effect, what we believe to be true."
   },
   "biais:malediction-savoir": {
+    saine: { cas: "The engineers who designed a coffee machine have their manual read by customers unfamiliar with the appliance, and rewrite every passage where those readers get stuck.",
+      explication: "The engineers do not trust their own sense of clarity: they test the manual on people who do not know what they know. The curse of knowledge would have led them to think a manual clear when only they understand it." },
     nom: "Curse of knowledge",
     autresNoms: "Malédiction du savoir",
     definition: "Once you know something, it becomes hard to picture the point of view of someone who does not.",
@@ -777,6 +823,8 @@
     distinction: "The curse of knowledge concerns what others know; the false consensus effect, what they think or prefer."
   },
   "biais:endogroupe": {
+    saine: { cas: "Pupils randomly split between a “blue” team and a “green” team for a day then mark presentations without knowing which team each author belongs to.",
+      explication: "By marking without knowing the author’s team, the pupils cannot favour their own: only the quality of the presentation counts. Ingroup bias would have had them give more points to members of their own colour." },
     nom: "Ingroup bias",
     autresNoms: "Ingroup favouritism, Favoritisme envers son groupe",
     definition: "Favouring the members of one’s own group, in judgements as well as in actions, even when that group was formed on an arbitrary criterion.",
@@ -793,6 +841,8 @@
     distinction: "The false consensus effect is believing that others think as we do; ingroup bias is judging more favourably those who belong to the same group as us."
   },
   "biais:dunning-kruger": {
+    saine: { cas: "After reading a few articles on epidemics, Antoine says he knows enough to follow the debates, but not to judge the epidemiologists’ models.",
+      explication: "Antoine gauges the limits of what he has learned: a few articles are no match for years of practice. The Dunning-Kruger effect would have led him to think himself more competent than the specialists." },
     nom: "Dunning-Kruger effect",
     autresNoms: "Effet Dunning-Kruger",
     definition: "People who are least competent in a field tend to greatly overestimate their level.",
@@ -829,6 +879,8 @@
     distinction: "The planning fallacy is a form of optimism applied to the time and cost of our own projects; it persists even when we know that previous projects ran late. Optimism bias concerns, more broadly, the odds of any event, good or bad."
   },
   "biais:autocomplaisance": {
+    saine: { cas: "After passing an exam, Hugo explains that he had worked hard. After failing an exam, he admits that he had revised little.",
+      explication: "Hugo explains success and failure the same way, by his own work: he does not keep the credit while putting the blame on others. Self-serving bias would have had him blame the failure on the paper or the marker." },
     nom: "Self-serving bias",
     autresNoms: "Biais d'autocomplaisance",
     definition: "Attributing one’s successes to personal qualities and one’s failures to outside factors.",
@@ -863,6 +915,8 @@
     distinction: "Optimism bias skews how we rate our chances of future events, good or bad; overprecision overstates the accuracy of our own estimates."
   },
   "biais:angle-mort": {
+    saine: { cas: "A juror knows that the defendant’s past has been widely covered by the press. He tells himself it may influence him too, and sticks to the evidence in the case file.",
+      explication: "The juror thinks himself as open to influence as the others, and guards against it by relying on the case file. The bias blind spot would have had him see the influence only in the other jurors." },
     nom: "Bias blind spot",
     autresNoms: "Angle mort des biais",
     definition: "Readily recognising cognitive biases in others while believing oneself less influenced.",
@@ -879,6 +933,8 @@
     distinction: "The bias blind spot concerns awareness of one’s own biases; the Dunning-Kruger effect, the assessment of one’s competence in a field."
   },
   "biais:surprecision": {
+    saine: { cas: "A project manager says he is 90% sure that the final cost will be between €90,000 and €150,000: his past projects have often gone over budget.",
+      explication: "His range is wide enough to allow for what escaped him in the past, as 90% certainty requires. Overprecision would have had him give far too narrow a margin." },
     nom: "Overprecision",
     autresNoms: "Overconfidence in one’s estimates, Excès de précision",
     definition: "Being too certain of the accuracy of one’s knowledge or estimates: the margins of error one allows are too narrow.",
@@ -936,6 +992,8 @@
     distinction: "The personal attack targets a person’s flaws in general; “you too”, the contradiction between their words and their actions."
   },
   "sophismes:association": {
+    saine: { cas: "At a town council meeting, a councillor notes that an extremist movement is also demanding cuts to public lighting, then judges the measure on its cost and on safety.",
+      explication: "He mentions who else supports the measure, but judges it on its effects. Guilt by association would have led him to reject it because a group considered despicable supports it." },
     nom: "Guilt by association",
     autresNoms: "Reductio ad Hitlerum, Déshonneur par association",
     definition: "Discrediting an idea because it is also defended by a person or group considered despicable.",
@@ -1081,6 +1139,8 @@
     distinction: "The personal attack targets the person who defends an idea; the genetic fallacy, the historical origin of that idea."
   },
   "sophismes:ad-baculum": {
+    saine: { cas: "In a meeting, a director closes the discussion on a contested project: “Those who think this project is a mistake can propose something better by Friday.”",
+      explication: "The director invites counter-proposals instead of threatening those who have doubts. An appeal to force would have silenced the objection with a threat to their future." },
     nom: "Appeal to force",
     autresNoms: "Argumentum ad baculum, Appeal to the stick, Appel à la force",
     definition: "Trying to make a conclusion accepted through a threat, explicit or veiled, rather than through reasons.",
@@ -1136,6 +1196,8 @@
     distinction: "The red herring changes the subject; the straw man stays on the subject, but distorts the opposing position."
   },
   "sophismes:question-piege": {
+    saine: { cas: "At a press conference, a journalist asks an executive: “Did your company make losses this year? If so, do the shareholders know?”",
+      explication: "The question separates what needs establishing (the losses, whether shareholders were told) instead of presupposing it. A loaded question would have taken it for granted that the executive is hiding losses." },
     nom: "Loaded question",
     autresNoms: "Complex question, Plurium interrogationum, Question piège",
     definition: "Asking a question that contains an unestablished presupposition, so that any direct answer seems to validate it.",
@@ -1168,6 +1230,8 @@
     distinction: "Moving the goalposts changes the standard of proof demanded; the no true Scotsman move changes the definition of a group to dismiss a counterexample."
   },
   "sophismes:brandolini": {
+    saine: { cas: "In a public debate, a guest defends his thesis with two studies, which he presents in detail; his opponent has time to discuss them one by one.",
+      explication: "Few arguments, set out in detail: the opponent can examine them, and the debate is about their worth. A Gish gallop would have swamped the opponent with more points than he could rebut." },
     nom: "Gish gallop",
     autresNoms: "Brandolini’s law, Mitraillage d'arguments",
     definition: "Overwhelming the other party with a large number of weak or false arguments, faster than it is possible to answer them.",
@@ -1200,6 +1264,8 @@
     distinction: "The false dilemma artificially reduces the options to two; the middle ground fallacy assumes the truth lies halfway between two positions."
   },
   "sophismes:juste-milieu": {
+    saine: { cas: "The seller values his car at €10,000, the independent expert at €4,000. The buyer checks listings for similar models: around €4,500.",
+      explication: "The buyer looks for the value in observed prices, not halfway between two estimates, one of which comes from an interested party. The middle ground fallacy would have had him settle on €7,000." },
     nom: "Middle ground fallacy",
     autresNoms: "Argumentum ad temperantiam, Sophisme du juste milieu",
     definition: "Assuming that the truth necessarily lies halfway between two opposing positions.",
@@ -1235,6 +1301,8 @@
     distinction: "A false analogy transfers a property from one thing to another; false equivalence asserts that two things are equal when they differ greatly in importance."
   },
   "sophismes:fausse-equivalence": {
+    saine: { cas: "“Both candidates have lied before, one about his age, the other about embezzlement: the second lie is far more serious.”",
+      explication: "The shared trait, having lied, is noted, but so is the difference in seriousness. False equivalence would have put the two lies on the same footing." },
     nom: "False equivalence",
     autresNoms: "False balance, Fausse équivalence",
     definition: "Presenting two things as equivalent because they share a trait, when they differ greatly in seriousness, scale or soundness.",
@@ -1252,6 +1320,8 @@
     distinction: "The middle ground fallacy concludes that the truth lies between two positions; false equivalence asserts that two positions or two facts are equal."
   },
   "sophismes:nirvana": {
+    saine: { cas: "“This anti-bullying programme won’t make bullying disappear completely, but it has reduced it in the schools that tried it: let’s fund it.”",
+      explication: "The solution is judged by what it improves, not set against a perfect solution that does not exist. The nirvana fallacy would have rejected it for not solving everything." },
     nom: "Nirvana fallacy",
     autresNoms: "Perfect solution fallacy, Sophisme du nirvana",
     definition: "Rejecting a realistic solution because it is not perfect, by comparing it with an ideal solution that does not exist.",
@@ -1466,6 +1536,8 @@
     distinction: "Both invert an implication “if P then Q”: denying the antecedent concludes from not-P to not-Q, affirming the consequent concludes from Q to P."
   },
   "sophismes:petition-principe": {
+    saine: { cas: "“This newspaper is reliable: independent investigations checked its articles, and very few contained errors.”",
+      explication: "Reliability is established by outside checks, not by what the paper says about itself. Begging the question would have taken as proof what needed proving." },
     nom: "Begging the question",
     autresNoms: "Circular reasoning, Petitio principii, Pétition de principe",
     etymologie: "From medieval Latin petitio principii, in which petitio means “request”.",
@@ -1503,6 +1575,8 @@
     distinction: "The appeal to ignorance holds a claim true for lack of contrary evidence; moving the goalposts rejects the evidence provided by changing the requirement."
   },
   "sophismes:sophisme-sophisme": {
+    saine: { cas: "An activist defends vaccination with an appeal to popularity (“everyone is vaccinated”). His opponent points out the fallacy, then reads the clinical trials before judging.",
+      explication: "The opponent rejects the argument, not the conclusion: he looks elsewhere for what would settle whether vaccines work. The fallacy fallacy would have concluded that vaccines do not work because the argument was bad." },
     nom: "Fallacy fallacy",
     autresNoms: "Argumentum ad logicam, Sophisme du sophisme",
     definition: "Concluding that a claim is false because the argument presented in its defence is fallacious.",
@@ -1518,6 +1592,8 @@
     distinction: "The fallacy fallacy judges a conclusion false because it is badly defended; belief bias judges an argument by how plausible its conclusion is."
   },
   "sophismes:equivoque": {
+    saine: { cas: "“Evolution is a theory in the scientific sense: a well-confirmed explanatory framework, not a mere guess.”",
+      explication: "The word “theory” keeps a single meaning, the scientific one, which the sentence spells out. Equivocation would have slipped from the scientific sense to the everyday sense of “guess”." },
     nom: "Equivocation",
     autresNoms: "Équivoque",
     etymologie: "From Late Latin aequivocus, “having two meanings”.",
@@ -1557,6 +1633,8 @@
     distinction: "Cherry-picking selects data from among others; quoting out of context cuts up a statement to change its meaning."
   },
   "sophismes:continuum": {
+    saine: { cas: "“One more drink makes little difference to your ability to drive, but the effects add up: past the limit, you don’t drive.”",
+      explication: "The lack of a sharp line between one drink and the next does not erase the difference between one and five: a conventional limit lets you decide. The continuum fallacy would have concluded you can drive after the fifth." },
     nom: "Continuum fallacy",
     autresNoms: "Beard fallacy, Sorites paradox, Sophisme du continuum",
     etymologie: "Sorites: from Greek sōreitēs, from sōros, “heap”.",
@@ -1573,6 +1651,8 @@
     distinction: "The slippery slope predicts chained consequences; the continuum fallacy denies a difference because it is reached in small steps."
   },
   "sophismes:definition-persuasive": {
+    saine: { cas: "A brand calls a product “artisanal” because it is handmade in a small workshop, in the usual sense of the word.",
+      explication: "The word is used in its ordinary sense, which the product genuinely meets. A persuasive definition would have changed the word’s meaning to apply it to a factory product while keeping its prestige." },
     nom: "Persuasive definition",
     autresNoms: "Redéfinition partisane",
     definition: "Redefining a value-laden word in order to apply it, or refuse it, to what one wants to praise or condemn, while keeping its emotional charge.",

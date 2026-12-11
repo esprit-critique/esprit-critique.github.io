@@ -99,7 +99,8 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
       différence décisive (demande du 7 décembre 2026). Contre-vérifiées comme les 30 premières.
       Fait le 11 décembre 2026 : 20 de plus (12 sophismes, 8 biais), chacune reprenant le décor d'une fautive de sa
       fiche, courtes ; contre-vérifiées (tests/propositions-situations-saines-2.md : 7 validées, 13 corrigées). 50 en
-      tout ; 40 fiches n'en ont pas encore.
+      tout. Puis, le 11 décembre (décision du matin) : les 40 dernières (lots 3 et 4, contre-vérifiés : 11 validées,
+      29 corrigées) ; les 90 fiches ont leur situation saine.
 
 ## Hors code
 
