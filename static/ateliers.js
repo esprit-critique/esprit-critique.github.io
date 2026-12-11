@@ -101,11 +101,13 @@ function texteSvg(x, y, contenu, attributs) {
   return t;
 }
 
-// Ajoute une section d'explication : titre, paragraphes et liens vers des fiches
-function ajouterExplication(zone, titre, paragraphes, liens) {
+// Ajoute une section d'explication : titre, paragraphes et liens vers des fiches. plus : paragraphes repliés sous
+// « Pour aller plus loin » (audit de densité du 11 décembre 2026 : l'essentiel visible, les études à part)
+function ajouterExplication(zone, titre, paragraphes, liens, plus) {
   const bloc = el("div", "section");
   bloc.appendChild(el("h3", null, titre));
   paragraphes.forEach(p => bloc.appendChild(paragraphe(p)));
+  if (plus && plus.length) bloc.appendChild(calculEnDetail(plus, "Pour aller plus loin"));
   if (liens && liens.length) {
     const zoneLiens = el("div", "voir-aussi");
     zoneLiens.style.marginTop = "10px";

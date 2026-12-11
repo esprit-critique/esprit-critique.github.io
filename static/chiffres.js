@@ -355,10 +355,11 @@ const JEUX = [
         ajouterExplication(zone, "Ce que montre ce jeu", [
           "Nos images des pays vieillissent mal. La fécondité a fortement baissé presque partout (2,2 enfants par femme dans le monde en 2024, contre 4,7 en 1960), l'espérance de vie a progressé partout, et beaucoup de pays dits « pauvres » ne le sont plus.",
           "Hans Rosling appelait « instinct du fossé » la tendance à diviser le monde en deux camps, riches et pauvres, alors que la plupart des pays se situent entre les deux.",
-          "Pour les superficies, les cartes trompent : la projection de Mercator agrandit les régions proches des pôles. Le Groenland paraît aussi grand que l'Afrique, qui est en réalité environ 14 fois plus vaste.",
+          "Pour les superficies, les cartes trompent : la projection de Mercator agrandit les régions proches des pôles. Le Groenland paraît aussi grand que l'Afrique, qui est en réalité environ 14 fois plus vaste."
+        ], [["#biais/disponibilite", "Heuristique de disponibilité"], ["#biais/ancrage", "Effet d'ancrage"]], [
           "En géopolitique aussi, l'actualité déforme les proportions : près des trois quarts des réfugiés vivent dans des pays à revenu faible ou intermédiaire (calcul d'après les données du HCR, fin 2024), souvent voisins du pays qu'ils ont fui. L'Iran, la Turquie, la Colombie et l'Allemagne en accueillent le plus.",
           "Données : Banque mondiale (World Development Indicators, dont les estimations du SIPRI et de l'OIT) et HCR, téléchargées en octobre 2026. Les duels ne comparent que des pays dont les valeurs sont suffisamment différentes."
-        ], [["#biais/disponibilite", "Heuristique de disponibilité"], ["#biais/ancrage", "Effet d'ancrage"]]);
+        ]);
         zone.appendChild(el("p", "consigne", "Rejouer sur un thème"));
         zone.appendChild(choixThemePays(zone, themePaysValide()));
         boutonRejouer(zone, () => JEUX.find(j => j.id === "pays").lancer(zone));

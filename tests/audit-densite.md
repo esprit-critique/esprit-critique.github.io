@@ -32,3 +32,9 @@ Mesures faites sur les textes affichés (mots), pas sur l'écran.
 
 Recommandation : **C** d'abord (« Imprévisible ? » est quatre fois plus long que la médiane, et c'est un bilan, lu
 en fin de partie), puis **A** pour les 11 cas célèbres.
+
+## Décision et suite (11 décembre 2026)
+
+Le propriétaire choisit C puis A. **C fait** : « Imprévisible ? » et les sept autres explications gardent l'essentiel
+visible (une à trois idées) ; les études et leurs détails passent sous « Pour aller plus loin », replié
+(`ajouterExplication(…, plus)`). Aucun texte réécrit : seuls des paragraphes déplacés.
