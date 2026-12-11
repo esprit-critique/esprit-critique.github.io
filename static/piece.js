@@ -352,6 +352,10 @@ const PIECE_REGLES = {
     },
     detecte: (piece, z) => z.d.comparaison === "avantApres"
   },
+  "conclusion-elargie": {
+    poser(piece, z) { z.d.elargie = true; },
+    detecte: (piece, z) => !!z.d.elargie
+  },
   "sans-aveugle": {
     poser(piece, z) { z.d.comparaison = "ouvert"; },
     detecte: (piece, z) => z.d.comparaison === "ouvert"
@@ -1127,7 +1131,8 @@ function pieceTexteZone(role, d, piece, m, notes) {
       observation: T("Étude d'observation : on a comparé ceux qui le faisaient déjà à ceux qui ne le faisaient pas."),
       avantApres: T("Mesure avant puis après, sur les mêmes participants, sans groupe de comparaison.") }[d.comparaison];
     case "methode-financeur": return d.financeur === "interesse" ? T("Étude indépendante, financée par {0}.", T(m.etude.financeur)) : T("Étude financée par un organisme public, sans lien avec {0}.", T(m.acteur));
-    case "conclusion": return T("Conclusion : {0} améliore {1} chez les {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.participants));
+    case "conclusion": return d.elargie ? T("Conclusion : {0} améliore {1} chez {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.elargi))
+      : T("Conclusion : {0} améliore {1} chez les {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.participants));
     case "bandeau": if (d.compteOfficiel) return T("Le journal {0} · Notre seul compte : @{1}", T(m.acteurDe), m.compteOfficiel);
       return d.tonVif ? T("Le journal {0} : ça bouge, et on vous dit tout !", T(m.acteurDe)) : T("Le journal {0}", T(m.acteurDe));
     case "bilan-avant": return d.bilan === "record" ? T("Avant {0} : {1} {2}, en {3}.", T(m.intervention), fr(d.valeur), u, d.annee) : T("Avant {0} : {1} {2} en moyenne par an.", T(m.intervention), fr(d.valeur), u);

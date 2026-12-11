@@ -121,6 +121,7 @@ EN_AJOUTER([
   ["Mesure avant puis après, sur les mêmes participants, sans groupe de comparaison.", "Measured before and after, on the same participants, with no comparison group."],
   ["Étude indépendante, financée par {0}.", "Independent study, funded by {0}."],
   ["Étude financée par un organisme public, sans lien avec {0}.", "Study funded by a public body, with no link to {0}."],
+  ["Conclusion : {0} améliore {1} chez {2}.", "Conclusion: {0} improves {1} for {2}."],
   ["Conclusion : {0} améliore {1} chez les {2}.", "Conclusion: {0} improves {1} among {2}."],
   ["Le journal {0} · Notre seul compte : @{1}", "News {0} · Our only account: @{1}"],
   ["Le journal {0} : ça bouge, et on vous dit tout !", "News {0}: things are moving, and we tell you everything!"],

@@ -257,27 +257,30 @@ def main(sortie):
     # Procédé daté (« depuis ») : mis en service le jour 20900 dans une copie du moteur, il ne change aucune pièce d'avant,
     # sort dans les 60 jours, se détecte, et l'essai honnête dit alors ce qui le protège des attentes
     PILOTE_DATE = r"""
+const DATES = ["sans-aveugle", "conclusion-elargie"];
 const avant = j => [3, 4].map(n => JSON.stringify(pieceDuJour(j, n))).join("|");
 const jours = Array.from({ length: 30 }, (_, k) => 20860 + k), ref = jours.map(avant);
 for (const k in pieceChoixMemoire) delete pieceChoixMemoire[k];
-PIECE_PROCEDES["sans-aveugle"].depuis = 20900;
+DATES.forEach(id => { PIECE_PROCEDES[id].depuis = 20900; });
 const res = { identiques: jours.every((j, k) => avant(j) === ref[k]), vus: {}, detecte: true, faux: [], honnete: true, nommerAvant: true };
 for (const n of [3, 4]) for (let j = 20900; j < 20960; j++) {
   const p = pieceDuJour(j, n);
   for (const z of p.zones) {
-    const d = PIECE_REGLES["sans-aveugle"].detecte(p, z), est = z.etat === "piegee" && z.procede === "sans-aveugle";
-    if (est) { res.vus[n] = (res.vus[n] || 0) + 1; if (!d) res.detecte = false; }
-    else if (d) res.faux.push([n, j, z.role]);
+    for (const id of DATES) {
+      const d = PIECE_REGLES[id].detecte(p, z), est = z.etat === "piegee" && z.procede === id;
+      if (est) { res.vus[id + " " + n] = (res.vus[id + " " + n] || 0) + 1; if (!d) res.detecte = false; }
+      else if (d && !z.toleres.includes(id)) res.faux.push([id, n, j, z.role]);
+    }
     if (z.role === "methode-comparaison" && z.d.comparaison === "essai" && !/semblable|similar/.test(z.texte)) res.honnete = false;
   }
 }
-for (const j of jours) for (const n of [3, 4]) { const p = pieceDuJour(j, n); if (p.zones.some(z => pieceOptionsNommer(p, z).includes("sans-aveugle"))) res.nommerAvant = false; }
+for (const j of jours) for (const n of [3, 4]) { const p = pieceDuJour(j, n); if (p.zones.some(z => pieceOptionsNommer(p, z).some(x => DATES.includes(x)))) res.nommerAvant = false; }
 JSON.stringify(res)
 """
     try:
         d = node(PILOTE_DATE)
         ok("procédé daté : aucune pièce d'avant sa date ne change", d["identiques"])
-        ok("procédé daté : en service, il sort aux niveaux 3 et 4 dans les 60 jours et se détecte", d["vus"].get("3") and d["vus"].get("4") and d["detecte"], d["vus"])
+        ok("procédés datés : en service, chacun sort aux niveaux 3 et 4 dans les 60 jours et se détecte", all(d["vus"].get(i + " " + n) for i in ("sans-aveugle", "conclusion-elargie") for n in "34") and d["detecte"], d["vus"])
         ok("procédé daté : jamais détecté ailleurs ; jamais proposé à « Nommer » avant sa date", not d["faux"] and d["nommerAvant"], d["faux"][:3])
         ok("procédé daté : l'essai honnête dit alors que le groupe témoin ignore lequel est testé", d["honnete"])
     except Exception as e:
