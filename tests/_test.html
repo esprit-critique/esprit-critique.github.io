@@ -127,6 +127,10 @@ f.onload = async () => {
       const saines = fiches.filter(f => f.saine).map(f => f.saine.cas.length);
       const fautives = fiches.flatMap(f => [f.cas, f.cas2, ...(f.casSup || [])]).filter(Boolean).map(x => x.length).sort((x, y) => x - y);
       ok("situations saines (" + t + ") : longueur médiane sous le 9e décile des fautives", med(saines) <= fautives[Math.floor(0.9 * (fautives.length - 1))], med(saines) + " / " + fautives[Math.floor(0.9 * (fautives.length - 1))]);
+      // Resserré le 11 décembre (saines des sophismes raccourcies : 0,81 → 0,62) : une saine tirée au hasard dépasse
+      // une fautive tirée au hasard au plus 65 fois sur 100
+      const plusLongue = saines.reduce((n, a) => n + fautives.filter(b => a > b).length, 0) / (saines.length * fautives.length);
+      ok("situations saines (" + t + ") : plus longues qu'une fautive au plus 65 fois sur 100", plusLongue <= 0.65, plusLongue.toFixed(2));
     }
     ok("leurres du quiz : deux notions par catégorie dans au moins 95 % des tirages", deuxParCat < 0.05 * 30 * INDEX.size, deuxParCat);
     // « Vu ailleurs » : leurres pris d'abord parmi les notions préférées (bien retenues), comme la bonne réponse
