@@ -60,7 +60,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
          de Brandolini rendue tangible).
 - [x] Découvrir, s'entraîner, combiner, transférer : par les parcours. Fait : phase affichée sur chaque étape,
       section « Transférer » sous un parcours terminé (documents « Vu ailleurs » de ses notions, quiz « Même erreur ? »).
-- [ ] Raisonnement ouvert et collectif.
+- [ ] Raisonnement ouvert et collectif. Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
+      10 décembre) : tests/proposition-changer-d-avis.md, lieu à choisir (recommandé : niveau 6 de « Réparer »).
 - [ ] Densité des pages et premier contact (onboarding).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
       Fait : accueil allégé (un nouveau visiteur ne voit que la présentation et la situation du jour jusqu'à sa
@@ -133,3 +134,15 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
   Sans réponse du propriétaire : Cloudflare Web Analytics (changerait la CSP et la page Confidentialité) ; second bug
   de la page signalée le 7 décembre (oublié).
+
+- 11 décembre 2026, nuit (PR #218 à #225, fusionnées et publiées) : syllogismes du Grand test (« jamais » et
+  « certains » dans les deux validités) ; verdicts de la pièce équilibrés à partir du jour 20800 (« non établie » 37 %
+  au niveau 3, 48 % au niveau 4) ; réglage « animations réduites » respecté partout (reprise de la branche
+  safari-defilement) ; saines des sophismes raccourcies (0,81 → 0,62) ; « Réparer » : longueurs rééquilibrées ;
+  procédés « sans aveugle » et « conclusion élargie » construits, hors service jusqu'à la relecture
+  (tests/piece-a-relire.md, sections 11 et 12) ; 20 situations saines de plus, contre-vérifiées ; `tests/lancer.sh`
+  ne juge plus un banc planté sur son ancien rapport. Branches : seules `captures` (archive de captures) reste non
+  fusionnée ; safari-defilement, sources-vrai-faux-12 et une branche d'agent, déjà dans main, supprimées en local.
+  Reste au propriétaire : relire les sections 11 et 12 de la pièce, choisir le lieu de « changer d'avis », réglages
+  GitHub S3, S8, S10. Restent ouverts : motif 9 (rôles concentrés de la pièce), taille de l'effet (pièce), 40 fiches
+  sans situation saine, densité des pages si le besoin se confirme.
