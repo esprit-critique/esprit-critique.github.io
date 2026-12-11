@@ -741,7 +741,7 @@ f.onload = async () => {
     ok("situations saines : environ une question sur huit, leur nombre change d'une série à l'autre", statsS.part > 0.09 && statsS.part < 0.16 && statsS.varie >= 3, JSON.stringify(statsS));
     ok("situations saines : reprises à l'identique après un rechargement", statsS.repris === true);
     const ficheSaines = toutes.filter(r => r.fiche.saine);
-    ok("situations saines : 30 fiches, chacune différente des autres situations de la fiche", ficheSaines.length === 30
+    ok("situations saines : 50 fiches, chacune différente des autres situations de la fiche", ficheSaines.length === 50
       && ficheSaines.every(r => r.fiche.saine.explication && ![r.fiche.cas, r.fiche.cas2, ...r.fiche.casSup].includes(r.fiche.saine.cas)));
     // Une situation saine jouée : « aucune erreur » est juste ; la notion ressemblante ne bouge pas dans les boîtes
     // La révision ci-dessus a posé une échéance hors bornes (d: -100000), que l'enregistrement suivant écrirait : remise à 0
