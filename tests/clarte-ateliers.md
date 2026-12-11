@@ -72,7 +72,8 @@ Ce qui distingue vraiment `rep` de `concl`, c'est la raison valable.
 - Avant : « Authentique : bien de cet auteur »
 - Après : « Authentique : il l'a bien dit ou écrit »
 - À décider par le propriétaire : une phrase de consigne qui fixe le critère, par exemple « Déformée : il a dit quelque chose d'approchant, mais pas ces mots » / « Inventée ou mal attribuée : il n'a rien dit de tel ». Le classement des quatre citations nommées est ensuite à revoir. Ce n'est pas une réécriture : ces classements doivent être revérifiés sur les sources.
-- [ ] **À trancher par le propriétaire** (non appliqué).
+- [x] **Tranché** (PR #203) : quatrième statut « Empruntée » (« il reprenait une formule plus ancienne ») ; libellé
+  actuel « Authentique : la formule est de lui » (`static/experiences.js`).
 
 ### 1.7 `static/pratiques.js:171` : consigne de l'atelier des survivants
 **Problème.** « Qu'est-ce qui explique le mieux cette impression ? » ne désigne pas la faute du raisonnement. Pour l'item des échecs (l. 69), l'option 0 (« les milliers d'heures d'entraînement… ») explique réellement l'observation. La réponse attendue, elle, critique la conclusion « commencer tôt suffit ».

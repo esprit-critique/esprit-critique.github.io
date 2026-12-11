@@ -44,7 +44,7 @@ l'agent, résumé ici).
       autres dicos par jour) ; ajouter ces clés au banc `aleatoire`.
 - [x] S2. Important. `themePays` inconnu : « Plus ou moins ? » plante (`chiffres.js`, `retenus` vide). N'accepter que
       `THEMES_PAYS` ; borner de même `modeQuiz`, `typeFiches`, `theme`, `reglages.animations`, `parcours.actif`.
-- [ ] S3. Important (réglage GitHub, propriétaire). Signalement privé des failles désactivé alors que `security.txt`,
+- [x] S3. (11 décembre : actif, lu par GET /repos/…/private-vulnerability-reporting) Important (réglage GitHub, propriétaire). Signalement privé des failles désactivé alors que `security.txt`,
       `SECURITY.md` et `SECURITE.md` y renvoient : Settings → Code security → Private vulnerability reporting.
 - [x] S4. Adresses `#constructor`, `#__proto__`, `#toString`… : page vide (`app.js`, `ONGLET_DE[vue]` hérité).
       `Object.hasOwn`.
