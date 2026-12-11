@@ -427,6 +427,9 @@ f.onload = async () => {
     // La conclusion abandonnée était la plus courte 40 fois sur 40 : on l'écartait sans lire
     const conclCourte = REP.filter(x => [x.rep[0], x.autre[0], x.acc].every(t => t.length > x.concl.length)).length;
     ok("réparer : la conclusion abandonnée n'est la plus courte que dans un tiers des cas au plus", conclCourte <= REP.length / 3, conclCourte + " / " + REP.length);
+    // L'autre sophisme était la plus longue réécriture 29 fois sur 40 : on l'écartait sans lire (11 décembre : 14)
+    const autreLongue = REP.filter(x => [x.rep[0], x.acc, x.concl].every(t => t.length < x.autre[0].length)).length;
+    ok("réparer : l'autre sophisme n'est la plus longue réécriture que dans 40 % des cas au plus", autreLongue <= REP.length * 0.4, autreLongue + " / " + REP.length);
     ok("réparer : aucune réécriture ne contient le mot « sophisme »", REP.every(x => ![x.rep[0], x.autre[0], x.acc, x.concl].some(t => /sophism/i.test(t))));
     const PIEGES = w.eval("PIEGES_REPARER"), idsS = new Set(w.eval("SOPHISMES").map(f => f.id));
     ok("réparer : au moins 8 arguments pièges, chacun proche d'un sophisme existant", PIEGES.length >= 8 && PIEGES.every(x => x.id && x.arg && x.pourquoi && idsS.has(x.ressemble)) && new Set(PIEGES.map(x => x.id)).size === PIEGES.length);
