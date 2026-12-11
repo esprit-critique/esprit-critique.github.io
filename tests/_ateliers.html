@@ -498,6 +498,22 @@ f.onload = async () => {
     ok("réparer niveau 4 : quatre sophismes et « Aucun »", visibles(".choix").length === 5 && /Aucun\s?: l.argument tient/.test(visibles(".choix")[4].textContent));
     const finiRep4 = await jouer("#tests/reparer");
     ok("réparer niveau 4 : partie jusqu'au bilan", finiRep4 && textesSuspects().length === 0, textesSuspects().join());
+    // « Changer d'avis » (variante de « Réparer », raisonnement ouvert) : thèses liées à des arguments existants, et une
+    // partie où l'on ne bouge jamais : les sophismes sont bien tenus, les arguments solides manqués (6 sur 9)
+    const CA = w.eval("CHANGER_AVIS"), REPA = w.eval("REPARATIONS");
+    ok("changer d'avis : chaque thèse renvoie à un argument de « Réparer », sens ±1, au moins trois contredites",
+      CA.every(([k, t, sens]) => REPA.some(x => (x.id || x.s) === k) && t && Math.abs(sens) === 1) && CA.filter(c => c[2] < 0).length >= 3 && new Set(CA.map(c => c[0])).size === CA.length);
+    await aller("accueil"); await aller("tests/reparer");
+    const varAvis = [...vue().querySelectorAll(".lien-bouton")].find(b => /changer d.avis/i.test(b.textContent));
+    ok("changer d'avis : proposé en tête de « Réparer »", !!varAvis);
+    if (varAvis) {
+      varAvis.click(); await pause(5);
+      for (let t = 0; t < 3; t++) {
+        for (let k = 0; k < 4; k++) { const v = vue().querySelector("[data-valider]"); if (v) v.click(); await pause(5); }
+        const sv = vue().querySelector("[data-suivant]"); if (sv) sv.click(); await pause(5);
+      }
+      ok("changer d'avis : bilan, sans bouger, 6 sur 9", /Révisé à bon escient\s?: 6 sur 9/.test(vue().textContent) && textesSuspects().length === 0, vue().textContent.slice(0, 200));
+    }
     // Qui doit prouver ? : niveau 3, quelle preuve pèse le plus (deux preuves, quatre réponses, consigne de « Aucune »)
     w.localStorage.setItem("niveaux", JSON.stringify({ "qui-prouve": { niveau: 3, mode: "choisi" } }));
     await aller("accueil"); await aller("tests/qui-prouve");

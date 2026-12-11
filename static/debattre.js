@@ -850,6 +850,34 @@ DEBATS.push(
 // Arguments recevables qui ressemblent à un sophisme : au niveau où le sophisme n'est plus annoncé, il faut aussi
 // savoir dire qu'un argument tient. « ressemble » : le sophisme qu'on croit y voir ; « pourquoi » : ce qui le sauve.
 // Situations fictives, sans chiffre à sourcer.
+// « Changer d'avis » (raisonnement ouvert, décision du 11 décembre 2026 : variante de « Réparer l'argument ») : pour un
+// élément de REPARATIONS, la thèse que défend son argument fautif, et le sens où sa réparation la pousse (+1 : elle
+// l'appuie, −1 : elle la contredit). Les trois arguments (fautif, autre sophisme, réparation) sont ceux, déjà relus,
+// de « Réparer » ; l'argument fautif et l'autre sophisme défendent toujours la thèse.
+const CHANGER_AVIS = [
+  ["ad-hominem", "Il ne faut pas suivre son projet de budget pour le club.", 1],
+  ["association", "Il ne faut pas réduire l'éclairage nocturne.", 1],
+  ["autorite", "Ce matelas soigne le mal de dos.", 1],
+  ["popularite", "Cette crème anti-rides est efficace.", 1],
+  ["tradition", "Il faut garder la réunion du lundi à 8 heures.", 1],
+  ["nature", "Ce sirop à base de plantes est sans danger pour les enfants.", 1],
+  ["emotion", "Il faut acheter un détecteur de fumée.", 1],
+  ["consequences", "L'équipe n'a pas commis d'erreur de calcul dans ce dossier.", 1],
+  ["brandolini", "Ce restaurant est le pire de la ville.", 1],
+  ["correlation", "Dormir davantage améliore les résultats scolaires.", 1],
+  ["composition", "Ce gâteau sera délicieux.", 1],
+  ["cherry-picking", "Notre newsletter marche très bien.", 1],
+  ["affirmation-consequent", "Le chat a mangé.", 1],
+  ["negation-antecedent", "On sera en retard à la réunion.", 1],
+  ["petition-principe", "Ce guide de voyage est fiable.", 1],
+  ["sophisme-sophisme", "Ce sirop contre le rhume est inefficace.", 1],
+  ["cherry-sport", "Ce club de sport est très efficace.", 1],
+  ["nirvana", "Ce casque de vélo ne vaut pas la peine d'être porté.", -1],
+  ["post-hoc", "Ce nouveau coiffeur porte chance.", -1],
+  ["tireur-elite", "Le mardi porte malheur à la photocopieuse.", -1],
+  ["ignorance", "Ce complément alimentaire marche.", -1]
+];
+
 const PIEGES_REPARER = [
   { id: "piege-pharmacienne", ressemble: "autorite", arg: "Ne prends pas ce médicament avec du jus de pamplemousse : la notice et ma pharmacienne disent toutes deux que le pamplemousse modifie son effet.",
     pourquoi: "La notice et une pharmacienne sont compétentes sur ce point précis, et elles concordent : s'en remettre à une autorité est légitime quand elle parle de son domaine." },
@@ -1082,6 +1110,76 @@ function chronoDebat(zone, relancer) {
   });
 }
 
+// « Changer d'avis » : trois thèses (dont une que la réparation contredit), l'accord du joueur de 0 à 100, puis les trois
+// arguments, mélangés. Bien réviser : bouger d'au moins 10 points dans le sens de l'argument solide (ou y être déjà, au
+// bout du curseur), et pas de 10 points vers la thèse pour un sophisme. Ni points ni maîtrise : un entraînement.
+function changerAvis(zone, relancer) {
+  const element = cle => REPARATIONS.find(x => (x.id || x.s) === cle);
+  const contre = CHANGER_AVIS.filter(c => c[2] < 0), pour = CHANGER_AVIS.filter(c => c[2] > 0);
+  const tours = melanger([melanger(contre)[0], ...melanger(pour).slice(0, 2)]);
+  let t = 0, bons = 0, total = 0;
+  const tour = () => {
+    zone.replaceChildren();
+    if (t >= tours.length) return bilanAvis();
+    const [cle, these, sens] = tours[t], x = element(cle);
+    const args = melanger([{ texte: x.arg, sophisme: x.s }, { texte: x.autre[0], sophisme: x.autre[1] }, { texte: x.rep[0], solide: true, pourquoi: x.rep[1] }]);
+    zone.append(el("p", "surtitre", T("Changer d'avis · thèse {0} sur {1}", t + 1, tours.length)), el("p", "cas", these));
+    const curseur = el("input", "curseur");
+    curseur.type = "range"; curseur.min = 0; curseur.max = 100; curseur.step = 5; curseur.value = 50;
+    curseur.setAttribute("aria-label", T("Votre accord avec la thèse"));
+    const aff = el("p", "valeur-curseur");
+    const maj = () => { aff.textContent = typo(T("Votre accord : {0} sur 100", curseur.value)); };
+    curseur.addEventListener("input", maj);
+    maj();
+    const consigne = el("p", "consigne", "Avant tout argument, à quel point êtes-vous d'accord ?");
+    const valider = el("button", "bouton", "Valider");
+    valider.dataset.valider = "1";
+    const suite = el("div");
+    zone.append(consigne, aff, curseurAvecBoutons(curseur, 5, aff), valider, suite);
+    let k = -1, avant = 50;
+    valider.addEventListener("click", () => {
+      const v = Number(curseur.value);
+      if (k >= 0) {
+        const a = args[k], d = v - avant;
+        const bien = a.solide ? d * sens >= 10 || (sens > 0 ? v >= 95 : v <= 5) : d < 10;
+        bons += bien ? 1 : 0; total++;
+        const retour = el("div", "retour-quiz");
+        retour.append(el("p", "verdict " + (bien ? "juste" : "faux"), a.solide
+          ? (bien ? T("Bien révisé : cet argument apporte une raison, et vous en avez tenu compte.")
+            : T(sens > 0 ? "Cet argument apporte une raison d'être plus d'accord : il méritait de vous faire bouger." : "Cet argument apporte une raison d'être moins d'accord : il méritait de vous faire bouger."))
+          : (bien ? T("Bien tenu : ce sophisme ne donnait aucune raison de bouger.") : T("Ce sophisme ne donnait aucune raison d'être plus d'accord."))),
+          a.solide ? paragraphe(a.pourquoi) : paragraphe(T("Sophisme : {0}.", ficheSophisme(a.sophisme).nom) + " " + ficheSophisme(a.sophisme).definition));
+        if (!a.solide) { const l = el("div", "voir-aussi"); l.appendChild(lienSophisme(a.sophisme)); retour.appendChild(l); }
+        suite.appendChild(retour);
+      }
+      avant = v; k++;
+      if (k >= args.length) {
+        valider.remove(); curseur.disabled = true;
+        const b = boutonSuivant(t === tours.length - 1 ? "Voir le bilan" : "Thèse suivante", () => { t++; tour(); });
+        suite.appendChild(b);
+        montrer(suite.lastChild.previousSibling || suite);
+        return;
+      }
+      consigne.textContent = T("Après l'argument {0}, à quel point êtes-vous d'accord ?", k + 1);
+      suite.append(el("p", "consigne", T("Argument {0} sur {1}", k + 1, args.length)), el("p", "cas", args[k].texte));
+      montrer(suite);
+    });
+  };
+  const bilanAvis = () => {
+    zone.append(el("p", "consigne", "Bilan"), paragraphe(T("Révisé à bon escient : {0} sur {1}.", bons, total)));
+    ajouterExplication(zone, "Changer d'avis, à bon escient", [
+      "Un esprit ouvert ne change pas d'avis à chaque argument : il bouge quand on lui donne une raison, et seulement alors. Un sophisme, même habile, ne devrait pas déplacer votre accord ; un argument solide le devrait, même s'il va contre ce que vous pensiez.",
+      "Une des trois thèses était contredite par son argument solide : c'est là que l'on mesure si l'on sait réviser sa position."
+    ], [["#tests/reparer", "Réparer l'argument"]]);
+    noterActivite();
+    boutonRejouer(zone, () => changerAvis(zone, relancer));
+    const retour = el("button", "lien-bouton", "Revenir à « Réparer l'argument »");
+    retour.addEventListener("click", relancer);
+    zone.appendChild(retour);
+  };
+  tour();
+}
+
 // ===================== Ateliers =====================
 
 EXPERIENCES.push(
@@ -1225,8 +1323,11 @@ EXPERIENCES.push(
       // trouver la prémisse cachée, puis réparer. Chaque étape compte pour une part égale. Aux niveaux 4 et 5, environ
       // une question sur cinq est un argument qui tient (PIEGES_REPARER) : la bonne réponse est alors « Aucun ».
       const niveauDe = x => NIVEAU_1_REPARATIONS.includes(x.s) && !x.id ? 1 : 2;
+      const relancerReparer = () => EXPERIENCES.find(e => e.id === "reparer").lancer(zone);
       deroulerNiveaux(zone, {
-        id: "reparer", n: 10, libelle: "Argument", relancer: () => EXPERIENCES.find(e => e.id === "reparer").lancer(zone),
+        id: "reparer", n: 10, libelle: "Argument", relancer: relancerReparer,
+        // Variante « Changer d'avis » (raisonnement ouvert), proposée avant la première question
+        avant: z => { const b = el("button", "lien-bouton", "Variante : changer d'avis"); b.addEventListener("click", () => changerAvis(zone, relancerReparer)); z.appendChild(b); },
         estJuste: justeOuPresque,
         // Niveaux 4 et 5 : une question sur cinq environ est un argument qui tient, pour que « il y a forcément un
         // sophisme » ne devienne pas une certitude

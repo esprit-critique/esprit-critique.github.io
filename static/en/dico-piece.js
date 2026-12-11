@@ -9,6 +9,7 @@ EN_AJOUTER([
   ["Prix toutes taxes comprises.", "Price includes all taxes."],
   ["en hausse", "up"],
   ["en baisse", "down"],
+  ["{0} améliore nettement {1}", "{0} clearly improves {1}"],
   ["{0} : un lien observé avec {1}", "{0}: an observed link with {1}"],
   ["{0} améliore {1}", "{0} improves {1}"],
   ["{0} et {1} : les résultats d'une étude", "{0} and {1}: the results of a study"],

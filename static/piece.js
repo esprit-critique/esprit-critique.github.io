@@ -354,6 +354,19 @@ const PIECE_REGLES = {
     },
     detecte: (piece, z) => z.d.comparaison === "avantApres"
   },
+  "effet-minuscule": {
+    // L'écart mesuré tombe à un dixième d'unité (0,1 point sur 20, 6 minutes de sommeil, 6 secondes au 10 km), dans le
+    // sens attendu ; le titre le dit « net ». Seules les zones de résultat changent : la vérité de « Chiffrer » (les abandons) reste
+    poser(piece, z) {
+      const s = PIECE_MONDES.find(m => m.id === piece.monde).etude.baisseEstMieux ? -1 : 1;
+      ["resultat", "tableau"].forEach(r => { const x = pieceZoneDe(piece, r); if (x && x.d.g2 !== undefined) x.d.g1 = Math.round(10 * (x.d.g2 + s * 0.1)) / 10; });
+      Object.assign(z.d, { causal: true, nettement: true });
+    },
+    detecte: (piece, z) => {
+      const r = pieceZoneDe(piece, "resultat");
+      return !!(z.d.nettement && r && r.d.g2 !== undefined && Math.abs(r.d.g1 - r.d.g2) <= 0.1 + 1e-9);
+    }
+  },
   "conclusion-elargie": {
     poser(piece, z) { z.d.elargie = true; },
     detecte: (piece, z) => !!z.d.elargie
@@ -1005,6 +1018,7 @@ function pieceTexteZone(role, d, piece, m, notes) {
   const moisAnnee = decalage => new Date((piece.jour + decalage) * 86400000).toLocaleDateString(LOCALE, { month: "long", year: "numeric", timeZone: "UTC" });
   switch (role) {
     case "titre":
+      if (d.etude && d.nettement) return T("{0} améliore nettement {1}", pieceCap(T(m.etude.pratique)), T(m.etude.resultat));
       if (d.etude) return d.associe ? T("{0} : un lien observé avec {1}", pieceCap(T(m.etude.pratique)), T(m.etude.resultat))
         : d.causal ? T("{0} améliore {1}", pieceCap(T(m.etude.pratique)), T(m.etude.resultat))
         : T("{0} et {1} : les résultats d'une étude", pieceCap(T(m.etude.pratique)), T(m.etude.resultat));
