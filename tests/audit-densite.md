@@ -38,3 +38,7 @@ en fin de partie), puis **A** pour les 11 cas célèbres.
 Le propriétaire choisit C puis A. **C fait** : « Imprévisible ? » et les sept autres explications gardent l'essentiel
 visible (une à trois idées) ; les études et leurs détails passent sous « Pour aller plus loin », replié
 (`ajouterExplication(…, plus)`). Aucun texte réécrit : seuls des paragraphes déplacés.
+**A fait** : les 11 cas célèbres de plus de 100 mots ramenés à 80-100 mots (le plus long : 104 contre 142), en
+français et en anglais ; chiffres, dates, noms et sources inchangés, seules des phrases de contexte retirées (procédure
+du test sida, tirage du Vietnam, « gardien de l'esprit » de Wirecard, réception soviétique de 1955, comparaison de
+Goldacre, Xunzi). Pages statiques des fiches régénérées.
