@@ -36,7 +36,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
 - [x] Profil par compétences : notions, raisonnement, calibration, vérification, transfert ; reconnaître, construire,
       changer d'avis.
       Fait : carte « Vos compétences » en tête du portrait (maîtrise des domaines, transfert, trois gestes).
-- [ ] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Inventaire :
+- [x] Exercices de méthode scientifique dans les ateliers existants (inventaire d'abord). Clos le 11 décembre 2026 :
+      les trois procédés de la pièce en service le 12 décembre (jour 20799, champ `depuis` de `PIECE_PROCEDES`). Inventaire :
       tests/methode-scientifique-inventaire.md. Fait : réplication et biais de publication dans « Fabriquer un résultat » ;
       prédiction annoncée avant chaque essai dans « Trouver la règle ». Décisions du 7 décembre 2026 : citations, statut
       « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
@@ -155,3 +156,22 @@ Décisions du 11 décembre 2026, matin : procédés « sans aveugle » et « con
 12 décembre (niveau 4) ; « changer d'avis » en niveau 6 de « Réparer l'argument » ; situations saines pour les 40 fiches
 qui n'en ont pas (deux lots contre-vérifiés) ; procédé « effet minuscule » au niveau 4 (textes à relire avant mise en
 service) ; densité des pages : un audit, avec des coupes proposées, rien changé avant accord.
+
+- 11 décembre 2026, après-midi (clôture). Fait : méthode scientifique close (« sans aveugle », « conclusion élargie »,
+  « effet minuscule » en service le 12 décembre, jour 20799, niveau 4) ; clarté 1.6 tranchée par le statut
+  « Empruntée » (PR #203) ; S3 confirmé (signalement privé des failles actif, lu par l'API). Contrôles : publications
+  réussies depuis #215, dont celle de #235 ; banc `piece-moteur` 133 sur 133 ; aucun procédé daté avant le 12 décembre,
+  aucun au niveau 3 ; « non établie » juste 39 % au niveau 3 et 47 % au niveau 4 à partir du jour 20800 (37 et 48 %
+  avant les PR #227 et #235, qui ont changé les tirages ; toujours sous la moitié) ; aucune zone piégée plus de deux
+  fois sur trois hors texte d'une publication de réseau.
+  Reste ouvert :
+  1. S10, Dependabot : alertes et correctifs automatiques, à activer par le propriétaire (Settings → Code security ;
+     l'API n'est pas accessible depuis la session).
+  2. Cloudflare Web Analytics : reporté (changerait la CSP et la page Confidentialité).
+  3. Motif 9 : le texte d'une publication de réseau porte 70 à 77 % des pièges (niveaux 3 et 4) ; le réduire demande
+     de nouveaux procédés de réseau hors du texte, donc une relecture du propriétaire.
+  4. Motif 8 : dans « Reformuler », l'homme d'acier est la 2e réponse la plus longue dans 57 % des cas.
+  5. tests/clarte-ateliers.md, trois points « Non appliqué » : 3.6 (MONDE `scolarite`, « 30 ans » de Gapminder),
+     3.11 (verbe de la question `b-unites` selon la surface, changement du générateur), 3.14 (« l'écart réel est donné
+     ailleurs » : zone variable).
+  6. Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
