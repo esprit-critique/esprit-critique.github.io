@@ -428,7 +428,7 @@ const DISTINCTIONS = [
   ["p-005", "p < 0,05", d => !!(d.resultatsAteliers || {}).fabriquer, "« Fabriquer un résultat » terminé : voir comment on fabrique une découverte.", "#tests/fabriquer"],
   // Débats joués pour la première fois seulement : rejouer quatre débats appris par cœur la donnait (motif T10). Une partie
   // enregistrée avant le champ id ne compte pas
-  ["oreille-fine", "Oreille fine", d => { const h = d.debats || [], l = h.slice(-3); return l.length >= 3 && l.every((x, k) => x.d >= 2 && x.id && !h.slice(0, h.length - 3 + k).some(y => y.id === x.id)); }, "Une sensibilité d′ d'au moins 2 à chacun de vos trois derniers débats, tous joués pour la première fois : une très bonne distinction entre sophismes et répliques recevables.", "#tests/debat-truque"],
+  ["oreille-fine", "Oreille fine", d => { const h = d.debats || [], l = h.slice(-3); return l.length >= 3 && l.every((x, k) => x.d >= 2 && x.id && !h.slice(0, h.length - 3 + k).some(y => y.id === x.id)); }, "Une sensibilité (d′) d'au moins 2 à chacun de vos trois derniers débats, tous joués pour la première fois : une très bonne distinction entre sophismes et répliques recevables.", "#tests/debat-truque"],
   // Une partie au moins à moitié réussie : une partie abandonnée est enregistrée aussi (cloreAbandon), ses questions
   // restantes comptées comme manquées ; sa seule existence suffisait (audit du 10 décembre 2026)
   ["homme-acier", "Homme d'acier", d => { const r = ((d.resultatsAteliers || {}).reformuler || {}).niveaux || {}; return [2, 3].some(n => r[n] && r[n].sur > 0 && r[n].record >= r[n].sur / 2); }, "« Reformuler sans trahir » réussi à moitié au moins, au niveau 2 ou plus.", "#tests/reformuler"],
