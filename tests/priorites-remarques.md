@@ -60,7 +60,9 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
          de Brandolini rendue tangible).
 - [x] Découvrir, s'entraîner, combiner, transférer : par les parcours. Fait : phase affichée sur chaque étape,
       section « Transférer » sous un parcours terminé (documents « Vu ailleurs » de ses notions, quiz « Même erreur ? »).
-- [ ] Raisonnement ouvert et collectif. Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
+- [x] Raisonnement ouvert et collectif. Fait le 11 décembre 2026 : variante « Changer d'avis » de « Réparer l'argument »
+      (bouton en tête de la partie ; pas un niveau 6 : les niveaux s'arrêtent à 5 partout et la montée automatique y aurait
+      mené un joueur de « Réparer » vers un autre jeu). Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
       10 décembre) : tests/proposition-changer-d-avis.md, lieu à choisir (recommandé : niveau 6 de « Réparer »).
 - [ ] Densité des pages et premier contact (onboarding).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
@@ -99,7 +101,8 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
       différence décisive (demande du 7 décembre 2026). Contre-vérifiées comme les 30 premières.
       Fait le 11 décembre 2026 : 20 de plus (12 sophismes, 8 biais), chacune reprenant le décor d'une fautive de sa
       fiche, courtes ; contre-vérifiées (tests/propositions-situations-saines-2.md : 7 validées, 13 corrigées). 50 en
-      tout ; 40 fiches n'en ont pas encore.
+      tout. Puis, le 11 décembre (décision du matin) : les 40 dernières (lots 3 et 4, contre-vérifiés : 11 validées,
+      29 corrigées) ; les 90 fiches ont leur situation saine.
 
 ## Hors code
 
