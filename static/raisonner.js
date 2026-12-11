@@ -387,9 +387,10 @@ EXPERIENCES.push(
 
         ajouterExplication(zone, "Juger la forme, pas la conclusion", [
           "Un raisonnement est valide quand ses prémisses, si elles étaient vraies, garantiraient sa conclusion. La vérité de la conclusion n'y change rien. Pourtant, nous acceptons plus volontiers un raisonnement dont la conclusion nous paraît vraie : c'est le biais de croyance. Evans, Barston et Pollard (1983) l'ont trouvé surtout sur les syllogismes non valides.",
-          "Son interprétation est discutée : analysé par une autre méthode (les courbes ROC, issues de la théorie de la détection du signal), il apparaîtrait surtout comme un biais de réponse, une tendance à dire « valide » quand la conclusion est crédible, plutôt que comme une moins bonne capacité à juger la logique (Dube, Rotello et Heit, 2010).",
           "Nous sommes meilleurs pour critiquer les raisonnements des autres que les nôtres. Trouche et ses collègues (2016) ont présenté à des participants leur propre raisonnement comme celui d'un autre : parmi ceux qui ne l'ont pas reconnu, 56 à 58 % l'ont rejeté, et plus souvent quand il était non valide."
-        ], [["#biais/croyance-logique", "Biais de croyance"], ["#sophismes/affirmation-consequent", "Affirmation du conséquent"], ["#sophismes/negation-antecedent", "Négation de l'antécédent"]]);
+        ], [["#biais/croyance-logique", "Biais de croyance"], ["#sophismes/affirmation-consequent", "Affirmation du conséquent"], ["#sophismes/negation-antecedent", "Négation de l'antécédent"]], [
+          "Son interprétation est discutée : analysé par une autre méthode (les courbes ROC, issues de la théorie de la détection du signal), il apparaîtrait surtout comme un biais de réponse, une tendance à dire « valide » quand la conclusion est crédible, plutôt que comme une moins bonne capacité à juger la logique (Dube, Rotello et Heit, 2010)."
+        ]);
         boutonRejouer(zone, () => EXPERIENCES.find(e => e.id === "logique").lancer(zone));
       }
     }
