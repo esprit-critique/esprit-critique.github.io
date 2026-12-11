@@ -64,7 +64,8 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       (bouton en tête de la partie ; pas un niveau 6 : les niveaux s'arrêtent à 5 partout et la montée automatique y aurait
       mené un joueur de « Réparer » vers un autre jeu). Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
       10 décembre) : tests/proposition-changer-d-avis.md, lieu à choisir (recommandé : niveau 6 de « Réparer »).
-- [ ] Densité des pages et premier contact (onboarding).
+- [ ] Densité des pages et premier contact (onboarding). Audit du 11 décembre 2026 : tests/audit-densite.md (coupes
+      proposées, à choisir par le propriétaire ; rien n'est changé avant).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
       Fait : accueil allégé (un nouveau visiteur ne voit que la présentation et la situation du jour jusqu'à sa
       première réponse). Reste : densité des fiches et des ateliers, si le besoin se confirme.
