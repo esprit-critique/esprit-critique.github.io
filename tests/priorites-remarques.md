@@ -146,3 +146,8 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
   Reste au propriétaire : relire les sections 11 et 12 de la pièce, choisir le lieu de « changer d'avis », réglages
   GitHub S3, S8, S10. Restent ouverts : motif 9 (rôles concentrés de la pièce), taille de l'effet (pièce), 40 fiches
   sans situation saine, densité des pages si le besoin se confirme.
+
+Décisions du 11 décembre 2026, matin : procédés « sans aveugle » et « conclusion élargie » validés, en service le
+12 décembre (niveau 4) ; « changer d'avis » en niveau 6 de « Réparer l'argument » ; situations saines pour les 40 fiches
+qui n'en ont pas (deux lots contre-vérifiés) ; procédé « effet minuscule » au niveau 4 (textes à relire avant mise en
+service) ; densité des pages : un audit, avec des coupes proposées, rien changé avant accord.
