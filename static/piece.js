@@ -99,7 +99,7 @@ function pieceChoixDuJour(jour, niveau) {
 }
 // Part visée de chaque effet parmi les procédés principaux (à partir de PIECE_JOUR_EQUILIBRE) : sans elle, la rotation
 // suivait le catalogue (19 procédés « non établie » sur 31) et ce verdict devenait la réponse à tenter
-const PIECE_PART_EFFETS = { "non-etablie": 0.4, contredite: 0.4, aucun: 0.2 }, PIECE_AVANCE_EFFET = 25;
+const PIECE_PART_EFFETS = { "non-etablie": 0.4, contredite: 0.4, aucun: 0.2 }, PIECE_PART_EFFETS_N4 = { "non-etablie": 0.3, contredite: 0.5, aucun: 0.2 }, PIECE_AVANCE_EFFET = 25;
 function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
   const saine = pieceSaine(jour, niveau), formats = pieceFormatsNiveau(niveau);
   const rf = pieceRotation(formats, jour, "format", niveau), format = rf.perm[rf.pos];
@@ -116,7 +116,9 @@ function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
     let avance = () => 0;
     const age = p => jour - (dernier[p] ?? -Infinity);
     if (effets && !possibles.some(p => age(p) >= 50)) {
-      const retard = e => (effets[e] || 0) / PIECE_PART_EFFETS[e], effet = p => PIECE_PROCEDES[p].effet;
+      // Niveau 4 : ses manques (mentions omises) rendent déjà souvent la conclusion non établie ; la part visée y est plus basse
+      const parts = niveau === 4 ? PIECE_PART_EFFETS_N4 : PIECE_PART_EFFETS;
+      const retard = e => (effets[e] || 0) / parts[e], effet = p => PIECE_PROCEDES[p].effet;
       const e = [...new Set(possibles.map(effet))].sort((a, b) => retard(a) - retard(b))[0];
       avance = p => effet(p) === e && age(p) >= 14 ? PIECE_AVANCE_EFFET : 0;
     }
