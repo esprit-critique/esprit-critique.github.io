@@ -1,6 +1,6 @@
 # « La pièce du jour » : à relire
 
-**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. En attente : section 11 (procédé « sans aveugle », hors service jusque-là).
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. En attente : sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie », hors service jusque-là).
 
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
@@ -338,6 +338,31 @@ Textes (français, puis anglais) :
 À trancher en relisant : le nom (« Sans placebo, chacun sait son groupe ») ; le procédé vaut pour les quatre mondes
 d'étude (application de révision, infusion, club de course, tutorat), un placebo au sens strict n'existant que pour
 l'infusion : ailleurs, le témoin honnête est une « activité semblable ».
+
+## 12. Procédé « conclusion élargie » (11 décembre 2026) : **à relire par le propriétaire**
+
+Priorité 3, « lire une étude » (`tests/methode-scientifique-inventaire.md`, lacune 7 : population, conclusion trop
+large). Hors service comme le procédé de la section 11 (`depuis: null`), même mise en service. Situations fictives :
+rien à sourcer. La taille de l'effet (effet réel mais minuscule, présenté comme net) n'est pas faite : elle demande de
+tirer la vérité de l'étude selon le procédé, comme le profil des séries ; à décider.
+
+| Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `conclusion-elargie` | M | E (conclusion ; methode-recrutement) | 3 | le recrutement dit parmi qui l'échantillon a été tiré | la conclusion vaut pour une population plus large | — | `auto-selection`, `petit-echantillon` | non-etablie | `auto-selection` | 4 mondes d'étude (`etude.elargi`) | `sophismes:generalisation-hative` |
+
+Textes (français, puis anglais) :
+
+- Nom : « Conclusion étendue à d'autres que les participants » / “Conclusion extended beyond the participants”.
+- Ce qui trompe : « L'étude n'a suivi qu'une population ; rien ne dit que l'effet serait le même chez d'autres. » /
+  “The study followed only one population; nothing says the effect would be the same in others.”
+- Zone piégée : « Conclusion : {pratique} améliore {résultat} chez {élargi}. » / “Conclusion: {0} improves {1} for {2}.”
+  Honnête, inchangée : « …chez les {participants}. »
+- Populations élargies (`etude.elargi`) : révision et lycée, « tous les élèves, de l'école primaire à l'université » /
+  “all pupils, from primary school to university” ; infusion, « tout le monde, enfants compris » / “everyone, children
+  included” ; course, « tous les sportifs, quel que soit leur sport » / “all athletes, whatever their sport”.
+
+À trancher en relisant : au monde « lycee », le recrutement dit « tiré au sort parmi les familles », preuve moins nette
+que « parmi les lycéens » ; un champ de recrutement propre à l'étude la rendrait plus claire.
 
 ## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
 
