@@ -94,8 +94,11 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
 
 ## Dernière priorité
 
-- [ ] Plus de situations saines, et plus proches des situations fautives : même décor, même tournure, une seule
+- [x] Plus de situations saines, et plus proches des situations fautives : même décor, même tournure, une seule
       différence décisive (demande du 7 décembre 2026). Contre-vérifiées comme les 30 premières.
+      Fait le 11 décembre 2026 : 20 de plus (12 sophismes, 8 biais), chacune reprenant le décor d'une fautive de sa
+      fiche, courtes ; contre-vérifiées (tests/propositions-situations-saines-2.md : 7 validées, 13 corrigées). 50 en
+      tout ; 40 fiches n'en ont pas encore.
 
 ## Hors code
 

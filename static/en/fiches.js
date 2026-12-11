@@ -25,6 +25,8 @@
 
   const FICHES = {
   "biais:disponibilite": {
+    saine: { cas: "After several news reports on burglaries, Claire checks the prefecture’s figures: down over five years in her neighbourhood. She is reassured.",
+      explication: "Claire judges frequency from figures, not from the examples that come to mind. The availability heuristic would have led her to feel in danger because of the reports." },
     nom: "Availability heuristic",
     autresNoms: "Availability bias, Heuristique de disponibilité",
     etymologie: "Heuristic: formed from Greek heuriskō, “I find”.",
@@ -60,6 +62,8 @@
     distinction: "The prosecutor’s fallacy is a special case of base rate neglect: it inverts a conditional probability, taking P(evidence | innocent) for P(innocent | evidence)."
   },
   "biais:conjonction": {
+    saine: { cas: "An analyst judges it more likely that “the company goes bankrupt” than that “the company goes bankrupt because of an accounting fraud uncovered by an audit”.",
+      explication: "Bankruptcy through fraud is only one way of going bankrupt: it cannot be more likely than bankruptcy itself. The analyst ranks the two in the right order." },
     nom: "Conjunction fallacy",
     autresNoms: "Linda problem, Erreur de conjonction",
     definition: "Judging that a combination of two events is more probable than one of them alone, which is mathematically impossible.",
@@ -199,6 +203,8 @@
     distinction: "Anchoring is the influence of a number presented before an estimate; framing is the influence of how the same information is worded (gain or loss, survival or mortality)."
   },
   "biais:cadrage": {
+    saine: { cas: "Presenting a treatment, a doctor gives both phrasings, 90% survival at five years, that is 10% deaths, then lets her patient choose.",
+      explication: "By giving the same figure from both sides, the doctor keeps any single phrasing from steering the choice. Framing works when only one presentation, as gains or as losses, is offered." },
     nom: "Framing effect",
     autresNoms: "Effet de cadrage",
     definition: "The same information leads to different choices depending on how it is presented, for example in terms of gains or losses.",
@@ -215,6 +221,8 @@
     distinction: "Framing comes from the wording of identical information; anchoring, from a starting number that steers an estimate."
   },
   "biais:aversion-perte": {
+    saine: { cas: "Diane accepts a bet in which she has a one-in-two chance of winning €150 and a one-in-two chance of losing €100, a sum she can lose without hardship.",
+      explication: "On average the bet pays €25, and the possible loss does not put her in difficulty: accepting it is consistent. Loss aversion would have led her to refuse because losing €100 weighs more than winning €150." },
     nom: "Loss aversion",
     autresNoms: "Aversion à la perte",
     definition: "A loss has a stronger psychological impact than a gain of the same size.",
@@ -683,6 +691,8 @@
     distinction: "The false consensus effect concerns the opinions and tastes we attribute to others; the curse of knowledge, the knowledge we assume is shared."
   },
   "biais:conformisme": {
+    saine: { cas: "In a test, seven people give a plainly wrong answer about the length of two lines. The eighth, who sees the difference, gives his own.",
+      explication: "The participant sticks to what he sees, despite the group’s unanimity. Conformity would have led him to repeat the others’ answer against his own perception." },
     nom: "Conformity",
     autresNoms: "Asch effect, Conformisme",
     definition: "Aligning one’s judgements or behaviour with those of a group, even against one’s own perception.",
@@ -715,6 +725,8 @@
     distinction: "Groupthink is a collective failure of deliberation; conformity, one person’s alignment with the majority view."
   },
   "biais:autorite": {
+    saine: { cas: "A hospital intern notices that a senior doctor’s prescription contains a dose ten times too high. He holds off giving it and calls the senior doctor to check.",
+      explication: "The intern respects the hierarchy without giving up his own judgement: he checks before carrying out an order that looks dangerous. Obedience to authority would have led him to give the dose without a word." },
     nom: "Obedience to authority",
     autresNoms: "Soumission à l'autorité",
     definition: "Carrying out the orders of an authority perceived as legitimate, even when they contradict one’s own values.",
@@ -731,6 +743,8 @@
     distinction: "Obedience to authority consists of following orders; the appeal to authority, of believing a claim because an authority supports it."
   },
   "biais:exposition": {
+    saine: { cas: "Julie picks a laundry detergent whose poster she often sees in the metro, after comparing prices per kilo and a consumer magazine’s tests.",
+      explication: "Her choice rests on reasons she can give: price and comparative tests. The mere exposure effect works when familiarity alone tips the preference, with no other reason." },
     nom: "Mere exposure effect",
     autresNoms: "Effet de simple exposition",
     definition: "Repeated exposure to a stimulus is enough to increase the preference we give it.",
@@ -831,6 +845,8 @@
     distinction: "Self-serving bias explains our own successes and failures in a flattering way; the fundamental attribution error explains other people’s behaviour by their personality."
   },
   "biais:optimisme": {
+    saine: { cas: "Romain knows that disk failures are common and that his could fail: he backs up his computer every week.",
+      explication: "Romain sees himself as exposed as anyone else and acts accordingly. Optimism bias would have led him to think himself spared: “it happens to other people”." },
     nom: "Optimism bias",
     autresNoms: "Unrealistic optimism, Biais d'optimisme",
     definition: "Believing oneself less exposed than average to negative events, and more likely than average to experience positive ones.",
@@ -901,6 +917,8 @@
     distinction: "“You too” is a particular form of personal attack: it targets the contradiction between what the person says and what they do."
   },
   "sophismes:tu-quoque": {
+    saine: { cas: "A father advises his son never to drive after drinking. The son replies: “You did it at my age, but you’re right: I’ll take a taxi home.”",
+      explication: "The son points out his father’s inconsistency without using it to dismiss the advice, which he judges on its merits and accepts. The “you too” fallacy would have meant rejecting the advice because his father did not follow it." },
     nom: "You too",
     autresNoms: "Tu quoque, Appeal to hypocrisy, Toi aussi",
     definition: "Dismissing a criticism by pointing out that the person making it does not follow what they advocate themselves.",
@@ -974,6 +992,8 @@
     distinction: "Conformity is a behaviour: we align with the group. The appeal to popularity is an argument: the agreement of the greatest number is presented as proof."
   },
   "sophismes:tradition": {
+    saine: { cas: "A committee keeps its paper procedure: on a six-month trial, the online form produced twice as many data-entry errors.",
+      explication: "The decision rests on a recent comparison of the two procedures, not on how old the first one is. An appeal to tradition would have meant keeping paper because it has always been used." },
     nom: "Appeal to tradition",
     autresNoms: "Argumentum ad antiquitatem, Appel à la tradition",
     definition: "Justifying a practice or an idea by its age.",
@@ -991,6 +1011,8 @@
     distinction: "The appeal to tradition invokes the age of a practice; the appeal to nature, its natural character."
   },
   "sophismes:nature": {
+    saine: { cas: "A brand calls its cream “100% natural” and adds: tested on 200 people with sensitive skin, it caused no more irritation than a neutral cream.",
+      explication: "The cream’s tolerance is established by a comparative test; “natural” describes it without serving as proof. An appeal to nature would have meant calling it good for the skin because it is natural." },
     nom: "Appeal to nature",
     autresNoms: "Argumentum ad naturam, Appel à la nature",
     definition: "Considering something good because it is “natural”, or bad because it is “artificial”.",
@@ -1006,6 +1028,8 @@
     distinction: "The appeal to nature invokes the natural character of something; the appeal to tradition, the age of a practice."
   },
   "sophismes:emotion": {
+    saine: { cas: "Before the panel, a student mentions the sleepless nights of her fieldwork, then answers the criticisms of her method one by one.",
+      explication: "The story accompanies reasons instead of replacing them: each criticism gets a substantive answer. An appeal to emotion would have meant seeking the panel’s sympathy to avoid answering." },
     nom: "Appeal to emotion",
     autresNoms: "Argumentum ad passiones, Appeal to fear, Appeal to pity, Appel à l'émotion",
     definition: "Trying to make a conclusion accepted by stirring an emotion (fear, pity, anger, guilt) instead of providing reasons.",
@@ -1040,6 +1064,8 @@
     distinction: "The slippery slope predicts a chain of consequences in order to reject a measure; the appeal to consequences rejects a claim because its consequences would be unpleasant, without discussing the evidence."
   },
   "sophismes:genetique": {
+    saine: { cas: "“The rule against ending a sentence with a preposition was laid down in the seventeenth century; today it removes no ambiguity at all: it can be relaxed.”",
+      explication: "The rule’s origin is mentioned, but the conclusion rests on what it contributes today. The genetic fallacy would have meant judging it absurd because of who created it or why." },
     nom: "Genetic fallacy",
     autresNoms: "Sophisme génétique",
     definition: "Judging an idea true or false, good or bad, by its origin rather than its merits.",
@@ -1091,6 +1117,8 @@
     distinction: "The straw man distorts the opposing position in order to refute it; the red herring changes the subject without even discussing it."
   },
   "sophismes:hareng-rouge": {
+    saine: { cas: "Asked about a personal data leak, a company spokesperson gives the number of accounts affected, the flaw involved and the date it was fixed.",
+      explication: "He answers the question asked, with the facts needed to judge it. A red herring would have meant talking about something else to draw attention away from the leak." },
     nom: "Red herring",
     autresNoms: "Diversion, Hareng rouge",
     definition: "Introducing a subject unrelated to the question in order to divert attention from the point under debate.",
@@ -1123,6 +1151,8 @@
     distinction: "The loaded question slips a presupposition into a question; begging the question slips the conclusion into the premises of an argument."
   },
   "sophismes:poteaux": {
+    saine: { cas: "The software having passed the load test, the client signs as agreed; the security audit he then requests was in the contract from the start.",
+      explication: "The first requirement, once met, is acknowledged, and the next one had been announced before the test. Moving the goalposts would have meant inventing a new condition each time the previous one was met." },
     nom: "Moving the goalposts",
     autresNoms: "Déplacement des poteaux",
     definition: "When the evidence asked for is provided, demanding different or more demanding evidence, without acknowledging that the first request has been met.",
@@ -1185,6 +1215,8 @@
     distinction: "The middle ground fallacy looks for the truth halfway between two positions; false equivalence presents two positions or two facts as equivalent."
   },
   "sophismes:fausse-analogie": {
+    saine: { cas: "“This vaccine protected the cats in the trial, of the same breed and age as ours: it will probably protect him too.”",
+      explication: "The resemblance bears on what matters for a vaccine’s effect: same species, similar age. A false analogy rests on a resemblance unrelated to the property at stake." },
     nom: "False analogy",
     autresNoms: "Faulty analogy, Fausse analogie",
     etymologie: "Analogy: from Greek analogia, first “mathematical proportion”, then “correspondence”.",
@@ -1254,6 +1286,8 @@
     distinction: "Post hoc relies on succession in time (A then B); mistaking correlation for causation, on joint variation (A and B together)."
   },
   "sophismes:correlation": {
+    saine: { cas: "Pupils who eat breakfast get better marks. Before concluding, a ministry draws lots for schools that will serve it, and compares.",
+      explication: "The ministry does not infer a cause from a mere association: it plans a trial where only breakfast distinguishes the groups. Taking correlation for cause would have meant rolling out breakfasts without this test." },
     nom: "Correlation mistaken for causation",
     autresNoms: "Cum hoc ergo propter hoc, Corrélation prise pour causalité",
     definition: "Concluding that two phenomena are linked by cause and effect because they vary together.",
@@ -1309,6 +1343,8 @@
     distinction: "The Texas sharpshooter fallacy turns a pattern spotted after the fact into an argument; apophenia is the spontaneous tendency to perceive patterns."
   },
   "sophismes:cause-unique": {
+    saine: { cas: "A columnist sees several causes for the fall in maths standards, the calculator among them, and looks at how much each one weighs.",
+      explication: "He treats a complex phenomenon as such: several factors, whose respective share he looks for. The single cause fallacy would have meant blaming everything on the calculator." },
     nom: "Single cause fallacy",
     autresNoms: "Causal oversimplification, Cause unique",
     definition: "Attributing a complex phenomenon to a single cause, when it results from several factors combined.",
@@ -1360,6 +1396,8 @@
     distinction: "The no true Scotsman move redefines a group to dismiss a counterexample; moving the goalposts changes the standard of proof demanded."
   },
   "sophismes:composition": {
+    saine: { cas: "“If one spectator stands up, they see the match better; but if everyone stands up, nobody sees better. Let’s stay seated.”",
+      explication: "The reasoning precisely refuses to extend to the whole what holds for one part: one person’s advantage vanishes when everyone copies it. The fallacy of composition would have concluded that everyone would see better." },
     nom: "Composition and division",
     autresNoms: "Fallacy of composition, Fallacy of division, Composition et division",
     definition: "Attributing to a whole the properties of its parts (composition), or to the parts the properties of the whole (division).",
@@ -1498,6 +1536,8 @@
     distinction: "Equivocation slides a word from one sense to another during an argument; the persuasive definition imposes a new sense from the outset on a value-laden word."
   },
   "sophismes:hors-contexte": {
+    saine: { cas: "An opponent quotes a minister’s sentence in full, “Taxes must go up, say my opponents, and I oppose that”, then asks her how her budget will be funded without a tax rise.",
+      explication: "The quotation is complete: it keeps the meaning the minister gave it, and the criticism bears on what she actually said. Quoting out of context would have cut the sentence to make her say the opposite." },
     nom: "Quoting out of context",
     autresNoms: "Quote mining, Citation hors contexte",
     definition: "Quoting a sentence cut off from its context, so that it seems to say something else, even the opposite, of what its author meant.",
