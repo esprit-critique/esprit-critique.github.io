@@ -880,7 +880,8 @@ function pieceTableauProcedes(p) {
     p.appendChild(bloc);
   } else p.appendChild(el("p", "source", "Votre angle mort apparaîtra quand un procédé aura été rencontré trois fois."));
   PIECE_FAMILLES.forEach(([f, nom]) => {
-    const ids = Object.keys(PIECE_PROCEDES).filter(id => PIECE_PROCEDES[id].famille === f);
+    // Un procédé pas encore en service (« depuis ») n'apparaît pas au tableau
+    const ids = Object.keys(PIECE_PROCEDES).filter(id => PIECE_PROCEDES[id].famille === f && pieceEnService(id, aujourdHui()));
     if (!ids.length) return;
     p.appendChild(el("h3", "titre-section", nom));
     const liste = el("ul", "pdj-tableau");

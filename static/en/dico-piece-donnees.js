@@ -303,6 +303,8 @@ EN_AJOUTER([
   ["Sur si peu de personnes, le hasard suffit à produire l'écart observé.", "With so few people, chance alone can produce the gap observed."],
   ["Aucun groupe de comparaison", "No comparison group"],
   ["Sans groupe de comparaison, rien ne dit que le changement ne serait pas arrivé de toute façon.", "Without a comparison group, nothing says the change would not have happened anyway."],
+  ["Sans placebo, chacun sait son groupe", "No placebo, everyone knows their group"],
+  ["Qui se sait dans le groupe qui reçoit quelque chose s'attend à un effet, et cette attente suffit à changer le résultat.", "Those who know they are in the group receiving something expect an effect, and that expectation alone can change the result."],
   ["Seuls ceux qui sont restés sont comptés", "Only those who stayed are counted"],
   ["Seuls ceux qui sont restés sont comptés ; ceux qui ont abandonné auraient changé le résultat.", "Only those who stayed are counted; those who dropped out would have changed the result."],
   ["Volontaires non représentatifs", "Unrepresentative volunteers"],

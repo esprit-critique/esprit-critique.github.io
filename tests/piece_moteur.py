@@ -254,6 +254,34 @@ def main(sortie):
         ok("même structure en français et en anglais (12 pièces)", en == r["structures"], "structures différentes")
     except Exception as e:
         ok("même structure en français et en anglais", False, e)
+    # Procédé daté (« depuis ») : mis en service le jour 20900 dans une copie du moteur, il ne change aucune pièce d'avant,
+    # sort dans les 60 jours, se détecte, et l'essai honnête dit alors ce qui le protège des attentes
+    PILOTE_DATE = r"""
+const avant = j => [3, 4].map(n => JSON.stringify(pieceDuJour(j, n))).join("|");
+const jours = Array.from({ length: 30 }, (_, k) => 20860 + k), ref = jours.map(avant);
+for (const k in pieceChoixMemoire) delete pieceChoixMemoire[k];
+PIECE_PROCEDES["sans-aveugle"].depuis = 20900;
+const res = { identiques: jours.every((j, k) => avant(j) === ref[k]), vus: {}, detecte: true, faux: [], honnete: true, nommerAvant: true };
+for (const n of [3, 4]) for (let j = 20900; j < 20960; j++) {
+  const p = pieceDuJour(j, n);
+  for (const z of p.zones) {
+    const d = PIECE_REGLES["sans-aveugle"].detecte(p, z), est = z.etat === "piegee" && z.procede === "sans-aveugle";
+    if (est) { res.vus[n] = (res.vus[n] || 0) + 1; if (!d) res.detecte = false; }
+    else if (d) res.faux.push([n, j, z.role]);
+    if (z.role === "methode-comparaison" && z.d.comparaison === "essai" && !/semblable|similar/.test(z.texte)) res.honnete = false;
+  }
+}
+for (const j of jours) for (const n of [3, 4]) { const p = pieceDuJour(j, n); if (p.zones.some(z => pieceOptionsNommer(p, z).includes("sans-aveugle"))) res.nommerAvant = false; }
+JSON.stringify(res)
+"""
+    try:
+        d = node(PILOTE_DATE)
+        ok("procédé daté : aucune pièce d'avant sa date ne change", d["identiques"])
+        ok("procédé daté : en service, il sort aux niveaux 3 et 4 dans les 60 jours et se détecte", d["vus"].get("3") and d["vus"].get("4") and d["detecte"], d["vus"])
+        ok("procédé daté : jamais détecté ailleurs ; jamais proposé à « Nommer » avant sa date", not d["faux"] and d["nommerAvant"], d["faux"][:3])
+        ok("procédé daté : l'essai honnête dit alors que le groupe témoin ignore lequel est testé", d["honnete"])
+    except Exception as e:
+        ok("procédé daté", False, e)
     ok("aucune génération en échec", not r["echecs"], r["echecs"][:5])
     ok("dossiers : un seul procédé « dossier » sur la première feuille, prouvé par la seconde ; une question par feuille", not r["dossier"], r["dossier"][:5])
     ok("manques : seulement aux niveaux qui en ont, sur une pièce piégée, jamais sur une zone de piège ; chaque mention exigée affichée ou omise",

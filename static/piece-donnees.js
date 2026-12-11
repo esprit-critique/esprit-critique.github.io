@@ -245,6 +245,11 @@ const PIECE_PROCEDES = {
   "sans-temoin": { nom: "Aucun groupe de comparaison", famille: "M", niveau: 3, effet: "non-etablie", fiche: null,
     formats: { etude: ["methode-comparaison"] }, voisins: ["correlation", "auto-selection"], incompatibles: ["correlation"],
     trompe: "Sans groupe de comparaison, rien ne dit que le changement ne serait pas arrivé de toute façon." },
+  // Ajouté le 11 décembre 2026 (méthode scientifique, priorité 3) : depuis null tant que ses textes ne sont pas relus
+  // par le propriétaire (tests/piece-a-relire.md, section 11) ; il entre alors en service au jour fixé dans « depuis »
+  "sans-aveugle": { nom: "Sans placebo, chacun sait son groupe", famille: "M", niveau: 3, effet: "non-etablie", fiche: null, depuis: null,
+    formats: { etude: ["methode-comparaison"] }, voisins: ["sans-temoin", "auto-selection"], incompatibles: ["sans-temoin", "correlation"],
+    trompe: "Qui se sait dans le groupe qui reçoit quelque chose s'attend à un effet, et cette attente suffit à changer le résultat." },
   "survivant": { nom: "Seuls ceux qui sont restés sont comptés", famille: "M", niveau: 3, effet: "non-etablie", fiche: "biais:survivant",
     formats: { etude: ["resultat", "methode-effectif"] }, voisins: ["auto-selection", "petit-echantillon"], incompatibles: ["petit-echantillon"],
     intensites: { forte: 0.6, moyenne: 0.45, faible: 0.3 },
