@@ -1,6 +1,6 @@
 # « La pièce du jour » : à relire
 
-**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. Sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie ») relues le 11 décembre 2026 : en service le 12 décembre (jour 20799). En attente : section 13 (procédé « effet minuscule », hors service jusque-là).
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. Sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie ») relues le 11 décembre 2026 : en service le 12 décembre (jour 20799). Section 13 relue le 11 décembre : en service le 12. Plus rien en attente.
 
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
@@ -364,7 +364,7 @@ Textes (français, puis anglais) :
 À trancher en relisant : au monde « lycee », le recrutement dit « tiré au sort parmi les familles », preuve moins nette
 que « parmi les lycéens » ; un champ de recrutement propre à l'étude la rendrait plus claire.
 
-## 13. Procédé « effet minuscule » (11 décembre 2026) : **à relire par le propriétaire**
+## 13. Procédé « effet minuscule » (11 décembre 2026) : relu par le propriétaire le 11 décembre 2026, en service le 12 (jour 20799)
 
 « Lire une étude » : la taille de l'effet (décision du 11 décembre). Hors service (`depuis: null`) jusqu'à la
 relecture ; même mise en service que les sections 11 et 12. Situations fictives : rien à sourcer.
