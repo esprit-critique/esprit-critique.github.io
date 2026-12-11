@@ -257,7 +257,7 @@ def main(sortie):
     # Procédé daté (« depuis ») : mis en service le jour 20900 dans une copie du moteur, il ne change aucune pièce d'avant,
     # sort dans les 60 jours, se détecte, et l'essai honnête dit alors ce qui le protège des attentes
     PILOTE_DATE = r"""
-const DATES = ["sans-aveugle", "conclusion-elargie"];
+const DATES = ["sans-aveugle", "conclusion-elargie", "effet-minuscule"];
 const avant = j => [3, 4].map(n => JSON.stringify(pieceDuJour(j, n))).join("|");
 // Référence : le moteur sans les procédés datés (depuis null), puis les mêmes mis en service au jour 20900
 DATES.forEach(id => { PIECE_PROCEDES[id].depuis = null; });
@@ -282,7 +282,7 @@ JSON.stringify(res)
     try:
         d = node(PILOTE_DATE)
         ok("procédé daté : aucune pièce d'avant sa date ne change", d["identiques"])
-        ok("procédés datés : en service, chacun sort au niveau 4 dans les 60 jours et se détecte", all(d["vus"].get(i + " 4") for i in ("sans-aveugle", "conclusion-elargie")) and d["detecte"], d["vus"])
+        ok("procédés datés : en service, chacun sort au niveau 4 dans les 60 jours et se détecte", all(d["vus"].get(i + " 4") for i in ("sans-aveugle", "conclusion-elargie", "effet-minuscule")) and d["detecte"], d["vus"])
         ok("procédé daté : jamais détecté ailleurs ; jamais proposé à « Nommer » avant sa date", not d["faux"] and d["nommerAvant"], d["faux"][:3])
         ok("procédé daté : l'essai honnête dit alors que le groupe témoin ignore lequel est testé", d["honnete"])
     except Exception as e:

@@ -1,6 +1,6 @@
 # « La pièce du jour » : à relire
 
-**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. Sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie ») relues le 11 décembre 2026 : en service le 12 décembre (jour 20799). Plus rien en attente.
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. Sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie ») relues le 11 décembre 2026 : en service le 12 décembre (jour 20799). En attente : section 13 (procédé « effet minuscule », hors service jusque-là).
 
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
@@ -363,6 +363,29 @@ Textes (français, puis anglais) :
 
 À trancher en relisant : au monde « lycee », le recrutement dit « tiré au sort parmi les familles », preuve moins nette
 que « parmi les lycéens » ; un champ de recrutement propre à l'étude la rendrait plus claire.
+
+## 13. Procédé « effet minuscule » (11 décembre 2026) : **à relire par le propriétaire**
+
+« Lire une étude » : la taille de l'effet (décision du 11 décembre). Hors service (`depuis: null`) jusqu'à la
+relecture ; même mise en service que les sections 11 et 12. Situations fictives : rien à sourcer.
+
+| Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `effet-minuscule` | C | E (titre ; resultat) | 4 | le résultat donne la valeur des deux groupes | le titre dit « nettement » quand l'écart vaut un dixième d'unité | — | `relatif-sans-absolu`, `moyenne-mediane` | contredite | `correlation`, `survivant`, `sans-temoin` | 4 mondes d'étude | — |
+
+Textes (français, puis anglais) :
+
+- Nom : « Effet minuscule présenté comme net » / “A tiny effect presented as clear”.
+- Ce qui trompe : « L'écart entre les groupes est réel mais minuscule : « nettement » ne décrit pas ce que l'étude a
+  mesuré. » / “The gap between the groups is real but tiny: “clearly” does not describe what the study measured.”
+- Zone piégée (titre) : « {Pratique} améliore nettement {résultat} » / “{0} clearly improves {1}”, par exemple
+  « Boire l'infusion chaque soir améliore nettement la durée de sommeil déclarée ».
+- Preuve : le résultat et le tableau donnent un écart de 0,1 unité dans le bon sens (0,1 point sur 20 ; 0,1 heure,
+  soit 6 minutes de sommeil ; 0,1 minute, soit 6 secondes au 10 km). Les pièces honnêtes gardent leurs écarts (0,5,
+  1 ou 1,5 unité) et un titre sans « nettement ».
+
+À trancher en relisant : l'effet « contredite » (le titre affirme un effet net que les chiffres démentent) plutôt que
+« non établie » ; le seuil de 0,1 unité, choisi pour être minuscule dans les quatre mondes.
 
 ## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
 
