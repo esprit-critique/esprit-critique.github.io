@@ -1,6 +1,6 @@
 # « La pièce du jour » : à relire
 
-**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. En attente : sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie », hors service jusque-là).
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. Sections 11 et 12 (procédés « sans aveugle » et « conclusion élargie ») relues le 11 décembre 2026 : en service le 12 décembre (jour 20799). Plus rien en attente.
 
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
@@ -308,7 +308,7 @@ Gabarits (`static/piece.js`), avec un exemple rendu :
 | reponse-3 (leurre) | {0} : je ne suis pas d'accord avec ce message : à mon avis, ça change tout. | {0}: I don't agree with this post: in my view, it changes everything. | |
 | bandeau | Le journal {0} · Notre seul compte : @{1} | News {0} · Our only account: @{1} | Le journal de la mairie · Notre seul compte : @Mairie_Infos (le compte usurpé : @Mairie_Infos_Officiel) |
 
-## 11. Procédé « sans aveugle » (11 décembre 2026) : **à relire par le propriétaire**
+## 11. Procédé « sans aveugle » (11 décembre 2026) : relu par le propriétaire le 11 décembre 2026, en service le 12 (jour 20799)
 
 Priorité 3, méthode scientifique (`tests/methode-scientifique-inventaire.md`, lacune 1). Hors service tant que ces
 textes ne sont pas relus : `depuis: null` dans `PIECE_PROCEDES`. Pour le mettre en service, remplacer `null` par le
@@ -319,7 +319,7 @@ contrôlés contre placebo et en aveugle cherchent à neutraliser.
 
 | Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `sans-aveugle` | M | E (methode-comparaison) | 3 | la méthode dit ce que recevait le groupe témoin | le groupe témoin ne recevait rien et chacun savait son groupe | — | `sans-temoin`, `auto-selection` | non-etablie | `sans-temoin`, `correlation` | tous | — |
+| `sans-aveugle` | M | E (methode-comparaison) | 4 | la méthode dit ce que recevait le groupe témoin | le groupe témoin ne recevait rien et chacun savait son groupe | — | `sans-temoin`, `auto-selection` | non-etablie | `sans-temoin`, `correlation` | tous | — |
 
 Textes (français, puis anglais) :
 
@@ -339,7 +339,7 @@ Textes (français, puis anglais) :
 d'étude (application de révision, infusion, club de course, tutorat), un placebo au sens strict n'existant que pour
 l'infusion : ailleurs, le témoin honnête est une « activité semblable ».
 
-## 12. Procédé « conclusion élargie » (11 décembre 2026) : **à relire par le propriétaire**
+## 12. Procédé « conclusion élargie » (11 décembre 2026) : relu par le propriétaire le 11 décembre 2026, en service le 12 (jour 20799)
 
 Priorité 3, « lire une étude » (`tests/methode-scientifique-inventaire.md`, lacune 7 : population, conclusion trop
 large). Hors service comme le procédé de la section 11 (`depuis: null`), même mise en service. Situations fictives :
@@ -348,7 +348,7 @@ tirer la vérité de l'étude selon le procédé, comme le profil des séries ; 
 
 | Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `conclusion-elargie` | M | E (conclusion ; methode-recrutement) | 3 | le recrutement dit parmi qui l'échantillon a été tiré | la conclusion vaut pour une population plus large | — | `auto-selection`, `petit-echantillon` | non-etablie | `auto-selection` | 4 mondes d'étude (`etude.elargi`) | `sophismes:generalisation-hative` |
+| `conclusion-elargie` | M | E (conclusion ; methode-recrutement) | 4 | le recrutement dit parmi qui l'échantillon a été tiré | la conclusion vaut pour une population plus large | — | `auto-selection`, `petit-echantillon` | non-etablie | `auto-selection` | 4 mondes d'étude (`etude.elargi`) | `sophismes:generalisation-hative` |
 
 Textes (français, puis anglais) :
 

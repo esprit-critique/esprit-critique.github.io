@@ -245,13 +245,13 @@ const PIECE_PROCEDES = {
   "sans-temoin": { nom: "Aucun groupe de comparaison", famille: "M", niveau: 3, effet: "non-etablie", fiche: null,
     formats: { etude: ["methode-comparaison"] }, voisins: ["correlation", "auto-selection"], incompatibles: ["correlation"],
     trompe: "Sans groupe de comparaison, rien ne dit que le changement ne serait pas arrivé de toute façon." },
-  // Ajouté le 11 décembre 2026 (méthode scientifique, priorité 3) : depuis null tant que ses textes ne sont pas relus
-  // par le propriétaire (tests/piece-a-relire.md, section 11) ; il entre alors en service au jour fixé dans « depuis »
-  "sans-aveugle": { nom: "Sans placebo, chacun sait son groupe", famille: "M", niveau: 3, effet: "non-etablie", fiche: null, depuis: null,
+  // Ajouté le 11 décembre 2026 (méthode scientifique, priorité 3) ; textes relus par le propriétaire le 11 décembre
+  // (tests/piece-a-relire.md, section 11) : en service le 12 décembre 2026 (jour 20799)
+  "sans-aveugle": { nom: "Sans placebo, chacun sait son groupe", famille: "M", niveau: 4, effet: "non-etablie", fiche: null, depuis: 20799,
     formats: { etude: ["methode-comparaison"] }, voisins: ["sans-temoin", "auto-selection"], incompatibles: ["sans-temoin", "correlation"],
     trompe: "Qui se sait dans le groupe qui reçoit quelque chose s'attend à un effet, et cette attente suffit à changer le résultat." },
-  // Ajouté le 11 décembre 2026 (lire une étude) : hors service (depuis null) jusqu'à la relecture (piece-a-relire, section 12)
-  "conclusion-elargie": { nom: "Conclusion étendue à d'autres que les participants", famille: "M", niveau: 3, effet: "non-etablie", fiche: "sophismes:generalisation-hative", depuis: null,
+  // Ajouté le 11 décembre 2026 (lire une étude) ; relu le 11 décembre (piece-a-relire, section 12) : en service le 12
+  "conclusion-elargie": { nom: "Conclusion étendue à d'autres que les participants", famille: "M", niveau: 4, effet: "non-etablie", fiche: "sophismes:generalisation-hative", depuis: 20799,
     formats: { etude: ["conclusion", "methode-recrutement"] }, voisins: ["auto-selection", "petit-echantillon"], incompatibles: ["auto-selection"],
     trompe: "L'étude n'a suivi qu'une population ; rien ne dit que l'effet serait le même chez d'autres." },
   "survivant": { nom: "Seuls ceux qui sont restés sont comptés", famille: "M", niveau: 3, effet: "non-etablie", fiche: "biais:survivant",

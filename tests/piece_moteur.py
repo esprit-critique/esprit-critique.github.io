@@ -95,13 +95,13 @@ PILOTE = r"""
     p.zones.forEach(z => {
       const o = pieceOptionsNommer(p, z), N = PIECE_NIVEAUX[n];
       if (N.choix === "famille") {
-        if (new Set(o.map(x => PIECE_PROCEDES[x].famille)).size !== 1 || new Set(o).size !== o.length || o.length !== pieceProcedesNiveau(n).filter(x => PIECE_PROCEDES[x].famille === PIECE_PROCEDES[o[0]].famille).length) res.options.push(["famille", n, o.join(",")]);
+        if (new Set(o.map(x => PIECE_PROCEDES[x].famille)).size !== 1 || new Set(o).size !== o.length || o.length !== pieceProcedesNiveau(n, p.libre ? undefined : p.jour).filter(x => PIECE_PROCEDES[x].famille === PIECE_PROCEDES[o[0]].famille).length) res.options.push(["famille", n, o.join(",")]);
         if (z.etat === "piegee" && !o.includes(z.procede)) res.options.push(["absent", n, z.procede]);
         return;
       }
       if (o.length !== N.choix || new Set(o).size !== o.length) res.options.push(["taille", n, o.length]);
       if (z.etat === "piegee" && !o.includes(z.procede)) res.options.push(["absent", n, z.procede]);
-      if (z.etat === "piegee" && PIECE_PROCEDES[z.procede].voisins.filter(v => pieceProcedesNiveau(n).includes(v)).slice(0, N.voisins).some(v => !o.includes(v))) res.options.push(["voisin", n, z.procede]);
+      if (z.etat === "piegee" && PIECE_PROCEDES[z.procede].voisins.filter(v => pieceProcedesNiveau(n, p.libre ? undefined : p.jour).includes(v)).slice(0, N.voisins).some(v => !o.includes(v))) res.options.push(["voisin", n, z.procede]);
       // Les leurres ont aussi leurs voisins : la seule grappe de voisins ne doit pas désigner la bonne réponse
       const lie = (a, b) => PIECE_PROCEDES[a].voisins.includes(b) || PIECE_PROCEDES[b].voisins.includes(a);
       if (z.etat === "piegee" && N.voisins && o.some(a => a !== z.procede && lie(a, z.procede)) && !o.some(a => a !== z.procede && !lie(a, z.procede) && o.some(b => b !== a && lie(a, b)))) res.options.push(["grappe", n, z.procede]);
@@ -259,6 +259,8 @@ def main(sortie):
     PILOTE_DATE = r"""
 const DATES = ["sans-aveugle", "conclusion-elargie"];
 const avant = j => [3, 4].map(n => JSON.stringify(pieceDuJour(j, n))).join("|");
+// Référence : le moteur sans les procédés datés (depuis null), puis les mêmes mis en service au jour 20900
+DATES.forEach(id => { PIECE_PROCEDES[id].depuis = null; });
 const jours = Array.from({ length: 30 }, (_, k) => 20860 + k), ref = jours.map(avant);
 for (const k in pieceChoixMemoire) delete pieceChoixMemoire[k];
 DATES.forEach(id => { PIECE_PROCEDES[id].depuis = 20900; });
@@ -280,7 +282,7 @@ JSON.stringify(res)
     try:
         d = node(PILOTE_DATE)
         ok("procédé daté : aucune pièce d'avant sa date ne change", d["identiques"])
-        ok("procédés datés : en service, chacun sort aux niveaux 3 et 4 dans les 60 jours et se détecte", all(d["vus"].get(i + " " + n) for i in ("sans-aveugle", "conclusion-elargie") for n in "34") and d["detecte"], d["vus"])
+        ok("procédés datés : en service, chacun sort au niveau 4 dans les 60 jours et se détecte", all(d["vus"].get(i + " 4") for i in ("sans-aveugle", "conclusion-elargie")) and d["detecte"], d["vus"])
         ok("procédé daté : jamais détecté ailleurs ; jamais proposé à « Nommer » avant sa date", not d["faux"] and d["nommerAvant"], d["faux"][:3])
         ok("procédé daté : l'essai honnête dit alors que le groupe témoin ignore lequel est testé", d["honnete"])
     except Exception as e:
