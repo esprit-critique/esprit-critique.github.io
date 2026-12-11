@@ -881,7 +881,7 @@
     distinction: "Overprecision concerns the width of margins of error, in beginners and experts alike; the Dunning-Kruger effect, the overestimation of their level by the least competent."
   },
   "sophismes:ad-hominem": {
-    saine: { cas: "At the residents’ meeting, Mr Benali says the roof was well redone. Ms Lindqvist points out that he is the contractor’s brother-in-law and asks for an inspection before paying, without saying the work is bad.",
+    saine: { cas: "Mr Benali says the roof was well redone. Ms Lindqvist points out that he is the contractor’s brother-in-law and asks for an inspection, without judging the work.",
       explication: "Ms Lindqvist flags a relevant conflict of interest, since the meeting would otherwise have to take Mr Benali at his word, and she asks for a check rather than drawing a conclusion. An ad hominem would have meant declaring the work poor because Mr Benali is the contractor’s brother-in-law." },
     nom: "Personal attack",
     autresNoms: "Ad hominem, Argumentum ad hominem, Attaque personnelle",
@@ -935,7 +935,7 @@
     distinction: "The personal attack targets the person who defends an idea; guilt by association targets other people, considered despicable, who also defend it."
   },
   "sophismes:autorite": {
-    saine: { cas: "“Inaya’s paediatrician advises following the official vaccination schedule: it’s his speciality, and he agrees with the national guidelines. We’ll do as he says.”",
+    saine: { cas: "“Inaya’s paediatrician advises the official vaccination schedule, like the national guidelines: it’s his speciality. We’ll follow him.”",
       explication: "The paediatrician is speaking about his own field, and his advice agrees with the consensus of the health authorities: relying on it is reasonable. It would have been an appeal to authority had it been an expert outside his specialty, a celebrity, or a lone doctor contradicting the consensus." },
     nom: "Appeal to authority",
     autresNoms: "Argumentum ad verecundiam, Argument d'autorité",
@@ -957,7 +957,7 @@
     distinction: "The appeal to authority consists of believing a claim because an authority supports it; obedience to authority, of following its orders."
   },
   "sophismes:popularite": {
-    saine: { cas: "“Here, everyone names files by date, then client. Do the same, or we’ll never find anything,” Dmitri tells Chiara, new to the team.",
+    saine: { cas: "“Here, everyone names files by date, then client: do the same, or we’ll never find anything,” Dmitri tells Chiara.",
       explication: "The appeal to popularity holds a claim to be true, or an action to be right, because many people go along with it, when their number has no bearing on the question. Here it makes all the difference: a naming convention only works if everyone follows it, and Dmitri gives the reason, finding files." },
     nom: "Appeal to popularity",
     autresNoms: "Argumentum ad populum, Bandwagon fallacy, Appel à la popularité",
@@ -1023,7 +1023,7 @@
     distinction: "The appeal to emotion stirs a feeling in place of reasons; the appeal to consequences judges a claim true or false according to whether its effects would be desirable."
   },
   "sophismes:consequences": {
-    saine: { cas: "Before three months in a region where rabies circulates, Malik decides: “If our dog catches it, he’ll die and could bite someone. We’ll get him vaccinated.”",
+    saine: { cas: "Before three months in a region where rabies circulates, Malik decides: “If our dog catches it, he’ll die and could bite. We’ll vaccinate him.”",
       explication: "Malik decides on a course of action from its likely consequences, which is the right way to choose what to do. The appeal to consequences is a fallacy when a claim is judged true or false because its consequences would be pleasant or dreadful, for instance “rabies can’t be present there, that would be too serious”." },
     nom: "Appeal to consequences",
     autresNoms: "Argumentum ad consequentiam, Appel aux conséquences",
@@ -1074,7 +1074,7 @@
   "sophismes:homme-de-paille": {
     celebre: "In 1948, the American mathematician Norbert Wiener published \"Cybernetics\", on control and communication in the animal and the machine. In the USSR, in the early 1950s, the press and official philosophers attacked it: an \"American pseudo-science\", \"the science of modern slaveholders\"; in 1954, the \"Short Philosophical Dictionary\" defined it as a \"reactionary pseudo-science\". Some critics had not read the book, which could no longer be borrowed from libraries. They turned Wiener's sentence \"information is information, not matter or energy\" into \"information has nothing to do with matter\" in order to brand it idealist. The historian Slava Gerovitch calls this an ideological straw man. In 1955, after Stalin's death, the first Soviet publication in the open press to speak favourably of it appeared.",
     celebreSource: "Slava Gerovitch, “‘Russian Scandals’: Soviet Readings of American Cybernetics”, The Russian Review, 2001",
-    saine: { cas: "Ms Diallo quotes her opponent’s manifesto word for word, “cover the pool to open it all year round”, then compares the cost given in that manifesto with the town budget: too heavy, she judges.",
+    saine: { cas: "Ms Diallo quotes her opponent’s manifesto word for word, “cover the pool all year round”, and judges its own costing too heavy for the town.",
       explication: "Ms Diallo criticises the proposal as her opponent worded it, quoted word for word and with their own figures. A straw man would have meant attacking a distorted or caricatured version, for instance “he wants to build a luxury water park”." },
     nom: "Straw man",
     autresNoms: "Strawman fallacy, Homme de paille",
@@ -1153,7 +1153,7 @@
     distinction: "The red herring moves the debate to another subject; the Gish gallop floods it with quantity."
   },
   "sophismes:faux-dilemme": {
-    saine: { cas: "“Tonight, in the cup, either we win and play the semi-final, or we lose and it’s over: the rules provide for penalties, no replay.”",
+    saine: { cas: "“In the cup tonight, either we win and play the semi-final, or we lose and it’s over: penalties, no replay.”",
       explication: "The rules leave only two outcomes in the cup: going through or being knocked out. The two options she names really do exhaust the possibilities. A false dilemma, by contrast, presents two options as the only ones when others exist." },
     nom: "False dilemma",
     autresNoms: "False dichotomy, Black-and-white fallacy, Faux dilemme",
@@ -1235,7 +1235,7 @@
     distinction: "The false dilemma ignores options that exist; the nirvana fallacy compares a real option with an ideal option that does not exist."
   },
   "sophismes:post-hoc": {
-    saine: { cas: "Without dairy, Hoang’s stomach aches stop; they return each time he resumes it, and, blind, with lactose capsules but not with a placebo. His doctor concludes it is the lactose.",
+    saine: { cas: "Without dairy, Hoang’s stomach aches stop; they return each time he resumes it, and blind with lactose, not with a placebo: it is the lactose.",
       explication: "The suspected cause has been removed and reintroduced several times, and the effect followed each time, even when Hoang did not know what he was taking: neither coincidence nor mere expectation explains the result well. The post hoc fallacy would have meant concluding after a single improvement, which could have been due to chance or to an episode ending naturally." },
     nom: "Post hoc ergo propter hoc",
     autresNoms: "“After this, therefore because of this”",
@@ -1273,7 +1273,7 @@
     distinction: "Mistaking correlation for causation relies on joint variation; post hoc, on mere succession in time."
   },
   "sophismes:pente-glissante": {
-    saine: { cas: "“Our software has a flaw already exploited elsewhere: without the patch, hackers could read the members’ file, and we would have to report the breach,” Leïa warns.",
+    saine: { cas: "“Our software has a flaw already exploited elsewhere: without a patch, hackers could read the members’ file, a breach we’d have to report,” Leïa warns.",
       explication: "Every link in the chain is established: the vulnerability exists, it is already being exploited, it gives access to the data, and a personal data breach must, as a rule, be reported. Leïa presents the attack as a risk, not a certainty. A slippery slope, by contrast, strings together unproven steps, each presented as inevitable, all the way to disaster." },
     nom: "Slippery slope",
     autresNoms: "Pente glissante",
@@ -1290,7 +1290,7 @@
     distinction: "The slippery slope announces a chain of undemonstrated steps; the appeal to consequences rejects a claim because of its consequences, with no intermediate chain."
   },
   "sophismes:tireur-elite": {
-    saine: { cas: "Marta thinks one delivery round gets most of the cold-food complaints. She writes it down, then tracks complaints for two months: same round. A check finds its insulated box faulty.",
+    saine: { cas: "Marta notes that one round seems to get most cold-food complaints, then tracks complaints for two months: same round. A check finds its insulated box faulty.",
       explication: "Marta stated her hypothesis, then put it to the test on new data gathered afterwards, and an independent inspection found a cause. The Texas sharpshooter fallacy would have meant spotting a cluster in the data already available and declaring it meaningful with no further check, like drawing the target around the bullet holes." },
     nom: "Texas sharpshooter fallacy",
     autresNoms: "Sophisme du tireur d'élite",
@@ -1324,7 +1324,7 @@
     distinction: "Post hoc draws a causation from mere succession; the single cause fallacy keeps one real factor but ignores all the others."
   },
   "sophismes:generalisation-hative": {
-    saine: { cas: "Ravi has 500 pots, drawn at random from the whole day’s output of 20,000, tested. All pass: he ships the batch.",
+    saine: { cas: "Ravi has 500 pots, drawn at random from the 20,000 made that day, tested. All pass: he ships the batch.",
       explication: "The conclusion covers the whole batch on the strength of a large sample drawn at random from all of the production, and so representative. It does not guarantee that every pot passes, but it shows that faults, if any, are very rare, which is enough to ship the batch. A hasty generalisation, by contrast, starts from a few cases, or from cases picked because they were to hand, such as the first ten pots off the line." },
     nom: "Hasty generalisation",
     autresNoms: "Secundum quid, Généralisation hâtive",
@@ -1343,7 +1343,7 @@
     distinction: "Hasty generalisation concludes from too few cases; cherry-picking, from cases chosen from among others that contradict the conclusion."
   },
   "sophismes:vrai-ecossais": {
-    saine: { cas: "“A vegetarian doesn’t eat meat, and Bilal eats chicken most lunchtimes: put him down for the standard menu,” Mei tells Jonas, who is counting the vegetarian guests.",
+    saine: { cas: "“A vegetarian doesn’t eat meat, and Bilal eats chicken most lunchtimes: count him for the standard menu,” Mei tells Jonas.",
       explication: "Mei relies on the accepted definition of the word, fixed long before the discussion: not eating meat. The no true Scotsman fallacy, by contrast, redefines a group after the fact to exclude an awkward counterexample, for instance “a true vegetarian would never take a plane”." },
     nom: "No true Scotsman",
     autresNoms: "Aucun vrai Écossais",
@@ -1394,7 +1394,7 @@
     distinction: "Cherry-picking discards the unfavourable data; hasty generalisation concludes from too little data."
   },
   "sophismes:affirmation-consequent": {
-    saine: { cas: "Selin’s chess app refuses any illegal move. You may castle only if your king has never moved: seeing White castle on move 30, Selin concludes that this king had not moved.",
+    saine: { cas: "On Selin’s app, which refuses illegal moves, White castles: Selin concludes that White’s king had never moved, a condition for castling.",
       explication: "The rule says castling is allowed only if the king has not moved: castling therefore implies the king has not moved, and the reasoning is valid. Affirming the consequent would have been concluding the reverse: “the king hasn’t moved, so White castled”, when a king that stays put does not force anyone to castle." },
     nom: "Affirming the consequent",
     autresNoms: "Affirmation du conséquent",
@@ -1411,7 +1411,7 @@
     distinction: "Both invert an implication “if P then Q”: affirming the consequent concludes from Q to P, denying the antecedent concludes from not-P to not-Q."
   },
   "sophismes:negation-antecedent": {
-    saine: { cas: "If Bongani had passed, his number would be on the official, complete list of those admitted. He searches it twice, in vain, and concludes that he has not passed.",
+    saine: { cas: "If Bongani had passed, his number would be on the complete list of those admitted. He searches it twice, in vain, and concludes that he has not passed.",
       explication: "The reasoning follows the valid form: “if passed, then on the list; not on the list; so not passed”. Denying the antecedent works the other way: denying the condition to rule out a consequence that could have had other causes, as in “if it rains the road is wet; it hasn’t rained; so the road is dry”." },
     nom: "Denying the antecedent",
     autresNoms: "Négation de l'antécédent",
@@ -1446,7 +1446,7 @@
     distinction: "Begging the question assumes the conclusion in the premises of an argument; the loaded question slips a presupposition into a question."
   },
   "sophismes:ignorance": {
-    saine: { cas: "A method able to detect the pesticide well below the legal limit finds none in the cooperative’s honey. Matteo concludes that the batch is within the limit.",
+    saine: { cas: "A method that detects the pesticide well below the legal limit finds none in Matteo’s honey, and he concludes that the batch is within it.",
       explication: "Here the lack of a result counts as evidence, because the search used a tool that would have found the product had it exceeded the limit; and the conclusion goes no further than the tool allows. The appeal to ignorance holds something false because it has not been proven, without any search capable of finding it having been carried out." },
     nom: "Appeal to ignorance",
     autresNoms: "Argumentum ad ignorantiam, Burden-of-proof reversal, Appel à l'ignorance",
