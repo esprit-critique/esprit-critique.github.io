@@ -236,10 +236,11 @@ JEUX.push(
         ]));
         ajouterExplication(zone, "Ce que montre ce jeu", [
           "Le vrai hasard produit des grappes, des vides et de longues séries. Nous attendons au contraire un hasard « bien réparti », et nous voyons des motifs là où il n'y en a pas : c'est l'illusion des séries.",
-          "Pendant la Seconde Guerre mondiale, des Londoniens voyaient des cibles privilégiées dans les impacts des bombes volantes allemandes. Une analyse statistique de R. D. Clarke (1946) a montré que ces impacts suivaient très bien une répartition aléatoire.",
+          "Pendant la Seconde Guerre mondiale, des Londoniens voyaient des cibles privilégiées dans les impacts des bombes volantes allemandes. Une analyse statistique de R. D. Clarke (1946) a montré que ces impacts suivaient très bien une répartition aléatoire."
+        ], [["#biais/apophenie", "Apophénie"], ["#biais/erreur-du-joueur", "Erreur du joueur"], ["#chiffres/ecrire-hasard", "Atelier : écrire le hasard"]], [
           "En 2014, Spotify a modifié sa lecture aléatoire : des utilisateurs se plaignaient qu'elle ne paraissait pas aléatoire, notamment quand deux titres du même artiste se suivaient. Le nouvel algorithme les répartit volontairement. Apple avait déjà ajouté en 2005 un réglage de ce type à l'iPod.",
           "La « main chaude » du basket (Gilovich, Vallone et Tversky, 1985) a longtemps servi d'exemple d'illusion des séries ; une correction statistique de Miller et Sanjurjo (2018) a montré qu'un léger effet de main chaude pourrait exister. Le débat continue."
-        ], [["#biais/apophenie", "Apophénie"], ["#biais/erreur-du-joueur", "Erreur du joueur"], ["#chiffres/ecrire-hasard", "Atelier : écrire le hasard"]]);
+        ]);
         boutonRejouer(zone, () => JEUX.find(j => j.id === "hasard").lancer(zone));
       }, "Manche");
     }
@@ -434,12 +435,13 @@ JEUX.push(
         zone.appendChild(paragraphe("Chaque point est un nuage : en abscisse la vraie corrélation, en ordonnée votre estimation. Sur la diagonale, l'estimation est exacte.", "source"));
         ajouterExplication(zone, "Ce que montre ce jeu", [
           "Le coefficient r mesure à quel point un nuage s'aligne sur une droite : 0 pour aucune relation linéaire, +1 ou −1 pour un alignement parfait. Son carré, r², indique la part de la dispersion « expliquée » par la droite : r = 0,5 n'en explique que 25 %.",
+          "Une corrélation, même forte, ne dit rien de la cause : les deux variables peuvent dépendre d'une troisième, ou l'effet aller dans l'autre sens."
+        ], [["#sophismes/correlation", "Corrélation et causalité"], ["#biais/regression-moyenne", "Régression vers la moyenne"]], [
           "Les relations étudiées en sciences humaines sont souvent faibles : sur un siècle de psychologie sociale, l'effet typique correspond à r ≈ 0,21 (Richard, Bond et Stokes-Zoota, 2003). À l'œil, un tel nuage paraît presque informe.",
           "La présentation influence le jugement : un même nuage paraît plus corrélé quand on élargit les axes et qu'il occupe une plus petite partie du cadre (Cleveland, Diaconis et McGill, 1982).",
-          "Une corrélation, même forte, ne dit rien de la cause : les deux variables peuvent dépendre d'une troisième, ou l'effet aller dans l'autre sens.",
           "Une seule valeur extrême peut beaucoup changer r, surtout dans un petit nuage : un point isolé à contre-courant l'affaiblit nettement, un point isolé dans le prolongement le renforce. Au niveau 3, certains nuages en contiennent un : il faut le compter, comme le fait le calcul.",
           "Aux niveaux 4 et 5, r lui-même peut tromper : un lien fort mais courbe donne un r faible, et deux groupes réunis peuvent afficher une tendance opposée à celle de chacun (paradoxe de Simpson). D'où la règle : toujours regarder le nuage avant de croire le coefficient."
-        ], [["#sophismes/correlation", "Corrélation et causalité"], ["#biais/regression-moyenne", "Régression vers la moyenne"]]);
+        ]);
         boutonRejouer(zone, () => JEUX.find(j => j.id === "correlation").lancer(zone));
       }, "Nuage");
     }

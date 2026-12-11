@@ -279,9 +279,10 @@ function lancerMotsDePasse(zone) {
     afficherScore(zone, "mots-de-passe", resultats.filter(Boolean).length, resultats.length);
     ajouterExplication(zone, "La longueur avant la complexité", [
       "Chaque bit d'entropie double le nombre d'essais nécessaires. Un caractère tiré au hasard parmi 95 vaut 6,6 bits, un mot tiré au hasard dans une liste de 7 776 en vaut 12,9 : une phrase de quelques mots vraiment tirés au hasard bat souvent un mot de passe court et compliqué. Ce qui ruine un mot de passe, c'est d'être choisi par une personne : les attaquants essaient d'abord les mots courants, les substitutions classiques et les années.",
-      "Hypothèse de calcul : dix milliards d'essais par seconde, l'ordre de grandeur d'une attaque hors ligne sur un fichier de mots de passe mal protégé. Un site qui limite le nombre d'essais rend l'attaque bien plus lente. Sans autre mesure, la CNIL recommande au moins 80 bits : par exemple 12 caractères mêlant majuscules, minuscules, chiffres et caractères spéciaux, 14 caractères mêlant majuscules, minuscules et chiffres, sans caractère spécial obligatoire, ou une phrase de passe d'au moins 7 mots (délibération n° 2022-100 du 21 juillet 2022). Le code de synchronisation de ce site compte 80 bits, tirés au hasard.",
       "Pour les retenir tous : un gestionnaire de mots de passe, et un mot de passe différent pour chaque site."
-    ], [["#guide/securite", "La sécurité de ce site"]]);
+    ], [["#guide/securite", "La sécurité de ce site"]], [
+      "Hypothèse de calcul : dix milliards d'essais par seconde, l'ordre de grandeur d'une attaque hors ligne sur un fichier de mots de passe mal protégé. Un site qui limite le nombre d'essais rend l'attaque bien plus lente. Sans autre mesure, la CNIL recommande au moins 80 bits : par exemple 12 caractères mêlant majuscules, minuscules, chiffres et caractères spéciaux, 14 caractères mêlant majuscules, minuscules et chiffres, sans caractère spécial obligatoire, ou une phrase de passe d'au moins 7 mots (délibération n° 2022-100 du 21 juillet 2022). Le code de synchronisation de ce site compte 80 bits, tirés au hasard."
+    ]);
     boutonRejouer(zone, () => lancerMotsDePasse(zone));
   });
 }

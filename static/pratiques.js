@@ -777,9 +777,10 @@ EXPERIENCES.push(
         ajouterExplication(zone, "La charge de la preuve", [
           "C'est à celui qui affirme d'apporter des preuves, pas aux autres de démontrer qu'il a tort. Douter n'est pas affirmer le contraire : celui qui dit « je n'en sais rien » n'a rien à prouver.",
           "Mais contester un résultat solidement établi, c'est affirmer quelque chose à son tour : il faut alors dire pourquoi les preuves existantes seraient fausses. Et pour une affaire de goût, il n'y a rien à prouver, seulement des raisons à échanger.",
-          "Face à une avalanche d'affirmations, ne courez pas après chacune : réfuter demande bien plus de temps que lancer (loi de Brandolini). Rappelez à qui revient la preuve, et examinez à fond l'affirmation la plus importante.",
+          "Face à une avalanche d'affirmations, ne courez pas après chacune : réfuter demande bien plus de temps que lancer (loi de Brandolini). Rappelez à qui revient la preuve, et examinez à fond l'affirmation la plus importante."
+        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#sophismes/brandolini", "Mitraillage d'arguments"], ["#biais/regression-moyenne", "Régression vers la moyenne"], ["#sophismes/generalisation-hative", "Généralisation hâtive"], ["#guide/philosophie", "Outils philosophiques"]], [
           "Toutes les preuves ne se valent pas. Pour juger un effet, une comparaison tirée au sort pèse plus qu'une observation, qui pèse plus que des témoignages ; mais un essai petit ou mal fait, une autre population ou des études discordantes font baisser ce classement. Une synthèse ne vaut que ce que valent les études qu'elle réunit."
-        ], [["#sophismes/ignorance", "Appel à l'ignorance"], ["#sophismes/brandolini", "Mitraillage d'arguments"], ["#biais/regression-moyenne", "Régression vers la moyenne"], ["#sophismes/generalisation-hative", "Généralisation hâtive"], ["#guide/philosophie", "Outils philosophiques"]]);
+        ]);
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "qui-prouve").lancer(zone));
       });
     }
@@ -1072,10 +1073,11 @@ EXPERIENCES.push(
         zone.appendChild(liste);
         zone.appendChild(paragraphe(baisses === 0 ? T("Votre note n'a baissé pour aucun des trois objets : votre première estimation était peut-être déjà prudente.") : T("Votre note a baissé pour {0}. Une baisse est le résultat le plus fréquent.", T(baisses === 3 ? "les trois objets" : baisses === 2 ? "deux des trois objets" : "un des trois objets"))));
         ajouterExplication(zone, "L'illusion de profondeur explicative", [
-          "Rozenblit et Keil (2002) ont fait noter à des étudiants leur compréhension d'objets courants (fermeture éclair, chasse d'eau, serrure à cylindre…), puis la leur ont fait expliquer pas à pas et répondre à une question précise. Leurs notes ont baissé après l'explication, puis encore après la question : nous confondons la familiarité avec un objet et la compréhension de son mécanisme. Cette illusion est plus forte pour les mécanismes que pour les faits (une capitale) ou les procédures (une recette).",
+          "Rozenblit et Keil (2002) ont fait noter à des étudiants leur compréhension d'objets courants (fermeture éclair, chasse d'eau, serrure à cylindre…), puis la leur ont fait expliquer pas à pas et répondre à une question précise. Leurs notes ont baissé après l'explication, puis encore après la question : nous confondons la familiarité avec un objet et la compréhension de son mécanisme. Cette illusion est plus forte pour les mécanismes que pour les faits (une capitale) ou les procédures (une recette)."
+        ], [["#biais/dunning-kruger", "Effet Dunning-Kruger"], ["#biais/surprecision", "Excès de précision"]], [
           "Lawson (2006) a demandé de compléter le dessin d'un vélo : beaucoup de participants ont commis des erreurs graves, comme faire passer la chaîne autour de la roue avant aussi bien que de la roue arrière.",
           "Fernbach et ses collègues (2013) ont trouvé qu'expliquer le détail d'une politique publique rendait les avis moins tranchés. Mais Crawford et Ruscio (2021), en trois réplications préenregistrées, n'ont pas retrouvé cet effet sur la modération des opinions : la baisse de la compréhension ressentie, elle, reste bien établie."
-        ], [["#biais/dunning-kruger", "Effet Dunning-Kruger"], ["#biais/surprecision", "Excès de précision"]]);
+        ]);
         boutonRejouer(zone, () => EXPERIENCES.find(x => x.id === "comprendre").lancer(zone));
       }, "Étape");
     }

@@ -472,8 +472,12 @@ function devinBilan(zone, partie) {
     T("Chaque faille est un test de l'hypothèse « vous choisissez au hasard, sans tenir compte du passé » : la proportion observée suit alors une loi binomiale (ou de Poisson-binomiale, quand la probabilité attendue change d'un coup à l'autre). Le p d'une faille est la probabilité, sous cette hypothèse, d'un écart au moins aussi grand. {0} tests ici ; la correction de Holm garde à 5 % le risque d'annoncer au moins une fausse faille à quelqu'un qui joue vraiment au hasard.", testes)
   ]));
 
-  ajouterExplication(zone, "Ce que montre cet atelier", [
+  // Audit de densité du 11 décembre 2026 (coupe C) : l'essentiel visible, les études dans « Pour aller plus loin », replié
+  const explication = ajouterExplication(zone, "Ce que montre cet atelier", [
     "Choisir au hasard est presque impossible : on évite les longues séries, on alterne trop, on réagit à ce qui vient de se passer. Une machine qui se contente de compter vos habitudes en tire parti. Elle ne lit que vos coups : rien d'autre.",
+    "Être imprévisible ne demande pas d'être astucieux, mais de ne suivre aucune règle : ni « changer après une défaite », ni « ne jamais rejouer la même chose ». La seule défense sûre est un vrai tirage au sort (une pièce, un dé)."
+  ], [["#biais/erreur-du-joueur", "Erreur du joueur"], ["#chiffres/ecrire-hasard", "Atelier : écrire le hasard"], ["#chiffres/hasard", "Atelier : le vrai hasard"]]);
+  explication.insertBefore(calculEnDetail([
     "Quand on demande d'inventer une suite aléatoire, la plupart des gens changent trop souvent de face et évitent les longues séries, qui leur paraissent « trop régulières » pour être dues au hasard (synthèses de Wagenaar, 1972, et de Falk et Konold, 1997).",
     // Contre-vérifié le 3 décembre 2026 (tests/propositions-imprevisible.md, pfc-wang-2014) : article lu en texte
     // intégral (PMC5376050) ; Dyson et al., Scientific Reports, 6, 20479, 2016, confirme le changement après une défaite
@@ -483,8 +487,7 @@ function devinBilan(zone, partie) {
     // contre-exploités, les trois plus complexes gagnants (t(24) = 2,44 ; t(19) = 4,36 ; t(25) = 5,68)
     ...(niveau === 5 ? ["Dans une expérience publiée en 2021, des étudiants ont joué 300 manches de pierre-feuille-ciseaux contre l'un de huit programmes, chacun exploitant une régularité différente de leurs coups. Ils ont battu les deux plus simples, qui comptaient seulement la façon dont ils passaient d'un coup au suivant, mais ont perdu, régulièrement, contre les trois qui regardaient leurs deux coups précédents, leur coup et celui de l'adversaire, ou leur dernier changement et son résultat (Brockbank et Vul, Cognitive Science Society). Le niveau 5 cherche ces trois régularités."] : []),
     ...(tache === "pfc" ? ["Dans une expérience publiée en 2014, 360 étudiants, par groupes de six, ont joué 300 manches de pierre-feuille-ciseaux. Chaque coup revenait à peu près une fois sur trois, comme au hasard, mais les choix dépendaient du résultat de la manche précédente. Après une victoire, rejouer le même coup était, des trois choix possibles, le plus fréquent ; après une défaite, dans quatre des cinq variantes du jeu (le gain d'une victoire changeait de l'une à l'autre), les joueurs changeaient plus souvent de coup qu'ils ne le gardaient (Wang, Xu et Zhou, Scientific Reports)."] : []),
-    "Être imprévisible ne demande pas d'être astucieux, mais de ne suivre aucune règle : ni « changer après une défaite », ni « ne jamais rejouer la même chose ». La seule défense sûre est un vrai tirage au sort (une pièce, un dé)."
-  ], [["#biais/erreur-du-joueur", "Erreur du joueur"], ["#chiffres/ecrire-hasard", "Atelier : écrire le hasard"], ["#chiffres/hasard", "Atelier : le vrai hasard"]]);
+  ], "Pour aller plus loin"), explication.querySelector(".voir-aussi"));
   boutonRejouer(zone, () => devinAtelier(zone), "Rejouer");
 }
 
