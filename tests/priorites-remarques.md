@@ -60,7 +60,9 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
          de Brandolini rendue tangible).
 - [x] Découvrir, s'entraîner, combiner, transférer : par les parcours. Fait : phase affichée sur chaque étape,
       section « Transférer » sous un parcours terminé (documents « Vu ailleurs » de ses notions, quiz « Même erreur ? »).
-- [ ] Raisonnement ouvert et collectif. Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
+- [x] Raisonnement ouvert et collectif. Fait le 11 décembre 2026 : variante « Changer d'avis » de « Réparer l'argument »
+      (bouton en tête de la partie ; pas un niveau 6 : les niveaux s'arrêtent à 5 partout et la montée automatique y aurait
+      mené un joueur de « Réparer » vers un autre jeu). Proposition du 11 décembre 2026 (centré sur « changer d'avis », décision du
       10 décembre) : tests/proposition-changer-d-avis.md, lieu à choisir (recommandé : niveau 6 de « Réparer »).
 - [ ] Densité des pages et premier contact (onboarding).
       Note du 7 décembre 2026 : simplifier la découverte du site (moins de choix d'emblée, chemin d'entrée plus court).
