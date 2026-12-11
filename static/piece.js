@@ -34,8 +34,18 @@ const piecePct = (a, b) => Math.round(100 * (b - a) / a);
 // ===================== Ce qui est permis à un niveau =====================
 // Un format n'entre que s'il a assez de zones pour le niveau (au niveau 4, ni la publicité ni le sondage : 7 zones)
 const pieceFormatsNiveau = n => Object.keys(PIECE_FORMATS).filter(f => PIECE_FORMATS[f].niveau <= n && PIECE_FORMATS[f].zones.length >= PIECE_NIVEAUX[n].zones[0]);
-const pieceProcedesNiveau = n => Object.keys(PIECE_PROCEDES).filter(p => PIECE_PROCEDES[p].niveau <= n && PIECE_NIVEAUX[n].familles.includes(PIECE_PROCEDES[p].famille)
-  && (Object.keys(PIECE_PROCEDES[p].formats).some(f => pieceFormatsNiveau(n).includes(f)) || (PIECE_PROCEDES[p].dossier && PIECE_NIVEAUX[n].dossier)));
+// Un procédé ajouté après coup porte « depuis » : le premier jour où il entre en service (null : pas encore, textes à
+// relire). Sans jour, la liste ne contient que les procédés d'origine, dans le même ordre : les pièces déjà tirées ne
+// changent pas. Avec un jour, les procédés datés en service s'ajoutent à la fin, dans l'ordre de leur date.
+const pieceEnService = (p, jour) => PIECE_PROCEDES[p].depuis === undefined || (PIECE_PROCEDES[p].depuis !== null && jour >= PIECE_PROCEDES[p].depuis);
+const pieceProcedesNiveau = (n, jour) => {
+  const permis = p => PIECE_PROCEDES[p].niveau <= n && PIECE_NIVEAUX[n].familles.includes(PIECE_PROCEDES[p].famille)
+    && (Object.keys(PIECE_PROCEDES[p].formats).some(f => pieceFormatsNiveau(n).includes(f)) || (PIECE_PROCEDES[p].dossier && PIECE_NIVEAUX[n].dossier));
+  const ids = Object.keys(PIECE_PROCEDES).filter(permis);
+  const dates = ids.filter(p => PIECE_PROCEDES[p].depuis !== undefined && jour !== undefined && pieceEnService(p, jour))
+    .sort((a, b) => PIECE_PROCEDES[a].depuis - PIECE_PROCEDES[b].depuis);
+  return [...ids.filter(p => PIECE_PROCEDES[p].depuis === undefined), ...dates];
+};
 const pieceMondeCompatible = (m, format, procedes) => (!PIECE_FORMATS[format].requiert || m[PIECE_FORMATS[format].requiert])
   && procedes.every(p => !PIECE_PROCEDES[p].requiert || m[PIECE_PROCEDES[p].requiert]);
 const pieceProcedeCompatible = (p, format) => !!PIECE_PROCEDES[p].formats[format];
@@ -72,7 +82,7 @@ const pieceChoixMemoire = {};
 function pieceChoixDuJour(jour, niveau) {
   if (jour < PIECE_DEBUT_ROTATION) return pieceChoixRotation(jour, niveau, melanger(pieceProcedesNiveau(niveau), pieceAlea("attente", niveau)), {});
   const m = pieceChoixMemoire[niveau] || (pieceChoixMemoire[niveau] = { jour: PIECE_DEBUT_ROTATION, attente: null, dernier: {}, choix: {}, rangs: {} });
-  if (!m.attente) m.attente = melanger(pieceProcedesNiveau(niveau), pieceAlea("attente", niveau));
+  if (!m.attente) m.attente = [...melanger(pieceProcedesNiveau(niveau), pieceAlea("attente", niveau)), ...pieceProcedesNiveau(niveau, Infinity).filter(p => PIECE_PROCEDES[p].depuis !== undefined)];
   while (m.jour <= jour) {
     if (m.jour >= PIECE_JOUR_EQUILIBRE) m.effets = m.effets || {};
     const c = pieceChoixRotation(m.jour, niveau, m.attente, m.dernier, m.choix[m.jour - 1], m.effets);
@@ -99,7 +109,7 @@ function pieceChoixRotation(jour, niveau, attente, dernier, veille, effets) {
   let principal = null;
   if (!saine) {
     // Le plus ancien (jamais servi d'abord, dans l'ordre d'attente), parmi les procédés possibles avec ce format
-    const possibles = attente.filter(p => pieceProcedeCompatible(p, format) && mondes.some(m => pieceMondePossible(m, format, niveau, p)));
+    const possibles = attente.filter(p => pieceEnService(p, jour) && pieceProcedeCompatible(p, format) && mondes.some(m => pieceMondePossible(m, format, niveau, p)));
     // Avance d'attente pour l'effet le plus en retard sur sa part visée : le plus ancien gagne encore, mais un procédé
     // de cet effet, absent depuis 14 jours au moins, compte PIECE_AVANCE_EFFET jours de plus. Dès qu'un procédé attend
     // depuis 50 jours, la rotation simple reprend : chacun revient dans les 60 jours, aucun ne revient avant 7.
@@ -342,6 +352,10 @@ const PIECE_REGLES = {
     },
     detecte: (piece, z) => z.d.comparaison === "avantApres"
   },
+  "sans-aveugle": {
+    poser(piece, z) { z.d.comparaison = "ouvert"; },
+    detecte: (piece, z) => z.d.comparaison === "ouvert"
+  },
   "survivant": {
     poser(piece, z, I) {
       const a = { forte: 0.6, moyenne: 0.45, faible: 0.3 }[I] || 0.6;
@@ -545,7 +559,7 @@ function construirePiece(niveau, jour, graine, choix, libre = false) {
   for (let essai = 0; essai < 40; essai++) {
     const alea = pieceAlea("piece", graine, essai);
     const pieges = choix.saine ? [] : piecePiegesTires(niveau, format, monde, alea, choix.principal ? [choix.principal] : [], choix.recents,
-      { contredire: (libre || jour >= PIECE_JOUR_EQUILIBRE) && !!choix.principal && PIECE_PROCEDES[choix.principal].effet === "non-etablie" });
+      { jour: libre ? undefined : jour, contredire: (libre || jour >= PIECE_JOUR_EQUILIBRE) && !!choix.principal && PIECE_PROCEDES[choix.principal].effet === "non-etablie" });
     const piece = essaiPiece(niveau, jour, graine, monde, format, pieges, alea, libre, choix.rang);
     if (piece) return piece;
   }
@@ -558,7 +572,7 @@ function piecePiegesTires(niveau, format, monde, alea, imposes, recents, options
   const N = PIECE_NIVEAUX[niveau], pieges = imposes.slice(), reserve = options.reserve || [];
   const voulu = pieceEntier(alea, N.pieges[0], N.pieges[1]);
   const roles = q => PIECE_PROCEDES[q].formats[format];
-  const candidats = melanger(pieceProcedesNiveau(niveau).filter(p => pieceProcedeCompatible(p, format) && pieceMondeCompatible(monde, format, [p])
+  const candidats = melanger(pieceProcedesNiveau(niveau, options.jour).filter(p => pieceProcedeCompatible(p, format) && pieceMondeCompatible(monde, format, [p])
     && !roles(p).some(r => reserve.includes(r)) && (!options.profil || pieceProfil([p]) === "tendance" || pieceProfil([p]) === options.profil)), alea);
   // Les procédés principaux des jours précédents passent en dernier. Avec « contredire » (principal qui rend la
   // conclusion non établie), un piège qui la contredit passe d'abord : « non établie » ne devient pas la réponse à tenter.
@@ -881,7 +895,7 @@ function chiffrerPiece(piece, alea, mode) {
 // hasard sinon), ses voisins selon le niveau, puis d'autres procédés possibles pour ce rôle de zone, puis du niveau
 function pieceOptionsNommer(piece, zone) {
   const N = PIECE_NIVEAUX[piece.niveau], alea = pieceAlea("nommer", piece.graine, zone.id);
-  const permis = pieceProcedesNiveau(piece.niveau), format = zone.format || piece.format;
+  const permis = pieceProcedesNiveau(piece.niveau, piece.libre ? undefined : piece.jour), format = zone.format || piece.format;
   const pourRole = permis.filter(p => (PIECE_PROCEDES[p].formats[format] || [])[0] === zone.role);
   const impose = zone.etat === "piegee" ? zone.procede : pieceChoix(alea, pourRole.length ? pourRole : permis);
   // Niveau 5 : toute la famille du procédé imposé
@@ -1105,7 +1119,11 @@ function pieceTexteZone(role, d, piece, m, notes) {
       if (d.survivant) return T("{0} : {1} {2} chez les participants arrivés au bout, contre {3} au départ.", pieceCap(T(e.resultat)), fr(d.g1), ue, fr(d.g2));
       return role === "tableau" ? T("Groupe suivi : {0} · Groupe témoin : {1}", fr(d.g1), fr(d.g2)) : T("{0} : {1} {2} dans le groupe suivi, {3} dans le groupe témoin.", pieceCap(T(e.resultat)), fr(d.g1), ue, fr(d.g2));
     }
-    case "methode-comparaison": return { essai: T("Les participants ont été répartis au hasard en deux groupes, dont un groupe témoin."),
+    // Une fois « sans-aveugle » en service, l'essai honnête dit aussi ce qui le protège des attentes (pièces d'avant inchangées)
+    case "methode-comparaison": return { essai: pieceEnService("sans-aveugle", piece.jour) && !piece.libre
+      ? T("Les participants ont été répartis au hasard en deux groupes ; le groupe témoin suivait une activité semblable, sans savoir laquelle était testée.")
+      : T("Les participants ont été répartis au hasard en deux groupes, dont un groupe témoin."),
+      ouvert: T("Les participants ont été répartis au hasard en deux groupes ; le groupe témoin ne recevait rien, et chacun savait dans quel groupe il était."),
       observation: T("Étude d'observation : on a comparé ceux qui le faisaient déjà à ceux qui ne le faisaient pas."),
       avantApres: T("Mesure avant puis après, sur les mêmes participants, sans groupe de comparaison.") }[d.comparaison];
     case "methode-financeur": return d.financeur === "interesse" ? T("Étude indépendante, financée par {0}.", T(m.etude.financeur)) : T("Étude financée par un organisme public, sans lien avec {0}.", T(m.acteur));

@@ -1,6 +1,6 @@
 # « La pièce du jour » : à relire
 
-**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions ; plus rien en attente.
+**Relu par le propriétaire du site le 11 décembre 2026** (relecture déclarée) : catalogue, textes et traductions. En attente : section 11 (procédé « sans aveugle », hors service jusque-là).
 
 Pour le propriétaire. Lot P0 : le catalogue (procédés, seuils, intensités, preuves, voisins, effets, formats,
 mondes, leurres, noms inventés). Les gabarits de phrases et les phrases « ce qui sépare » s'ajoutent en P1 et P2,
@@ -307,6 +307,37 @@ Gabarits (`static/piece.js`), avec un exemple rendu :
 | reponse-2 (leurre) | {0} : ces chiffres viennent {1} ; j'aimerais les voir confirmés par un relevé indépendant. | {0}: these figures come {1}; I'd like to see them confirmed by an independent count. | |
 | reponse-3 (leurre) | {0} : je ne suis pas d'accord avec ce message : à mon avis, ça change tout. | {0}: I don't agree with this post: in my view, it changes everything. | |
 | bandeau | Le journal {0} · Notre seul compte : @{1} | News {0} · Our only account: @{1} | Le journal de la mairie · Notre seul compte : @Mairie_Infos (le compte usurpé : @Mairie_Infos_Officiel) |
+
+## 11. Procédé « sans aveugle » (11 décembre 2026) : **à relire par le propriétaire**
+
+Priorité 3, méthode scientifique (`tests/methode-scientifique-inventaire.md`, lacune 1). Hors service tant que ces
+textes ne sont pas relus : `depuis: null` dans `PIECE_PROCEDES`. Pour le mettre en service, remplacer `null` par le
+numéro du jour voulu (le lendemain de la publication ; aujourd'hui + 1 = `Math.floor(Date.now() / 864e5) + 1`) : les
+pièces d'avant ce jour ne changent pas (banc `piece-moteur`, contrôles « procédé daté »). Situations fictives, aucun
+fait chiffré : rien à sourcer. L'effet attendu (attente des participants qui se savent traités) est ce que les essais
+contrôlés contre placebo et en aveugle cherchent à neutraliser.
+
+| Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `sans-aveugle` | M | E (methode-comparaison) | 3 | la méthode dit ce que recevait le groupe témoin | le groupe témoin ne recevait rien et chacun savait son groupe | — | `sans-temoin`, `auto-selection` | non-etablie | `sans-temoin`, `correlation` | tous | — |
+
+Textes (français, puis anglais) :
+
+- Nom : « Sans placebo, chacun sait son groupe » / “No placebo, everyone knows their group”.
+- Ce qui trompe : « Qui se sait dans le groupe qui reçoit quelque chose s'attend à un effet, et cette attente suffit à
+  changer le résultat. » / “Those who know they are in the group receiving something expect an effect, and that
+  expectation alone can change the result.”
+- Zone piégée : « Les participants ont été répartis au hasard en deux groupes ; le groupe témoin ne recevait rien, et
+  chacun savait dans quel groupe il était. » / “Participants were randomly split into two groups; the control group
+  received nothing, and everyone knew which group they were in.”
+- Zone honnête, à partir de sa mise en service (avant : « …en deux groupes, dont un groupe témoin. ») : « Les
+  participants ont été répartis au hasard en deux groupes ; le groupe témoin suivait une activité semblable, sans
+  savoir laquelle était testée. » / “Participants were randomly split into two groups; the control group followed a
+  similar activity, without knowing which one was being tested.”
+
+À trancher en relisant : le nom (« Sans placebo, chacun sait son groupe ») ; le procédé vaut pour les quatre mondes
+d'étude (application de révision, infusion, club de course, tutorat), un placebo au sens strict n'existant que pour
+l'infusion : ailleurs, le témoin honnête est une « activité semblable ».
 
 ## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
 
