@@ -23,7 +23,7 @@ déjà faites sont sur la branche `correctifs-audit` (PR suivant #209).
       gardés. À expliquer dans l'article du guide sur la maîtrise si des joueurs s'en étonnent.
 - [x] 12. (11 décembre : 15 positions de plus, 10 par niveau ; banc) « Reformuler » : 5 positions par niveau, épuisées en une partie ; critère du niveau 3 (acier proche de la
       fidèle) pas tenu. Écrire 5 à 10 positions de plus par niveau, avec acier proche de la fidèle au niveau 3.
-- [ ] 13. (10 décembre : mesuré à 0,62 pour les biais et 0,82 pour les sophismes ; leurs détails les font tenir, à raccourcir seulement avec relecture) Saines encore plus longues que les fautives (probabilité 0,81) : raccourcir, ou allonger des fautives, et
+- [x] 13. (11 décembre, après relecture du propriétaire : 22 saines de sophismes raccourcies en gardant le détail qui les rend saines, français et anglais ; 0,62 pour les sophismes, 0,61 pour les biais ; test resserré à 0,65. 10 décembre : mesuré à 0,62 pour les biais et 0,82 pour les sophismes) Saines encore plus longues que les fautives (probabilité 0,81) : raccourcir, ou allonger des fautives, et
       resserrer le test de `tests/_test.html`.
 - [x] 14. Saines affaiblies : `ad-hominem` (assemblée), `couts-irrecuperables` (« que ce prix »), `illusion-controle`
       (frère qui n'a jamais joué) ; Ms/Mrs Lindqvist et builder/contractor en anglais.
