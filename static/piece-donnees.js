@@ -254,9 +254,9 @@ const PIECE_PROCEDES = {
   "conclusion-elargie": { nom: "Conclusion étendue à d'autres que les participants", famille: "M", niveau: 4, effet: "non-etablie", fiche: "sophismes:generalisation-hative", depuis: 20799,
     formats: { etude: ["conclusion", "methode-recrutement"] }, voisins: ["auto-selection", "petit-echantillon"], incompatibles: ["auto-selection"],
     trompe: "L'étude n'a suivi qu'une population ; rien ne dit que l'effet serait le même chez d'autres." },
-  // Ajouté le 11 décembre 2026 (lire une étude : taille de l'effet) : hors service (depuis null) jusqu'à la relecture
-  // de ses textes par le propriétaire (tests/piece-a-relire.md, section 13)
-  "effet-minuscule": { nom: "Effet minuscule présenté comme net", famille: "C", niveau: 4, effet: "contredite", fiche: null, depuis: null,
+  // Ajouté le 11 décembre 2026 (lire une étude : taille de l'effet) ; relu par le propriétaire le 11 décembre
+  // (tests/piece-a-relire.md, section 13) : en service le 12 décembre 2026 (jour 20799)
+  "effet-minuscule": { nom: "Effet minuscule présenté comme net", famille: "C", niveau: 4, effet: "contredite", fiche: null, depuis: 20799,
     formats: { etude: ["titre", "resultat"] }, voisins: ["relatif-sans-absolu", "moyenne-mediane"], incompatibles: ["correlation", "survivant", "sans-temoin"],
     trompe: "L'écart entre les groupes est réel mais minuscule : « nettement » ne décrit pas ce que l'étude a mesuré." },
   "survivant": { nom: "Seuls ceux qui sont restés sont comptés", famille: "M", niveau: 3, effet: "non-etablie", fiche: "biais:survivant",
