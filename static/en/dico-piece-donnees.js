@@ -310,6 +310,8 @@ EN_AJOUTER([
   ["Qui se sait dans le groupe qui reçoit quelque chose s'attend à un effet, et cette attente suffit à changer le résultat.", "Those who know they are in the group receiving something expect an effect, and that expectation alone can change the result."],
   ["Conclusion étendue à d'autres que les participants", "Conclusion extended beyond the participants"],
   ["L'étude n'a suivi qu'une population ; rien ne dit que l'effet serait le même chez d'autres.", "The study followed only one population; nothing says the effect would be the same in others."],
+  ["Effet minuscule présenté comme net", "A tiny effect presented as clear"],
+  ["L'écart entre les groupes est réel mais minuscule : « nettement » ne décrit pas ce que l'étude a mesuré.", "The gap between the groups is real but tiny: “clearly” does not describe what the study measured."],
   ["Seuls ceux qui sont restés sont comptés", "Only those who stayed are counted"],
   ["Seuls ceux qui sont restés sont comptés ; ceux qui ont abandonné auraient changé le résultat.", "Only those who stayed are counted; those who dropped out would have changed the result."],
   ["Volontaires non représentatifs", "Unrepresentative volunteers"],

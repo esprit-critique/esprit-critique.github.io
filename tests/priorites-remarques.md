@@ -42,7 +42,7 @@ environ une question saine sur huit, placée au hasard (ni position ni nombre fi
       « Empruntée » ; sources harmonisées ; pré-réfutation en procédés des pièces (tests/propositions-pre-refutation.md).
       Fait le 7 décembre 2026 : statut « Empruntée » et sources (PR #203) ; cinq procédés de pré-réfutation dans les
       pièces, relus par le propriétaire (PR #202). Fait le 10 décembre 2026 : niveaux de preuve, niveau 3 de « Qui doit
-      prouver ? » (tests/propositions-niveaux-preuve.md, contre-vérifié). Fait le 11 décembre 2026 : procédé « sans aveugle » de la pièce, construit et testé, hors service jusqu'à la relecture de ses textes (tests/piece-a-relire.md, section 11) ; « lire une étude » : procédé « conclusion élargie », de même hors service jusqu'à la relecture (section 12) ; taille de l'effet à décider.
+      prouver ? » (tests/propositions-niveaux-preuve.md, contre-vérifié). Fait le 11 décembre 2026 : procédé « sans aveugle » de la pièce, construit et testé, hors service jusqu'à la relecture de ses textes (tests/piece-a-relire.md, section 11) ; « lire une étude » : procédé « conclusion élargie », de même hors service jusqu'à la relecture (section 12) ; taille de l'effet : procédé « effet minuscule », construit le 11 décembre, hors service jusqu'à la relecture (section 13).
       Écarté : corrélation et causalité dans « Problèmes classiques » (déjà exercées par le Grand test et « Douter
       juste »).
 - [x] Désinformation et loi de Brandolini : prolonger l'existant. Fait (accord du propriétaire) : points 1 et 3 ci-dessous
