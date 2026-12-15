@@ -615,8 +615,9 @@ f.onload = async () => {
       w.eval(viderMemoire + "ecrire('memoire', memoire); ecrire('transfert', {}); ecrire('activite', [aujourdHui()])");
       await aller("fiches"); await aller("accueil");
       ok("vu ailleurs : absent sans notion bien retenue", !carteVu());
-      // Une seule notion retenue (boîte 3) : son document fautif, ou son contrôle sain, selon le jour
-      w.eval(viderMemoire + "memoire['sophismes:tu-quoque'] = { b: 3, d: aujourdHui() + 7, n: 3, j: 3 }; ecrire('memoire', memoire)");
+      // Une seule notion retenue (boîte 3) : son document fautif, ou son contrôle sain, selon le jour ; le sain est
+      // marqué déjà vu la veille, pour que le fautif vienne à coup sûr (chaque notion a son sain depuis le 15 décembre 2026)
+      w.eval(viderMemoire + "memoire['sophismes:tu-quoque'] = { b: 3, d: aujourdHui() + 7, n: 3, j: 3 }; ecrire('memoire', memoire); ecrire('transfert', { 't-tu-quoque-s': { j: aujourdHui() - 1, r: 2 } })");
       await aller("fiches"); await aller("accueil");
       const doc = w.eval("documentVuAilleurs(aujourdHui()).id"), nomTq = w.eval("INDEX.get('sophismes:tu-quoque').fiche.nom");
       const estNom = b => b.textContent.trim() === nomTq;
