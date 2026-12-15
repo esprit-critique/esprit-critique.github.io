@@ -439,6 +439,8 @@
       "In a comparison presented orally, customers mostly remember the first two products on the list and choose one of them more often."],
     parade: "Defer your judgement until you have all the elements. In an assessment, use a grid fixed in advance and evaluate the criteria separately.",
     source: "Solomon Asch (1946), experiments on impression formation (“intelligent, industrious, impulsive, critical, stubborn, envious” presented in one direction or the other).",
+    celebre: "On 16 November 2014, Poland elected its local councils with ballots in the form of a booklet: each party had its own page, in an order drawn by lot once for the whole country. The Polish People's Party (PSL), a medium-sized party, drew the first page; it won nearly 24% of the vote in the regional elections, an unexpected score that fuelled accusations of fraud. The political scientists Jarosław Flis and Marek Kaminski saw a primacy effect in it: some voters chose the first list because it came first. In the district elections held the same day, a legal technicality put another party first in just over a quarter of the districts: by comparing them, they estimated the first-place bonus at between 6 and 8.5% of all votes cast, an effect amplified, they argue, by the complexity of the vote and the booklet format.",
+    celebreSource: "Jarosław Flis and Marek M. Kaminski, “Party-related primacy effects in proportional representation systems”, Public Choice, 2022",
     distinction: "The primacy effect comes from the order of information; the halo effect, from the extension of a salient quality to other qualities."
   },
   "biais:negativite": {
@@ -1480,6 +1482,8 @@
       "“This country is rich: so each of its inhabitants must be rich.”"],
     parade: "Ask whether the property depends on how the whole is organised, or only on each element taken separately.",
     source: "Described by Aristotle in the Sophistical Refutations (chapter 4, among the fallacies dependent on language). In economics, the “paradox of thrift”, popularised by Keynes, is a classic example.",
+    celebre: "For three decades, Hong Kong, South Korea, Singapore and Taiwan developed at great speed by exporting large quantities of manufactured goods to developed countries. Some then advised all developing countries to follow their example. In 1982, the economist William Cline calculated what would have happened if they had all exported as much, allowing for differences in size and income: in 1976, they would have supplied 61% of the developed countries' manufactured imports, instead of 17%, enough to provoke protectionist reactions. Those who share his view call this a fallacy of composition, reports the economist Jörg Mayer, of UNCTAD: what works for one small exporter acting alone does not necessarily work for all at once. Cline's calculation is still debated.",
+    celebreSource: "Jörg Mayer, “The Fallacy of Composition: A Review of the Literature”, UNCTAD, 2003; William R. Cline, “Can the East Asian model of development be generalized?”, World Development, 1982",
     distinction: "Composition transfers a property from the parts to the whole; equivocation plays on two senses of the same word."
   },
   "sophismes:cherry-picking": {

@@ -589,6 +589,9 @@ const BIAIS = [
       "Dans un comparatif présenté oralement, les clients retiennent surtout les deux premiers produits de la liste et choisissent plus souvent l'un d'eux."],
     parade: "Différer son jugement jusqu'à avoir l'ensemble des éléments. Dans une évaluation, utiliser une grille fixée à l'avance et évaluer les critères séparément.",
     source: "Solomon Asch (1946), expériences sur la formation des impressions (« intelligent, travailleur, impulsif, critique, têtu, envieux » présentés dans un sens ou dans l'autre).",
+    // Cas et source contre-vérifiés le 15 décembre 2026 : tests/propositions-cas-celebres-12.md
+    celebre: "Le 16 novembre 2014, la Pologne élit ses conseils locaux avec des bulletins en forme de cahier : chaque parti a sa page, dans un ordre tiré au sort une fois pour tout le pays. Le Parti paysan polonais (PSL), de taille moyenne, tire la première page ; il obtient près de 24 % des voix aux élections régionales, un score inattendu qui nourrit des accusations de fraude. Les politistes Jarosław Flis et Marek Kaminski y voient un effet de primauté : des électeurs choisissent la première liste parce qu'elle vient en premier. Aux élections de district du même jour, une particularité juridique place un autre parti en tête dans un peu plus d'un quart des districts : en comparant, ils estiment le bonus de la première place entre 6 et 8,5 % de l'ensemble des voix, un effet amplifié selon eux par la complexité du vote et le format en cahier.",
+    celebreSource: "Jarosław Flis et Marek M. Kaminski, « Party-related primacy effects in proportional representation systems », Public Choice, 2022",
     distinction: ["biais:halo", "L'effet de primauté tient à l'ordre des informations ; l'effet de halo, à l'extension d'une qualité saillante à d'autres qualités."],
     lies: ["biais:ancrage", "biais:halo", "biais:pic-fin"]
   },
@@ -1926,6 +1929,9 @@ const SOPHISMES = [
       "« Ce pays est riche : chacun de ses habitants doit donc être riche. »"],
     parade: "Se demander si la propriété dépend de l'organisation de l'ensemble, ou seulement de chaque élément pris séparément.",
     source: "Décrit par Aristote dans les Réfutations sophistiques (chapitre 4, parmi les sophismes liés au langage). En économie, le « paradoxe de l'épargne », popularisé par Keynes, en est un exemple classique.",
+    // Cas et source contre-vérifiés le 15 décembre 2026 : tests/propositions-cas-celebres-12.md
+    celebre: "Pendant trois décennies, Hong Kong, la Corée du Sud, Singapour et Taïwan se développent à grande vitesse en exportant massivement des produits manufacturés vers les pays développés. Certains conseillent alors à tous les pays en développement de les imiter. En 1982, l'économiste William Cline calcule ce qui se serait passé si tous avaient exporté autant, à taille et à revenu comparables : en 1976, ils auraient fourni 61 % des importations de produits manufacturés des pays développés, au lieu de 17 %, de quoi provoquer des réactions protectionnistes. Ceux qui partagent son avis y voient un sophisme de composition, rapporte l'économiste Jörg Mayer, de la CNUCED : ce qui réussit à un petit exportateur isolé ne réussit pas forcément à tous à la fois. Le calcul de Cline reste discuté.",
+    celebreSource: "Jörg Mayer, « The Fallacy of Composition: A Review of the Literature », CNUCED, 2003 ; William R. Cline, « Can the East Asian model of development be generalized? », World Development, 1982",
     distinction: ["sophismes:equivoque", "La composition transfère une propriété des parties au tout ; l'équivoque joue sur deux sens d'un même mot."],
     lies: ["sophismes:equivoque", "sophismes:fausse-analogie"]
   },
