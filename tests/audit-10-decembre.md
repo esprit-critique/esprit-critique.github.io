@@ -54,10 +54,10 @@ l'agent, résumé ici).
 - [x] S6. Service worker : cache sans limite (une entrée par variante d'adresse, `?q=…`). Clé `origin + pathname`.
 - [x] S7. Synchronisation : la version qui refuse un retour en arrière vient du serveur en clair. La mettre dans le
       contenu chiffré (ou la donnée associée), ou reformuler `SECURITE.md`.
-- [x] S8 (noté dans SECURITE.md ; réglages GitHub au propriétaire). Origine partagée `esprit-critique.github.io` : ne jamais publier un autre dépôt de l'organisation sur Pages ;
+- [x] S8 (noté dans SECURITE.md ; 16 décembre : double authentification exigée et création de Pages par les membres désactivée, lus par l'API). Origine partagée `esprit-critique.github.io` : ne jamais publier un autre dépôt de l'organisation sur Pages ;
       désactiver `members_can_create_pages` ; exiger la double authentification. À noter dans `SECURITE.md`.
 - [x] S9. Pages statiques encadrables (pas d'`app.js`) : impact faible, à noter dans `SECURITE.md`.
-- [ ] S10. Activer les mises à jour de sécurité Dependabot.
+- [x] S10. (16 décembre : alertes et correctifs automatiques actifs, lus par l'API) Activer les mises à jour de sécurité Dependabot.
 
 ## Version anglaise
 
