@@ -13,14 +13,14 @@ const MAITRISE_JEUX = {
   monde: ["monde", "note", 1 / 3],   // trois réponses par question (les 151 de MONDE ; 0,25 avant l'audit du 10 décembre 2026)
   mortalite: ["monde", "note", 0.5],   // deux causes de décès comparées
   pays: ["monde", "note", 0.5],   // duels entre deux pays
-  nord: ["monde", "note", 0],   // position estimée librement sur une carte
+  nord: ["monde", "note", 0.5],   // paires (niveaux 1-2) et classements notés en paires concordantes (3-5) : 0,5 au hasard (0 avant l'audit des motifs du 16 décembre 2026)
   grandeurs: ["monde", "note", 0.25],   // ordres de grandeur, quatre propositions
   chronologie: ["monde", "note", 0.5],   // lequel est venu en premier
   "vrai-faux": ["confiance", "note", 0.5],   // vrai ou faux
   intervalles: ["confiance", "note", 0],   // fourchettes libres
   ancre: ["confiance", "mesure", 0],   // effet d'ancrage (ancrages)
   foule: ["confiance", "note", 0],   // estimations libres
-  comprendre: ["confiance", "note", 0],   // auto-évaluation avant et après explication
+  comprendre: ["confiance", "note", 0.25],   // questions à quatre options après l'explication (0 avant l'audit des motifs du 16 décembre 2026)
   carnet: ["confiance", "aucun", 0],   // outil personnel : l'issue est indiquée par le joueur, invérifiable (audit de 2026)
   decision: ["confiance", "aucun", 0],   // décision guidée : pas de bonne réponse
   "avant-apres": ["confiance", "aucun", 0],   // bilan en deux formes, à faire une fois
@@ -30,7 +30,7 @@ const MAITRISE_JEUX = {
   "ecrire-hasard": ["perception", "aucun", 0],   // imiter le hasard : un profil, pas un score
   imprevisible: ["perception", "aucun", 0],   // contre une machine : son score dépend d'elle autant que du joueur
   correlation: ["perception", "note", 0.25],   // estimer une corrélation parmi quatre
-  graphiques: ["perception", "note", 0.25],   // repérer le piège parmi plusieurs
+  graphiques: ["perception", "note", [1 / 3, 1 / 3, 0.275, 0.223, 0.078]],   // par niveau : trois options (1-2), puis des doubles « deux parmi cinq » (3), nommer un ou plusieurs procédés (4-5) ; calculé sur les questions posées (audit des motifs du 16 décembre 2026)
   crt: ["raisonner", "note", 0],   // réponse libre
   wason: ["raisonner", "note", 0],   // choix de cartes combinatoire
   "regle-246": ["raisonner", "aucun", 0],   // expérience de découverte
@@ -44,7 +44,7 @@ const MAITRISE_JEUX = {
   moniteur: ["raisonner", "aucun", 0],   // expérience de la régression vers la moyenne
   etudes: ["raisonner", "aucun", 0],   // comparaison de deux études : un jugement, pas un score
   plusieurs: ["raisonner", "aucun", 0],   // jeu à plusieurs sur un même téléphone
-  wald: ["raisonner", "note", 0.5],   // où renforcer l'avion
+  wald: ["raisonner", "note", 1 / 3],   // trois options par question (0,5 avant l'audit des motifs du 16 décembre 2026)
   fabriquer: ["raisonner", "aucun", 0],   // fabriquer un résultat : expérience
   "douter-juste": ["raisonner", "note", 0.5],   // douter juste, deux réponses
   // Quatre statuts, mais 3 sur 8 au plus pour chacun (experiences.js) : la meilleure réponse fixe obtient 3/8
@@ -59,7 +59,7 @@ const MAITRISE_JEUX = {
   bingo: ["debattre", "aucun", 0],   // bingo à imprimer
   "qui-prouve": ["debattre", "note", 0.25],   // qui doit prouver : quatre réponses (0,5 avant l'audit, trop sévère)
   pyramide: ["debattre", "note", 0.14],   // sept niveaux du désaccord
-  demonter: ["debattre", "note", 0.25],   // rôle de chaque phrase
+  demonter: ["debattre", "note", 0.3],   // rôle de chaque phrase : « toujours Raison » fait 7 sur 23 (0,25 avant l'audit des motifs du 16 décembre 2026)
   laterale: ["debattre", "note", 0.33],   // quelle source est fiable
   hameconnage: ["debattre", "note", 0.5],   // arnaque ou vrai message (section « Se protéger en ligne », rattachée à débattre)
   "mots-de-passe": ["raisonner", "note", 0.5],   // le plus solide de deux (section « Se protéger en ligne », rattachée à raisonner)
