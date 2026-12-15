@@ -258,7 +258,7 @@ const PIECE_PROCEDES = {
   // (tests/piece-a-relire.md, section 13) : en service le 12 décembre 2026 (jour 20799)
   "effet-minuscule": { nom: "Effet minuscule présenté comme net", famille: "C", niveau: 4, effet: "contredite", fiche: null, depuis: 20799,
     formats: { etude: ["titre", "resultat"] }, voisins: ["relatif-sans-absolu", "moyenne-mediane"], incompatibles: ["correlation", "survivant", "sans-temoin"],
-    trompe: "L'écart entre les groupes est réel mais minuscule : « nettement » ne décrit pas ce que l'étude a mesuré." },
+    trompe: "L'écart entre les groupes est minuscule : « nettement » ne décrit pas ce que l'étude a mesuré." },
   "survivant": { nom: "Seuls ceux qui sont restés sont comptés", famille: "M", niveau: 3, effet: "non-etablie", fiche: "biais:survivant",
     formats: { etude: ["resultat", "methode-effectif"] }, voisins: ["auto-selection", "petit-echantillon"], incompatibles: ["petit-echantillon"],
     intensites: { forte: 0.6, moyenne: 0.45, faible: 0.3 },

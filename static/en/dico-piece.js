@@ -94,6 +94,7 @@ EN_AJOUTER([
   ["Enquête réalisée en {0}.", "Survey carried out in {0}."],
   ["Questionnaire en ligne, rempli par des volontaires.", "Online questionnaire, filled in by volunteers."],
   ["Échantillon tiré au sort parmi {0}.", "Random sample drawn from {0}."],
+  ["Échantillon tiré au sort parmi les {0}.", "Random sample drawn from {0}."],
   ["{0} partages", "{0} shares"],
   ["@{0}, {1} : les chiffres tiennent, mais il faudra du recul pour juger.", "@{0}, {1}: the figures hold up, but it will take time to judge."],
   ["{0} : et en plus, depuis {1}, {2} : tout a changé du jour au lendemain. Je le répète : un échec complet !", "{0}: and what's more, since {1}, {2}: everything changed overnight. I'll say it again: a complete failure!"],
