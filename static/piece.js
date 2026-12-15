@@ -1127,7 +1127,12 @@ function pieceTexteZone(role, d, piece, m, notes) {
       return T("{0} participants au départ, suivis pendant {1} semaines ; {2} sont allés jusqu'au bout.", fr(d.effectif.n), d.semaines, fr(d.finis));
     }
     case "fiche-dates": return T("Enquête réalisée en {0}.", moisAnnee(-14));
-    case "fiche-recueil": case "methode-recrutement": return d.recrutement === "volontaires" ? T("Questionnaire en ligne, rempli par des volontaires.") : T("Échantillon tiré au sort parmi {0}.", T(m.population));
+    // Une étude tire ses participants parmi ceux que nomme sa conclusion honnête (« chez les lycéens ») : tirés « parmi les
+    // familles » ou « parmi les clients », la conclusion honnête s'étendait déjà au-delà, comme le procédé « conclusion
+    // élargie » (audit de cohérence du 16 décembre 2026)
+    case "methode-recrutement": if (d.recrutement !== "volontaires") return T("Échantillon tiré au sort parmi les {0}.", T(m.etude.participants));
+    // falls through
+    case "fiche-recueil": return d.recrutement === "volontaires" ? T("Questionnaire en ligne, rempli par des volontaires.") : T("Échantillon tiré au sort parmi {0}.", T(m.population));
     case "compte": return "@" + d.compte;
     case "partages": return T("{0} partages", fr(d.partages));
     case "reponse": case "reponse-2": case "reponse-3": {
