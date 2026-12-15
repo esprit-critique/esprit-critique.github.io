@@ -135,6 +135,10 @@ sources, pas même sans la proportion, car l'attribution elle-même n'est pas lu
   sur dix. » Source à noter : Aaronson, *Quantum Computing Since Democritus*, Cambridge University Press, 2013,
   chap. 19 « Free will ».
 
+Réexaminé le 15 décembre 2026 : lec18.html lu de première main (HTTP 200) ; le passage concorde avec la copie de
+Nick Merrill (« about 70% », « between 70% and 80% »). Texte prêt intégré, complété d'une réserve (anecdote, autres
+joueurs, autre programme), aux niveaux gauche-droite (`static/devin-interface.js`).
+
 ### cachette-rth-1996
 
 Texte proposé (explication, niveau 3) :

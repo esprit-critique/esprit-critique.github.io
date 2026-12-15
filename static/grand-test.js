@@ -886,7 +886,9 @@ const GENERATEURS_GT = {
     return {
       type: "qcm",
       texte: "On compare quatre " + pluriel + " : voici leurs mesures.",
-      question: "Laquelle de ces quatre mesures est la plus grande ?",
+      // Le verbe de la surface (« dure le plus longtemps », « contient le plus ») : « la plus grande » allait mal aux durées
+      // et aux volumes (tests/clarte-ateliers.md, 3.11) ; les noms féminins sont ceux dont le verbe ne porte pas le genre
+      question: (/\bla plus\b/.test(verbe) || ["bouteille", "carafe", "gourde", "répétition"].includes(objet) ? "Laquelle" : "Lequel") + " " + verbe + " ?",
       choix: ordre.map(k => texteOpt(options[k])),
       juste: 0, leurre: 1, valeurs: {},
       explication: "Il faut tout convertir dans la même unité avant de comparer : le plus grand nombre n'est pas forcément la plus grande quantité. Ici, " + texteOpt(options[juste]) + " l'emporte. " + texteOpt(options[leurre]) + " affiche le plus grand nombre, dans une unité plus petite."

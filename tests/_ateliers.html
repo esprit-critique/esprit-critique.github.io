@@ -544,6 +544,11 @@ f.onload = async () => {
       const fideleProche = R.filter(r => ["paille", "acier", "hors"].every(k => jac(r.position, r.fidele) > jac(r.position, r[k]))).length;
       ok("reformuler : au moins dix positions par niveau", parNiveau.every(n => n >= 10), parNiveau.join(" / "));
       ok("reformuler : la fidèle est la plus proche en mots de la position dans moins d'un tiers des cas", fideleProche < R.length / 3, fideleProche + " sur " + R.length);
+      // Motif n° 8, suite (15 décembre 2026) : l'acier était la 2e plus longue 17 fois sur 30 ; aucun rang de longueur ne
+      // doit dépasser un tiers des positions
+      const rangsAcier = [0, 0, 0, 0];
+      R.forEach(r => rangsAcier[["fidele", "paille", "hors"].filter(k => r[k].length > r.acier.length).length]++);
+      ok("reformuler : la version d'acier n'a aucun rang de longueur dans plus d'un tiers des cas", rangsAcier.every(n => n <= R.length / 3), rangsAcier.join(" / "));
     }
     w.localStorage.setItem("niveaux", JSON.stringify({ reformuler: { niveau: 3, mode: "choisi" } }));
     w.localStorage.removeItem("vus");
