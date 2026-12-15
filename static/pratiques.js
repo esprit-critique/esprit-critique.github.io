@@ -651,10 +651,12 @@ const PREUVES = [
     a: "Une revue systématique de vingt essais, dont les résultats divergent fortement sans explication.",
     b: "Un seul petit essai, ouvert, sans groupe placebo.",
     explication: "La revue pèse un peu plus que l'essai, mais ses résultats divergent sans explication ; l'essai, ouvert et sans placebo, ne compare rien de sûr. Aucune ne permet de conclure." },
+  // Audit de cohérence du 16 décembre 2026 : l'explication disait que la cohorte « ne suffit pas » à établir l'effet,
+  // ce qui, selon CONSIGNE_POIDS, appelait « Aucune ne permet de conclure » ; elle dit désormais pourquoi elle tranche
   { id: "ecrans", sujet: "Les écrans le soir réduisent-ils le sommeil des adolescents ?", reponse: 0,
     a: "Une grande cohorte suivie trois ans, qui tient compte des horaires et du milieu familial.",
     b: "Une enquête d'un jour auprès de 200 adolescents volontaires.",
-    explication: "Même sans tirage au sort, une cohorte suivie dans le temps, qui tient compte des principaux facteurs, pèse plus qu'une photographie d'un jour sur des volontaires. Elle ne suffit pas pour autant à établir un effet des écrans." }
+    explication: "Même sans tirage au sort, une cohorte suivie dans le temps, qui tient compte des principaux facteurs, pèse plus qu'une photographie d'un jour sur des volontaires. Elle permet une conclusion provisoire, à confirmer par d'autres études : assez pour trancher, pas pour clore la question." }
 ];
 
 // ===================== La pyramide du désaccord =====================
