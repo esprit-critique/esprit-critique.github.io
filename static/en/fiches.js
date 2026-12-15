@@ -152,7 +152,7 @@
     distinction: "Base rate neglect is the general error; the prosecutor’s fallacy is its courtroom form, which consists of inverting a conditional probability."
   },
   "biais:simpson": {
-    saine: { cas: "A journalist notes that the average salary of women in a company is lower than that of men. Before drawing any conclusion about pay for the same job, the journalist compares salaries department by department.",
+    saine: { cas: "A journalist notes that the average salary of women in a company is lower than that of men. Before drawing any conclusion about pay for the same job, the journalist compares salaries job by job.",
       explication: "An overall average can hide, or even reverse, what happens within each group, so the journalist looks at the groups before concluding. Simpson’s paradox traps whoever draws a job-by-job conclusion from the overall average alone." },
     nom: "Simpson’s paradox",
     autresNoms: "Yule-Simpson effect, Paradoxe de Simpson",
@@ -935,7 +935,7 @@
     distinction: "The bias blind spot concerns awareness of one’s own biases; the Dunning-Kruger effect, the assessment of one’s competence in a field."
   },
   "biais:surprecision": {
-    saine: { cas: "A project manager says he is 90% sure that the final cost will be between €90,000 and €150,000: his past projects have often gone over budget.",
+    saine: { cas: "A project manager says he is 90% sure that the final cost, budgeted at €100,000, will be between €90,000 and €150,000: his past projects went over budget by 0 to 40%.",
       explication: "His range is wide enough to allow for what escaped him in the past, as 90% certainty requires. Overprecision would have had him give far too narrow a margin." },
     nom: "Overprecision",
     autresNoms: "Overconfidence in one’s estimates, Excès de précision",
@@ -1124,7 +1124,7 @@
     distinction: "The slippery slope predicts a chain of consequences in order to reject a measure; the appeal to consequences rejects a claim because its consequences would be unpleasant, without discussing the evidence."
   },
   "sophismes:genetique": {
-    saine: { cas: "“The rule against ending a sentence with a preposition was laid down in the seventeenth century; today it removes no ambiguity at all: it can be relaxed.”",
+    saine: { cas: "“This agreement rule was laid down in the seventeenth century; today it removes no ambiguity at all: it can be simplified.”",
       explication: "The rule’s origin is mentioned, but the conclusion rests on what it contributes today. The genetic fallacy would have meant judging it absurd because of who created it or why." },
     nom: "Genetic fallacy",
     autresNoms: "Sophisme génétique",
@@ -1900,7 +1900,7 @@
     "t-couts": ["Message in the family group chat", "We’re not cancelling the ski trip: Dad may have his leg in a cast and there’s hardly any snow, but the chalet cost us €1,200, non-refundable. Cancelling would be throwing that money away.", "The €1,200 is gone whether the family goes or not: only the coming week matters. Using it as a reason to go anyway is the sunk cost trap."],
     "t-couts-s": ["Message in the family group chat", "Dad has his leg in a cast and there’s hardly any snow: we’re cancelling the ski trip. The €1,200 for the chalet is lost either way, so let’s stay here and do something we’ll really enjoy.", "The decision looks at the week ahead, and the money already lost does not weigh on it: nothing is wrong."],
     "t-survivant": ["Post on a professional network", "Every founder I admire dropped out of university to start their company. The message is clear: studying holds back the entrepreneurial spirit. Dare to leave!", "We only admire those who succeeded; those who dropped out and failed appear on no list. Drawing a conclusion from the winners alone is survivorship bias."],
-    "t-survivant-s": ["Message from the delivery team manager", "To choose the bike model for the whole team, I asked the repairer for the breakdowns of every bike we’ve bought in the last three years, including the ones we scrapped. Model B breaks down the least: we’re going with that one.", "The record also counts the scrapped bikes, not just the ones still on the road: the comparison doesn’t keep only the survivors. Nothing is wrong."],
+    "t-survivant-s": ["Message from the delivery team manager", "To choose the bike model for the whole team, I asked the repairer for the breakdowns of every bike we’ve bought in the last three years, including the ones we scrapped. Model B breaks down the least per bike: we’re going with that one.", "The record also counts the scrapped bikes, not just the ones still on the road: the comparison doesn’t keep only the survivors. Nothing is wrong."],
     "t-confirmation": ["Message from a friend", "Before buying this magnesium supplement, I did my research: I searched “benefits of marine magnesium” and read the first ten articles. All positive! Ordering now.", "The search itself could only find favourable arguments: it asked for “benefits”. Looking for what confirms without looking for what would contradict is confirmation bias."],
     "t-confirmation-s": ["Message from a friend", "Before buying this air purifier, I read the one- and two-star reviews as carefully as the others, and searched “air purifier useless”. The complaints are mostly about the noise, and noise doesn’t bother me. I’m getting it.", "Your friend looked for what might change her mind, not just for what suits her, and weighed the criticisms she found: nothing is wrong."],
     "t-taux-base": ["Message from a neighbour", "The burglar wore a black hoodie and a backpack, just like the young man at number 12 who comes home late. The description fits perfectly: it must be him.", "Hundreds of people in the neighbourhood wear a hoodie and a backpack: such a common resemblance points to almost anyone. Forgetting how many people fit the description is base rate neglect."],

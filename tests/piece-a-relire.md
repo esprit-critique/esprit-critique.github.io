@@ -361,7 +361,8 @@ Textes (français, puis anglais) :
   “all pupils, from primary school to university” ; infusion, « tout le monde, enfants compris » / “everyone, children
   included” ; course, « tous les sportifs, quel que soit leur sport » / “all athletes, whatever their sport”.
 
-À trancher en relisant : au monde « lycee », le recrutement dit « tiré au sort parmi les familles », preuve moins nette
+Réglé le 16 décembre 2026 (audit de cohérence) : le recrutement d'une étude nomme désormais ses participants (« tiré au sort
+parmi les lycéens »), comme la conclusion honnête. Note d'origine : au monde « lycee », le recrutement dit « tiré au sort parmi les familles », preuve moins nette
 que « parmi les lycéens » ; un champ de recrutement propre à l'étude la rendrait plus claire.
 
 ## 13. Procédé « effet minuscule » (11 décembre 2026) : relu par le propriétaire le 11 décembre 2026, en service le 12 (jour 20799)
