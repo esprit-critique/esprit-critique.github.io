@@ -180,12 +180,8 @@ Voir `tests/propositions-etymologies.md`. À reprendre quand une source sérieus
 Contre-vérification par l'agent `verificateur-sources` (détail dans `tests/propositions-imprevisible.md`, section
 « Écartés ») : sources primaires inaccessibles depuis la session (hôtes refusés), aucune seconde source sérieuse lue.
 Rien n'en est affiché ; l'atelier s'en passe.
-- L'« oracle d'Aaronson » : programme qui devine la prochaine touche (F ou D) d'après les précédentes, juste « about
-  70% » des fois selon une copie non officielle du passage. À lire : Scott Aaronson, *Quantum Computing Since
-  Democritus*, Cambridge University Press, 2013, chapitre 19 « Free will » (p. 290-306,
-  doi:10.1017/CBO9780511979309.020), ou https://www.scottaaronson.com/democritus/lec18.html. Texte prêt dans le fichier
-  de propositions. Attention : ce chiffre côtoierait le score de la machine du site (58 à 60 % pour un joueur simulé
-  ordinaire), ce que le texte devrait expliquer (autre jeu, autres joueurs).
+- L'« oracle d'Aaronson » : lu sur la source primaire le 15 décembre 2026 (scottaaronson.com/democritus/lec18.html :
+  « about 70% », puis « between 70% and 80% » dans son cours) ; affiché aux niveaux 1 et 4, sous « Pour aller plus loin ».
 - Cache-cache de Rubinstein, Tversky et Heller (« Naive Strategies in Competitive Games », Springer, 1997, p. 394-402) :
   évitement des cases des bouts parmi quatre cases en ligne, non vu dans une source lue (les extraits disent seulement
   que la case centrale distinctive est la plus choisie). À lire : le chapitre, ou Crawford et Iriberri, *American
