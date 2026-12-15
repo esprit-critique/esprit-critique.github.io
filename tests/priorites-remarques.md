@@ -176,3 +176,10 @@ service) ; densité des pages : un audit, avec des coupes proposées, rien chang
      3.11 (verbe de la question `b-unites` selon la surface, changement du générateur), 3.14 (« l'écart réel est donné
      ailleurs » : zone variable).
   6. Facultatif : plus de documents « Vu ailleurs » ; nouveau lot de cas célèbres variés.
+
+- 15 décembre 2026 (branche `restes-15-decembre`). Fait : motif 8 (rangs de longueur de l'acier équilibrés, français
+  et anglais, banc) ; clarté 3.11 (la question `b-unites` reprend le verbe de la surface) ; « Vu ailleurs » : 16
+  documents sains de plus, 24 sains pour 24 fautifs (motif 5) ; « Imprévisible ? » : programme d'Aaronson, lu sur ses
+  notes de cours (lec18.html, de nouveau joignable), affiché aux niveaux gauche-droite. Reste ouvert : S10 et S8
+  (propriétaire) ; Cloudflare Web Analytics (reporté) ; motif 9 (relecture de nouveaux procédés) ; clarté 3.6 et 3.14
+  (choix gardés) ; cas célèbres variés (facultatif).
