@@ -21,6 +21,7 @@ function jeuxDuMelange() {
 }
 // Une partie : vingt questions répondues (les questions passées ne comptent pas), puis le bilan par catégorie
 const MELANGE_LONGUEUR = 20;
+const MELANGE_PASSES = 3;
 
 // Tire un jeu au hasard, différent du précédent
 function jeuAuHasard() {
@@ -47,8 +48,12 @@ function questionMelangee(zone) {
   const jeuZone = el("div", "melange-question");
   partie.appendChild(jeuZone);
   // « Passer cette question » : avant d'avoir répondu seulement, sans pénalité, avec une nouvelle question d'un autre jeu
-  const passer = el("button", "bouton secondaire melange-passer", "Passer cette question");
+  // Trois passes par partie : illimitées et gratuites, elles laissaient garder les seules questions qu'on sait réussir
+  // (20 sur 20 par construction ; audit des motifs du 16 décembre 2026, n° 4)
+  const restantes = MELANGE_PASSES - melange.passees;
+  const passer = el("button", "bouton secondaire melange-passer", restantes > 0 ? T(restantes > 1 ? "Passer cette question ({0} passes restantes)" : "Passer cette question (dernière passe)", restantes) : "Plus de passe pour cette partie");
   passer.type = "button";
+  passer.disabled = restantes <= 0;
   passer.dataset.tirer = "1";
   passer.addEventListener("click", () => {
     ecrire("vus", vusAvant);

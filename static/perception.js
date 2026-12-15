@@ -108,7 +108,11 @@ JEUX.push(
         curseur.max = 1000;
         curseur.value = Math.round(150 + Math.random() * 700);
         curseur.setAttribute("aria-label", "Taille de l'élément réglable");
-        const appliquer = () => figure.regler(curseur.value / 1000);
+        // Échelle décalée au hasard à chaque figure : la bonne position du curseur changeait sinon jamais (Jastrow et
+        // contraste juste au milieu), et on « réussissait » sans regarder (audit des motifs du 16 décembre 2026, n° 9).
+        // Les positions justes (0,33 à 0,70) restent dans la course [décalage, décalage + 0,8]
+        const decalage = Math.random() * 0.2;
+        const appliquer = () => figure.regler(decalage + 0.8 * curseur.value / 1000);
         curseur.addEventListener("input", appliquer);
         appliquer();
         zone.appendChild(curseurAvecBoutons(curseur, 4));
@@ -1075,6 +1079,10 @@ const PIEGES_GRAPHIQUES = [
       };
     }
   },
+  // Audit des motifs du 16 décembre 2026 (n° 5) : la bonne réponse était la plus courte des trois pour « cumul »,
+  // « points-pourcentage », « risque-relatif » et « nombres-bruts » (« la plus courte » gagnait 49 à 56 % des fois) ; elle est
+  // désormais la plus courte pour 6 pièges sur 11, la moyenne pour 2, la plus longue pour 3 (les nombres tirés
+  // changent les longueurs : mesuré sur les tirages, aucune des trois ne dépasse 42 % ; elles faisaient jusqu'à 56 %)
   {
     id: "cumul",
     creer() {
@@ -1088,7 +1096,7 @@ const PIEGES_GRAPHIQUES = [
         trompeur: () => grapheCourbe([{ points: cumul.map((c, k) => [2018 + k, c]) }], 2018, 2025, 0, max, { etiquettesX: [2018, 2021, 2025] }),
         honnete: () => grapheBarres(annuel.map((a, k) => ({ libelle: String(2018 + k).slice(2), valeur: a, forte: k === 7 })), 0, Math.ceil(annuel[0] / 50) * 50, { pas: Math.ceil(annuel[0] / 50) * 50 / 4 }),
         question: "Les ventes annuelles sont-elles en hausse ?",
-        options: ["Oui, nettement : la courbe ne cesse de monter", "Non, elles baissent chaque année", "On ne peut pas le savoir sans autre source"],
+        options: ["Oui, nettement : la courbe ne cesse de monter", "Non : chaque année, elles reculent par rapport à la précédente", "On ne peut pas le savoir sans autre source"],
         juste: 1,
         piege: "Une courbe de cumul monte toujours, même quand chaque année est moins bonne que la précédente.",
         procedes: [3],
@@ -1138,7 +1146,7 @@ const PIEGES_GRAPHIQUES = [
         trompeur: () => grapheBarres([{ libelle: "2024", valeur: t1 }, { libelle: "2025", valeur: t2, forte: true }], 0, 10, { unite: PC, pas: 2.5 }),
         honnete: null,
         question: T("Le taux passe de {0} % à {1} %. De combien a-t-il augmenté ?", t1, t2),
-        options: [T("De {0} %, l'écart entre les deux taux", t2 - t1), t2 - t1 > 1 ? T("De {0} points, soit +{1} %", t2 - t1, relatif) : T("De {0} point, soit +{1} %", t2 - t1, relatif), T("De {0} points, d'après la hauteur des barres", relatif)],
+        options: [T("De {0} %, tout simplement", t2 - t1), t2 - t1 > 1 ? T("De {0} points, soit une hausse de {1} %", t2 - t1, relatif) : T("De {0} point, soit une hausse de {1} %", t2 - t1, relatif), T("De {0} points, d'après la hauteur des barres", relatif)],
         juste: 1,
         piege: "Il faut distinguer points de pourcentage et pourcentage.",
         procedes: [6],
@@ -1184,7 +1192,7 @@ const PIEGES_GRAPHIQUES = [
         trompeur: () => grapheCourbe([{ points }], 2014, 2025, ymin, ymax, { inverse: true, etiquettesX: [2014, 2019, 2025] }),
         honnete: () => grapheCourbe([{ points }], 2014, 2025, ymin, ymax, { etiquettesX: [2014, 2019, 2025] }),
         question: "Depuis 2019, le nombre d'accidents a-t-il augmenté ou diminué ?",
-        options: ["Il a diminué", "Il a augmenté", "Il est resté stable"],
+        options: ["Il a nettement diminué", "Il a augmenté", "Il est resté stable"],
         juste: 1,
         piege: "L'axe vertical est inversé : les valeurs augmentent vers le bas.",
         procedes: [5], toleres: [0],
@@ -1203,7 +1211,7 @@ const PIEGES_GRAPHIQUES = [
         honnete: () => grilleRisque(base, base * 2),
         legende: "Risque relatif (base 1 sans le médicament). Données fictives.",
         question: T("Sans le médicament, {0} cas pour 10 000 personnes en un an ; avec le médicament, {1} cas. Sur 10 000 personnes traitées pendant un an, combien de cas supplémentaires ?", base, base * 2),
-        options: [String(base), String(base * 100), "5 000"],
+        options: [String(base), String(base * 100), String(base * 2)],
         juste: 0,
         piege: "« Doubler » un risque très faible le laisse très faible.",
         procedes: [7],
@@ -1222,7 +1230,7 @@ const PIEGES_GRAPHIQUES = [
         honnete: () => grapheBidons(v1, false),
         legende: T("À gauche : {0} millions de litres. À droite : {1} millions. Données fictives.", v1, 2 * v1),
         question: "Ce dessin représente-t-il fidèlement le rapport entre les deux productions ?",
-        options: ["Oui", "Non : il l'exagère", "Non : il le minimise"],
+        options: ["Oui, il le représente fidèlement", "Non : il l'exagère", "Non : il le minimise"],
         juste: 1,
         piege: "La production double, mais le bidon est agrandi dans les deux dimensions : sa surface est multipliée par quatre.",
         procedes: [8],
@@ -1268,7 +1276,7 @@ const PIEGES_GRAPHIQUES = [
         trompeur: () => grapheBarres(villes.map(([n], k) => ({ libelle: n.slice(0, 5) + ".", valeur: nombres[k], forte: k === 0 })), 0, max, { pas: max / 4 }),
         honnete: () => grapheBarres(villes.map(([n], k) => ({ libelle: n.slice(0, 5) + ".", valeur: taux[k], forte: k === 2 })), 0, maxTaux, { pas: 2 }),
         question: "Dans quelle ville un habitant a-t-il le plus de risques d'avoir un accident ?",
-        options: ["À Grandville, qui compte de loin le plus d'accidents", "À Petitbois, une fois rapportés aux habitants", "À Moyenbourg, qui se situe entre les deux autres"],
+        options: ["À Grandville, qui compte de loin le plus d'accidents", "À Petitbois, une fois les accidents rapportés au nombre d'habitants", "À Moyenbourg, qui se situe entre les deux autres"],
         juste: 1,
         piege: "Le graphique compte les accidents sans les rapporter au nombre d'habitants.",
         procedes: [10],

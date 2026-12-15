@@ -499,7 +499,8 @@ f.onload = async () => {
     const finiRep4 = await jouer("#tests/reparer");
     ok("réparer niveau 4 : partie jusqu'au bilan", finiRep4 && textesSuspects().length === 0, textesSuspects().join());
     // « Changer d'avis » (variante de « Réparer », raisonnement ouvert) : thèses liées à des arguments existants, et une
-    // partie où l'on ne bouge jamais : les sophismes sont bien tenus, les arguments solides manqués (6 sur 9)
+    // partie où l'on ne bouge jamais : chaque thèse est manquée (0 sur 3) ; notée par thèse depuis l'audit des motifs du
+    // 16 décembre 2026 (ne jamais bouger donnait 6 sur 9 au curseur au milieu, 8 sur 9 au bout)
     const CA = w.eval("CHANGER_AVIS"), REPA = w.eval("REPARATIONS");
     ok("changer d'avis : chaque thèse renvoie à un argument de « Réparer », sens ±1, au moins trois contredites",
       CA.every(([k, t, sens]) => REPA.some(x => (x.id || x.s) === k) && t && Math.abs(sens) === 1) && CA.filter(c => c[2] < 0).length >= 3 && new Set(CA.map(c => c[0])).size === CA.length);
@@ -512,7 +513,7 @@ f.onload = async () => {
         for (let k = 0; k < 4; k++) { const v = vue().querySelector("[data-valider]"); if (v) v.click(); await pause(5); }
         const sv = vue().querySelector("[data-suivant]"); if (sv) sv.click(); await pause(5);
       }
-      ok("changer d'avis : bilan, sans bouger, 6 sur 9", /Révisé à bon escient\s?: 6 sur 9/.test(vue().textContent) && textesSuspects().length === 0, vue().textContent.slice(0, 200));
+      ok("changer d'avis : bilan, sans bouger, 0 sur 3 thèses", /Révisé à bon escient\s?: 0 sur 3 thèses/.test(vue().textContent) && textesSuspects().length === 0, vue().textContent.slice(0, 200));
     }
     // Qui doit prouver ? : niveau 3, quelle preuve pèse le plus (deux preuves, quatre réponses, consigne de « Aucune »)
     w.localStorage.setItem("niveaux", JSON.stringify({ "qui-prouve": { niveau: 3, mode: "choisi" } }));
@@ -722,9 +723,13 @@ f.onload = async () => {
     // Bilan avant et après : deux formes parallèles
     w.localStorage.removeItem("bilanFormes");
     const formes = w.eval("formesParalleles()");
-    ok("avant-après : deux formes de 20, mêmes notions et mêmes leurres, situations différentes",
+    // Leurres propres à chaque forme depuis l'audit des motifs du 16 décembre 2026 (n° 12) : au plus la moitié des
+    // questions de B reprennent exactement les options de A
+    const memesOptions = formes.A.filter(q => { const b = formes.B.find(x => x.fiche === q.fiche); return b && b.options.every(o => q.options.includes(o)); }).length;
+    ok("avant-après : leurres propres à la forme B", memesOptions <= 10, memesOptions + " sur 20");
+    ok("avant-après : deux formes de 20, mêmes notions, situations différentes",
       formes.A.length === 20 && formes.B.length === 20 && new Set(formes.A.map(q => q.fiche)).size === 20 && formes.A.filter(q => q.type === "biais").length === 10
-      && formes.A.every(q => { const b = formes.B.find(x => x.fiche === q.fiche); return b && b.cas && q.cas && b.cas !== q.cas && b.options.length === 4 && b.options.every((o, i) => o === q.options[i]) && q.options.includes(q.fiche); }));
+      && formes.A.every(q => { const b = formes.B.find(x => x.fiche === q.fiche); return b && b.cas && q.cas && b.cas !== q.cas && b.options.length === 4 && b.options.includes(q.fiche) && q.options.includes(q.fiche); }));
     await aller("accueil"); await aller("tests/avant-apres");
     ok("avant-après : présenté comme non validé", /pas été validées/.test(vue().textContent) && /Commencer la forme A/.test(vue().textContent));
     visibles("[data-suivant]")[0].click(); await pause(5);

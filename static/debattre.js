@@ -1111,8 +1111,8 @@ function chronoDebat(zone, relancer) {
 }
 
 // « Changer d'avis » : trois thèses (dont une que la réparation contredit), l'accord du joueur de 0 à 100, puis les trois
-// arguments, mélangés. Bien réviser : bouger d'au moins 10 points dans le sens de l'argument solide (ou y être déjà, au
-// bout du curseur), et pas de 10 points vers la thèse pour un sophisme. Ni points ni maîtrise : un entraînement.
+// arguments, mélangés. Bien réviser une thèse : bouger d'au moins 10 points dans le sens de l'argument solide, et pas de
+// 10 points vers la thèse pour un sophisme ; déjà au bout du curseur, elle n'est pas notée. Ni points ni maîtrise.
 function changerAvis(zone, relancer) {
   const element = cle => REPARATIONS.find(x => (x.id || x.s) === cle);
   const contre = CHANGER_AVIS.filter(c => c[2] < 0), pour = CHANGER_AVIS.filter(c => c[2] > 0);
@@ -1136,16 +1136,20 @@ function changerAvis(zone, relancer) {
     valider.dataset.valider = "1";
     const suite = el("div");
     zone.append(consigne, aff, curseurAvecBoutons(curseur, 5, aff), valider, suite);
-    let k = -1, avant = 50;
+    // La thèse entière est notée, pas chaque argument : ne jamais toucher le curseur passait les deux sophismes, et
+    // « déjà au bout » passait l'argument solide (8 sur 9 sans rien lire ; audit des motifs du 16 décembre 2026, n° 2)
+    let k = -1, avant = 50, sophismeVers = 0, solideBouge = 0, solideAuBout = false;
     valider.addEventListener("click", () => {
       const v = Number(curseur.value);
       if (k >= 0) {
         const a = args[k], d = v - avant;
-        const bien = a.solide ? d * sens >= 10 || (sens > 0 ? v >= 95 : v <= 5) : d < 10;
-        bons += bien ? 1 : 0; total++;
+        const auBout = a.solide && d * sens < 10 && (sens > 0 ? avant >= 95 : avant <= 5);
+        if (a.solide) { solideBouge = d * sens; solideAuBout = auBout; } else sophismeVers = Math.max(sophismeVers, d);
+        const bien = a.solide ? d * sens >= 10 : d < 10;
         const retour = el("div", "retour-quiz");
-        retour.append(el("p", "verdict " + (bien ? "juste" : "faux"), a.solide
-          ? (bien ? T("Bien révisé : cet argument apporte une raison, et vous en avez tenu compte.")
+        retour.append(el("p", "verdict " + (auBout ? "" : bien ? "juste" : "faux"), a.solide
+          ? (auBout ? T("Vous étiez déjà au bout du curseur : cet argument ne pouvait pas vous faire bouger davantage.")
+            : bien ? T("Bien révisé : cet argument apporte une raison, et vous en avez tenu compte.")
             : T(sens > 0 ? "Cet argument apporte une raison d'être plus d'accord : il méritait de vous faire bouger." : "Cet argument apporte une raison d'être moins d'accord : il méritait de vous faire bouger."))
           : (bien ? T("Bien tenu : ce sophisme ne donnait aucune raison de bouger.") : T("Ce sophisme ne donnait aucune raison d'être plus d'accord."))),
           a.solide ? paragraphe(a.pourquoi) : paragraphe(T("Sophisme : {0}.", ficheSophisme(a.sophisme).nom) + " " + ficheSophisme(a.sophisme).definition));
@@ -1154,6 +1158,9 @@ function changerAvis(zone, relancer) {
       }
       avant = v; k++;
       if (k >= args.length) {
+        // Bien révisé : l'argument solide a fait bouger d'au moins 10 points dans son sens, et aucun sophisme d'autant vers
+        // la thèse ; déjà au bout du curseur avant l'argument solide, la thèse ne compte que si un sophisme a fait bouger
+        if (!solideAuBout || sophismeVers >= 10) { total++; bons += solideBouge >= 10 && sophismeVers < 10 ? 1 : 0; }
         valider.remove(); curseur.disabled = true;
         const b = boutonSuivant(t === tours.length - 1 ? "Voir le bilan" : "Thèse suivante", () => { t++; tour(); });
         suite.appendChild(b);
@@ -1166,9 +1173,11 @@ function changerAvis(zone, relancer) {
     });
   };
   const bilanAvis = () => {
-    zone.append(el("p", "consigne", "Bilan"), paragraphe(T("Révisé à bon escient : {0} sur {1}.", bons, total)));
+    zone.append(el("p", "consigne", "Bilan"), paragraphe(total ? T("Révisé à bon escient : {0} sur {1} thèses.", bons, total)
+      : T("Aucune thèse n'a pu être notée : vous étiez au bout du curseur avant chaque argument solide.")));
     ajouterExplication(zone, "Changer d'avis, à bon escient", [
       "Un esprit ouvert ne change pas d'avis à chaque argument : il bouge quand on lui donne une raison, et seulement alors. Un sophisme, même habile, ne devrait pas déplacer votre accord ; un argument solide le devrait, même s'il va contre ce que vous pensiez.",
+      "Une thèse compte comme révisée à bon escient quand l'argument solide vous a fait bouger d'au moins 10 points dans son sens, sans qu'un sophisme vous ait fait bouger d'autant vers la thèse. Si vous étiez déjà au bout du curseur, elle n'est pas notée.",
       "Une des trois thèses était contredite par son argument solide : c'est là que l'on mesure si l'on sait réviser sa position."
     ], [["#tests/reparer", "Réparer l'argument"]]);
     noterActivite();

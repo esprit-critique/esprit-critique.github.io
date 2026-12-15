@@ -109,6 +109,8 @@ const ok = (libelle, condition, detail = '') => {
   const tires = new Set();
   for (let k = 0; k < 12; k++) {
     tires.add(await p.getAttribute('.melange-jeu a', 'href'));
+    // Trois passes par partie (MELANGE_PASSES) : le compteur est remis à zéro pour tirer douze jeux
+    await p.evaluate(() => { melange.passees = 0; document.querySelector('.melange-passer').disabled = false; });
     await p.click('.melange-passer');
     await p.waitForTimeout(60);
   }

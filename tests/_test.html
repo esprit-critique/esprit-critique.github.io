@@ -456,8 +456,10 @@ f.onload = async () => {
       const vusQ = JSON.parse(w.localStorage.getItem("vus") || "{}");
       const ajoutes = Object.entries(vusQ).flatMap(([cle, l]) => l.filter(x => !(vus0[cle] || []).includes(x)).map(x => [cle, x]));
       const jeu = vue().querySelector(".melange-jeu a").textContent;
+      // Trois passes par partie (MELANGE_PASSES) : le compteur est remis à zéro pour en essayer dix
+      w.eval("melange.passees = 0"); vue().querySelector(".melange-passer").disabled = false;
       vue().querySelector(".melange-passer").click();
-      passagesGalton++;
+      passagesGalton = 1;
       await pause(100);
       const vusN = JSON.parse(w.localStorage.getItem("vus") || "{}");
       const jeuSuivant = vue().querySelector(".melange-jeu a").textContent;
@@ -468,6 +470,8 @@ f.onload = async () => {
     ok("Planche de Galton : passer une question ne la marque pas comme vue, et compte les questions passées",
       verifiees > 0 && !fautes.length && new RegExp("passées\\s*:\\s*" + passagesGalton).test(vue().querySelector(".melange-score").textContent),
       verifiees + " question(s) vérifiée(s) ; " + fautes.join(", ") + " | " + vue().querySelector(".melange-score").textContent);
+    for (let k = 0; k < 3; k++) { const b = vue().querySelector(".melange-passer"); if (!b.disabled) b.click(); await pause(100); }
+    ok("Planche de Galton : trois passes par partie, pas une de plus", vue().querySelector(".melange-passer").disabled && /passées\s*:\s*3/.test(vue().querySelector(".melange-score").textContent), vue().querySelector(".melange-score").textContent);
 
     // Mouvement (DESIGN.md) : la révélation de l'illusion du jour se termine dans son état final ; le réglage « Animations :
     // réduites » arrête les transitions CSS et animer() ; aucune animation ne tourne en boucle

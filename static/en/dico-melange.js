@@ -1,7 +1,9 @@
 // dico-melange.js : traductions anglaises des textes de melange.js (français à gauche, anglais à droite).
 // Les {0}, {1}… sont remplacés par les valeurs que passe le code : T("… {0} …", valeur).
 EN_AJOUTER([
-  ["Passer cette question", "Skip this question"],
+  ["Passer cette question ({0} passes restantes)", "Skip this question ({0} skips left)"],
+  ["Passer cette question (dernière passe)", "Skip this question (last skip)"],
+  ["Plus de passe pour cette partie", "No skips left for this round"],
   ["Questions passées : {0}.", "Questions skipped: {0}."],
   ["{0} bonne(s) réponse(s) sur {1}.", "{0} correct out of {1}."],
   ["Par catégorie : la part de bonnes réponses. Questions passées : {0}.", "By category: the share of correct answers. Questions skipped: {0}."],
@@ -11,5 +13,6 @@ EN_AJOUTER([
   ["Bilan : {0} bonne(s) réponse(s) sur {1}.", "Summary: {0} correct out of {1}."],
   ["Vingt questions, une à la fois, tirées au hasard dans les jeux les plus rapides, puis un bilan par catégorie. Vous ne savez pas à l'avance quel jeu viendra.", "Twenty questions, one at a time, drawn at random from the quickest games, then a summary by category. You never know which game comes next."],
   ["Thème : {0}", "Theme: {0}"],
+  ["Passer cette question", "Skip this question"],
   ["Douze questions, une à la fois, tirées au hasard dans les jeux les plus rapides, puis un bilan par catégorie. Vous ne savez pas à l'avance quel jeu viendra.", "Twelve questions, one at a time, drawn at random from the quickest games, then a summary by category. You never know which game comes next."]
 ]);
