@@ -27,7 +27,8 @@ l'appréciation de grandeur des astres à l'horizon », Archives italiennes de b
 Ponzo (1928, sur la numérosité). À ajouter seulement avec l'article de 1912 lu.
 Nouvel essai le 19 novembre 2026 : archive.org n'a, des *Archives italiennes de biologie*, que les tomes 60, 62 et
 68-69 datés d'après 1910, et des numérisations Google du XIXe siècle (deux parcourues, sans Ponzo) ; tome 58 toujours
-introuvable. Pistes restantes : HathiTrust, Biodiversity Heritage Library, Gallica.
+introuvable. Pistes restantes : HathiTrust, Biodiversity Heritage Library, Gallica. Essayées le 15 décembre 2026 : les trois
+refusent la lecture automatique (403) ; à consulter à la main.
 
 ## Synchronisation : textes à relire avant d'activer SYNCHRO_URL (refonte, lot 6, 11 novembre 2026)
 
@@ -189,4 +190,5 @@ Rien n'en est affiché ; l'atelier s'en passe.
 - Monte-Carlo, 18 août 1913 (le noir sort 26 fois de suite à la roulette) : retiré le 6 décembre 2026 de la fiche
   `erreur-du-joueur` et du problème `monte-carlo` (static/experiences.js). Aucune source de 1913 trouvée ; tout remonte
   à Huff et Geis, How to Take a Chance (1959), non lu (tests/propositions-sources-cas-1.md). À lire : ce livre, ou la
-  presse de 1913.
+  presse de 1913. Le 15 décembre 2026, les recherches Gallica et Chronicling America refusent la lecture automatique
+  (403) : à faire à la main (Le Temps, Le Figaro, Le Matin, fin août 1913).
