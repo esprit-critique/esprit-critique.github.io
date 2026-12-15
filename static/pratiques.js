@@ -339,10 +339,13 @@ EXPERIENCES.push(
           const moyenne = Math.sqrt(r.premiere * r.seconde);
           return { ...r, moyenne, e1: erreur(r.premiere, r.q), e2: erreur(r.seconde, r.q), em: erreur(moyenne, r.q) };
         });
-        const mieux = lignes.filter(l => l.em < l.e1).length;
+        // Une moyenne compte si elle bat la première ET tombe à moins d'un facteur 10 de la vérité : sans la seconde
+        // condition, deux estimations absurdes (0,000000001 puis 0,000000002) donnaient 6 sur 6 (audit des motifs du
+        // 16 décembre 2026, n° 1)
+        const mieux = lignes.filter(l => l.em < l.e1 && l.em < 1).length;
         const moy = k => lignes.reduce((s, l) => s + l[k], 0) / lignes.length;
         afficherScore(zone, "foule", mieux, lignes.length);
-        zone.appendChild(paragraphe(T("La moyenne de vos deux estimations a fait mieux que la première dans {0} cas sur {1}. Erreur moyenne, en ordres de grandeur (1 : un facteur 10 d'écart) : première estimation {2}, seconde {3}, moyenne des deux {4}.", mieux, lignes.length, fr(Number(moy("e1").toFixed(2))), fr(Number(moy("e2").toFixed(2))), fr(Number(moy("em").toFixed(2))))));
+        zone.appendChild(paragraphe(T("La moyenne de vos deux estimations a fait mieux que la première, et à moins d'un facteur 10 de la vérité, dans {0} cas sur {1}. Erreur moyenne, en ordres de grandeur (1 : un facteur 10 d'écart) : première estimation {2}, seconde {3}, moyenne des deux {4}.", mieux, lignes.length, fr(Number(moy("e1").toFixed(2))), fr(Number(moy("e2").toFixed(2))), fr(Number(moy("em").toFixed(2))))));
         const liste = el("ul", "liste-simple");
         lignes.forEach(l => liste.appendChild(el("li", null, T("{0} : {1} ; vous : {2} puis {3}, moyenne {4}", T(l.q.q), fr(l.q.v) + (l.q.unite ? " " + T(l.q.unite) : ""), fr(l.premiere), fr(l.seconde), fr(Number(l.moyenne.toPrecision(3)))))));
         zone.appendChild(liste);
@@ -418,17 +421,21 @@ EXPERIENCES.push(
       function reveler(choisies, inversees, signalees) {
         ecrire("ceciteFaite", true);
         const reperees = [...inversees].filter(k => signalees.has(k)).length;
+        // Chaque fausse alerte retire une inversion repérée : tout signaler donnait 2 sur 2 sans rien relire (audit des
+        // motifs du 16 décembre 2026, n° 3)
+        const fausses = [...signalees].filter(k => !inversees.has(k)).length, score = Math.max(0, reperees - fausses);
         // Que des 5 (ou un seul avis net) : rien ou presque à inverser ; la partie compte, sans note si rien n'a été testé
-        if (inversees.size) noterPartie("cecite", reperees, inversees.size); else noterPartie("cecite");
+        if (inversees.size) noterPartie("cecite", score, inversees.size); else noterPartie("cecite");
         zone.replaceChildren();
         zone.appendChild(el("p", "consigne", "Révélation"));
-        if (inversees.size) zone.appendChild(el("p", "grand-score", reperees + " / " + inversees.size));
+        if (inversees.size) zone.appendChild(el("p", "grand-score", score + " / " + inversees.size));
         zone.appendChild(paragraphe(inversees.size === 2 ? T("Deux des quatre réponses affichées avaient été inversées : on vous montrait l'avis contraire du vôtre. Vous en avez signalé {0}.", reperees)
           : inversees.size === 1 ? T(reperees ? "Une des quatre réponses affichées avait été inversée : on vous montrait l'avis contraire du vôtre. Vous l'avez signalée." : "Une des quatre réponses affichées avait été inversée : on vous montrait l'avis contraire du vôtre. Vous ne l'avez pas signalée.")
           : T("Vous avez répondu 5 (ni d'accord ni pas d'accord) partout : une telle réponse, inversée, reste la même. Rien n'a donc pu être inversé, et l'expérience n'a rien testé : elle demande des avis nets.")));
         const liste = el("ul", "liste-simple");
         [...inversees].forEach(k => liste.appendChild(el("li", null, T("« {0} » : vous aviez répondu {1}, on vous a montré {2}.", T(AFFIRMATIONS_CECITE[k]), reponses[k], 10 - reponses[k]) + " " + T(signalees.has(k) ? "Repéré." : "Non repéré."))));
         zone.appendChild(liste);
+        if (fausses && inversees.size) zone.appendChild(paragraphe(T(fausses === 1 ? "Vous avez aussi signalé une réponse affichée telle que vous l'aviez donnée : cette fausse alerte retire une inversion repérée du score." : "Vous avez aussi signalé {0} réponses affichées telles que vous les aviez données : chaque fausse alerte retire une inversion repérée du score.", fausses)));
         ajouterExplication(zone, "Défendre un choix qu'on n'a pas fait", [
           "Hall, Johansson et Strandberg (2012) ont fait remplir à 160 personnes un questionnaire d'opinions morales, puis leur ont montré certaines réponses inversées en secret. 69 % n'ont pas repéré au moins une des deux inversions, et 53 % ont défendu sans ambiguïté l'avis opposé au leur.",
           "Nous connaissons nos raisons moins bien que nous le croyons : face à une réponse qu'on nous attribue, nous construisons souvent une justification après coup. Ici, sur des sujets sans enjeu et avec un seul essai, le résultat ne mesure rien de précis : c'est une démonstration, pas un test.",
@@ -680,26 +687,28 @@ const FRONTIERES_GRAHAM = [
   "Le contre-argument apporte une autre raison ; la réfutation reprend ce que l'autre a dit et montre que c'est faux.",
   "La réfutation montre qu'un point est faux ; la réfutation du point central vise celui dont dépend la conclusion, et montre qu'elle tombe avec lui."
 ];
+// Audit des motifs du 16 décembre 2026 (n° 6) : ranger les répliques par longueur donnait le bon étage 10 fois sur 14 ;
+// les longueurs ne suivent plus les étages, et l'insulte n'est plus la plus courte
 const PYRAMIDES = [
   { affirmation: "Clara : « La ville devrait remplacer le parking de la place du marché par un jardin. Les commerces n'y perdraient rien : la plupart des clients du marché viennent à pied, d'après le comptage de l'an dernier. En plus, un jardin coûterait moins cher à entretenir qu'un parking. »",
     repliques: [
-      ["Vous êtes ridicule, Clara.", 0],
+      ["Vous êtes ridicule, Clara, franchement ridicule, et vous le savez très bien.", 0],
       ["Vous dites ça parce que vous n'avez pas de voiture.", 1],
-      ["Votre ton donneur de leçons est insupportable.", 2],
-      ["Non, les commerces y perdraient.", 3],
-      ["Les livreurs ont besoin de se garer près du marché, et un jardin ne le permettrait pas.", 4],
-      ["Vous dites qu'un jardin « coûterait moins cher à entretenir » : d'après le budget de la ville, l'entretien des espaces verts coûte deux fois plus au mètre carré que celui des parkings.", 5],
-      ["Tout votre raisonnement repose sur le comptage de l'an dernier, fait un mardi matin. S'il ne représente pas le samedi, jour de forte affluence, on ne sait pas si les commerces y perdraient : il faudrait compter un samedi avant de décider.", 6]
+      ["Votre ton donneur de leçons, dès qu'on parle de la place du marché, est franchement insupportable.", 2],
+      ["Non, je ne suis pas d'accord du tout : les commerces y perdraient, j'en suis certain.", 3],
+      ["Les livreurs doivent pouvoir se garer près du marché.", 4],
+      ["Vous dites qu'un jardin « coûterait moins cher à entretenir » : selon le budget de la ville, les espaces verts coûtent deux fois plus au mètre carré que les parkings.", 5],
+      ["Tout repose sur un comptage fait un mardi matin : sans comptage un samedi, jour d'affluence, rien ne dit que les commerces n'y perdraient pas.", 6]
     ] },
   { affirmation: "Hugo : « Le collège devrait commencer les cours à 9 heures au lieu de 8 heures : les adolescents dorment trop peu, et le sommeil compte pour apprendre. Le lycée voisin l'a fait l'an dernier sans aucune difficulté. »",
     repliques: [
-      ["Pauvre naïf.", 0],
+      ["Pauvre naïf, franchement : quelle proposition ridicule et puérile.", 0],
       ["Facile à dire pour quelqu'un qui n'a jamais eu à se lever tôt.", 1],
-      ["Vous l'affirmez sur un ton bien péremptoire.", 2],
-      ["Je ne suis pas d'accord.", 3],
+      ["Votre ton péremptoire ne me plaît pas.", 2],
+      ["Je ne suis pas d'accord : commencer à 9 heures serait une mauvaise idée, voilà tout.", 3],
       ["Beaucoup de parents commencent le travail à 8 h 30 et ne pourraient plus déposer leurs enfants.", 4],
       ["Vous dites que le lycée voisin l'a fait « sans aucune difficulté » : il a pourtant dû réorganiser tous ses transports scolaires, d'après le compte rendu de son conseil d'administration.", 5],
-      ["Votre proposition suppose qu'un début à 9 heures ferait gagner du sommeil. C'est le point à vérifier : si les adolescents décalent leur coucher d'autant, la mesure ne sert à rien, quoi qu'on pense par ailleurs du sommeil.", 6]
+      ["Tout suppose qu'un début à 9 heures fasse gagner du sommeil. Si les adolescents se couchent une heure plus tard, la mesure ne sert à rien.", 6]
     ] }
 ];
 
@@ -1103,6 +1112,8 @@ const CONFUSIONS_ROLES = {
   "1-4": "Retirez-la : la conclusion perd un appui. Une phrase hors sujet, elle, peut disparaître sans rien changer.",
   "4-1": "Elle peut être vraie et parler du même sujet, mais la retirer ne change rien à l'argument : elle ne soutient pas la conclusion."
 };
+// Audit des motifs du 16 décembre 2026 (n° 11) : le hors-sujet était la phrase la plus courte dans trois textes sur
+// quatre ; il ne l'est plus que dans un
 const ARGUMENTS_A_DEMONTER = [
   { titre: "La rue du Marché",
     phrases: [
@@ -1120,7 +1131,7 @@ const ARGUMENTS_A_DEMONTER = [
       { t: "De plus, le bassin est libre dès 18 heures depuis que l'aquagym a changé d'horaire.", role: 1, appui: 0 },
       { t: "Certes, des parents qui travaillent jusqu'à 18 heures ne pourront plus accompagner leurs enfants.", role: 2, appui: 0 },
       { t: "Mais un covoiturage entre familles, déjà proposé par plusieurs parents, réglerait la plupart des cas.", role: 3, appui: 3 },
-      { t: "Le club fêtera ses quarante ans l'an prochain.", role: 4, appui: null }
+      { t: "Le club fêtera ses quarante ans l'an prochain, avec une grande soirée prévue dans la salle des fêtes.", role: 4, appui: null }
     ] },
   { titre: "La bibliothèque le dimanche",
     phrases: [
@@ -1129,7 +1140,7 @@ const ARGUMENTS_A_DEMONTER = [
       { t: "C'est pourquoi la bibliothèque doit rester ouverte le dimanche.", role: 0, appui: null },
       { t: "Ouvrir le dimanche coûte cher en heures majorées, répondra-t-on.", role: 2, appui: 2 },
       { t: "Fermer le lundi matin, où presque personne ne vient, compenserait ce coût.", role: 3, appui: 3 },
-      { t: "La bibliothèque a été repeinte au printemps.", role: 4, appui: null }
+      { t: "La bibliothèque a été repeinte au printemps, et ses rayonnages de bandes dessinées ont été entièrement réorganisés.", role: 4, appui: null }
     ] },
   { titre: "Les téléphones en classe",
     phrases: [
@@ -1519,17 +1530,20 @@ function verifierCeSite() {
 });
 
 // ===================== Bilan avant et après =====================
-// Deux formes parallèles de 20 questions : les mêmes 20 notions (10 biais, 10 sophismes), les mêmes leurres,
-// mais la situation du champ cas pour la forme A et celle du champ cas2 pour la forme B. Tirage fixe
-// (generateur(2026)) : tout le monde passe les mêmes formes. Résultats dans « bilanFormes ».
+// Deux formes parallèles de 20 questions : les mêmes 20 notions (10 biais, 10 sophismes), la situation du champ cas
+// pour la forme A et celle du champ cas2 pour la forme B, chacune avec ses propres leurres : avec les mêmes options,
+// qui se souvenait de la correction de A répondait à B sans lire la situation, et le progrès mesuré en était faussé
+// (audit des motifs du 16 décembre 2026, n° 12). Tirage fixe (generateur(2026), puis 2027 pour les leurres de B) :
+// tout le monde passe les mêmes formes. Résultats dans « bilanFormes ».
 function formesParalleles() {
   const alea = generateur(2026);
   const sures = type => TYPES[type].fiches.filter(f => f.cas && f.cas2
     && !SITUATIONS_DOUTEUSES.has(cleFiche(type, f) + "#1") && !SITUATIONS_DOUTEUSES.has(cleFiche(type, f) + "#2"));
   const notions = ["biais", "sophismes"].flatMap(type => melanger(sures(type), alea).slice(0, 10).map(fiche => ({ type, fiche })));
   notions.forEach(n => { n.options = choisirOptions(n.type, n.fiche, alea); });
-  const forme = (champ, graine) => melanger(notions, generateur(graine)).map(n => ({ ...n, cas: n.fiche[champ] }));
-  return { A: forme("cas", 1), B: forme("cas2", 2) };
+  const aleaB = generateur(2027), optionsB = new Map(notions.map(n => [n, choisirOptions(n.type, n.fiche, aleaB)]));
+  const forme = (champ, graine, options) => melanger(notions, generateur(graine)).map(n => ({ ...n, cas: n.fiche[champ], ...(options ? { options: options.get(n) } : {}) }));
+  return { A: forme("cas", 1), B: forme("cas2", 2, optionsB) };
 }
 
 EXPERIENCES.push(
