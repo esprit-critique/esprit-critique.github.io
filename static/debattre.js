@@ -172,8 +172,8 @@ const DEBATS = [
     titre: "Sélectionner les enfants dès 8 ans ?",
     contexte: "Réunion d'un club de football amateur. Gilles, le président, veut former des équipes par niveau dès 8 ans ; Sandrine, mère d'un joueur, s'y oppose. Mehdi est éducateur au club.",
     repliques: [
-      { qui: "Sandrine", texte: "Mon fils de 8 ans rentre en pleurant quand il ne joue que cinq minutes. Qui, ici, peut vouloir faire pleurer des enfants de 8 ans ?", sophisme: "emotion",
-        pourquoi: "Son témoignage était recevable, mais la question finale culpabilise ceux qui ne sont pas d'accord au lieu de dire pourquoi des temps de jeu égaux vaudraient mieux : l'émotion remplace la raison." },
+      { qui: "Sandrine", texte: "Mon fils de 8 ans rentre en pleurant quand il ne joue que cinq minutes. Pensez aux larmes de ces enfants avant de voter contre.", sophisme: "emotion",
+        pourquoi: "Son témoignage était recevable, mais la phrase finale culpabilise ceux qui ne sont pas d'accord au lieu de dire pourquoi des temps de jeu égaux vaudraient mieux : l'émotion remplace la raison." },
       { qui: "Gilles", texte: "Tous les vrais clubs sélectionnent leurs joueurs dès le plus jeune âge.", sophisme: null,
         pourquoi: "Une affirmation générale, discutable, mais pas encore un sophisme : on peut la vérifier en cherchant des contre-exemples." },
       { qui: "Sandrine", texte: "Le club de Saint-Martin ne fait aucune sélection avant 12 ans, et trois de ses anciens joueurs sont aujourd'hui en centre de formation.", sophisme: null,
@@ -853,29 +853,29 @@ DEBATS.push(
 // « Changer d'avis » (raisonnement ouvert, décision du 11 décembre 2026 : variante de « Réparer l'argument ») : pour un
 // élément de REPARATIONS, la thèse que défend son argument fautif, et le sens où sa réparation la pousse (+1 : elle
 // l'appuie, −1 : elle la contredit). Les trois arguments (fautif, autre sophisme, réparation) sont ceux, déjà relus,
-// de « Réparer » ; l'argument fautif et l'autre sophisme défendent toujours la thèse.
+// de « Réparer » ; l'argument fautif et l'autre sophisme défendent toujours la thèse. Audit de cohérence du 16 décembre
+// 2026 : la thèse est celle que la réparation soutient vraiment (« plutôt bien », pas « très bien ») ; retirés : ignorance
+// (la réparation suspend le jugement, que le curseur ne sait pas noter), cherry-sport (réparation sans groupe de
+// comparaison, sur les seuls inscrits restés), ad-hominem (l'avis de huit lecteurs du budget est un indice réel)
 const CHANGER_AVIS = [
-  ["ad-hominem", "Il ne faut pas suivre son projet de budget pour le club.", 1],
-  ["association", "Il ne faut pas réduire l'éclairage nocturne.", 1],
+  ["association", "Il ne faut pas réduire l'éclairage nocturne des passages souterrains.", 1],
   ["autorite", "Ce matelas soigne le mal de dos.", 1],
   ["popularite", "Cette crème anti-rides est efficace.", 1],
   ["tradition", "Il faut garder la réunion du lundi à 8 heures.", 1],
   ["nature", "Ce sirop à base de plantes est sans danger pour les enfants.", 1],
   ["emotion", "Il faut acheter un détecteur de fumée.", 1],
   ["consequences", "L'équipe n'a pas commis d'erreur de calcul dans ce dossier.", 1],
-  ["brandolini", "Ce restaurant est le pire de la ville.", 1],
+  ["brandolini", "Ce restaurant ne vaut pas le détour.", 1],
   ["correlation", "Dormir davantage améliore les résultats scolaires.", 1],
   ["composition", "Ce gâteau sera délicieux.", 1],
-  ["cherry-picking", "Notre newsletter marche très bien.", 1],
+  ["cherry-picking", "Notre newsletter marche plutôt bien.", 1],
   ["affirmation-consequent", "Le chat a mangé.", 1],
   ["negation-antecedent", "On sera en retard à la réunion.", 1],
   ["petition-principe", "Ce guide de voyage est fiable.", 1],
   ["sophisme-sophisme", "Ce sirop contre le rhume est inefficace.", 1],
-  ["cherry-sport", "Ce club de sport est très efficace.", 1],
   ["nirvana", "Ce casque de vélo ne vaut pas la peine d'être porté.", -1],
   ["post-hoc", "Ce nouveau coiffeur porte chance.", -1],
-  ["tireur-elite", "Le mardi porte malheur à la photocopieuse.", -1],
-  ["ignorance", "Ce complément alimentaire marche.", -1]
+  ["tireur-elite", "Le mardi porte malheur à la photocopieuse, quel que soit l'usage qu'on en fait ce jour-là.", -1]
 ];
 
 const PIEGES_REPARER = [
