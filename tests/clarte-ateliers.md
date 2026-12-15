@@ -210,7 +210,7 @@ Ce qui distingue vraiment `rep` de `concl`, c'est la raison valable.
 
 ### 3.11 `static/grand-test.js:881` : famille `b-unites`
 **Problème.** La question générique « Laquelle de ces quatre mesures est la plus grande ? » s'applique mal aux durées et aux volumes. Il faudrait utiliser le verbe de la surface quand il existe (« dure le plus longtemps », « contient le plus »).
-- [ ] **Non appliqué** : demande de changer le code du générateur (choix du verbe selon la surface), pas seulement un texte.
+- [x] **Appliqué le 15 décembre 2026** (FR et EN) : la question reprend le verbe de la surface (« Laquelle contient le plus ? »).
 
 ### 3.12 `static/grand-test-donnees.js` : famille `c-causalite-surcorrection`, surface des poulaillers
 **Problème.** « la moitié suit une alimentation de poules » est maladroit et se comprend mal. Préférer « dans la moitié des poulaillers, les poules reçoivent… ».

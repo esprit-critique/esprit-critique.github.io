@@ -257,7 +257,7 @@ const GENERATEURS_GT_EN = {
     return {
       type: "qcm",
       texte: "We are comparing four " + objet + ": here are their measurements.",
-      question: "Which of these four measurements is the largest?",
+      question: "Which one " + verbe + "?",
       choix: ordre.map(k => texteOpt(options[k])),
       juste: 0, leurre: 1, valeurs: {},
       explication: "You have to convert everything into the same unit before comparing: the biggest number is not necessarily the biggest quantity. Here, " + texteOpt(options[juste]) + " wins. " + texteOpt(options[leurre]) + " shows the biggest number, in a smaller unit."
