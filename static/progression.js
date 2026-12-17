@@ -30,7 +30,7 @@ const MAITRISE_JEUX = {
   "ecrire-hasard": ["perception", "aucun", 0],   // imiter le hasard : un profil, pas un score
   imprevisible: ["perception", "aucun", 0],   // contre une machine : son score dépend d'elle autant que du joueur
   correlation: ["perception", "note", 0.25],   // estimer une corrélation parmi quatre
-  graphiques: ["perception", "note", [1 / 3, 1 / 3, 0.275, 0.223, 0.078]],   // par niveau : trois options (1-2), puis des doubles « deux parmi cinq » (3), nommer un ou plusieurs procédés (4-5) ; calculé sur les questions posées (audit des motifs du 16 décembre 2026)
+  graphiques: ["perception", "note", [1 / 3, 1 / 3, 0.275, 0.213, 0.073]],   // par niveau : trois options (1-2), puis des doubles « deux parmi cinq » (3), nommer un ou plusieurs procédés (4-5) ; calculé sur les questions posées (audit des motifs du 16 décembre 2026)
   crt: ["raisonner", "note", 0],   // réponse libre
   wason: ["raisonner", "note", 0],   // choix de cartes combinatoire
   "regle-246": ["raisonner", "aucun", 0],   // expérience de découverte

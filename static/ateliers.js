@@ -135,7 +135,7 @@ function entete(zone, numero, total, libelle, niveau) {
   const e = el("div", "quiz-entete");
   // Une seule question (mode « Question au hasard ») : pas de compteur « 1 / 1 »
   const compte = total > 1 ? " " + numero + " / " + total : "";
-  e.appendChild(el("span", null, T(libelle || "Question") + compte + (niveau ? " · " + T("niveau {0}", niveau) : "")));
+  e.appendChild(el("span", null, T(libelle || "Question") + compte + (niveau ? ", " + T("niveau {0}", niveau) : "")));
   zone.appendChild(e);
   const jauge = el("div", "jauge");
   const rempli = el("div");
@@ -441,7 +441,7 @@ function afficherScore(zone, id, score, sur, texteScore, options) {
   // Mode sobre : ni records ni mention « atelier maîtrisé » (des récompenses) ; l'historique des parties reste
   const sobre = modeSobre();
   if (!sobre && r.nouveauRecord) zone.appendChild(el("p", "verdict juste", T(niveau ? "Nouveau record au niveau {0}. L'ancien était de {1} / {2}." : "Nouveau record. L'ancien était de {1} / {2}.", niveau, fr(r.ancienRecord), sur)));
-  else if (!sobre && r.parties > 1 && r.record !== undefined) zone.appendChild(el("p", "source", T(niveau ? "Votre record au niveau {0} : {1} / {2} · {3} jouées." : "Votre record : {1} / {2} · {3} jouées.", niveau, fr(r.record), sur, pluriel(r.parties, "partie"))));
+  else if (!sobre && r.parties > 1 && r.record !== undefined) zone.appendChild(el("p", "source", T(niveau ? "Votre record au niveau {0} : {1} / {2}, {3} jouées." : "Votre record : {1} / {2}, {3} jouées.", niveau, fr(r.record), sur, pluriel(r.parties, "partie"))));
   if (r.historique && r.historique.length > 1) zone.appendChild(histogrammeParties(r.historique, sur));
   if (!sobre && niveau === 3 && atelierMaitrise(id)) zone.appendChild(el("p", "source", "Atelier maîtrisé : au moins 90 % au niveau 3 sur trois parties."));
   const maitrise = blocMaitriseJeu(id, avant);
@@ -588,7 +588,7 @@ function carteAtelier({ atelier, adresse }) {
   const haut = el("div", "entete-carte");
   const r = resultatAtelier(atelier.id);
   let badge = "";
-  if (r && r.n) badge = "✓ " + pluriel(r.n, "partie") + (r.record !== undefined && r.sur && !modeSobre() ? " · " + T("record {0}/{1}", r.record, r.sur) : "");
+  if (r && r.n) badge = "✓ " + pluriel(r.n, "partie") + (r.record !== undefined && r.sur && !modeSobre() ? ", " + T("record {0}/{1}", r.record, r.sur) : "");
   haut.append(el("span", "etiquette", atelier.duree), el("span", "badge", badge));
   corps.append(haut, el("h2", null, atelier.titre), el("p", null, atelier.resume));
   // Barre de maîtrise du jeu (profil.js), pour les jeux mesurés déjà joués
@@ -621,8 +621,8 @@ function afficherAteliers() {
   const zone = $("vue-ateliers");
   zone.replaceChildren();
   zone.classList.add("large");   // ordinateur large : les cartes d'atelier sur deux colonnes (style.css)
-  // Pas de phrase grise sous le titre (motif des interfaces générées, décembre 2026) : les faits au-dessus, en étiquette
-  zone.append(el("p", "surtitre", T("{0} · {1} thèmes", pluriel(tousLesAteliers().length, "atelier"), THEMES_ATELIERS.length)), el("h1", "page-titre", "Ateliers"));
+  // Les faits sous le titre, en une phrase
+  zone.append(el("h1", "page-titre", "Ateliers"), el("p", "page-intro", T("{0} en {1} thèmes.", pluriel(tousLesAteliers().length, "atelier"), THEMES_ATELIERS.length)));
 
   // Bilan personnel
   const resultats = lire("resultatsAteliers", {});
@@ -630,7 +630,7 @@ function afficherAteliers() {
   const essayes = tousLesAteliers().filter(a => resultats[a.atelier.id]).length;
   const conseil = atelierConseille();
   const carte = el("article", "carte bilan-ateliers");
-  carte.appendChild(el("p", "surtitre", parties ? "Votre parcours" : "Par où commencer ?"));
+  carte.appendChild(el("h2", null, parties ? "Votre parcours" : "Par où commencer ?"));
   if (parties) {
     const tuiles = el("div", "tuiles");
     const confiance = lire("confiance", {});
@@ -675,7 +675,7 @@ function afficherAteliers() {
 }
 
 // Carte d'un thème : son pictogramme, le nombre d'ateliers, ceux déjà essayés, puis la liste de leurs titres (on voit ce
-// qu'il contient sans l'ouvrir). Espace insécable avant chaque « · » : aucune ligne ne commence par un point.
+// qu'il contient sans l'ouvrir).
 function carteTheme(theme, resultats) {
   const ateliers = ateliersDuTheme(theme);
   const essayes = ateliers.filter(a => resultats[a.atelier.id]).length;
@@ -687,7 +687,7 @@ function carteTheme(theme, resultats) {
   const haut = el("div", "entete-carte");
   haut.append(el("span", "etiquette", pluriel(ateliers.length, "atelier")),
     el("span", "badge", essayes ? "✓ " + T("{0} / {1} essayés", essayes, ateliers.length) : ""));
-  corps.append(haut, el("h2", null, theme.titre), el("p", null, ateliers.map(a => T(a.atelier.titre)).join("\u00a0· ")));
+  corps.append(haut, el("h2", null, theme.titre), el("p", null, ateliers.map(a => T(a.atelier.titre)).join(", ")));
   carte.append(cadre, corps);
   return carte;
 }
@@ -700,14 +700,14 @@ function afficherThemeAteliers(theme) {
   const nav = el("div", "nav-atelier");
   const visibles = THEMES_ATELIERS.filter(t => ateliersDuTheme(t).length);
   const suivant = visibles[(visibles.indexOf(theme) + 1) % visibles.length];
-  nav.append(lienVers("#ateliers", "← Ateliers", "lien retour"), lienVers("#ateliers/" + suivant.id, T(suivant.titre) + " →", "lien retour atelier-suivant"));
+  nav.append(lienVers("#ateliers", "Retour aux ateliers", "lien retour"), lienVers("#ateliers/" + suivant.id, T("Thème suivant : {0}", T(suivant.titre)), "lien retour atelier-suivant"));
   zone.appendChild(nav);
   const resultats = lire("resultatsAteliers", {});
   const ateliers = ateliersDuTheme(theme);
   const essayes = ateliers.filter(a => resultats[a.atelier.id]).length;
   // Mode sobre : la progression n'est pas affichée (style.css), le compte des ateliers essayés non plus
-  zone.append(el("p", "surtitre", modeSobre() ? pluriel(ateliers.length, "atelier") : T("{0} · {1} / {2} essayés", pluriel(ateliers.length, "atelier"), essayes, ateliers.length)),
-    el("h1", "page-titre", theme.titre));
+  zone.append(el("h1", "page-titre", theme.titre),
+    el("p", "page-intro", modeSobre() ? pluriel(ateliers.length, "atelier") : T("{0}, dont {1} déjà essayés.", pluriel(ateliers.length, "atelier"), essayes)));
   // Un thème qui a au moins trois jeux rapides (MELANGE_JEUX, melange.js) se joue aussi en Planche de Galton : vingt
   // questions tirées de ses seuls jeux. En tête : c'est la façon la plus rapide de faire le tour du thème.
   const rapides = typeof MELANGE_JEUX !== "undefined" ? ateliers.filter(a => MELANGE_JEUX.includes(a.atelier.id)) : [];
@@ -737,11 +737,11 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   const nav = el("div", "nav-atelier");
   // Retour au thème de l'atelier, d'où l'on vient le plus souvent ; à la page des ateliers pour ceux qui sont hors thème
   const theme = themeDeLAtelier(atelier.id);
-  nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, "← " + T(theme.titre), "lien retour") : lienVers("#ateliers", "← Ateliers", "lien retour"));
+  nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, T("Retour au thème : {0}", T(theme.titre)), "lien retour") : lienVers("#ateliers", "Retour aux ateliers", "lien retour"));
   // Lien de droite : l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème
   // d'après). Un parcours en cours a son propre bandeau, en haut et en bas de la page, avec l'étape suivante en bouton.
   const suivant = tous[(rang + 1) % tous.length];
-  nav.appendChild(lienVers(suivant.adresse, T(suivant.atelier.titre) + " →", "lien retour atelier-suivant"));
+  nav.appendChild(lienVers(suivant.adresse, T("Atelier suivant : {0}", T(suivant.atelier.titre)), "lien retour atelier-suivant"));
   conteneur.appendChild(nav);
   const enParcours = typeof bandeauParcours === "function" && rang >= 0 ? () => bandeauParcours(tous[rang].adresse) : () => null;
   const haut = enParcours();
@@ -867,7 +867,7 @@ function analysePortrait(d) {
 function afficherPortrait() {
   const zone = $("vue-portrait");
   zone.replaceChildren();
-  zone.appendChild(lienVers("#ateliers", "← Ateliers", "lien retour"));
+  zone.appendChild(lienVers("#ateliers", "Retour aux ateliers", "lien retour"));
   zone.append(el("h1", "page-titre", "Votre portrait"));
   // Vue d'ensemble : trois à cinq phrases tirées des mesures ci-dessous, et une suggestion
   const analyse = analysePortrait(donneesPortrait());
@@ -1149,10 +1149,9 @@ function afficherPortrait() {
   [...mesures, ...blocs.filter(b => !b.contenu)].forEach(b => {
     const carte = el("article", "carte" + (b.contenu ? "" : " a-mesurer"));
     carte.style.setProperty("--c", b.couleur);
-    // À mesurer : la question est le titre, le nom de la mesure passe en étiquette au-dessus (plus d'intertitre suivi
-    // d'une question qui le paraphrase)
+    // À mesurer : le nom de la mesure en titre, la question dessous, dans la couleur du texte
     if (b.contenu) carte.appendChild(el("h2", null, b.titre));
-    else carte.append(el("p", "surtitre", b.titre), el("h2", null, b.aMesurer));
+    else carte.append(el("h2", null, b.titre), el("p", null, b.aMesurer));
     if (b.contenu) {
       carte.appendChild(b.contenu);
       const lien = lienVers(b.adresse, "Rejouer pour affiner", "lien-texte");

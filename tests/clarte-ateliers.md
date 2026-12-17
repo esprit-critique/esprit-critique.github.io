@@ -187,7 +187,7 @@ Ce qui distingue vraiment `rep` de `concl`, c'est la raison valable.
 ### 3.6 `static/jeux-donnees.js:41` : MONDE `scolarite`
 **Problème.** La question dit « hommes de 30 ans », l'explication « 25 à 34 ans ».
 - Après : « Dans le monde, les hommes de 25 à 34 ans ont passé en moyenne 10 ans à l'école. Et les femmes du même âge ? »
-- [ ] **Non appliqué** : la question reprend celle de Gapminder (« 30 ans », milieu de la tranche 25-34 ans) et l'explication donne la tranche exacte.
+- [x] **Appliqué le 17 décembre 2026** (FR et EN) : « Dans le monde, les hommes de 25 à 34 ans ont passé en moyenne 10 ans à l'école. Et les femmes de 25 à 34 ans ? » La question donne la tranche des données et de l'explication ; chiffres, options et source inchangés ; un commentaire rappelle le « 30 ans » de Gapminder (milieu de la tranche).
 
 ### 3.7 `static/jeux-donnees.js:592` : ETALONNAGE `chromosomes`
 **Problème.** Les cellules sexuelles en ont 23.
@@ -224,7 +224,7 @@ Ce qui distingue vraiment `rep` de `concl`, c'est la raison valable.
 ### 3.14 `static/piece-donnees.js:204` : procédé `relatif-sans-absolu`, champ `trompe`
 **Problème.** « l'écart réel est donné ailleurs » ne dit pas où.
 - Après : « …: l'écart réel est donné dans les petites lignes. » (`petites-lignes` est la seule zone de preuve du format publicité.)
-- [ ] **Non appliqué** : le procédé peut être posé dans `chiffre-cle` ou dans `petites-lignes` ; « dans les petites lignes » ne serait pas toujours vrai. À revoir avec `piece.js`.
+- [x] **Appliqué le 17 décembre 2026** (FR et EN) : « Une baisse de moitié d'un risque minuscule reste minuscule : seuls les nombres de cas, avec et sans, disent l'écart réel. » Le texte ne nomme plus de zone, il reste donc vrai dans tout format ; la note de correction nomme déjà la zone de preuve (« La preuve est ici : … »). Aujourd'hui le procédé n'existe qu'au format publicité (piège dans `chiffre-cle`, nombres sous l'astérisque dans `petites-lignes`).
 
 ---
 

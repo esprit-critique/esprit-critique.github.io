@@ -98,7 +98,7 @@ f.onload = async () => {
     ok("essai : drapeau à true", w.eval("PIECE_VISIBLE === true"));
     await aller("piece");
     ok("essai : #piece ouvre la pièce du jour", vue().id === "vue-piece" && !!q(".pdj-feuille") && /La pièce du jour/.test(vue().querySelector("h1").textContent));
-    ok("essai : étiquette « Pièce n° … · Niveau … · Document fictif »", /Pièce n°\s?\d+ · Niveau 1, découverte · Document fictif/.test(q(".pdj-etiquette").textContent), q(".pdj-etiquette").textContent);
+    ok("essai : étiquette « Pièce n° …, niveau … (…), document fictif »", /Pièce n°\s?\d+, niveau 1 \(découverte\), document fictif/.test(q(".pdj-etiquette").textContent), q(".pdj-etiquette").textContent);
 
     // Une pièce par format et par niveau, trouvée parmi les pièces libres
     const graines = w.eval(`(() => { const r = {}; for (let n = 1; n <= 4; n++) for (let g = 1; g < 400; g++) { const p = pieceLibre(n, g), k = n + "-" + p.format; if (!r[k]) r[k] = g; } return r; })()`);
@@ -135,11 +135,11 @@ f.onload = async () => {
       controler("correction n" + n);
       // Retournement : la pièce rectifiée, puis retour au recto annoté
       q(".pdj-bascule").click(); await pause(60);
-      ok(`niveau ${n} : « Voir la pièce rectifiée » affiche la version honnête (aria-pressed)`, q(".pdj-bascule").getAttribute("aria-pressed") === "true" && /Version rectifiée/.test(q(".pdj-etiquette").textContent) && !qa(".pdj-note").length);
+      ok(`niveau ${n} : « Voir la pièce rectifiée » affiche la version honnête (aria-pressed)`, q(".pdj-bascule").getAttribute("aria-pressed") === "true" && /version rectifiée/.test(q(".pdj-etiquette").textContent) && !qa(".pdj-note").length);
       controler("verso n" + n);
       q(".pdj-bascule").click(); await pause(60);
       ok(`niveau ${n} : retour au recto, annotations reposées`, q(".pdj-bascule").getAttribute("aria-pressed") === "false" && qa(".pdj-note-trouve").length === pieges.length);
-      ok(`niveau ${n} : relevé à partager sans position (signes triés)`, (() => { const t = w.eval("pieceTextePartage()").split("\n"); return /^Pièce libre · niveau \d · 10\/10$/.test(t[0]) && /^●+$/.test(t[1]) && /Document fictif/.test(t[2]); })(), w.eval("pieceTextePartage()"));
+      ok(`niveau ${n} : relevé à partager sans position (signes triés)`, (() => { const t = w.eval("pieceTextePartage()").split("\n"); return /^Pièce libre, niveau \d : 10\/10$/.test(t[0]) && /^●+$/.test(t[1]) && /Document fictif/.test(t[2]); })(), w.eval("pieceTextePartage()"));
     }
 
     // Fausses alertes : toutes les zones marquées → repérage nul, chaque fausse alerte expliquée
@@ -170,7 +170,7 @@ f.onload = async () => {
       const avant = q(".pdj-note-finale").textContent;
       const lien = q('.pdj-fiche a[href^="#"]') || null;
       await aller("biais/ancrage");
-      ok("une fiche ouverte depuis la pièce propose de revenir à la partie", /Revenir à la partie/.test(vue().textContent));
+      ok("une fiche ouverte depuis la pièce propose de revenir à la partie", /Retour à la partie/.test(vue().textContent));
       await aller("piece/2-" + w.eval("pieceEnCours.piece.graine"));
       ok("retour : la contre-expertise est toujours là", !!q(".pdj-note-finale") && q(".pdj-note-finale").textContent === avant && lien !== undefined);
     }
@@ -208,7 +208,7 @@ f.onload = async () => {
       ok("dossier : la boucle annotée « Trouvé », sa seconde moitié expliquée", qa(".pdj-etat-trouve").length === pieges.length && /renvoie à l'autre pièce/.test(vue().textContent));
       controler("dossier");
       q(".pdj-bascule").click(); await pause(700);
-      ok("dossier : retournement des deux feuilles", qa(".pdj-dossier > .pdj-feuille").length === 2 && qa(".pdj-etiquette").every(e => /Version rectifiée/.test(e.textContent)));
+      ok("dossier : retournement des deux feuilles", qa(".pdj-dossier > .pdj-feuille").length === 2 && qa(".pdj-etiquette").every(e => /version rectifiée/.test(e.textContent)));
       q(".pdj-bascule").click(); await pause(700);
     }
 
@@ -224,7 +224,7 @@ f.onload = async () => {
       const animations = w.eval("document.getAnimations().filter(a => a.playState === 'running').length");
       ok("animations réduites : aucune animation en cours, note et annotations posées", animations === 0 && !!q(".pdj-note-finale") && qa(".pdj-note").every(n => w.getComputedStyle(n).opacity === "1"), "animations : " + animations);
       q(".pdj-bascule").click();
-      ok("animations réduites : retournement en échange simple", w.eval("document.getAnimations().filter(a => a.playState === 'running').length") === 0 && /Version rectifiée/.test(q(".pdj-etiquette").textContent));
+      ok("animations réduites : retournement en échange simple", w.eval("document.getAnimations().filter(a => a.playState === 'running').length") === 0 && /version rectifiée/.test(q(".pdj-etiquette").textContent));
       w.eval("ecrire('reglages', { ...(lire('reglages', {}) || {}), animations: 'auto' }); appliquerAnimations()");
     }
 
@@ -257,7 +257,7 @@ f.onload = async () => {
       const hier = w.aujourdHui() - 1;
       await aller("piece/j-" + hier);
       const archivable = hier >= w.eval("PIECE_JOUR_UN");
-      ok("archives : #piece/j-<jour> rejoue sans point", !archivable || (/Archives/.test(vue().querySelector(".surtitre").textContent) && w.eval("pieceEnCours.origine") === "archive"));
+      ok("archives : #piece/j-<jour> rejoue sans point", !archivable || (/Archives/.test(vue().querySelector(".page-intro").textContent) && w.eval("pieceEnCours.origine") === "archive"));
       if (archivable) {
         const pa = w.eval("pieceEnCours.piece"), za = pa.zones.find(z => z.etat === "piegee");
         await jouer(za ? [za.id] : [], za ? [za.procede] : [], !za && !pa.annonce, (pa.chiffrer[0] || {}).reponse, pa.verdict);

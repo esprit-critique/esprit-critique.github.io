@@ -30,9 +30,9 @@ def typo(texte):
 
 TEXTES = {
     "fr": {"accueil": "Retour à l'accueil d'Esprit critique", "retour": "Retour au site", "pied": ("Mentions légales", "Confidentialité", "Conditions d'utilisation"),
-           "titre": "{} · Esprit critique"},
+           "titre": "{} – Esprit critique"},
     "en": {"accueil": "Back to the Esprit critique home page", "retour": "Back to the site", "pied": ("Legal notice", "Privacy", "Terms of use"),
-           "titre": "{} · Esprit critique"},
+           "titre": "{} – Esprit critique"},
 }
 
 def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr", pied=None):
@@ -52,14 +52,14 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
   <meta charset="UTF-8">
 {CSP}  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{html.escape(titre)} · Esprit critique</title>
+  <title>{html.escape(titre)} – Esprit critique</title>
   <meta name="description" content="{html.escape(description)}">
 {'' if indexer else '  <meta name="robots" content="noindex">' + chr(10)}  <link rel="canonical" href="https://esprit-critique.github.io/{dossier}{fichier if indexer else ''}">
   <link rel="icon" href="{lien('favicon.svg?v=3')}" type="image/svg+xml">
   <link rel="icon" href="{lien('icone-32.png?v=3')}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{lien('icone.png?v=3')}">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 {THEME}  <link rel="preload" href="{lien('polices/newsreader-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{lien('style.css')}">
 </head>
@@ -77,7 +77,7 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
       <p class="retour-site"><a class="bouton" href="{'./' if langue == 'en' else lien('./')}">{t['retour']}</a></p>
     </main>
     <footer class="pied">
-      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a>&nbsp;· <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a>&nbsp;· <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
+      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
@@ -429,7 +429,7 @@ TEXTES_FICHES = {
            "intro_liste": {"biais": "Un biais cognitif est une erreur de jugement systématique : il se produit chez presque tout le monde, dans le même sens. Chaque fiche dit d'où il vient et comment s'en prémunir.",
                            "sophismes": "Un sophisme est un raisonnement qui paraît valide sans l'être. Chaque fiche montre la forme de l'argument, pourquoi il ne tient pas et comment y répondre."},
            "autre_liste": {"biais": ("sophismes", "Voir aussi les sophismes"), "sophismes": ("biais", "Voir aussi les biais cognitifs")},
-           "retour_liste": {"biais": "← Tous les biais", "sophismes": "← Tous les sophismes"},
+           "retour_liste": {"biais": "Retour à la liste des biais", "sophismes": "Retour à la liste des sophismes"},
            "entrainer": "S'entraîner", "entrainer_texte": "Dans l'application, chaque fiche propose de quoi s'entraîner à reconnaître la notion. Sans inscription : votre progression reste sur votre appareil.",
            "entrainer_bouton": "Ouvrir la fiche interactive", "ouvrir_liste": "S'entraîner dans l'application", "numero": {"biais": "Biais numéro {}, ", "sophismes": "Sophisme numéro {}, "},
            "titre_mecanisme": {"biais": "Mécanisme", "sophismes": "Pourquoi l'argument est invalide"},
@@ -441,7 +441,7 @@ TEXTES_FICHES = {
            "intro_liste": {"biais": "A cognitive bias is a systematic error of judgement: it happens to almost everyone, in the same direction. Each entry explains where it comes from and how to protect yourself.",
                            "sophismes": "A fallacy is reasoning that looks valid but isn’t. Each entry shows the form of the argument, why it fails and how to respond."},
            "autre_liste": {"biais": ("sophismes", "See also the fallacies"), "sophismes": ("biais", "See also the cognitive biases")},
-           "retour_liste": {"biais": "← All biases", "sophismes": "← All fallacies"},
+           "retour_liste": {"biais": "Back to the list of biases", "sophismes": "Back to the list of fallacies"},
            "entrainer": "Practise", "entrainer_texte": "In the app, each entry offers ways to practise recognising the concept. No sign-up: your progress stays on your device.",
            "entrainer_bouton": "Open the interactive entry", "ouvrir_liste": "Practise in the app", "numero": {"biais": "Bias number {}, ", "sophismes": "Fallacy number {}, "},
            "titre_mecanisme": {"biais": "Mechanism", "sophismes": "Why the argument is invalid"},
@@ -509,7 +509,7 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
   <meta charset="UTF-8">
 {CSP}  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{titre} · Esprit critique</title>
+  <title>{titre} – Esprit critique</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{url}">
 {liens_langues}  <meta property="og:type" content="{og_type}">
@@ -521,8 +521,8 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
   <link rel="icon" href="{racine}favicon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="{racine}icone-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{racine}icone.png?v=3">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 {THEME}  <link rel="preload" href="{racine}polices/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{racine}style.css">
   <link rel="stylesheet" href="{racine}fiches.css">
@@ -537,7 +537,7 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
     <main>
 {corps}    </main>
     <footer class="pied">
-      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a>&nbsp;· <a href="{accueil}{pied[1]}">{t['pied'][1]}</a>&nbsp;· <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
+      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="{accueil}{pied[1]}">{t['pied'][1]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
@@ -578,7 +578,7 @@ def generer_fiches():
                          f'      <article class="carte carte-fiche a-indice {classe_cat(cat)}">\n'
                          f'        <span class="numero-fiche indice-coin"><span aria-hidden="true">{numero}</span><span class="invisible">{txt(tf["numero"][type_].format(f["num"]), langue)}</span></span>\n'
                          f'        <div class="entete-fiche">\n'
-                         f'          <div class="entete-carte"><span class="etiquette-numero"><span class="etiquette">{singulier} · {txt(f["categorie"], langue)}</span></span></div>\n'
+                         f'          <div class="entete-carte"><span class="etiquette-numero"><span class="etiquette">{singulier} — {txt(f["categorie"], langue)}</span></span></div>\n'
                          f'          <h1 class="fiche-titre">{txt(f["nom"], langue)}</h1>\n'
                          + (f'          <p class="autres-noms">{txt(f["autresNoms"], langue)}</p>\n' if f.get("autresNoms") else "")
                          + (f'          <p class="etymologie">{txt(f["etymologie"], langue)}</p>\n' if f.get("etymologie") else "")

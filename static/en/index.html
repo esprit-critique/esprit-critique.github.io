@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Esprit critique">
-  <meta property="og:title" content="Esprit critique · Cognitive biases and fallacies">
+  <meta property="og:title" content="Esprit critique – Cognitive biases and fallacies">
   <meta property="og:description" content="Cognitive biases and fallacies: 90 sourced entries, a spaced-repetition quiz and 53 workshops.">
   <meta property="og:url" content="https://esprit-critique.github.io/en/">
   <meta property="og:image" content="https://esprit-critique.github.io/apercu-en.png">
@@ -34,9 +34,9 @@
   <link rel="icon" href="../icone-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../icone.png?v=3">
   <link rel="manifest" href="../manifest.webmanifest?v=4">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
-  <title>Esprit critique · Cognitive biases and fallacies</title>
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <title>Esprit critique – Cognitive biases and fallacies</title>
   <!-- Theme chosen by hand (light or dark), applied before the first paint to avoid a flash of the wrong colour -->
   <script>try { const t = JSON.parse(localStorage.getItem("theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="preload" href="../polices/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -128,9 +128,8 @@
       </section>
 
       <section id="vue-quiz" class="vue" hidden>
-        <!-- Faits en étiquette au-dessus du titre, pas de phrase grise dessous (DESIGN.md, « Titres ») -->
-        <p class="surtitre">Ten situations per set</p>
         <h1 class="page-titre">Quiz</h1>
+        <p class="page-intro">Ten situations per set.</p>
         <div id="filtres-quiz" class="puces"></div>
         <!-- Pas de région vivante : le focus va au verdict puis à la question suivante (app.js, focusSur), qui sont lus ;
              la zone entière annoncée en plus faisait tout relire -->
@@ -185,7 +184,7 @@
               <path class="sch-trait" d="M90 34 72 20M90 34 72 48M230 34l18-14M230 34l18 14M90 86l18-14M90 86l18 14M230 86l-18-14M230 86l-18 14"/>
               <path class="sch-pointille" d="M90 12v96M230 12v96"/>
             </svg>
-            <figcaption>The two lines are exactly the same length, and knowing it changes nothing about what you see. Biases work the same way: knowing about them is not enough to protect you from them. <a href="#chiffres/illusion">Measure this illusion →</a></figcaption>
+            <figcaption>The two lines are exactly the same length, and knowing it changes nothing about what you see. Biases work the same way: knowing about them is not enough to protect you from them. <a href="#chiffres/illusion">Measure this illusion</a></figcaption>
           </figure>
           <p>The two are linked: a bias often makes a fallacy convincing. The argument from authority works because we are inclined to <a href="#biais/autorite">defer to authority</a>; the appeal to popularity, because we tend towards <a href="#biais/conformisme">conformity</a>.</p>
         </article>
@@ -231,7 +230,7 @@
             <li><strong>System 2</strong>: slow, deliberate, demanding of attention. It carries out a calculation or checks a piece of reasoning.</li>
           </ul>
           <p>In this model, most biases appear when a System 1 answer is accepted without being checked by System 2. The terms come from Stanovich and West (2000) and were popularised by Daniel Kahneman (<em>Thinking, Fast and Slow</em>, 2011). It is a simplifying model, not a description of two regions of the brain.</p>
-          <p><a href="#tests/crt">Try it with three questions →</a></p>
+          <p><a href="#tests/crt">Take the three-question test</a></p>
         </article>
 
         <article class="carte" id="g-origine">
@@ -306,7 +305,7 @@
             <dt>Knowing what you do not know</dt>
             <dd>The line “I know that I know nothing” does not appear as such in Plato. In the <em>Apology</em>, Socrates says rather that he is wiser than another man in this one respect: he does not think he knows what he does not know. Knowing the limits of your knowledge is a starting point.</dd>
           </dl>
-          <p><a href="#tests/pensee">Test your intuitions: thought experiments →</a></p>
+          <p><a href="#tests/pensee">Test your intuitions with thought experiments</a></p>
         </article>
 
         <article class="carte" id="g-decision">
@@ -446,10 +445,10 @@
     </main>
 
     <footer class="pied">
-      <p class="pied-accroche">Esprit critique&nbsp;· sourced content&nbsp;· your progress stays in your browser, unless you use encrypted sync</p>
-      <p><button class="lien" id="btn-partager">Share the site</button>&nbsp;· <a href="https://github.com/esprit-critique/esprit-critique.github.io">Source code</a>&nbsp;· <a href="https://github.com/esprit-critique/esprit-critique.github.io/issues/new">Report an error</a>&nbsp;· <a href="#guide/donnees">Your data</a>&nbsp;· <a href="#profil/reglages">Profile and settings</a>&nbsp;· <button class="lien" id="btn-raccourcis">Keyboard shortcuts</button></p>
-      <p class="pied-index"><a href="biais/">All biases</a>&nbsp;· <a href="sophismes/">All fallacies</a></p>
-      <p><a href="legal-notice.html">Legal notice</a>&nbsp;· <a href="privacy.html">Privacy</a>&nbsp;· <a href="terms.html">Terms of use</a></p>
+      <p class="pied-accroche">Esprit critique: sourced content, and your progress stays in your browser unless you use encrypted sync.</p>
+      <p><button class="lien" id="btn-partager">Share the site</button>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="https://github.com/esprit-critique/esprit-critique.github.io">Source code</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="https://github.com/esprit-critique/esprit-critique.github.io/issues/new">Report an error</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="#guide/donnees">Your data</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="#profil/reglages">Profile and settings</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <button class="lien" id="btn-raccourcis">Keyboard shortcuts</button></p>
+      <p class="pied-index"><a href="biais/">All biases</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="sophismes/">All fallacies</a></p>
+      <p><a href="legal-notice.html">Legal notice</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="privacy.html">Privacy</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="terms.html">Terms of use</a></p>
       <p class="choix-theme" role="group" aria-label="Display theme">Theme:
         <button type="button" data-theme-choix="auto">Auto</button>
         <button type="button" data-theme-choix="light">Light</button>

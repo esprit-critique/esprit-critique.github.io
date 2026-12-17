@@ -52,7 +52,7 @@ f.onload = async () => {
     ok("accueil visible", vue().id === "vue-accueil");
     ok("5 onglets", d.querySelectorAll(".onglet").length === 5);
     ok("onglet Accueil actif", d.querySelector(".onglet.actif").dataset.onglet === "accueil");
-    ok("situation du jour : 4 choix", [...vue().querySelectorAll("article.carte")].find(c => /Situation du jour/i.test(c.querySelector(".surtitre")?.textContent || "")).querySelectorAll(".choix").length === 4);
+    ok("situation du jour : 4 choix", [...vue().querySelectorAll("article.carte")].find(c => /Situation du jour/i.test(c.querySelector("h2")?.textContent || "")).querySelectorAll(".choix").length === 4);
     // Accueil allégé : le vrai ou faux et les autres cartes attendent la première réponse (le contrôle « nouveau jour »
     // plus bas vérifie qu'il revient)
     ok("visiteur vierge : accueil allégé, sans vrai ou faux, avec l'annonce de la suite", !vue().querySelector(".vf-jour") && !!vue().querySelector(".suite-accueil"));
@@ -72,7 +72,7 @@ f.onload = async () => {
     ok("liste biais : 6 groupes", vue().querySelectorAll(".groupe").length === 6);
     ok("liste biais : 51 lignes", vue().querySelectorAll(".ligne-fiche").length === 51);
     ok("onglet Fiches actif", d.querySelector(".onglet.actif").dataset.onglet === "fiches");
-    ok("titre de page", d.title === "Biais · Esprit critique");
+    ok("titre de page", d.title === "Biais – Esprit critique");
     await aller("sophismes");
     ok("liste sophismes : 8 groupes, 39 lignes", vue().querySelectorAll(".groupe").length === 8 && vue().querySelectorAll(".ligne-fiche").length === 39);
     const r = d.getElementById("recherche-globale");
@@ -373,9 +373,9 @@ f.onload = async () => {
     // ---------- Thème, hors ligne, repérages ----------
     d.querySelector('[data-theme-choix="dark"]').click();
     ok("thème : sombre choisi à la main", d.documentElement.dataset.theme === "dark" && JSON.parse(w.localStorage.getItem("theme")) === "dark" && d.querySelector('[data-theme-choix="dark"]').getAttribute("aria-pressed") === "true");
-    ok("thème : le fond suit le choix", w.getComputedStyle(d.body).backgroundColor === "rgb(22, 19, 15)");
+    ok("thème : le fond suit le choix", w.getComputedStyle(d.body).backgroundColor === "rgb(21, 21, 21)");
     d.querySelector('[data-theme-choix="light"]').click();
-    ok("thème : clair choisi à la main", w.getComputedStyle(d.body).backgroundColor === "rgb(246, 244, 239)");
+    ok("thème : clair choisi à la main", w.getComputedStyle(d.body).backgroundColor === "rgb(244, 244, 242)");
     d.querySelector('[data-theme-choix="auto"]').click();
     ok("thème : retour à l'automatique", !d.documentElement.dataset.theme && w.localStorage.getItem("theme") === null);
     // ---------- Relancer le hasard (tirage.js, lot 3) ----------
@@ -599,7 +599,7 @@ f.onload = async () => {
     w.localStorage.setItem("profil", JSON.stringify({ ...JSON.parse(profilAvant || "{}"), piege: undefined }));
     await aller("quiz"); await aller("accueil");
     const piege = vue().querySelector(".saviez-vous");
-    const sansSource = !!piege && !/Jönsson|source/i.test(piege.querySelector("h2").textContent + piege.querySelector("p:not(.surtitre)").textContent);
+    const sansSource = !!piege && !/Jönsson|source/i.test(piege.querySelector("h2").textContent + piege.querySelector("p").textContent);
     ok("piège : « Le saviez-vous ? » sans source ni signe du test, trois réactions", sansSource && piege.querySelectorAll("button").length === 3);
     piege.querySelector("button").click();
     ok("piège : la réaction révèle le test, la source et le lien de signalement", !piege.querySelector("button") && /Jönsson/.test(piege.textContent)

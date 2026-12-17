@@ -295,7 +295,7 @@ EN_AJOUTER([
   ["Axe inversé", "Inverted axis"],
   ["L'axe est gradué de haut en bas : ce qui semble monter descend.", "The axis runs from top to bottom: what seems to rise is falling."],
   ["Risque relatif sans le risque absolu", "Relative risk without the absolute risk"],
-  ["Une baisse de moitié d'un risque minuscule reste minuscule : l'écart réel est donné ailleurs.", "Halving a tiny risk still leaves a tiny risk: the real difference is given elsewhere."],
+  ["Une baisse de moitié d'un risque minuscule reste minuscule : seuls les nombres de cas, avec et sans, disent l'écart réel.", "Halving a tiny risk still leaves a tiny risk: only the numbers of cases, with and without, show the real difference."],
   ["Pourcentage sur une base minuscule", "Percentage of a tiny base"],
   ["Un pourcentage spectaculaire calculé sur quelques unités ne dit presque rien.", "A spectacular percentage calculated on a handful of cases says almost nothing."],
   ["Pour cent et points de pourcentage confondus", "Percent and percentage points confused"],

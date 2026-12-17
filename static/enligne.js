@@ -124,7 +124,7 @@ function lancerHameconnage(zone) {
     relancer: () => lancerHameconnage(zone)
   }, (m, zone, fini) => {
     const carte = el("div", "message-fictif");
-    carte.append(el("p", "message-canal", T("{0} · de : {1}", T(m.canal), m.de)));
+    carte.append(el("p", "message-canal", T("{0}, de : {1}", T(m.canal), m.de)));
     const morceaux = m.texte.map(t => { const p = el("p", "message-morceau", t); carte.appendChild(p); return p; });
     zone.append(el("p", "consigne", "Ce message est-il une tentative d'hameçonnage ?"), carte);
     const boutons = [["Hameçonnage", true], ["Message légitime", false]].map(([texte, fraude], k) => {

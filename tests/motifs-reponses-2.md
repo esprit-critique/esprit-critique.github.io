@@ -75,7 +75,7 @@ Classés du plus exploitable au moins exploitable.
       l'insulte est toujours la plus courte. Avec deux textes seulement, chaque étage apparaît aussi une fois par
       texte (élimination possible). Correction : une attaque personnelle et une contradiction plus longues, une
       réfutation et un contre-argument de longueur proche, idéalement un troisième texte. Relecture du propriétaire.
-- [ ] 7. « Graphiques trompeurs », niveau 3, graphiques à deux procédés (`DOUBLES_PIEGES`, `perception.js` l. 942) :
+- [x] 7. (17 décembre : troisième double `cumul-double-axe`, valeurs cumulées + deux axes, les deux partant de zéro ; « axe à zéro + un au hasard » 16,9 % [15,0-18,9] sur 1 440, hasard 10 % ; maîtrise niveaux 4-5 : 0,213 et 0,073 ; la reconnaissance d'un graphique déjà vu reste, propre à des graphiques fixes) « Graphiques trompeurs », niveau 3, graphiques à deux procédés (`DOUBLES_PIEGES`, `perception.js` l. 942) :
       les deux seuls doubles (`fenetre` : [0, 1], `double-axe` : [2, 0]) contiennent tous deux « Axe vertical qui ne
       commence pas à zéro ». Règle « toujours cocher l'axe à zéro, plus un autre au hasard » : 24,9 % (359 / 1 440,
       IC 22,8-27,2), hasard 10 % (deux parmi cinq). Une fois le premier double vu, le titre identifie le second

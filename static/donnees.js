@@ -1638,6 +1638,9 @@ const SOPHISMES = [
     num: 17,
     nom: "Faux dilemme",
     autresNoms: "Fausse alternative, bifurcation",
+    // Vérifié via le Dictionnaire de l'Académie française, 10e éd., « dilemme » (dis, « deux », lêmma, « prémisse ») et
+    // le Larousse, Dictionnaire de la philosophie (« des, “deux fois”, et lemma, “principe” ») ; tests/propositions-a-verifier-17.md
+    etymologie: "Dilemme : du grec dilêmma, de dis, « deux », et lêmma, « prémisse ».",
     categorie: "Fausse comparaison",
     definition: "Présenter deux options comme les seules possibles, alors qu'il en existe d'autres.",
     forme: ["Soit A, soit B.", "Pas A.", "Donc B. (Alors que C, D… existent.)"],
@@ -1651,6 +1654,11 @@ const SOPHISMES = [
       explication: "Le règlement ne laisse que deux issues pour la coupe : passer ou être éliminé. Les deux options citées épuisent bien les possibilités. Le faux dilemme présente au contraire deux options comme les seules possibles alors qu'il en existe d'autres." },
     parade: "Chercher les options intermédiaires ou différentes : « Pourquoi seulement ces deux possibilités ? »",
     source: "Décrit dans la tradition logique classique.",
+    // Cas et source contre-vérifiés le 17 décembre 2026 : tests/propositions-contenu-17.md (discours lu sur les archives
+    // de la Maison-Blanche ; Keeling : « It is, quite simply, a false dichotomy » ; confirmé par W. R. Payne, How to be
+    // a Reasonable Person, LibreTexts, chap. 5.02)
+    celebre: "Le 20 septembre 2001, devant le Congrès, George W. Bush déclare : « Chaque nation, dans chaque région, doit maintenant prendre une décision : ou vous êtes avec nous, ou vous êtes avec les terroristes. » Le philosophe Paul Keeling y voit « tout simplement une fausse dichotomie » : la phrase ne laisse aucune place à qui ne soutient aucun des deux camps.",
+    celebreSource: "Maison-Blanche, « Address to a Joint Session of Congress and the American People », 20 septembre 2001 ; Paul Keeling, « The Bush Disjunction », Philosophy Now, n° 52, 2005",
     distinction: ["sophismes:juste-milieu", "Le faux dilemme réduit artificiellement les options à deux ; le juste milieu suppose que la vérité se trouve à mi-chemin entre deux positions."],
     lies: ["sophismes:juste-milieu", "sophismes:nirvana"]
   },
@@ -2253,5 +2261,9 @@ const TRANSFERT = [
   { id: "t-correlation", cle: "sophismes:correlation", genre: "Tribune dans un journal local", texte: "Les élèves qui prennent un petit-déjeuner ont de meilleures notes. Distribuons des petits-déjeuners à tous : les notes monteront.", explication: "Les deux vont ensemble, mais d'autres facteurs (sommeil, conditions de vie, suivi à la maison) peuvent expliquer l'un et l'autre. Une corrélation seule ne dit pas que le petit-déjeuner cause les bonnes notes." },
   { id: "t-correlation-s", cle: "sophismes:correlation", saine: true, genre: "Tribune dans un journal local", texte: "Dans notre département, quarante écoles ont été tirées au sort : vingt ont distribué un petit-déjeuner, vingt non. Seules les premières ont vu baisser les retards du matin. Étendons la distribution, et continuons à mesurer.", explication: "Le tirage au sort rend les deux groupes d'écoles comparables : la différence observée peut être attribuée au petit-déjeuner. Rien ne cloche." },
   { id: "t-nature", cle: "sophismes:nature", genre: "Étiquette d'un flacon", texte: "100 % naturel, sans aucun produit chimique : notre remède aux plantes ne peut donc avoir aucun effet indésirable.", explication: "Bien des plantes sont toxiques, et beaucoup de médicaments en sont tirés : être naturel ne garantit pas d'être sans danger. C'est l'appel à la nature." },
-  { id: "t-nature-s", cle: "sophismes:nature", saine: true, genre: "Fiche d'une pharmacie", texte: "Tisane de plantes : naturelle, mais pas sans risque. Déconseillée pendant la grossesse et avec certains médicaments : demandez conseil à votre pharmacien.", explication: "Être naturel n'est pas présenté comme une garantie : la fiche signale les risques. Rien ne cloche." }
+  { id: "t-nature-s", cle: "sophismes:nature", saine: true, genre: "Fiche d'une pharmacie", texte: "Tisane de plantes :naturelle, mais pas sans risque. Déconseillée pendant la grossesse et avec certains médicaments : demandez conseil à votre pharmacien.", explication: "Être naturel n'est pas présenté comme une garantie : la fiche signale les risques. Rien ne cloche." },
+  { id: "t-disponibilite", cle: "biais:disponibilite", genre: "Message d'un collègue", texte: "Cet été, on part en voiture, pas en avion. Depuis le crash du mois dernier, je ne vois que ça aux informations : l'avion, c'est devenu trop risqué.", explication: "Ce qui rend l'avion « trop risqué » à ses yeux, c'est un accident récent qu'on lui remet sans cesse sous les yeux, pas une comparaison des risques des deux trajets. Juger de la fréquence d'un danger d'après les exemples qui viennent à l'esprit, c'est l'heuristique de disponibilité." },
+  { id: "t-disponibilite-s", cle: "biais:disponibilite", saine: true, genre: "Message d'un collègue", texte: "Avion ou voiture pour cet été ? Pour en avoir le cœur net, j'ai cherché les chiffres d'accidents par kilomètre parcouru pour les deux, sur dix ans, publiés par l'organisme de sécurité des transports. On choisira d'après ça, pas d'après le crash du mois dernier.", explication: "Le risque est jugé sur des chiffres comparables et une longue période, pas sur l'accident qui vient à l'esprit : rien ne cloche." },
+  { id: "t-ignorance", cle: "sophismes:ignorance", genre: "Message dans le groupe de l'immeuble", texte: "Ma voiture a été rayée dans le parking. J'ai demandé au voisin du troisième de me prouver que ce n'était pas lui : il n'a pas pu. Pour moi, l'affaire est réglée.", explication: "Le voisin est déclaré coupable parce qu'il ne peut pas prouver son innocence : l'absence de preuve contraire tient lieu de preuve, et la charge de la preuve est renversée. C'est l'appel à l'ignorance." },
+  { id: "t-ignorance-s", cle: "sophismes:ignorance", saine: true, genre: "Message dans le groupe de l'immeuble", texte: "Ma voiture a été rayée dans le parking. La caméra de l'entrée montre une trottinette dont le guidon racle la portière à 18 h 12, à la hauteur exacte de la rayure. J'ai porté plainte en joignant la vidéo.", explication: "La conclusion repose sur un élément positif, la vidéo, et pas sur l'absence de preuve contraire : rien ne cloche." },
 ];

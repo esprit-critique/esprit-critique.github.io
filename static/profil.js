@@ -640,7 +640,7 @@ function dessinerPersonnageCanvas(ctx, etat, x, y, cote, pied) {
   p.valeurs.forEach(([d, v], i) => {
     const [a0, a1] = anglesArcPersonnage(i);
     ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(60, 60, 56, a0, a1); ctx.strokeStyle = "#ebe7df"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(60, 60, 56, a0, a1); ctx.strokeStyle = "#e7e7e4"; ctx.stroke();
     if (v > 0) { ctx.beginPath(); ctx.arc(60, 60, 56, a0, a0 + (a1 - a0) * Math.min(1000, v) / 1000); ctx.strokeStyle = DOMAINES_PERSONNAGE[d][0]; ctx.stroke(); }
   });
   ctx.beginPath(); ctx.arc(60, 60, rayon, 0, 2 * Math.PI); ctx.fillStyle = TERRE_PERSONNAGE; ctx.fill();
@@ -751,6 +751,39 @@ const PHRASES_DU_JOUR = [
   "Le plus difficile à repérer, c'est le biais qu'on partage avec tout son entourage.",
   "Se tromper est humain. S'en rendre compte, c'est de l'entraînement."
 ];
+// Citations tirées avec les phrases du jour (même rotation) : datées (« depuis »), elles ne rebattent pas les jours déjà
+// passés. Texte relu sur la source primaire (tests/propositions-citations-accueil.md, contre-vérifié) ; aucune ne
+// reprend le quiz des citations (CITATIONS, jeux-donnees.js), pour ne pas en souffler les réponses
+const CITATIONS_ACCUEIL = [
+  // The Descent of Man (1871), introduction : « ignorance more frequently begets confidence than does knowledge »
+  { id: "darwin-assurance", depuis: 20805, auteur: "Charles Darwin", texte: "L'ignorance engendre plus souvent l'assurance que ne le fait le savoir." },
+  // Novum Organum (1620), livre I, aphorisme 49 : « quod enim mavult homo verum esse, id potius credit »
+  { id: "bacon-prefere", depuis: 20805, auteur: "Francis Bacon", texte: "Ce que l'homme préférerait voir vrai, il le croit plus volontiers." },
+  // Essais, III, 11, « Des boyteux » (exemplaire de Bordeaux), orthographe modernisée
+  { id: "montaigne-infaillibles", depuis: 20805, auteur: "Montaigne", texte: "On me fait haïr les choses vraisemblables quand on me les plante pour infaillibles." },
+  // Essais, I, 26, « De l'institution des enfants » : « Il n'y a que les fols certains et resolus »
+  { id: "montaigne-fous", depuis: 20805, auteur: "Montaigne", texte: "Il n'y a que les fous certains et résolus." },
+  // La Science et l'Hypothèse (1902), introduction
+  { id: "poincare-douter", depuis: 20805, auteur: "Henri Poincaré", texte: "Douter de tout ou tout croire, ce sont deux solutions également commodes, qui l'une et l'autre nous dispensent de réfléchir." },
+  // Pensées, fragment 10 (Brunschvicg), 737 (Lafuma)
+  { id: "pascal-persuade", depuis: 20805, auteur: "Blaise Pascal", texte: "On se persuade mieux, pour l'ordinaire, par les raisons qu'on a soi-même trouvées, que par celles qui sont venues dans l'esprit des autres." },
+  // Lettre à l'Assemblée générale de l'Église d'Écosse, Musselburgh, 3 août 1650 (lettre 129, Cromwell Association) :
+  // « I beseech you, in the bowels of Christ, think it possible you may be mistaken »
+  { id: "cromwell-tromper", depuis: 20805, auteur: "Oliver Cromwell", texte: "Je vous en conjure, par les entrailles du Christ : pensez qu'il est possible que vous vous trompiez." },
+  // « Biogenesis and Abiogenesis » (1870), Collected Essays, vol. VIII, p. 244
+  { id: "huxley-tragedie", depuis: 20805, auteur: "Thomas Henry Huxley", texte: "La grande tragédie de la science : une belle hypothèse tuée par un fait laid." },
+  // The Character of Physical Law (1965), chapitre 7, p. 156 : « It does not make any difference how beautiful your
+  // guess is. It does not make any difference how smart you are, who made the guess, or what his name is – if it
+  // disagrees with experiment it is wrong »
+  { id: "feynman-experience", depuis: 20805, auteur: "Richard Feynman", texte: "Peu importe que votre hypothèse soit belle, peu importe votre intelligence ou votre nom : si elle est contredite par l'expérience, elle est fausse." },
+  // « What is Science? » (1966), The Physics Teacher, 7(6), 1969, p. 313-320 : « Science is the belief in the ignorance
+  // of experts » (Feynman y invite les enseignants à douter des experts)
+  { id: "feynman-experts", depuis: 20805, auteur: "Richard Feynman", texte: "La science, c'est croire en l'ignorance des experts." },
+  // Introduction à l'étude de la médecine expérimentale (1865), Ire partie, chapitre II, § III
+  { id: "bernard-theorie", depuis: 20805, auteur: "Claude Bernard", texte: "Il faut modifier la théorie pour l'adapter à la nature, et non la nature pour l'adapter à la théorie." },
+  // Discours de la méthode (1637), IIe partie, premier des quatre préceptes (édition Adam et Tannery)
+  { id: "descartes-precepte", depuis: 20805, auteur: "René Descartes", texte: "Ne recevoir jamais aucune chose pour vraie que je ne la connusse évidemment être telle." }
+];
 // Premier passage : quelques accroches, une par jour, pour donner le ton dès l'arrivée
 const PHRASES_NOUVEAU = [
   "Ici, on apprend à se tromper moins, en commençant par se tromper un peu.",
@@ -822,7 +855,10 @@ function salutation(nouveau) {
   else if (serie >= 3 && serie % 7 === 0) phrase = T(varier(PHRASES_SERIE, 53), serie);
   else if (etape) phrase = T(varier(PHRASES_PARCOURS, 59), T(etape.parcours.titre));
   else if (moment === "nuit") phrase = T(varier(PHRASES_NUIT, 61));
-  else phrase = T(varier(PHRASES_DU_JOUR, 37));
+  else {
+    const p = varier([...PHRASES_DU_JOUR, ...CITATIONS_ACCUEIL], 37);
+    phrase = typeof p === "string" ? T(p) : T("« {0} » — {1}", T(p.texte), p.auteur);
+  }
   return { titre, phrase };
 }
 
@@ -1274,17 +1310,20 @@ function carteProgressionAccueil() {
   const carte = el("article", "carte carte-progression-v2");
   const tete = el("div", "profil-grade");
   tete.append(...(grade.rang ? [insigne(grade.rang, 30)] : []), el("span", null, T(grade.nom)), el("span", "grand-nombre petit", String(m.globale)));
-  carte.append(el("p", "surtitre", "Votre maîtrise"), tete);
+  carte.append(el("h2", null, "Votre maîtrise"), tete);
   if (grade.suivant) carte.appendChild(graphiqueJauge(T("Vers « {0} »", T(grade.suivant[1])), etat.meilleure, grade.seuil, grade.suivant[0], T("Encore {0} points de maîtrise.", grade.suivant[0] - etat.meilleure)));
   const obj = el("div", "objectif-jour");
-  obj.append(anneau(auj / objectif, 44, "anneau-objectif"), el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
+  // La part atteinte écrite au centre : vide, l'anneau seul ressemblait à un bouton radio
+  const rond = anneau(auj / objectif, 52, "anneau-objectif");
+  rond.appendChild(texteSvg(20, 23.5, Math.min(100, Math.round(100 * auj / objectif)) + PC, { class: "anneau-objectif-part", "text-anchor": "middle" }));
+  obj.append(rond, el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
   carte.appendChild(obj);
   if (luc.rattrapage && !luc.rattrapageVu) {
     carte.appendChild(el("p", "source", T("Votre progression passée vaut {0} points.", luc.rattrapage)));
     ecrire("lucidite", { ...luc, rattrapageVu: true });
   }
-  // Roue vide (aucune fiche lue ni rencontrée) : un cercle pâle qui ne dit rien, on attend la première fiche
-  if (Object.keys(memoire).length || lire("fichesLues", []).length) {
+  // Roue sans notion maîtrisée : des points pâles qui ne disent rien encore, on attend la première notion maîtrisée
+  if (Object.keys(TYPES).some(t => ORDRE[t].some(f => etatCodex(cleFiche(t, f)) === 4))) {
     const roue = el("a", "codex-mini");
     roue.href = "#profil/notions";
     const dessin = codex(120, true);
@@ -1306,7 +1345,7 @@ function carteBilanSemaine() {
   const cette = somme(jour - 7, jour), avant = somme(jour - 14, jour - 7);
   const sur = lire("certitudes", {}).sur || [0, 0];
   const carte = el("article", "carte");
-  carte.append(el("p", "surtitre", "La semaine écoulée"),
+  carte.append(el("h2", null, "La semaine écoulée"),
     el("p", null, T("{0} points de lucidité ({1} la semaine d'avant).", cette, avant)),
     el("p", "source", sur[0] ? T("Quand vous êtes sûr, vous avez raison {0} fois sur 100 (depuis le début).", Math.round(100 * sur[1] / sur[0])) : T("Indiquez votre certitude au quiz pour suivre votre étalonnage.")));
   return carte;
@@ -1326,7 +1365,7 @@ function blocMaitriseJeu(id, avant) {
   const apres = m.jeux[id] ? m.jeux[id][1] : 0;
   const bloc = el("div", "maitrise-jeu");
   const ecart = apres - avant.jeu;
-  bloc.appendChild(el("p", null, T("Maîtrise de ce jeu : {0} ({1})", apres, (ecart >= 0 ? "+" : "") + ecart) + " · " + T("maîtrise globale : {0}", m.globale)));
+  bloc.appendChild(el("p", null, T("Maîtrise de ce jeu : {0} ({1})", apres, (ecart >= 0 ? "+" : "") + ecart) + " ; " + T("maîtrise globale : {0}", m.globale)));
   bloc.appendChild(graphiqueBarres(T("Maîtrise de ce jeu, avant et après la partie"), [[T("Avant"), avant.jeu], [T("Après"), apres]], 1000, [500, 750],
     ecart > 0 ? T("Cette partie a fait monter votre maîtrise de ce jeu de {0} points.", ecart) : ecart < 0 ? T("Cette partie a fait baisser votre maîtrise de ce jeu de {0} points.", -ecart) : T("Cette partie n'a pas changé votre maîtrise de ce jeu.")));
   const r = resultatAtelier(id);
@@ -1376,9 +1415,9 @@ async function partagerImage(nomFichier, dessiner) {
   const toile = document.createElement("canvas");
   toile.width = 1080; toile.height = 1350;
   const ctx = toile.getContext("2d");
-  ctx.fillStyle = "#f6f4ef"; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#f4f4f2"; ctx.fillRect(0, 0, 1080, 1350);
   dessiner(ctx);
-  ctx.fillStyle = "#6b6862"; ctx.font = "34px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "#686866"; ctx.font = "34px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left";
   ctx.fillText("esprit-critique.github.io" + (LANGUE === "en" ? "/en/" : ""), 96, 1270);
   const blob = await new Promise(ok => toile.toBlob(ok, "image/png"));
   const fichier = new File([blob], nomFichier, { type: "image/png" });
@@ -1403,7 +1442,7 @@ function partagerFiche(type, fiche) {
     ctx.fillStyle = COULEURS[fiche.categorie]; ctx.font = policeTitre(44); ctx.textAlign = "right";
     ctx.fillText((type === "biais" ? "B " : "S ") + fiche.num, 984, 150);
     ctx.textAlign = "left"; ctx.font = "650 34px Newsreader, Georgia, serif";
-    ctx.fillText((TYPES[type].singulier + " · " + fiche.categorie).toUpperCase(), 96, 150);
+    ctx.fillText((TYPES[type].singulier + " — " + fiche.categorie).toUpperCase(), 96, 150);
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96);
     let y = 300;
     lignesAJuster(ctx, fiche.nom, 888).forEach(l => { ctx.fillText(l, 96, y); y += 104; });
@@ -1640,10 +1679,10 @@ function peindreEmblemeDomaine(ctx, d, x, y, r) {
 }
 function peindreEchelleGrades(ctx, rang, x, y, largeur) {
   ctx.save(); ctx.translate(x, y); const k = largeur / 300; ctx.scale(k, k);
-  ctx.strokeStyle = "#dcd7cc"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 12); ctx.lineTo(288, 12); ctx.stroke();
+  ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 12); ctx.lineTo(288, 12); ctx.stroke();
   formesEchelleGrades(rang, 300).forEach(f => {
     ctx.beginPath(); ctx.arc(f.x, 12, f.r, 0, 2 * Math.PI);
-    if (f.etat === "futur") { ctx.fillStyle = "#fffefb"; ctx.fill(); ctx.strokeStyle = "#dcd7cc"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    if (f.etat === "futur") { ctx.fillStyle = "#fcfcfb"; ctx.fill(); ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 1.5; ctx.stroke(); }
     else { ctx.fillStyle = TERRE_PERSONNAGE; ctx.fill(); if (f.etat === "actuel") { ctx.strokeStyle = FIGURE_PERSONNAGE; ctx.lineWidth = 2.5; ctx.stroke(); } }
   });
   ctx.restore();
@@ -1651,9 +1690,9 @@ function peindreEchelleGrades(ctx, rang, x, y, largeur) {
 function peindreJours(ctx, jours, objectif, x, y, largeur, hauteur) {
   const f = formesJours(jours, objectif, largeur, hauteur);
   ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = "#dcd7cc"; ctx.fillRect(0, hauteur, largeur, 2);
+  ctx.fillStyle = "#d9d9d6"; ctx.fillRect(0, hauteur, largeur, 2);
   f.barres.forEach(b => { if (b.h) { ctx.fillStyle = b.aujourdhui ? FIGURE_PERSONNAGE : TERRE_PERSONNAGE; ctx.fillRect(b.x, hauteur - b.h, b.l, b.h); } });
-  ctx.setLineDash([8, 6]); ctx.strokeStyle = "#6b6862"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, f.objectif); ctx.lineTo(largeur, f.objectif); ctx.stroke();
+  ctx.setLineDash([8, 6]); ctx.strokeStyle = "#686866"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, f.objectif); ctx.lineTo(largeur, f.objectif); ctx.stroke();
   ctx.restore();
 }
 function peindreMedailles(ctx, medailles, x, y, pas) {
@@ -1663,11 +1702,11 @@ function peindreMedailles(ctx, medailles, x, y, pas) {
     if (f.obtenue) {
       ctx.beginPath(); ctx.arc(0, 0, 10, 0, 2 * Math.PI); ctx.fillStyle = FIGURE_PERSONNAGE; ctx.fill();
       ctx.beginPath(); ctx.arc(0, 0, 8.4, 0, 2 * Math.PI); ctx.strokeStyle = TERRE_PERSONNAGE; ctx.lineWidth = 0.6; ctx.stroke();
-    } else { ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI); ctx.setLineDash([2.5, 2]); ctx.strokeStyle = "#b9b2a5"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+    } else { ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI); ctx.setLineDash([2.5, 2]); ctx.strokeStyle = "#b5b5b1"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
     // Le glyphe : argile sur la pièce noire, gris pâle sur une médaille à gagner (« ? » pour une secrète)
     const reduit = !(f.secrete && !f.obtenue);
     if (reduit) ctx.scale(ECHELLE_GLYPHE, ECHELLE_GLYPHE);
-    ctx.strokeStyle = f.obtenue ? TERRE_PERSONNAGE : "#b9b2a5"; ctx.lineWidth = 1.3 / (reduit ? ECHELLE_GLYPHE : 1) * (reduit ? 0.92 : 0.85);
+    ctx.strokeStyle = f.obtenue ? TERRE_PERSONNAGE : "#b5b5b1"; ctx.lineWidth = 1.3 / (reduit ? ECHELLE_GLYPHE : 1) * (reduit ? 0.92 : 0.85);
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(new Path2D(motifMedaille(f)));
     ctx.restore();
   });
@@ -1691,10 +1730,10 @@ function partagerGrade(avecPseudo) {
     if (avecPseudo && f.pseudo) { ctx.font = policeTitre(50); ctx.fillText(f.pseudo, 540, 505); }
     ctx.font = policeTitre(avecPseudo && f.pseudo ? 40 : 52); ctx.fillText(T(f.grade.nom), 540, avecPseudo && f.pseudo ? 552 : 530);
     peindreEchelleGrades(ctx, f.grade.rang, 300, 568, 480);
-    ctx.font = policeTexte(26); ctx.fillStyle = "#6b6862"; ctx.fillText(texteProchainGrade(f.grade, f.etat.meilleure || 0), 540, 636);
+    ctx.font = policeTexte(26); ctx.fillStyle = "#686866"; ctx.fillText(texteProchainGrade(f.grade, f.etat.meilleure || 0), 540, 636);
     // Les deux chiffres
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96); ctx.fillText(String(f.m.globale), 308, 742); ctx.fillText(String(f.lucidite), 772, 742);
-    ctx.font = policeTexte(28); ctx.fillStyle = "#6b6862"; ctx.fillText(T("de maîtrise, sur 1 000"), 308, 782); ctx.fillText(T("points de lucidité"), 772, 782);
+    ctx.font = policeTexte(28); ctx.fillStyle = "#686866"; ctx.fillText(T("de maîtrise, sur 1 000"), 308, 782); ctx.fillText(T("points de lucidité"), 772, 782);
     // À gauche, les six domaines : emblème, nom, valeur, barre
     ctx.textAlign = "left";
     DOMAINES.forEach(([d, nom], i) => {
@@ -1702,20 +1741,20 @@ function partagerGrade(avecPseudo) {
       peindreEmblemeDomaine(ctx, d, 114, y + 16, 17);
       ctx.font = policeTexte(24); ctx.fillStyle = "#1c1b19"; ctx.fillText(T(nom), 142, y + 12);
       ctx.textAlign = "right"; ctx.fillText(String(v), 520, y + 12); ctx.textAlign = "left";
-      ctx.fillStyle = "#ebe7df"; ctx.fillRect(142, y + 20, 378, 8);
+      ctx.fillStyle = "#e7e7e4"; ctx.fillRect(142, y + 20, 378, 8);
       ctx.fillStyle = DOMAINES_PERSONNAGE[d][0]; ctx.fillRect(142, y + 20, 378 * Math.min(1000, v) / 1000, 8);
     });
     // À droite, les quatorze derniers jours
     ctx.textAlign = "center"; ctx.font = policeTexte(24); ctx.fillStyle = "#1c1b19";
     ctx.fillText(T("Les 14 derniers jours"), 772, 838);
     peindreJours(ctx, f.jours, f.objectif, 588, 858, 368, 150);
-    ctx.font = policeTexte(22); ctx.fillStyle = "#6b6862"; ctx.fillText(T("en pointillé : l'objectif du jour ({0} points)", f.objectif), 772, 1042);
+    ctx.font = policeTexte(22); ctx.fillStyle = "#686866"; ctx.fillText(T("en pointillé : l'objectif du jour ({0} points)", f.objectif), 772, 1042);
     // Les médailles des distinctions
     ctx.fillStyle = "#1c1b19"; ctx.font = "700 " + policeTexte(30);
     ctx.fillText(T("{0} sur {1}", pluriel(f.nombre, "distinction"), DISTINCTIONS.length), 540, 1088);
     // Deux rangées de 19 au pas de 44, centrées (1 080 − 19 × 44) / 2 = 122 ; finies à 1 190
     peindreMedailles(ctx, f.medailles, 122, 1102, 44);
-    ctx.textAlign = "left"; ctx.font = "italic 26px Newsreader, Georgia, serif"; ctx.fillStyle = "#6b6862";
+    ctx.textAlign = "left"; ctx.font = "italic 26px Newsreader, Georgia, serif"; ctx.fillStyle = "#686866";
     // Ni certification ni classement : la maîtrise est calculée sur l'appareil, sans contrôle possible (SECURITE.md)
     ctx.fillText(T("La réussite aux jeux du site, pas l'intelligence ; ni un diplôme, ni une certification."), 96, 1224, 888);   // l'adresse est à 1 270
     frise(1290);
@@ -1854,7 +1893,6 @@ function carteBienvenue(demandee) {
   let ecran = 0;
   const dessiner = () => {
     carte.replaceChildren();
-    carte.appendChild(el("p", "surtitre", T("Bienvenue · {0} sur 4", ecran + 1)));
     // Ce qu'est le site, où trouver quoi, comment s'en servir, par où commencer
     if (ecran === 0) {
       carte.append(el("h2", null, "Ce qu'est Esprit critique"),
@@ -1918,7 +1956,7 @@ function carteBienvenue(demandee) {
     passer.type = "button";
     passer.addEventListener("click", terminer);
     nav.appendChild(passer);
-    carte.appendChild(nav);
+    carte.append(el("p", "source bienvenue-etape", T("Étape {0} sur 4", ecran + 1)), nav);
     carte.querySelector("h2").tabIndex = -1;
   };
   dessiner();

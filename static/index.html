@@ -36,8 +36,8 @@
   <link rel="icon" href="icone-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icone.png?v=3">
   <link rel="manifest" href="manifest.webmanifest?v=4">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
   <title>Esprit critique</title>
   <!-- Thème choisi à la main (clair ou sombre), appliqué avant l'affichage pour éviter un éclair de la mauvaise couleur -->
   <script>try { const t = JSON.parse(localStorage.getItem("theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; if (JSON.parse(localStorage.getItem("langue")) === "en") location.replace("en/" + location.hash); } catch (e) {}</script>
@@ -130,9 +130,8 @@
       </section>
 
       <section id="vue-quiz" class="vue" hidden>
-        <!-- Faits en étiquette au-dessus du titre, pas de phrase grise dessous (DESIGN.md, « Titres ») -->
-        <p class="surtitre">Dix situations par série</p>
         <h1 class="page-titre">Quiz</h1>
+        <p class="page-intro">Dix situations par série.</p>
         <div id="filtres-quiz" class="puces"></div>
         <!-- Pas de région vivante : le focus va au verdict puis à la question suivante (app.js, focusSur), qui sont lus ;
              la zone entière annoncée en plus faisait tout relire -->
@@ -187,7 +186,7 @@
               <path class="sch-trait" d="M90 34 72 20M90 34 72 48M230 34l18-14M230 34l18 14M90 86l18-14M90 86l18 14M230 86l-18-14M230 86l-18 14"/>
               <path class="sch-pointille" d="M90 12v96M230 12v96"/>
             </svg>
-            <figcaption>Les deux traits ont exactement la même longueur, et le savoir ne change rien à ce que l'on voit. Il en va de même des biais : les connaître ne suffit pas à s'en protéger. <a href="#chiffres/illusion">Mesurer cette illusion →</a></figcaption>
+            <figcaption>Les deux traits ont exactement la même longueur, et le savoir ne change rien à ce que l'on voit. Il en va de même des biais : les connaître ne suffit pas à s'en protéger. <a href="#chiffres/illusion">Mesurer cette illusion</a></figcaption>
           </figure>
           <p>Les deux sont liés : un biais rend souvent un sophisme convaincant. L'argument d'autorité fonctionne parce que nous sommes enclins à la <a href="#biais/autorite">soumission à l'autorité</a> ; l'appel à la popularité, parce que nous tendons au <a href="#biais/conformisme">conformisme</a>.</p>
         </article>
@@ -233,7 +232,7 @@
             <li><strong>Système 2</strong> : lent, délibéré, coûteux en attention. Il effectue un calcul ou vérifie un raisonnement.</li>
           </ul>
           <p>Dans ce modèle, la plupart des biais apparaissent quand une réponse du système 1 est acceptée sans contrôle par le système 2. Les termes viennent de Stanovich et West (2000) et ont été popularisés par Daniel Kahneman (<em>Thinking, Fast and Slow</em>, 2011 ; trad. <em>Système 1 / Système 2</em>, 2012). Il s'agit d'un modèle simplificateur, non de deux régions du cerveau.</p>
-          <p><a href="#tests/crt">Tester avec trois questions →</a></p>
+          <p><a href="#tests/crt">Passer le test des trois questions</a></p>
         </article>
 
         <article class="carte" id="g-origine">
@@ -308,7 +307,7 @@
             <dt>Savoir ce que l'on ne sait pas</dt>
             <dd>La formule « Je sais que je ne sais rien » ne figure pas telle quelle chez Platon. Dans l'« Apologie », Socrate dit plutôt qu'il est plus sage qu'un autre en ceci qu'il ne croit pas savoir ce qu'il ne sait pas : connaître les limites de son savoir est un point de départ.</dd>
           </dl>
-          <p><a href="#tests/pensee">Éprouver ses intuitions : les expériences de pensée →</a></p>
+          <p><a href="#tests/pensee">Éprouver ses intuitions avec les expériences de pensée</a></p>
         </article>
 
         <article class="carte" id="g-decision">
@@ -448,10 +447,10 @@
     </main>
 
     <footer class="pied">
-      <p class="pied-accroche">Esprit critique&nbsp;· contenu sourcé&nbsp;· votre progression reste dans votre navigateur, sauf synchronisation chiffrée</p>
-      <p><button class="lien" id="btn-partager">Partager le site</button>&nbsp;· <a href="https://github.com/esprit-critique/esprit-critique.github.io">Code source</a>&nbsp;· <a href="https://github.com/esprit-critique/esprit-critique.github.io/issues/new">Signaler une erreur</a>&nbsp;· <a href="#guide/donnees">Vos données</a>&nbsp;· <a href="#profil/reglages">Profil et réglages</a>&nbsp;· <button class="lien" id="btn-raccourcis">Raccourcis clavier</button></p>
-      <p class="pied-index"><a href="biais/">Tous les biais</a>&nbsp;· <a href="sophismes/">Tous les sophismes</a></p>
-      <p><a href="mentions-legales.html">Mentions légales</a>&nbsp;· <a href="confidentialite.html">Confidentialité</a>&nbsp;· <a href="cgu.html">Conditions d'utilisation</a></p>
+      <p class="pied-accroche">Esprit critique : un contenu sourcé, et une progression qui reste dans votre navigateur, sauf synchronisation chiffrée.</p>
+      <p><button class="lien" id="btn-partager">Partager le site</button>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="https://github.com/esprit-critique/esprit-critique.github.io">Code source</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="https://github.com/esprit-critique/esprit-critique.github.io/issues/new">Signaler une erreur</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="#guide/donnees">Vos données</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="#profil/reglages">Profil et réglages</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <button class="lien" id="btn-raccourcis">Raccourcis clavier</button></p>
+      <p class="pied-index"><a href="biais/">Tous les biais</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="sophismes/">Tous les sophismes</a></p>
+      <p><a href="mentions-legales.html">Mentions légales</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="confidentialite.html">Confidentialité</a>&nbsp;<span class="pied-sep" aria-hidden="true">∴</span> <a href="cgu.html">Conditions d'utilisation</a></p>
       <p class="choix-theme" role="group" aria-label="Thème d'affichage">Thème :
         <button type="button" data-theme-choix="auto">Auto</button>
         <button type="button" data-theme-choix="light">Clair</button>

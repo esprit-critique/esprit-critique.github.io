@@ -432,7 +432,7 @@ f.onload = async () => {
     ok("parcours terminé : conclusion et sceau affichés", !!d2.querySelector(".conclusion-parcours .sceau"));
     // Phases et section « Transférer » (priorité 3) : « Les chiffres qui trompent » a des documents (taille de
     // l'échantillon, survivant, corrélation…)
-    ok("parcours : chaque étape dit sa phase (Découvrir, S'entraîner, Combiner)", [...d2.querySelectorAll("#vue-parcours .etape-etat")].every(e => /^(Découvrir|S'entraîner|Combiner) · /.test(e.textContent.replace(/[\u202f\u00a0]/g, " ").replace("’", "'"))));
+    ok("parcours : chaque étape dit sa phase (Découvrir, S'entraîner, Combiner)", [...d2.querySelectorAll("#vue-parcours .etape-etat")].every(e => /^(Découvrir|S'entraîner|Combiner) : /.test(e.textContent.replace(/[\u202f\u00a0]/g, " ").replace("’", "'"))));
     const transferer = d2.querySelector("#vue-parcours .transferer-parcours");
     ok("parcours terminé : section « Transférer » avec un document « Vu ailleurs » du parcours", !!transferer && !!transferer.querySelector(".vu-ailleurs") && !!transferer.querySelector('a[href="#quiz/meme"]'));
     ok("parcours terminé : 10 par étape et 50 pour le parcours (" + (10 * etapesChiffres + 50) + ")", luc1 - luc0 === 10 * etapesChiffres + 50, String(luc1 - luc0));
@@ -441,8 +441,7 @@ f.onload = async () => {
     ok("parcours : revenir ne redonne pas de points", JSON.parse(w.localStorage.getItem("lucidite")).total === luc1);
     w.location.hash = "parcours";
     await pause(200);
-    ok("page des parcours : seize cartes, chacune avec sa durée", d2.querySelectorAll("#vue-parcours .carte-parcours").length === 16 && [...d2.querySelectorAll("#vue-parcours .carte-parcours .surtitre")].every(e => /environ/.test(e.textContent)));
-    ok("parcours : durées estimées entre 15 minutes et 1 h 30", PARC.every(p => { const m = ev("dureeParcours")(p); return m >= 15 && m <= 90; }), PARC.map(p => p.id + " " + ev("dureeParcours")(p)).join(", "));
+    ok("page des parcours : seize cartes, chacune avec son nombre d'étapes", d2.querySelectorAll("#vue-parcours .carte-parcours").length === 16 && [...d2.querySelectorAll("#vue-parcours .carte-parcours .source")].every(e => /\d+ étapes?/.test(e.textContent)));
     w.location.hash = "parcours/premiers-pas/quiz";
     await pause(200);
     for (let k = 0; k < 5; k++) {
@@ -478,7 +477,7 @@ f.onload = async () => {
       const puce = [...d2.querySelectorAll(".carte-bienvenue .puce")].find(b => /100/.test(b.textContent));
       if (!puce) return false;
       puce.click();
-      return JSON.parse(w.localStorage.getItem("objectif")) === 100 && /4 sur 4|4 of 4/.test(d2.querySelector(".carte-bienvenue .surtitre").textContent);
+      return JSON.parse(w.localStorage.getItem("objectif")) === 100 && /4 sur 4|4 of 4/.test(d2.querySelector(".carte-bienvenue .bienvenue-etape").textContent);
     })());
     [...d2.querySelectorAll(".carte-bienvenue button")].find(b => /Passer/.test(b.textContent)).click();
     w.location.hash = "accueil-b"; w.location.hash = "accueil";

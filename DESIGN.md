@@ -2,8 +2,8 @@
 
 Une page de règles, pour que les prochaines modifications gardent l'identité du site. Version 2 (refonte de
 novembre 2026, lot 2) : **le cabinet d'illusions**. Le site montre ce qu'il enseigne : on ne peut pas se fier à ce que
-l'on voit. Chaque écran important porte une pièce visuelle qui trompe l'œil, puis se révèle au toucher. Papier chaud
-et encre pour le fond ; la seule couleur vive vient des 14 couleurs de catégorie, traitées comme un spectre.
+l'on voit. Chaque écran important porte une pièce visuelle qui trompe l'œil, puis se révèle au toucher. Papier de
+laboratoire (blanc-gris neutre) et encre pour le fond ; la seule couleur vive vient des 14 couleurs de catégorie, traitées comme un spectre.
 
 **Ce qui reste de la version 1** : les deux polices, l'emblème et le trait de Müller-Lyer, le style des corrections
 (barré rouge, verdict en italique), la numérotation « B 10 / S 7 », l'ordre des groupes de la page d'une fiche, les
@@ -20,7 +20,7 @@ signature ; l'illusion du jour ; quatorze glyphes de catégorie ; des états vid
   latin. Pour les titres, les situations du quiz, les citations, les étiquettes et les verdicts.
   Taille optique automatique (`font-optical-sizing: auto`) sur les titres.
 - **`--police`** : police système, pour tout le texte courant, les boutons et les champs.
-- **Étiquettes** (surtitres, étiquettes de catégorie, intertitres de fiche, consignes) : casse normale (première
+- **Étiquettes** (cote de catégorie des fiches, étiquettes de carte, intertitres de fiche, consignes) : casse normale (première
   lettre en capitale, posée par `::first-letter`), 14 px, graisse 600, sans espacement ajouté, couleur `--discret` ou
   de catégorie. Pas de capitales espacées : elles crient et se lisent moins bien (passe « unslop », novembre 2026).
 - **Graisses** : 400, 500 et 600, jamais au-delà. Les titres (`h1` à `h4`) sont à 600 ; les grands titres et grands
@@ -35,9 +35,19 @@ signature ; l'illusion du jour ; quatorze glyphes de catégorie ; des états vid
 
 Les jetons de `static/style.css` (`--fond`, `--carte`, `--texte`, `--discret`, `--trait`, `--accent`, `--vert`,
 `--rouge`, `--orange`, `--encadre`, et `--c` avec ses dérivés `--c-fort`, `--c-texte`, `--c-clair`, `--sur-c` pour la
-couleur de catégorie), en clair et en sombre. Version 2 : `--carte-haute` (surface d'une carte survolée ou levée, plus
+couleur de catégorie), en clair et en sombre. Fond neutre depuis décembre 2026 (plus de crème) : clair `--fond`
+#f4f4f2, `--carte` #fcfcfb, `--encadre` #ececea ; sombre #151515, #1e1e1d, #272726, texte #e4e4e0. Les mêmes valeurs
+dans `theme-color` (pages, générateur, `app.js`), le manifeste et les images dessinées (`profil.js`). Version 2 : `--carte-haute` (surface d'une carte survolée ou levée, plus
 claire en sombre, où l'ombre ne se voit pas). Contraste : 4,5:1 pour le texte (3:1 en grands caractères), vérifié par
 le contrôle d'affichage (`contraste-faible`).
+
+**Papier millimétré** : le fond de la page (`body`) est un cahier d'expérience, en dégradés CSS (aucune image) :
+carreau de 8 px (`--grille-fine`), trait marqué tous les 40 px (`--grille-forte`), depuis le haut gauche de la page.
+Clair : encre du texte à 5 % et 9 % ; sombre : #e4e4e0 à 3,5 % et 7 %. La colonne `.conteneur` (en-tête, contenu,
+pied) est une feuille unie `--fond`, cernée d'un filet `--trait-doux` ; ses bords tombent sur un trait marqué à 1 280
+et 1 440 px. Règle : **aucun texte sur la grille** (tout élément hors de la feuille porte son propre fond uni). La
+grille ne se voit qu'à côté de la feuille (pas à 390 px, où la feuille prend toute la largeur) ; supprimée à
+l'impression, avec `prefers-contrast: more` et en `forced-colors: active`.
 
 - **Le spectre** : les 14 couleurs de catégorie (`donnees.js`), dans l'ordre des catégories, biais puis sophismes.
   Elles ne se côtoient que dans le codex ; partout ailleurs, une seule couleur de
@@ -77,6 +87,19 @@ Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour u
 
 ## Cartes à jouer
 
+- **Jouable = carte** : tout ce qui se joue est en carte, avec le même traitement (bordure, rayon, fond, marges
+  intérieures) : fiche, tirage, situation, défi ou pièce du jour, vrai ou faux du jour, « Vu ailleurs », carte
+  d'atelier. Le reste n'est pas mis en boîte (décembre 2026) :
+  - le guide se lit comme un livre : articles sans fond ni filet, séparés par le trait de Müller-Lyer ; sommaire en
+    table des matières (points de conduite, numéros alignés à droite) ;
+  - sur l'accueil, ce qui se lit seulement (l'illusion, « Le saviez-vous ? ») est une colonne d'almanach entre deux
+    filets de 1 px ; jamais de double trait : le filet tombe du côté où le voisin est une carte, dont la bordure en
+    tient lieu ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
+  - les chiffres (`.tuiles`) forment une ligne de registre, séparés par un filet vertical fin ; la série de jours est
+    un simple chiffre.
+  Un lien qui perd sa boîte garde sa cible de 44 px.
+- Deux boutons d'une même carte qui proposent deux suites (« Réviser maintenant », « Ajouter mes révisions à mon
+  agenda ») ont la même largeur et la même hauteur : côte à côte s'ils tiennent, l'un sous l'autre sinon.
 - Coins de `--rayon-carte`, filet de 1 px sur les quatre côtés, élévation `--ombre-1`, `--ombre-2` au survol, sans
   soulèvement.
 - **Pas de barre de couleur sur un bord** (ni carte, ni liste, ni citation) : c'est le premier tic cité des interfaces
@@ -113,10 +136,16 @@ l'ouverture de l'accueil ; toucher l'un ou l'autre révèle les repères vertica
   messages des exercices gardent les leurs : ils sont le contenu étudié.
 - Un titre, une étiquette, un bouton ne prennent pas de point final (« Bonne soirée », pas « Bonne soirée. »).
 - Libellés courts : « Chercher », pas « Chercher partout… ».
+- **Ponctuation française, pas de point médian** : « · » ne sépare pas des mots (« Question 3 / 10, niveau 2 »,
+  « Changer d'avis : thèse 1 sur 3 », « 50 % (au hasard) ») ; virgule, deux-points, parenthèses ou phrase. Le
+  signe « donc » des logiciens ∴ est le seul séparateur ornemental, réservé aux listes de liens du pied de page (`aria-hidden`) ;
+  les titres d'onglet prennent un tiret demi-cadratin (« Biais – Esprit critique »).
 - **Pas de titre suivi d'une phrase grise qui l'explique** (motif typique des interfaces générées, retiré en décembre
-  2026). Les faits passent au-dessus du titre, en étiquette (`surtitre` : « 53 ateliers · 11 thèmes », « Auto-évaluation ·
-  rien n'est enregistré ») ; une consigne va dans la carte où elle sert ; une carte d'atelier ou de parcours a son titre
-  sur sa ligne et son résumé dessous, dans la couleur du texte (le titre courant le noyait dans le résumé) ; une mesure à faire du portrait a pour titre sa question.
+  2026). **Pas de surtitre décoratif** au-dessus d'un titre (retiré en décembre 2026) : le nom d'une carte est son
+  titre (`h2` ou `h3`, « Situation du jour », « Défi du jour : dix questions difficiles ») ; un fait utile se dit en
+  phrase sous le titre de la page (`page-intro` : « 53 ateliers en 11 thèmes. », « Auto-évaluation : rien n'est
+  enregistré. ») ; seule la cote des fiches (« Biais — Mémoire », avec « B 10 ») reste au-dessus du titre ; une consigne va dans la carte où elle sert ; une carte d'atelier ou de parcours a son titre
+  sur sa ligne et son résumé dessous, dans la couleur du texte (le titre courant le noyait dans le résumé) ; une mesure à faire du portrait a pour titre son nom, et sa question dessous.
   Exceptions : l'accueil (salutation et phrase), le contenu des fiches et du guide (intertitres de texte), les états
   vides (dessin, phrase, action), le Grand test (carte de mise en avant). La phrase qui résume le site est en tête du
   guide (`phraseDuSite()`).
@@ -165,7 +194,11 @@ libre de son type, et un numéro n'est jamais réattribué. La recherche accepte
   sous 480 px.
 - Citations : guillemet ouvrant suspendu dans la marge (retrait négatif), sans barre.
 - Programme du jour : liste à cocher, cases dessinées, pas trois cases identiques côte à côte.
-- Flèche « → » seulement sur un lien qui fait avancer (suivante, parcours, atelier suivant), jamais en ornement.
+- Pas de flèche « → » ni « ← » dans le libellé d'un lien ou d'un bouton : le texte dit où l'on va (« Fiche suivante »,
+  « Étape suivante : … », « Retour aux ateliers »). La flèche garde son sens de relation (biais → sophisme, a → @) et
+  désigne les touches du clavier.
+- Notes marginales (bandeau du parcours en cours, remarque de l'atelier « Imprévisible ? ») : manicule ☞ suspendue dans
+  le retrait, en `--discret`, décorative ; ni barre ni fond teinté.
 - Boutons : 10 px de marge en hauteur, 20 px en largeur ; cartes : 20 px de marge intérieure, 20 px entre deux cartes
   (24 px sur ordinateur).
 
@@ -282,8 +315,8 @@ autre illusion ». Chaque illusion a une légende d'une ou deux phrases et une s
 Écran `#piece` (`static/piece-interface.js`, classes `pdj-`), derrière le drapeau `PIECE_VISIBLE`.
 
 - **La feuille** : surface `--carte`, filet de 1 px, `--ombre-2`, coins de `--rayon-carte`, 680 px au plus ; une seule
-  couleur de catégorie, celle du monde (`--c`). Étiquette en tête, au style des étiquettes : « Pièce n° 12 · Niveau 3,
-  expert · Document fictif ». Dès 1 040 px : la feuille à gauche, la barre d'étapes et le rail d'expertise à droite
+  couleur de catégorie, celle du monde (`--c`). Étiquette en tête, au style des étiquettes : « Pièce n° 12, niveau 3
+  (expert), document fictif ». Dès 1 040 px : la feuille à gauche, la barre d'étapes et le rail d'expertise à droite
   (rail collant) ; sur téléphone, la barre d'étapes colle en haut de l'écran, avec le seul nom de l'étape courante.
 - **Six habillages**, avec les seules polices et les seuls jetons du site : brève (rubrique, titre Newsreader, chapô
   21 px, figure en trois parties touchables, signature), publicité (aplat `--c-clair`, chiffre-clé en grand,

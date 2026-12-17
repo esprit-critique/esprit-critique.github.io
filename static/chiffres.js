@@ -642,7 +642,7 @@ const JEUX = [
           const bloc = el("div", "bloc-confiance");
           bloc.appendChild(el("p", "consigne", "À quel point êtes-vous sûr ?"));
           const rangee = el("div", "rangee-confiance");
-          const libelles = { 50: "50 % · au hasard", 70: "70 %", 90: "90 %", 99: "99 % · certain" };
+          const libelles = { 50: "50 % (au hasard)", 70: "70 %", 90: "90 %", 99: "99 % (certain)" };
           const boutons = NIVEAUX_CONFIANCE.map((niveau, k) => {
             const b = boutonChoix(libelles[niveau], k);
             b.classList.add("confiance");
@@ -866,9 +866,10 @@ const JEUX = [
         roue.append(el("span", "tirage-libelle", "Nombre tiré au hasard"), el("span", "tirage-nombre", fr(t.ancre)));
         zone.appendChild(roue);
         zone.appendChild(el("p", "cas", T("{0} : plus ou moins de {1} ?", T(t.q.q), fr(t.ancre) + (t.q.unite ? " " + T(t.q.unite) : ""))));
-        const actions = el("div", "actions");
-        ["Moins", "Plus"].forEach(libelle => {
-          const b = el("button", "bouton secondaire", libelle);
+        const actions = el("div");
+        // Boutons de choix numérotés, comme les autres ateliers : touches 1 et 2
+        ["Moins", "Plus"].forEach((libelle, k) => {
+          const b = boutonChoix(libelle, k);
           b.addEventListener("click", () => {
             actions.remove();
             zone.appendChild(paragraphe("Votre estimation :"));

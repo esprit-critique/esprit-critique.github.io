@@ -19,16 +19,16 @@
 }
 
 :root {
-  --fond: #f6f4ef;
-  --carte: #fffefb;
+  --fond: #f4f4f2;
+  --carte: #fcfcfb;
   --texte: #1c1b19;
-  --discret: #6b6862;
-  --trait: #dcd7cc;
-  --trait-doux: #ebe7df;
+  --discret: #686866;
+  --trait: #d9d9d6;
+  --trait-doux: #e7e7e4;
   --accent: #1d4f91;
   --accent-doux: #e8edf5;
   --sur-accent: #ffffff;
-  --encadre: #f1eee7;
+  --encadre: #ececea;
   --vert: #2d6a3e;
   --vert-doux: #e5efe6;
   --rouge: #a5281b;
@@ -40,8 +40,8 @@
   --rayon-carte: 6px;
   --carte-haute: #ffffff;
   /* Une ombre courte et nette, comme une carte posée sur la table : pas de halo flou (DESIGN.md) */
-  --ombre-1: 0 1px 2px rgba(48, 36, 18, 0.07);
-  --ombre-2: 0 2px 6px rgba(48, 36, 18, 0.12);
+  --ombre-1: 0 1px 2px rgba(20, 20, 20, 0.07);
+  --ombre-2: 0 2px 6px rgba(20, 20, 20, 0.12);
   --duree-courte: 160ms;
   --duree: 280ms;
   --duree-longue: 560ms;
@@ -52,53 +52,60 @@
   --police: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, Menlo, monospace;
   --hauteur-nav: 62px;
+  /* Papier millimétré du fond (DESIGN.md) : encre du texte, très diluée */
+  --grille-fine: rgba(28, 27, 25, 0.05);
+  --grille-forte: rgba(28, 27, 25, 0.09);
 }
 
-/* Mode sombre « papier de nuit » : fond et texte dans les mêmes tons chauds que le mode clair.
-   Texte ivoire plutôt que blanc pur (contraste 12,9:1, confortable sans éblouir),
+/* Mode sombre : gris neutres, comme le papier de laboratoire du mode clair.
+   Texte gris clair plutôt que blanc pur (contraste 14,3:1, confortable sans éblouir),
    surfaces de plus en plus claires pour marquer la profondeur, couleurs d'accent adoucies (≥ 7,5:1). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --fond: #16130f;
-    --carte: #1f1b16;
-    --texte: #e7dfd1;
-    --discret: #aba191;
-    --trait: #3b342b;
-    --trait-doux: #2a251f;
+    --fond: #151515;
+    --carte: #1e1e1d;
+    --texte: #e4e4e0;
+    --discret: #a8a8a4;
+    --trait: #383837;
+    --trait-doux: #292928;
     --accent: #93b4e0;
     --accent-doux: #222a35;
-    --sur-accent: #16130f;
-    --encadre: #28231d;
+    --sur-accent: #151515;
+    --encadre: #272726;
     --vert: #8fc79a;
     --vert-doux: #1f2b20;
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
-    --carte-haute: #29241d;
+    --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
 :root[data-theme="dark"] {
-    --fond: #16130f;
-    --carte: #1f1b16;
-    --texte: #e7dfd1;
-    --discret: #aba191;
-    --trait: #3b342b;
-    --trait-doux: #2a251f;
+    --fond: #151515;
+    --carte: #1e1e1d;
+    --texte: #e4e4e0;
+    --discret: #a8a8a4;
+    --trait: #383837;
+    --trait-doux: #292928;
     --accent: #93b4e0;
     --accent-doux: #222a35;
-    --sur-accent: #16130f;
-    --encadre: #28231d;
+    --sur-accent: #151515;
+    --encadre: #272726;
     --vert: #8fc79a;
     --vert-doux: #1f2b20;
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
-      --carte-haute: #29241d;
+      --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -112,7 +119,19 @@ body {
   line-height: 1.55;
   background: var(--fond);
   color: var(--texte);
+  /* Papier millimétré : carreau de 8 px, trait marqué tous les 40 px, depuis le haut gauche de la page. Dégradés
+     CSS plutôt qu'une image : rien à charger, rien à autoriser dans la CSP */
+  background-image:
+    linear-gradient(to right, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to right, var(--grille-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-fine) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
 }
+/* Aucun texte sur la grille : la colonne (en-tête, contenu, pied) est une feuille unie posée sur le cahier. Ses bords
+   tombent sur un trait marqué à 1 280 et 1 440 px ((1 280 − 1 120) / 2 = 80 = 2 × 40) */
+.conteneur { background: var(--fond); box-shadow: 0 0 0 1px var(--trait-doux); }
+@media print, (prefers-contrast: more), (forced-colors: active) { body { background-image: none; } .conteneur { box-shadow: none; } }
 
 /* Les contrôles de formulaire prennent la police et la couleur du texte : sans cela, en thème sombre, la saisie
    d'une zone de texte resterait noire sur fond sombre */
@@ -380,16 +399,11 @@ main { min-height: 100svh; }
 }
 
 .page-intro { color: var(--discret); font-size: 15px; margin: 0 0 20px; }
+/* Séparateur du pied de page : le « donc » ∴ des logiciens, en retrait du texte */
+.pied-sep { color: var(--discret); }
 
-.surtitre {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--discret);
-  margin: 0 0 8px;
-}
-
-/* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais · Social ») */
-:is(.etiquette, .resultat-genre, .surtitre, .tirage-libelle, .programme-etat, .etape-etat, .pdj-etiquette, .pdj-rubrique, .pdj-intertitre)::first-letter { text-transform: uppercase; }
+/* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais — Social ») */
+:is(.etiquette, .resultat-genre, .tirage-libelle, .programme-etat, .etape-etat, .pdj-etiquette, .pdj-rubrique, .pdj-intertitre)::first-letter { text-transform: uppercase; }
 
 /* .carte h2 (marge nulle) l'emporterait sinon : « Vos records » des pièces collé aux boutons */
 h3.titre-bloc, .carte h2.titre-bloc {
@@ -545,7 +559,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
-    --sur-c: #16130f;
+    --sur-c: #151515;
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
@@ -554,7 +568,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
-    --sur-c: #16130f;
+    --sur-c: #151515;
   }
 
 .carte h2 { font-family: var(--titre); font-size: 21px; line-height: 1.2; margin: 0 0 4px; }
@@ -731,8 +745,11 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 
 .date-du-jour { font-size: 13px; color: var(--discret); margin: 0 0 2px; }
 
-.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 16px; }
-.tuile { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 12px 16px; background: var(--fond); }
+/* Ligne de registre : les chiffres au fil, séparés par un filet vertical fin, sans boîte */
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 16px; }
+.tuile { padding: 4px 12px; }
+.tuile:first-child { padding-left: 0; }
+.tuile + .tuile { border-left: 1px solid var(--trait); }
 .tuile-nombre { display: block; font-family: var(--titre); font-size: 24px; white-space: nowrap; font-weight: 500; line-height: 1.1; }
 .tuile-libelle { display: block; font-size: 13px; color: var(--discret); line-height: 1.35; margin-top: 4px; }
 
@@ -802,8 +819,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 /* Un lien posé à côté d'un bouton s'aligne sur son milieu, pas sur son haut */
 .actions .lien-signaler { align-self: center; }
 
-.grand-score { font-family: var(--titre); font-size: clamp(64px, 2vw + 56px, 80px); line-height: 1; margin: 8px 0 8px; animation: score 0.45s var(--courbe) both; }
-@keyframes score { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+.grand-score { font-family: var(--titre); font-size: clamp(64px, 2vw + 56px, 80px); line-height: 1; margin: 8px 0 8px; }
 
 .liste-simple { margin: 8px 0 0; padding-left: 20px; }
 .liste-simple li { margin-bottom: 4px; }
@@ -957,10 +973,6 @@ label[for] { display: block; margin: 0 0 8px; }
 .picto .fond { fill: color-mix(in srgb, var(--c-fort, var(--accent)) var(--part-fond, 22%), var(--carte)); stroke: none; }
 .picto .pointille { stroke-dasharray: 3 3; }
 .picto .ailette-picto { stroke: var(--c-fort, var(--accent)); }
-@media (hover: hover) {
-  .atelier .picto { transition: transform 0.25s ease; }
-  .atelier:hover .picto { transform: scale(1.07); }
-}
 
 .nav-atelier { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 /* Le titre de l'atelier suivant passe à la ligne plutôt que d'être tronqué */
@@ -1057,7 +1069,7 @@ label[for] { display: block; margin: 0 0 8px; }
   border-radius: var(--rayon);
 }
 .tirage-libelle { font-size: 14px; font-weight: 600; color: var(--c-texte, var(--accent)); }
-.tirage-nombre { font-family: var(--titre); font-size: 28px; font-weight: 500; animation: score 0.45s var(--courbe) both; }
+.tirage-nombre { font-family: var(--titre); font-size: 28px; font-weight: 500; }
 
 /* Frise chronologique */
 .frise { margin: 8px 0 8px; }
@@ -1224,6 +1236,15 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Question du jour (accueil) */
 .vf-jour .choix { margin-bottom: 8px; }
+/* Accueil, règle « jouable = carte » : ce qui se joue (situation, pièce ou défi, vrai ou faux, Vu ailleurs, tirage)
+   est en carte ; ce qui se lit seulement (illusion du jour, « Le saviez-vous ? ») est une colonne d'almanach entre
+   deux filets */
+.carte:is(.illusion-jour, .saviez-vous) {
+  background: none; border: 0; border-block: 1px solid var(--trait); border-radius: 0; box-shadow: none; padding: 16px 0;
+}
+/* Pas de double trait : à côté d'une carte, sa bordure tient lieu de filet */
+.carte:is(.illusion-jour, .saviez-vous):has(+ .carte) { border-bottom: 0; }
+.carte + .carte:is(.illusion-jour, .saviez-vous) { border-top: 0; }
 
 /* ===================== Guide et données ===================== */
 
@@ -1266,9 +1287,23 @@ label[for] { display: block; margin: 0 0 8px; }
 #vue-guide article { scroll-margin-top: 16px; }   /* sous l'en-tête collant : scroll-padding-top de html */
 .retour-sommaire { margin: -8px 0 20px; text-align: right; font-size: 14px; }
 
-.sommaire { columns: 2; column-gap: 20px; padding: 0; margin: 0; list-style: none; font-size: 15px; }
-.sommaire li { margin-bottom: 8px; break-inside: avoid; }
+/* Le guide se lit comme les pages d'un livre : ni boîte, ni ombre ; le trait de Müller-Lyer sépare les articles
+   (règle commune plus bas) et le sommaire devient une table des matières, points de conduite et numéros alignés */
+.guide > .carte { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.guide > article.carte::before { margin: 0 0 16px; }
+.sommaire { counter-reset: tdm; padding: 0; margin: 0; list-style: none; font-size: 15px; }
+.sommaire li { counter-increment: tdm; }
 .sommaire a { text-decoration: none; }
+.guide .sommaire a { display: flex; align-items: center; gap: 8px; }
+.guide .sommaire a::before {
+  content: ""; order: 1; flex: 1; height: 0.9em; min-width: 16px; opacity: 0.7;
+  background: radial-gradient(circle, var(--discret) 0.7px, transparent 1px) left bottom / 6px 4px repeat-x;
+}
+/* Numéro décoratif : la seconde déclaration le tait aux lecteurs d'écran là où la syntaxe « / "" » est comprise */
+.guide .sommaire a::after {
+  content: counter(tdm); content: counter(tdm) / ""; order: 2; min-width: 2ch; text-align: right;
+  font-family: var(--titre); font-variant-numeric: oldstyle-nums tabular-nums; color: var(--discret);
+}
 
 .guide h2 { font-family: var(--titre); font-size: 21px; margin: 0 0 8px; }
 .guide p { margin: 0 0 12px; }
@@ -1425,8 +1460,8 @@ label[for] { display: block; margin: 0 0 8px; }
      sombre devenait invisible). :root répété : plus fort que les sélecteurs du mode sombre */
   :root:root:root {
     color-scheme: light;
-    --fond: #ffffff; --carte: #ffffff; --carte-haute: #ffffff; --texte: #1c1b19; --discret: #6b6862; --trait: #dcd7cc;
-    --trait-doux: #ebe7df; --accent: #1d4f91; --accent-doux: #e8edf5; --sur-accent: #ffffff; --encadre: #f1eee7;
+    --fond: #ffffff; --carte: #ffffff; --carte-haute: #ffffff; --texte: #1c1b19; --discret: #686866; --trait: #d9d9d6;
+    --trait-doux: #e7e7e4; --accent: #1d4f91; --accent-doux: #e8edf5; --sur-accent: #ffffff; --encadre: #ececea;
     --vert: #2d6a3e; --vert-doux: #e5efe6; --rouge: #a5281b; --rouge-doux: #f6e4e1; --orange: #c7782a;
   }
   :root:root:root .carte {
@@ -1483,7 +1518,7 @@ label[for] { display: block; margin: 0 0 8px; }
 /* Étiquettes en petites capitales du caractère de titre. Newsreader (sous-ensemble latin) n'a pas de glyphes de
    petites capitales : all-small-caps serait fabriqué par chaque navigateur à sa façon. On compose donc des
    capitales réduites, d'une graisse un peu plus forte pour compenser, identiques partout. */
-.surtitre, .etiquette, .groupe-nom, .section h3, .consigne, .tirage-libelle {
+.etiquette, .groupe-nom, .section h3, .consigne, .tirage-libelle {
   font-family: var(--titre);
   font-size: 14px;
   font-weight: 600;
@@ -1498,7 +1533,7 @@ label[for] { display: block; margin: 0 0 8px; }
 }
 /* Profil : le trait sépare les blocs d'un onglet (pas le premier, ni le graphique qui suit le titre de son bloc) */
 .panneau-profil > :is(.graphique, .forces, h3.titre-bloc):not(h2 + *, h3 + p + .graphique)::before,
-.section::before, .entete-fiche::after, .groupe-fiche::before {
+.section::before, .entete-fiche::after, .groupe-fiche::before, .guide > article.carte::before {
   content: "";
   display: block;
   height: 10px;
@@ -1647,8 +1682,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .salut-textes .page-titre { margin: 2px 0 0; }
 .salut-textes .salut-phrase { margin-bottom: 0; }
 .lien-avatar { display: block; justify-self: start; border-radius: 50%; }
-.lien-avatar .portrait { display: block; width: 88px; height: 88px; transition: transform var(--duree-courte) var(--courbe); }
-.lien-avatar:hover .portrait { transform: scale(1.04); }
+.lien-avatar .portrait { display: block; width: 88px; height: 88px; }
 /* Téléphone : avatar plus petit */
 @media (max-width: 759px) {
   .salut-accueil { column-gap: 12px; }
@@ -1659,9 +1693,9 @@ label[for] { display: block; margin: 0 0 8px; }
 .page-titre.salut { overflow-wrap: anywhere; }
 .salut-phrase { font-family: var(--titre); font-style: italic; font-size: 19px; margin: 8px 0 12px; max-width: 62ch; }
 .reaction { font-family: var(--titre); font-style: italic; color: var(--discret); }
-.serie-jours { display: inline-block; margin-left: 12px; padding: 1px 8px; border: 1px solid var(--trait); border-radius: var(--rayon);
-  font-size: 13px; font-weight: 600; color: var(--texte); background: var(--carte); }
+.serie-jours { margin-left: 12px; font-size: 13px; font-weight: 600; color: var(--texte); }
 .programme { margin: 0 0 24px; }
+.programme > h2 { font-family: var(--titre); font-size: 21px; line-height: 1.2; margin: 0 0 8px; }
 /* Programme du jour : une liste à cocher, comme dans un carnet, plutôt que trois cases identiques côte à côte */
 .programme-cases { display: flex; flex-direction: column; gap: 8px; }
 /* 8 px entre deux lignes : deux contrôles ne se touchent jamais (contrôle « controle-colle ») ; filet sous chacune */
@@ -1723,10 +1757,12 @@ label[for] { display: block; margin: 0 0 8px; }
 .rail-fiche { display: none; }
 .barre-fiche { position: sticky; bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom) + 8px); z-index: 5; display: flex; gap: 8px;
   margin: 12px -4px 0; padding: 8px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); box-shadow: var(--ombre-2); }
-.barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Marges latérales de 6 px : « Fiche suivante » tient entière dans le tiers de la barre à 390 px */
+.barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile */
 .barre-fiche { box-shadow: var(--ombre-2), 0 12px 0 4px var(--fond); }
-@media (max-width: 359px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
+/* Sous 390 px (iPhone SE et mini, 375 px), « Fiche suivante » ne tient plus dans un tiers : la barre passe à la ligne */
+@media (max-width: 389px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
 /* Téléphone : la notification en haut de l'écran ; en bas, elle couvrait l'explication d'une correction (amenée là
    par montrer()) et la barre de la fiche (audit d'expérience, décembre 2026) */
 @media (max-width: 759px) { .annonce { top: calc(env(safe-area-inset-top) + 12px); bottom: auto; transform: translate(-50%, -10px); } }
@@ -1737,7 +1773,7 @@ label[for] { display: block; margin: 0 0 8px; }
   .rail-fiche .bouton { margin-top: 12px; font-size: 14px; }
   .sommaire-fiche { list-style: none; margin: 0 0 16px; padding: 0 0 0 12px; border-left: 1px solid var(--trait); }
   .sommaire-fiche li { margin: 0 0 8px; }
-  .rail-fiche .surtitre { margin-bottom: 8px; }
+  .rail-fiche h2 { margin: 0 0 8px; }
   .sommaire-fiche .lien { font-size: 14px; text-align: left; }
   #vue-fiches.large .lien.retour { display: inline-flex; margin-left: calc((100% - var(--largeur-lecture) - 300px) / 2); }
 }
@@ -1753,7 +1789,8 @@ label[for] { display: block; margin: 0 0 8px; }
   /* « Par où commencer » et le Grand test côte à côte ; le reste sur toute la largeur */
   #vue-ateliers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
   #vue-ateliers > * { grid-column: 1 / -1; }
-  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-top: 0; }
+  /* Mêmes marges aux deux cartes côte à côte : elles finissent au même niveau */
+  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-block: 0 24px; }
 }
 
 /* États vides dessinés (app.js, dessinVide) */
@@ -1761,7 +1798,14 @@ label[for] { display: block; margin: 0 0 8px; }
 .dessin-vide .pointille { stroke-dasharray: 4 5; }
 .dessin-vide .ailettes { opacity: 0.45; }
 .dessin-vide circle { fill: var(--c-fort, var(--accent)); stroke: none; }
-@media (min-width: 1040px) { #vue-accueil > .cartes-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+/* « À explorer » (accueil) : renvois d'index, une ligne chacun ; le lien garde sa cible de 44 px */
+.renvois { list-style: none; margin: 0 0 20px; padding: 0; }
+.renvois li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.renvoi-motif { flex: 0 0 11em; font-size: 14px; color: var(--discret); }
+.renvoi-suite { flex: 1 1 14em; min-width: 0; }
+.renvoi-voir { font-family: var(--titre); color: var(--discret); }
+.renvoi { display: inline-block; min-height: 44px; padding-block: 10px; font-family: var(--titre); font-size: 18px; }   /* inline-block : un flex mangerait l'espace après la virgule */
+.renvoi > span:first-child { font-variant-numeric: oldstyle-nums; }
 
 /* Relancer le hasard (tirage.js) */
 .bandeau-tirage { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); background: var(--encadre); }
@@ -1939,6 +1983,10 @@ label[for] { display: block; margin: 0 0 8px; }
 .distinction-nom { margin: 0 0 4px; font-family: var(--titre); font-weight: 600; }
 .objectif-jour { display: flex; gap: 12px; align-items: center; }
 .objectif-jour p { margin: 0; }
+/* Carte « Révisions » : deux boutons de même largeur et de même hauteur (rangées de 1fr), côte à côte s'ils tiennent */
+.actions-revision { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin: 0 0 12px; }
+.anneau-objectif { flex: none; }
+.anneau-objectif-part { font-size: 10px; font-weight: 600; fill: var(--texte); }
 .maitrise-jeu { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait); }
 .face-au-hasard { margin: 12px 0; }
 
@@ -2027,8 +2075,6 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Portrait du profil : bouton qui ouvre la fiche à partager */
 .bouton-portrait { flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; line-height: 0; }
-.bouton-portrait .portrait { transition: transform var(--duree-courte) var(--courbe); }
-.bouton-portrait:hover .portrait { transform: scale(1.03); }
 
 /* Fiche à partager : boîte de dialogue native, sans marge intérieure (un clic sur la boîte elle-même est un clic sur le
    fond) ; un voile sans flou : la charte proscrit le verre dépoli */
@@ -2154,9 +2200,9 @@ label[for] { display: block; margin: 0 0 8px; }
   display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #16130f; }
+  :root:not([data-theme="light"]) .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #151515; }
 }
-:root[data-theme="dark"] .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #16130f; }
+:root[data-theme="dark"] .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #151515; }
 .pdj-barre { position: sticky; top: 0; z-index: 4; background: var(--fond); padding: 8px 0; margin: -8px 0; }
 .pdj-etapes { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--discret); }
 .pdj-etapes li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--trait); border-radius: var(--rayon); }
@@ -2416,9 +2462,16 @@ html.sobre .pied::before { display: none; }
 /* Parcours en cours, au bas d'une fiche qui en est une étape (app.js) */
 .parcours-fiche:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait-doux); }
 .parcours-fiche .source { margin: 0 0 8px; }
-/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : filet d'accent à gauche, la
-   couleur n'étant pas seule à le distinguer (le texte dit « Parcours ») */
-.bandeau-parcours { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-doux); border-radius: 6px; }
+/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : note marginale, une manicule
+   suspendue dans le retrait plutôt qu'une barre de couleur sur un bord (DESIGN.md « Cartes à jouer ») ; le texte dit
+   « Parcours », la main n'est qu'un repère */
+.bandeau-parcours { margin: 0 0 14px; }
+.bandeau-parcours, .devin-remarque { position: relative; padding-left: 1.6em; }
+/* Le retrait reste dans la boîte : à 390 px, la main ne sort pas de la carte. Texte de remplacement vide (« / "" ») :
+   décorative, elle n'est pas lue ; la première déclaration sert aux navigateurs qui ignorent cette syntaxe. Couleur
+   --discret, au contraste du texte secondaire (4,5:1 en clair comme en sombre). */
+.bandeau-parcours::before, .devin-remarque::before { content: "\261E"; content: "\261E" / ""; position: absolute; left: 0; top: 0;
+  font-size: 1.15em; line-height: 1.35; color: var(--discret); }
 .carte + .bandeau-parcours { margin: 14px 0 0; }
 .bandeau-parcours p { margin: 0; }
 .bandeau-parcours .bandeau-parcours-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
@@ -2489,7 +2542,7 @@ html.sobre .pied::before { display: none; }
 .devin-grille .choix.ici { border: 2px solid var(--texte); }
 .devin-marque { font-size: 12px; color: var(--discret); min-height: 1.3em; }
 .devin-grille .ici .devin-marque { color: var(--texte); font-weight: 600; }
-.devin-remarque { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-doux); }
+.devin-remarque { margin: 12px 0 0; }   /* note marginale à manicule : voir .bandeau-parcours */
 /* Trace : une ligne par dizaine de coups (1 à 10, 11 à 20…), la précédente et la courante, en colonnes alignées */
 .devin-trace { display: grid; grid-template-columns: repeat(10, 24px); gap: 5px; margin: 14px 0 16px; }
 .devin-trace span { width: 24px; height: 24px; line-height: 22px; text-align: center; font-size: 12px;
