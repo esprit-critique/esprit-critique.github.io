@@ -1806,8 +1806,8 @@ function afficherFiche(type, fiche) {
   // Sur ordinateur large : la carte (colonne de lecture) et un rail collant à côté
   $("vue-fiches").classList.add("large");
   // Carte ouverte depuis une partie : le retour naturel est la partie, au point où on l'a laissée
-  if (partieMiseDeCote) zone.appendChild(lienVers(partieMiseDeCote.adresse, T("← Revenir à la partie : {0}", T(partieMiseDeCote.titre)), "lien retour"));
-  else zone.appendChild(lienVers("#" + type, "← " + conf.pluriel, "lien retour"));
+  if (partieMiseDeCote) zone.appendChild(lienVers(partieMiseDeCote.adresse, T("Retour à la partie : {0}", T(partieMiseDeCote.titre)), "lien retour"));
+  else zone.appendChild(lienVers("#" + type, type === "biais" ? "Retour à la liste des biais" : "Retour à la liste des sophismes", "lien retour"));
 
   const carte = el("article", "carte carte-fiche a-indice");
   // Adresse imprimée au bas de la fiche (style.css, @media print) : sur papier, on retrouve la page
@@ -1926,8 +1926,8 @@ function afficherFiche(type, fiche) {
   const suivante = i < ordre.length - 1 ? ordre[i + 1] : null;
   const nav = el("nav", "suivantes");
   nav.setAttribute("aria-label", "Fiches voisines");
-  if (i > 0) nav.appendChild(lienVers("#" + type + "/" + ordre[i - 1].id, "← " + ordre[i - 1].nom));
-  if (suivante) nav.appendChild(lienVers("#" + type + "/" + suivante.id, suivante.nom + " →"));
+  if (i > 0) nav.appendChild(lienVers("#" + type + "/" + ordre[i - 1].id, T("Fiche précédente : {0}", ordre[i - 1].nom)));
+  if (suivante) nav.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante : {0}", suivante.nom)));
 
   // Rail (ordinateur large) : sommaire des groupes, carte suivante, carte au hasard
   const allerA = cible => () => cible.scrollIntoView({ behavior: animationsReduites() ? "auto" : "smooth", block: "start" });
@@ -1973,7 +1973,7 @@ function afficherFiche(type, fiche) {
     const lue = (d.fichesLues || []).includes(cle), suite = etapeApres("#" + type + "/" + fiche.id);
     parcoursFiche.replaceChildren(el("p", "source", lue ? T("Parcours « {0} » : fiche lue, étape validée.", T(p.titre))
       : T("Parcours « {0} » : la fiche comptera comme lue une fois son bas atteint, après un temps de lecture.", T(p.titre))));
-    if (suite) parcoursFiche.appendChild(lienVers(suite.adresse, T("Continuer le parcours : {0}", suite.texte) + " →", lue ? "bouton" : "bouton secondaire"));
+    if (suite) parcoursFiche.appendChild(lienVers(suite.adresse, T("Continuer le parcours : {0}", suite.texte), lue ? "bouton" : "bouton secondaire"));
   };
   majParcoursFiche();
   pied.appendChild(parcoursFiche);
@@ -2011,7 +2011,7 @@ function afficherFiche(type, fiche) {
     if (champ) champ.focus({ preventScroll: true });
   });
   barre.append(acquise, repere);
-  if (suivante) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Suivante →"), "bouton"));
+  if (suivante) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante"), "bouton"));
   colonne.appendChild(barre);
 
   ecrire("derniereFiche", cle);

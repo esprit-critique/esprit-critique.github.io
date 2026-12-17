@@ -22,7 +22,7 @@ EN_AJOUTER([
   ["Une autre", "Another"],
   ["Un atelier au hasard", "A random workshop"],
   ["Un autre atelier au hasard", "Another random workshop"],
-  ["← Accueil", "← Home"],
+  ["Retour à l'accueil", "Back to the home page"],
   ["Défi n° {0} · le même pour tous", "Challenge no. {0} · the same for everyone"],
   ["score à battre : {0} / 10", "score to beat: {0} / 10"],
   ["Copié : {0}", "Copied: {0}"],

@@ -170,7 +170,7 @@ f.onload = async () => {
       const avant = q(".pdj-note-finale").textContent;
       const lien = q('.pdj-fiche a[href^="#"]') || null;
       await aller("biais/ancrage");
-      ok("une fiche ouverte depuis la pièce propose de revenir à la partie", /Revenir à la partie/.test(vue().textContent));
+      ok("une fiche ouverte depuis la pièce propose de revenir à la partie", /Retour à la partie/.test(vue().textContent));
       await aller("piece/2-" + w.eval("pieceEnCours.piece.graine"));
       ok("retour : la contre-expertise est toujours là", !!q(".pdj-note-finale") && q(".pdj-note-finale").textContent === avant && lien !== undefined);
     }

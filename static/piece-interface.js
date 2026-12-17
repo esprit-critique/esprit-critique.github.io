@@ -656,7 +656,8 @@ function pieceRapport(corps) {
   const e = pieceEnCours, p = e.piece, r = e.resultat, haut = p.niveau >= 3;
   const note = el("p", "grand-score pdj-note-finale", T("{0} / 10", r.note));
   corps.appendChild(note);
-  animer(note, [{ opacity: 0, transform: "translateY(-28px)" }, { opacity: 1, transform: "translateY(3px)", offset: 0.75 }, { opacity: 1, transform: "none" }], { duration: 560 });
+  // La chute, sans rebond : la note se pose, elle ne sautille pas
+  animer(note, [{ opacity: 0, transform: "translateY(-28px)" }, { opacity: 1, transform: "none" }], { duration: 560 });
   const parts = [["Repérage", r.parts.reperage, haut ? 5 : 7], ["Nom", r.parts.nom, haut ? 2 : 3]];
   if (haut) parts.push(["Chiffre", r.parts.chiffre, 2], ["Verdict", r.parts.verdict, 1]);
   const liste = el("dl", "pdj-parts");
@@ -773,7 +774,8 @@ function piecePartagerImage(numero, niveau, note, signes, couleur) {
 // ===================== Carte de l'accueil =====================
 // Remplace « Défi du jour » quand le drapeau est levé (app.js). Ne génère pas la pièce : le choix du jour suffit
 // (format, monde) ; jouée, la carte lit la note et les signes enregistrés.
-const PIECE_DUREES = { 1: "1 min", 2: "2 min", 3: "3 min", 4: "4 min", 5: "6 min" };
+// Durées visées, en minutes, et non mesurées : affichées « environ N min »
+const PIECE_DUREES = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 6 };
 function cartePieceDuJour() {
   const jour = aujourdHui(), memo = lire("pieceJour", null), faite = !!(memo && memo.jour === jour);
   const niveau = faite ? memo.niveau : pieceNiveauJoueur();
@@ -794,7 +796,7 @@ function cartePieceDuJour() {
     partager.addEventListener("click", () => piecePartager(pieceTexteReleve(numeroPiece(jour), memo.niveau, memo.note, memo.s || "")));
     actions.append(lienVers("#piece", "Revoir la contre-expertise", "bouton"), partager);
   } else {
-    carte.append(el("h2", null, (choix.paire ? T("Dossier : {0} et {1}", pieceMinuscule(T(PIECE_FORMATS[choix.paire[0]].nom)), pieceMinuscule(T(PIECE_FORMATS[choix.paire[1]].nom))) : T(PIECE_FORMATS[choix.format].nom)) + " · " + PIECE_DUREES[niveau]),
+    carte.append(el("h2", null, (choix.paire ? T("Dossier : {0} et {1}", pieceMinuscule(T(PIECE_FORMATS[choix.paire[0]].nom)), pieceMinuscule(T(PIECE_FORMATS[choix.paire[1]].nom))) : T(PIECE_FORMATS[choix.format].nom)) + " · " + T("environ {0} min", PIECE_DUREES[niveau])),
       el("p", "source", "Un document fictif, le même pour tout le monde à ce niveau. Repérez ce qui trompe, ou déclarez qu'il n'y a rien à signaler. Une seule tentative par jour."));
     actions.appendChild(lienVers("#piece", "Examiner la pièce", "bouton"));
   }

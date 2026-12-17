@@ -700,7 +700,7 @@ function afficherThemeAteliers(theme) {
   const nav = el("div", "nav-atelier");
   const visibles = THEMES_ATELIERS.filter(t => ateliersDuTheme(t).length);
   const suivant = visibles[(visibles.indexOf(theme) + 1) % visibles.length];
-  nav.append(lienVers("#ateliers", "← Ateliers", "lien retour"), lienVers("#ateliers/" + suivant.id, T(suivant.titre) + " →", "lien retour atelier-suivant"));
+  nav.append(lienVers("#ateliers", "Retour aux ateliers", "lien retour"), lienVers("#ateliers/" + suivant.id, T("Thème suivant : {0}", T(suivant.titre)), "lien retour atelier-suivant"));
   zone.appendChild(nav);
   const resultats = lire("resultatsAteliers", {});
   const ateliers = ateliersDuTheme(theme);
@@ -737,11 +737,11 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   const nav = el("div", "nav-atelier");
   // Retour au thème de l'atelier, d'où l'on vient le plus souvent ; à la page des ateliers pour ceux qui sont hors thème
   const theme = themeDeLAtelier(atelier.id);
-  nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, "← " + T(theme.titre), "lien retour") : lienVers("#ateliers", "← Ateliers", "lien retour"));
+  nav.appendChild(theme ? lienVers("#ateliers/" + theme.id, T("Retour au thème : {0}", T(theme.titre)), "lien retour") : lienVers("#ateliers", "Retour aux ateliers", "lien retour"));
   // Lien de droite : l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème
   // d'après). Un parcours en cours a son propre bandeau, en haut et en bas de la page, avec l'étape suivante en bouton.
   const suivant = tous[(rang + 1) % tous.length];
-  nav.appendChild(lienVers(suivant.adresse, T(suivant.atelier.titre) + " →", "lien retour atelier-suivant"));
+  nav.appendChild(lienVers(suivant.adresse, T("Atelier suivant : {0}", T(suivant.atelier.titre)), "lien retour atelier-suivant"));
   conteneur.appendChild(nav);
   const enParcours = typeof bandeauParcours === "function" && rang >= 0 ? () => bandeauParcours(tous[rang].adresse) : () => null;
   const haut = enParcours();
@@ -867,7 +867,7 @@ function analysePortrait(d) {
 function afficherPortrait() {
   const zone = $("vue-portrait");
   zone.replaceChildren();
-  zone.appendChild(lienVers("#ateliers", "← Ateliers", "lien retour"));
+  zone.appendChild(lienVers("#ateliers", "Retour aux ateliers", "lien retour"));
   zone.append(el("h1", "page-titre", "Votre portrait"));
   // Vue d'ensemble : trois à cinq phrases tirées des mesures ci-dessous, et une suggestion
   const analyse = analysePortrait(donneesPortrait());
