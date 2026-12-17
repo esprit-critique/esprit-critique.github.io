@@ -277,7 +277,7 @@ function afficherDefiLibre(texte, scoreAmi) {
   zone.classList.remove("large");
   zone.append(lienVers("#accueil", "Retour à l'accueil", "lien retour"),
     el("h1", "page-titre", "Défi libre"),
-    el("p", "page-intro", ami !== null ? T("Défi n° {0}, le même pour tous ; score à battre : {1} / 10", graine, ami) : T("Défi n° {0}, le même pour tous", graine)));
+    el("p", "page-intro", ami !== null ? T("Défi n° {0}, le même pour tous ; score à battre : {1} / 10.", graine, ami) : T("Défi n° {0}, le même pour tous.", graine)));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);
@@ -415,8 +415,8 @@ function afficherDefiPerso(code, scoreAmi) {
   if (!defi) { location.replace("#defi/perso"); return; }
   if (scoreAmi !== undefined && ami === null) { location.replace("#defi/perso/" + code); return; }
   const adresse = location.origin + location.pathname + "#defi/perso/" + code;
-  zone.querySelector("h1").after(el("p", "page-intro", ami !== null ? T("{0} sur des fiches choisies, les mêmes pour tous ; score à battre : {1} / {2}", pluriel(n, "question"), ami, n)
-    : T("{0} sur des fiches choisies, les mêmes pour tous", pluriel(n, "question"))));
+  zone.querySelector("h1").after(el("p", "page-intro", ami !== null ? T("{0} sur des fiches choisies, les mêmes pour tous ; score à battre : {1} / {2}.", pluriel(n, "question"), ami, n)
+    : T("{0} sur des fiches choisies, les mêmes pour tous.", pluriel(n, "question"))));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);

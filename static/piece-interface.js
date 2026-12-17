@@ -39,7 +39,7 @@ function afficherPiece(id) {
   const vueOrigine = pieceEnCours.origine;
   const libreRejouee = vueOrigine === "libre" && lire("pieces", []).some(x => x && x.o === "libre" && x.g === pieceEnCours.cle.slice("libre-".length)) && !pieceEnCours.resultat;
   tete.append(el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"),
-    el("p", "page-intro", libreRejouee ? "Pièce libre déjà jouée : sans point" : vueOrigine === "libre" ? "Pièce libre, document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"));
+    el("p", "page-intro", libreRejouee ? "Pièce libre déjà jouée : sans point." : vueOrigine === "libre" ? "Pièce libre, document fictif." : vueOrigine === "archive" ? "Archives : sans point." : "Document fictif, peut-être truqué."));
   // Pas de phrase grise sous le titre : la barre d'étapes (Repérer, Nommer…) et sa consigne disent quoi faire
   const mise = el("div", "pdj-mise");
   mise.style.setProperty("--c", p.couleur);
