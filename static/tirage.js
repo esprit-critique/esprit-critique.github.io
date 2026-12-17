@@ -170,7 +170,7 @@ function afficherCartes(type) {
   const sac = sacDeTirage(fiches);
   let fiche = sac.tirer(), verso = false;
   // Faits en étiquette au-dessus du titre, pas de phrase grise dessous (décembre 2026) ; le bouton « Retourner » dit le reste
-  zone.append(lienVers("#" + type, "← " + TYPES[type].pluriel, "lien retour"), el("p", "surtitre", T("Auto-évaluation · rien n'est enregistré")), el("h1", "page-titre", "Cartes"));
+  zone.append(lienVers("#" + type, type === "biais" ? "Retour à la liste des biais" : "Retour à la liste des sophismes", "lien retour"), el("p", "surtitre", T("Auto-évaluation · rien n'est enregistré")), el("h1", "page-titre", "Cartes"));
   const carte = el("article", "carte carte-recto-verso a-indice");
   carte.setAttribute("aria-live", "polite");
   const actions = el("div", "actions actions-cartes");
@@ -275,7 +275,7 @@ function afficherDefiLibre(texte, scoreAmi) {
   const zone = $("vue-accueil");
   zone.replaceChildren();
   zone.classList.remove("large");
-  zone.append(lienVers("#accueil", "← Accueil", "lien retour"),
+  zone.append(lienVers("#accueil", "Retour à l'accueil", "lien retour"),
     el("p", "surtitre", T("Défi n° {0} · le même pour tous", graine) + (ami !== null ? " · " + T("score à battre : {0} / 10", ami) : "")),
     el("h1", "page-titre", "Défi libre"));
   const carte = el("article", "carte defi-jour");
@@ -406,7 +406,7 @@ function afficherDefiPerso(code, scoreAmi) {
   const zone = $("vue-accueil");
   zone.replaceChildren();
   zone.classList.remove("large");
-  zone.append(lienVers("#accueil", "← Accueil", "lien retour"), el("h1", "page-titre", "Défi sur mesure"));
+  zone.append(lienVers("#accueil", "Retour à l'accueil", "lien retour"), el("h1", "page-titre", "Défi sur mesure"));
   if (code === undefined || code === "") return choisirFichesDefiPerso(zone);
   const defi = decoderDefiPerso(code);
   const n = defi ? defi.cles.length : 0;

@@ -165,7 +165,11 @@ libre de son type, et un numéro n'est jamais réattribué. La recherche accepte
   sous 480 px.
 - Citations : guillemet ouvrant suspendu dans la marge (retrait négatif), sans barre.
 - Programme du jour : liste à cocher, cases dessinées, pas trois cases identiques côte à côte.
-- Flèche « → » seulement sur un lien qui fait avancer (suivante, parcours, atelier suivant), jamais en ornement.
+- Pas de flèche « → » ni « ← » dans le libellé d'un lien ou d'un bouton : le texte dit où l'on va (« Fiche suivante »,
+  « Étape suivante : … », « Retour aux ateliers »). La flèche garde son sens de relation (biais → sophisme, a → @) et
+  désigne les touches du clavier.
+- Notes marginales (bandeau du parcours en cours, remarque de l'atelier « Imprévisible ? ») : manicule ☞ suspendue dans
+  le retrait, en `--discret`, décorative ; ni barre ni fond teinté.
 - Boutons : 10 px de marge en hauteur, 20 px en largeur ; cartes : 20 px de marge intérieure, 20 px entre deux cartes
   (24 px sur ordinateur).
 

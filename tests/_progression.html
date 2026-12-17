@@ -441,8 +441,7 @@ f.onload = async () => {
     ok("parcours : revenir ne redonne pas de points", JSON.parse(w.localStorage.getItem("lucidite")).total === luc1);
     w.location.hash = "parcours";
     await pause(200);
-    ok("page des parcours : seize cartes, chacune avec sa durée", d2.querySelectorAll("#vue-parcours .carte-parcours").length === 16 && [...d2.querySelectorAll("#vue-parcours .carte-parcours .surtitre")].every(e => /environ/.test(e.textContent)));
-    ok("parcours : durées estimées entre 15 minutes et 1 h 30", PARC.every(p => { const m = ev("dureeParcours")(p); return m >= 15 && m <= 90; }), PARC.map(p => p.id + " " + ev("dureeParcours")(p)).join(", "));
+    ok("page des parcours : seize cartes, chacune avec son nombre d'étapes", d2.querySelectorAll("#vue-parcours .carte-parcours").length === 16 && [...d2.querySelectorAll("#vue-parcours .carte-parcours .surtitre")].every(e => /\d+ étapes?/.test(e.textContent)));
     w.location.hash = "parcours/premiers-pas/quiz";
     await pause(200);
     for (let k = 0; k < 5; k++) {

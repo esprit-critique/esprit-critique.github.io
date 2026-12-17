@@ -74,22 +74,9 @@ const PARCOURS = [
     etapes: ["a:pensee", "f:sophismes:genetique", "f:sophismes:consequences", "f:sophismes:vrai-ecossais", "f:sophismes:composition", "a:qui-prouve", "f:sophismes:juste-milieu", "f:sophismes:fausse-equivalence", "f:sophismes:nirvana", "f:biais:monde-juste", "q"] }
 ];
 
-// Durée estimée d'un parcours, en minutes : la durée affichée de chaque atelier (« 4 min »), 3 minutes par fiche et par
-// quiz ciblé, 5 pour la première série. shortcut: une fiche longue prend plus de 3 minutes ; c'est un ordre de grandeur.
-function dureeParcours(p) {
-  return p.etapes.reduce((s, e) => {
-    if (e.startsWith("a:")) {
-      const a = tousLesAteliers().find(x => x.atelier.id === e.slice(2));
-      return s + (parseInt(a && a.atelier.duree, 10) || 4);
-    }
-    return s + (e === "s" ? 5 : 3);
-  }, 0);
-}
-function libelleDuree(p) {
-  const m = Math.round(dureeParcours(p) / 5) * 5;
-  if (m < 60) return T("environ {0} min", m);
-  return m % 60 ? T("environ {0} h {1}", Math.floor(m / 60), String(m % 60).padStart(2, "0")) : T("environ {0} h", m / 60);
-}
+// Un parcours se dit en étapes, nombre exact, plutôt qu'en minutes : une durée calculée à 3 minutes par fiche
+// n'était qu'un ordre de grandeur affiché comme un fait
+function etapesParcours(p) { return T("{0} étapes", p.etapes.length); }
 
 // Accès depuis la page Ateliers (un onglet de la navigation, sans en ajouter un) : les parcours commencés, le suivi en
 // tête, puis ceux jamais commencés, trois lignes au plus, et le lien vers tous les parcours.
@@ -104,7 +91,7 @@ function blocParcoursAteliers() {
   const liste = el("ul", "liste-parcours");
   choix.forEach(p => {
     const li = el("li");
-    li.append(lienVers("#parcours/" + p.id, p.titre, "lien-texte"), el("span", "source", fait(p) ? etapesSur(fait(p), p.etapes.length) : libelleDuree(p)));
+    li.append(lienVers("#parcours/" + p.id, p.titre, "lien-texte"), el("span", "source", fait(p) ? etapesSur(fait(p), p.etapes.length) : etapesParcours(p)));
     liste.appendChild(li);
   });
   bloc.append(liste, lienVers("#parcours", T("Voir les {0} parcours", PARCOURS.length), "bouton secondaire"));
@@ -123,7 +110,7 @@ function etapeFaite(etape, parcours, d) {
 const donneesParcours = () => ({ fichesLues: lire("fichesLues", []), resultatsAteliers: lire("resultatsAteliers", {}), memoire: lire("memoire", {}), parcours: lire("parcours", {}) });
 const avancementParcours = (p, d) => p.etapes.filter(e => etapeFaite(e, p, d)).length;
 // « 1 étape sur 9 », « 3 étapes sur 9 »
-const etapesSur = (n, total) => n === 1 ? T("1 étape sur {0}", total) : T("{0} étapes sur {1}", n, total);
+const etapesSur = (n, total) => n <= 1 ? T("{0} étape sur {1}", n, total) : T("{0} étapes sur {1}", n, total);
 
 // Libellé et adresse d'une étape
 function descriptionEtape(etape, p) {
@@ -178,7 +165,7 @@ function bandeauParcours(adresse) {
   b.appendChild(el("p", null, rang >= 0 ? T("Parcours « {0} » : cette page en est l'étape {1} sur {2}.", T(p.titre), rang + 1, p.etapes.length)
     : T("Parcours « {0} » en cours : {1}.", T(p.titre), etapesSur(avancementParcours(p, d), p.etapes.length))));
   const liens = el("p", "bandeau-parcours-liens");
-  if (suite) liens.appendChild(lienVers(suite.adresse, T("Étape suivante : {0}", suite.texte) + " →", "bouton"));
+  if (suite) liens.appendChild(lienVers(suite.adresse, T("Étape suivante : {0}", suite.texte), "bouton"));
   liens.appendChild(lienVers("#parcours/" + p.id, "Voir tout le parcours", "lien-texte"));
   b.appendChild(liens);
   return b;
@@ -200,13 +187,13 @@ function afficherParcours(id, sous) {
   const p = PARCOURS.find(x => x.id === id);
   if (!p) {
     // Les faits au-dessus du titre, en étiquette, plutôt qu'une phrase grise dessous (décembre 2026)
-    const durees = PARCOURS.map(x => Math.round(dureeParcours(x) / 5) * 5);
-    zone.append(el("p", "surtitre", T("{0} parcours · de {1} à {2} min · rien n'est verrouillé", PARCOURS.length, Math.min(...durees), Math.max(...durees))), el("h1", "page-titre", "Parcours"));
+    const longueurs = PARCOURS.map(x => x.etapes.length);
+    zone.append(el("p", "surtitre", T("{0} parcours · de {1} à {2} étapes · rien n'est verrouillé", PARCOURS.length, Math.min(...longueurs), Math.max(...longueurs))), el("h1", "page-titre", "Parcours"));
     const grille = el("div", "cartes-grille");
     PARCOURS.forEach(x => {
       const n = avancementParcours(x, d), fini = n === x.etapes.length;
       const carte = lienVers("#parcours/" + x.id, undefined, "carte entree carte-parcours");
-      carte.append(el("p", "surtitre", (fini ? T("Terminé") : n ? etapesSur(n, x.etapes.length) : T("{0} étapes", x.etapes.length)) + " · " + libelleDuree(x)), el("h2", null, x.titre), el("p", null, x.promesse));
+      carte.append(el("p", "surtitre", fini ? T("Terminé") + " · " + etapesParcours(x) : n ? etapesSur(n, x.etapes.length) : etapesParcours(x)), el("h2", null, x.titre), el("p", null, x.promesse));
       const barre = el("div", "barre-maitrise");
       const rempli = el("div");
       rempli.style.setProperty("--part", n / x.etapes.length);
@@ -220,14 +207,14 @@ function afficherParcours(id, sous) {
   if (sous === "quiz") { quizCible(zone, p); return; }
   crediterParcours(p, d);
   const n = avancementParcours(p, d), fini = n === p.etapes.length;
-  zone.append(lienVers("#parcours", "← Tous les parcours", "lien retour"), el("p", "surtitre", T("Parcours · {0}", libelleDuree(p))), el("h1", "page-titre", p.titre));
+  zone.append(lienVers("#parcours", "Retour à tous les parcours", "lien retour"), el("p", "surtitre", T("Parcours · {0}", etapesParcours(p))), el("h1", "page-titre", p.titre));
   if (d.parcours.actif !== p.id && !fini) {
     const suivre = el("button", "bouton", "Suivre ce parcours");
     suivre.type = "button";
     suivre.addEventListener("click", () => { ecrire("parcours", { ...lire("parcours", {}), actif: p.id }); afficherParcours(p.id); annoncer(T("Parcours suivi : {0}. Sa prochaine étape est sur l'accueil.", p.titre)); });
     zone.appendChild(suivre);
   }
-  zone.appendChild(el("p", "source", T("{0} étapes faites sur {1}.", n, p.etapes.length) + " " + T("Durée : {0}.", libelleDuree(p))));
+  zone.appendChild(el("p", "source", T("{0} étapes faites sur {1}.", n, p.etapes.length)));
   const chemin = el("ol", "chemin-parcours");
   let suivanteMise = false;
   p.etapes.forEach(e => {
@@ -287,7 +274,7 @@ function sceau(p, taille) {
 
 // Quiz ciblé : cinq situations tirées des fiches du parcours, réussi à 4 sur 5
 function quizCible(zone, p) {
-  zone.append(lienVers("#parcours/" + p.id, T("← {0}", p.titre), "lien retour"), el("p", "surtitre", T("5 situations · 4 bonnes réponses valident l'étape")), el("h1", "page-titre", "Quiz ciblé"));
+  zone.append(lienVers("#parcours/" + p.id, T("Retour au parcours « {0} »", T(p.titre)), "lien retour"), el("p", "surtitre", T("5 situations · 4 bonnes réponses valident l'étape")), el("h1", "page-titre", "Quiz ciblé"));
   const cles = p.etapes.filter(e => e.startsWith("f:")).map(e => e.slice(2));
   const tirees = melanger(cles.length >= 5 ? cles : [...cles, ...cles, ...cles]).slice(0, 5);
   const questions = tirees.map(cle => {
