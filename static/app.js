@@ -1372,9 +1372,11 @@ function afficherAccueil() {
   const programmees = Object.keys(memoire).filter(c => INDEX.has(c));
   if (programmees.length) {
     const agenda = el("button", "bouton secondaire", "Ajouter mes révisions à mon agenda");
-    agenda.style.marginTop = "10px";
     agenda.addEventListener("click", () => exporterRevisions());
-    carteRevision.append(agenda, el("p", "source", "Le fichier reflète les révisions prévues aujourd'hui ; il ne se met pas à jour ensuite. Le refaire après quelques séries."));
+    // Les deux boutons dans une même rangée : même largeur, côte à côte quand ils tiennent, l'un sous l'autre sinon
+    const rangee = el("div", "actions actions-revision");
+    rangee.append(carteRevision.lastChild, agenda);
+    carteRevision.append(rangee, el("p", "source", "Le fichier reflète les révisions prévues aujourd'hui ; il ne se met pas à jour ensuite. Le refaire après quelques séries."));
   }
   // Visiteur sans aucune progression : ni maîtrise à 0, ni tuiles à 0 (comme l'état vide unique du profil) ; elles
   // viennent à la première activité. Une fiche marquée acquise ou une notion au quiz suffit à les montrer
@@ -1455,7 +1457,7 @@ function afficherAccueil() {
   }
 }
 
-// Le programme du jour : une case par carte quotidienne, « fait » ou « à faire » (en toutes lettres, pas seulement en
+// Le programme du jour : une case par carte quotidienne, « fait » ou « commencer » (en toutes lettres, pas seulement en
 // couleur) ; toucher une case amène à sa carte
 function programmeDuJour(cartes) {
   const bloc = el("nav", "programme");
@@ -1465,7 +1467,10 @@ function programmeDuJour(cartes) {
   cartes.forEach(([titre, fait, carte]) => {
     const b = el("button", "programme-case" + (fait ? " fait" : ""));
     b.type = "button";
-    b.append(el("span", "programme-titre", titre), el("span", "programme-etat", fait ? "Fait" : "À faire"));
+    // « Commencer » : la ligne entière ouvre l'activité ; le nom accessible dit l'activité et son état d'un seul tenant
+    const etat = fait ? "Fait" : "Commencer";
+    b.append(el("span", "programme-titre", titre), el("span", "programme-etat", etat));
+    b.setAttribute("aria-label", typo(T("{0} : {1}", T(titre), T(etat))));
     b.addEventListener("click", () => {
       carte.scrollIntoView({ behavior: animationsReduites() ? "auto" : "smooth", block: "start" });
       const cible = carte.querySelector("button:not(:disabled), a");

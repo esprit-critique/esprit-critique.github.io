@@ -1313,14 +1313,17 @@ function carteProgressionAccueil() {
   carte.append(el("h2", null, "Votre maîtrise"), tete);
   if (grade.suivant) carte.appendChild(graphiqueJauge(T("Vers « {0} »", T(grade.suivant[1])), etat.meilleure, grade.seuil, grade.suivant[0], T("Encore {0} points de maîtrise.", grade.suivant[0] - etat.meilleure)));
   const obj = el("div", "objectif-jour");
-  obj.append(anneau(auj / objectif, 44, "anneau-objectif"), el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
+  // La part atteinte écrite au centre : vide, l'anneau seul ressemblait à un bouton radio
+  const rond = anneau(auj / objectif, 52, "anneau-objectif");
+  rond.appendChild(texteSvg(20, 23.5, Math.min(100, Math.round(100 * auj / objectif)) + PC, { class: "anneau-objectif-part", "text-anchor": "middle" }));
+  obj.append(rond, el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
   carte.appendChild(obj);
   if (luc.rattrapage && !luc.rattrapageVu) {
     carte.appendChild(el("p", "source", T("Votre progression passée vaut {0} points.", luc.rattrapage)));
     ecrire("lucidite", { ...luc, rattrapageVu: true });
   }
-  // Roue vide (aucune fiche lue ni rencontrée) : un cercle pâle qui ne dit rien, on attend la première fiche
-  if (Object.keys(memoire).length || lire("fichesLues", []).length) {
+  // Roue sans notion maîtrisée : des points pâles qui ne disent rien encore, on attend la première notion maîtrisée
+  if (Object.keys(TYPES).some(t => ORDRE[t].some(f => etatCodex(cleFiche(t, f)) === 4))) {
     const roue = el("a", "codex-mini");
     roue.href = "#profil/notions";
     const dessin = codex(120, true);

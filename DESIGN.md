@@ -79,15 +79,19 @@ Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour u
 
 ## Cartes à jouer
 
-- **Une carte seulement pour ce qui se joue** : fiche, tirage, situation, défi ou pièce du jour, carte d'atelier.
-  Le reste n'est pas mis en boîte (décembre 2026) :
+- **Jouable = carte** : tout ce qui se joue est en carte, avec le même traitement (bordure, rayon, fond, marges
+  intérieures) : fiche, tirage, situation, défi ou pièce du jour, vrai ou faux du jour, « Vu ailleurs », carte
+  d'atelier. Le reste n'est pas mis en boîte (décembre 2026) :
   - le guide se lit comme un livre : articles sans fond ni filet, séparés par le trait de Müller-Lyer ; sommaire en
     table des matières (points de conduite, numéros alignés à droite) ;
-  - sur l'accueil, l'illusion, le vrai ou faux et « Le saviez-vous ? » sont des colonnes d'almanach entre deux filets
-    de 1 px ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
+  - sur l'accueil, ce qui se lit seulement (l'illusion, « Le saviez-vous ? ») est une colonne d'almanach entre deux
+    filets de 1 px ; jamais de double trait : le filet tombe du côté où le voisin est une carte, dont la bordure en
+    tient lieu ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
   - les chiffres (`.tuiles`) forment une ligne de registre, séparés par un filet vertical fin ; la série de jours est
     un simple chiffre.
   Un lien qui perd sa boîte garde sa cible de 44 px.
+- Deux boutons d'une même carte qui proposent deux suites (« Réviser maintenant », « Ajouter mes révisions à mon
+  agenda ») ont la même largeur et la même hauteur : côte à côte s'ils tiennent, l'un sous l'autre sinon.
 - Coins de `--rayon-carte`, filet de 1 px sur les quatre côtés, élévation `--ombre-1`, `--ombre-2` au survol, sans
   soulèvement.
 - **Pas de barre de couleur sur un bord** (ni carte, ni liste, ni citation) : c'est le premier tic cité des interfaces
