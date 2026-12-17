@@ -2,8 +2,8 @@
 
 Une page de règles, pour que les prochaines modifications gardent l'identité du site. Version 2 (refonte de
 novembre 2026, lot 2) : **le cabinet d'illusions**. Le site montre ce qu'il enseigne : on ne peut pas se fier à ce que
-l'on voit. Chaque écran important porte une pièce visuelle qui trompe l'œil, puis se révèle au toucher. Papier chaud
-et encre pour le fond ; la seule couleur vive vient des 14 couleurs de catégorie, traitées comme un spectre.
+l'on voit. Chaque écran important porte une pièce visuelle qui trompe l'œil, puis se révèle au toucher. Papier de
+laboratoire (blanc-gris neutre) et encre pour le fond ; la seule couleur vive vient des 14 couleurs de catégorie, traitées comme un spectre.
 
 **Ce qui reste de la version 1** : les deux polices, l'emblème et le trait de Müller-Lyer, le style des corrections
 (barré rouge, verdict en italique), la numérotation « B 10 / S 7 », l'ordre des groupes de la page d'une fiche, les
@@ -35,7 +35,9 @@ signature ; l'illusion du jour ; quatorze glyphes de catégorie ; des états vid
 
 Les jetons de `static/style.css` (`--fond`, `--carte`, `--texte`, `--discret`, `--trait`, `--accent`, `--vert`,
 `--rouge`, `--orange`, `--encadre`, et `--c` avec ses dérivés `--c-fort`, `--c-texte`, `--c-clair`, `--sur-c` pour la
-couleur de catégorie), en clair et en sombre. Version 2 : `--carte-haute` (surface d'une carte survolée ou levée, plus
+couleur de catégorie), en clair et en sombre. Fond neutre depuis décembre 2026 (plus de crème) : clair `--fond`
+#f4f4f2, `--carte` #fcfcfb, `--encadre` #ececea ; sombre #151515, #1e1e1d, #272726, texte #e4e4e0. Les mêmes valeurs
+dans `theme-color` (pages, générateur, `app.js`), le manifeste et les images dessinées (`profil.js`). Version 2 : `--carte-haute` (surface d'une carte survolée ou levée, plus
 claire en sombre, où l'ombre ne se voit pas). Contraste : 4,5:1 pour le texte (3:1 en grands caractères), vérifié par
 le contrôle d'affichage (`contraste-faible`).
 
@@ -77,6 +79,15 @@ Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour u
 
 ## Cartes à jouer
 
+- **Une carte seulement pour ce qui se joue** : fiche, tirage, situation, défi ou pièce du jour, carte d'atelier.
+  Le reste n'est pas mis en boîte (décembre 2026) :
+  - le guide se lit comme un livre : articles sans fond ni filet, séparés par le trait de Müller-Lyer ; sommaire en
+    table des matières (points de conduite, numéros alignés à droite) ;
+  - sur l'accueil, l'illusion, le vrai ou faux et « Le saviez-vous ? » sont des colonnes d'almanach entre deux filets
+    de 1 px ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
+  - les chiffres (`.tuiles`) forment une ligne de registre, séparés par un filet vertical fin ; la série de jours est
+    un simple chiffre.
+  Un lien qui perd sa boîte garde sa cible de 44 px.
 - Coins de `--rayon-carte`, filet de 1 px sur les quatre côtés, élévation `--ombre-1`, `--ombre-2` au survol, sans
   soulèvement.
 - **Pas de barre de couleur sur un bord** (ni carte, ni liste, ni citation) : c'est le premier tic cité des interfaces

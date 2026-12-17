@@ -4,7 +4,7 @@
     .trait { stroke: #1c1b19; }
     .ailette { stroke: #1d4f91; }
     @media (prefers-color-scheme: dark) {
-      .trait { stroke: #e7dfd1; }
+      .trait { stroke: #e4e4e0; }
       .ailette { stroke: #93b4e0; }
     }
   </style>

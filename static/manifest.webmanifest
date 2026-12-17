@@ -6,8 +6,8 @@
   "start_url": "./#accueil",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f4ef",
-  "theme_color": "#f6f4ef",
+  "background_color": "#f4f4f2",
+  "theme_color": "#f4f4f2",
   "shortcuts": [
     { "name": "Quiz", "short_name": "Quiz", "url": "./#quiz", "icons": [{ "src": "icone.png?v=3", "sizes": "180x180" }] },
     { "name": "Une fiche au hasard", "short_name": "Au hasard", "url": "./#hasard", "icons": [{ "src": "icone.png?v=3", "sizes": "180x180" }] },
