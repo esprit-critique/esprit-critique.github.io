@@ -1428,26 +1428,28 @@ function afficherAccueil() {
   // Suggestions
   const suggestions = [];
   const derniere = INDEX.get(lire("derniereFiche", ""));
-  if (derniere) suggestions.push(["#" + derniere.type + "/" + derniere.fiche.id, "Reprendre la lecture", derniere.fiche.nom, COULEURS[derniere.fiche.categorie]]);
+  if (derniere) suggestions.push(["#" + derniere.type + "/" + derniere.fiche.id, "Reprendre la lecture", derniere.fiche.nom, numeroFiche(derniere.type, derniere.fiche)]);
   const conseil = atelierConseille();
-  if (conseil) suggestions.push([conseil.adresse, resultatAtelier(conseil.atelier.id) ? "Atelier à reprendre" : "Atelier à essayer", conseil.atelier.titre, conseil.atelier.couleur]);
+  if (conseil) suggestions.push([conseil.adresse, resultatAtelier(conseil.atelier.id) ? "Atelier à reprendre" : "Atelier à essayer", conseil.atelier.titre, null]);
   const nonAcquises = [...INDEX.entries()].filter(([cle]) => !acquis.has(cle));
   if (nonAcquises.length) {
     const [, r] = nonAcquises[Math.floor(generateur(aujourdHui())() * nonAcquises.length)];
-    suggestions.push(["#" + r.type + "/" + r.fiche.id, "Une fiche à découvrir", r.fiche.nom, COULEURS[r.fiche.categorie]]);
+    suggestions.push(["#" + r.type + "/" + r.fiche.id, "Une fiche à découvrir", r.fiche.nom, numeroFiche(r.type, r.fiche)]);
   }
   // Sous les deux colonnes : sur téléphone, après l'illusion, les révisions et la progression (ordre du brief)
   if (suggestions.length && !nouveau) {
     zone.appendChild(el("h3", "titre-bloc", "À explorer"));
-    const grille = el("div", "cartes-grille");
-    suggestions.forEach(([adresse, surtitre, titre, couleur]) => {
-      const carte = lienVers(adresse, undefined, "carte entree");
-      carte.style.setProperty("--c", couleur);
-      carte.append(el("span", "etiquette", surtitre), el("h2", null, titre));
-      carte.lastChild.style.margin = "4px 0 0";
-      grille.appendChild(carte);
+    // Renvois façon index de livre (« voir B 10, Ancrage ») plutôt qu'une grille de cartes
+    const liste = el("ul", "renvois");
+    suggestions.forEach(([adresse, surtitre, titre, cote]) => {
+      const lien = lienVers(adresse, undefined, "renvoi");
+      if (cote) { cote.firstChild.textContent += ", "; lien.appendChild(cote); }
+      lien.appendChild(texteNoeud(titre));
+      const li = el("li");
+      li.append(el("span", "renvoi-motif", surtitre), " ", el("i", "renvoi-voir", "Voir"), " ", lien);
+      liste.appendChild(li);
     });
-    zone.appendChild(grille);
+    zone.appendChild(liste);
   }
 }
 

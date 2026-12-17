@@ -174,6 +174,7 @@ EN_AJOUTER([
   ["Atelier à essayer", "Workshop to try"],
   ["Une fiche à découvrir", "An entry to discover"],
   ["À explorer", "To explore"],
+  ["Voir", "See"],
   ["Le programme du jour", "Today’s programme"],
   ["Le programme du jour : {0} sur 3", "Today’s programme: {0} of 3"],
   ["Fait", "Done"],
