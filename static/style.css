@@ -1217,11 +1217,15 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Question du jour (accueil) */
 .vf-jour .choix { margin-bottom: 8px; }
-/* Accueil : illusion, vrai ou faux et « Le saviez-vous ? » sont des colonnes d'almanach, entre deux filets, pas des
-   cartes ; seules les cartes à jouer (situation, défi ou pièce, tirage, fiche) gardent leur carte */
-.carte:is(.illusion-jour, .vf-jour, .saviez-vous) {
+/* Accueil, règle « jouable = carte » : ce qui se joue (situation, pièce ou défi, vrai ou faux, Vu ailleurs, tirage)
+   est en carte ; ce qui se lit seulement (illusion du jour, « Le saviez-vous ? ») est une colonne d'almanach entre
+   deux filets */
+.carte:is(.illusion-jour, .saviez-vous) {
   background: none; border: 0; border-block: 1px solid var(--trait); border-radius: 0; box-shadow: none; padding: 16px 0;
 }
+/* Pas de double trait : à côté d'une carte, sa bordure tient lieu de filet */
+.carte:is(.illusion-jour, .saviez-vous):has(+ .carte) { border-bottom: 0; }
+.carte + .carte:is(.illusion-jour, .saviez-vous) { border-top: 0; }
 
 /* ===================== Guide et données ===================== */
 
@@ -1766,7 +1770,8 @@ label[for] { display: block; margin: 0 0 8px; }
   /* « Par où commencer » et le Grand test côte à côte ; le reste sur toute la largeur */
   #vue-ateliers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
   #vue-ateliers > * { grid-column: 1 / -1; }
-  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-top: 0; }
+  /* Mêmes marges aux deux cartes côte à côte : elles finissent au même niveau */
+  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-block: 0 24px; }
 }
 
 /* États vides dessinés (app.js, dessinVide) */
@@ -1959,6 +1964,10 @@ label[for] { display: block; margin: 0 0 8px; }
 .distinction-nom { margin: 0 0 4px; font-family: var(--titre); font-weight: 600; }
 .objectif-jour { display: flex; gap: 12px; align-items: center; }
 .objectif-jour p { margin: 0; }
+/* Carte « Révisions » : deux boutons de même largeur et de même hauteur (rangées de 1fr), côte à côte s'ils tiennent */
+.actions-revision { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin: 0 0 12px; }
+.anneau-objectif { flex: none; }
+.anneau-objectif-part { font-size: 10px; font-weight: 600; fill: var(--texte); }
 .maitrise-jeu { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait); }
 .face-au-hasard { margin: 12px 0; }
 
