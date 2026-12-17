@@ -1378,7 +1378,7 @@ async function partagerImage(nomFichier, dessiner) {
   const ctx = toile.getContext("2d");
   ctx.fillStyle = "#f4f4f2"; ctx.fillRect(0, 0, 1080, 1350);
   dessiner(ctx);
-  ctx.fillStyle = "#6b6862"; ctx.font = "34px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left";
+  ctx.fillStyle = "#686866"; ctx.font = "34px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left";
   ctx.fillText("esprit-critique.github.io" + (LANGUE === "en" ? "/en/" : ""), 96, 1270);
   const blob = await new Promise(ok => toile.toBlob(ok, "image/png"));
   const fichier = new File([blob], nomFichier, { type: "image/png" });
@@ -1653,7 +1653,7 @@ function peindreJours(ctx, jours, objectif, x, y, largeur, hauteur) {
   ctx.save(); ctx.translate(x, y);
   ctx.fillStyle = "#d9d9d6"; ctx.fillRect(0, hauteur, largeur, 2);
   f.barres.forEach(b => { if (b.h) { ctx.fillStyle = b.aujourdhui ? FIGURE_PERSONNAGE : TERRE_PERSONNAGE; ctx.fillRect(b.x, hauteur - b.h, b.l, b.h); } });
-  ctx.setLineDash([8, 6]); ctx.strokeStyle = "#6b6862"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, f.objectif); ctx.lineTo(largeur, f.objectif); ctx.stroke();
+  ctx.setLineDash([8, 6]); ctx.strokeStyle = "#686866"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, f.objectif); ctx.lineTo(largeur, f.objectif); ctx.stroke();
   ctx.restore();
 }
 function peindreMedailles(ctx, medailles, x, y, pas) {
@@ -1663,11 +1663,11 @@ function peindreMedailles(ctx, medailles, x, y, pas) {
     if (f.obtenue) {
       ctx.beginPath(); ctx.arc(0, 0, 10, 0, 2 * Math.PI); ctx.fillStyle = FIGURE_PERSONNAGE; ctx.fill();
       ctx.beginPath(); ctx.arc(0, 0, 8.4, 0, 2 * Math.PI); ctx.strokeStyle = TERRE_PERSONNAGE; ctx.lineWidth = 0.6; ctx.stroke();
-    } else { ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI); ctx.setLineDash([2.5, 2]); ctx.strokeStyle = "#b9b2a5"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+    } else { ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI); ctx.setLineDash([2.5, 2]); ctx.strokeStyle = "#b5b5b1"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
     // Le glyphe : argile sur la pièce noire, gris pâle sur une médaille à gagner (« ? » pour une secrète)
     const reduit = !(f.secrete && !f.obtenue);
     if (reduit) ctx.scale(ECHELLE_GLYPHE, ECHELLE_GLYPHE);
-    ctx.strokeStyle = f.obtenue ? TERRE_PERSONNAGE : "#b9b2a5"; ctx.lineWidth = 1.3 / (reduit ? ECHELLE_GLYPHE : 1) * (reduit ? 0.92 : 0.85);
+    ctx.strokeStyle = f.obtenue ? TERRE_PERSONNAGE : "#b5b5b1"; ctx.lineWidth = 1.3 / (reduit ? ECHELLE_GLYPHE : 1) * (reduit ? 0.92 : 0.85);
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(new Path2D(motifMedaille(f)));
     ctx.restore();
   });
@@ -1691,10 +1691,10 @@ function partagerGrade(avecPseudo) {
     if (avecPseudo && f.pseudo) { ctx.font = policeTitre(50); ctx.fillText(f.pseudo, 540, 505); }
     ctx.font = policeTitre(avecPseudo && f.pseudo ? 40 : 52); ctx.fillText(T(f.grade.nom), 540, avecPseudo && f.pseudo ? 552 : 530);
     peindreEchelleGrades(ctx, f.grade.rang, 300, 568, 480);
-    ctx.font = policeTexte(26); ctx.fillStyle = "#6b6862"; ctx.fillText(texteProchainGrade(f.grade, f.etat.meilleure || 0), 540, 636);
+    ctx.font = policeTexte(26); ctx.fillStyle = "#686866"; ctx.fillText(texteProchainGrade(f.grade, f.etat.meilleure || 0), 540, 636);
     // Les deux chiffres
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96); ctx.fillText(String(f.m.globale), 308, 742); ctx.fillText(String(f.lucidite), 772, 742);
-    ctx.font = policeTexte(28); ctx.fillStyle = "#6b6862"; ctx.fillText(T("de maîtrise, sur 1 000"), 308, 782); ctx.fillText(T("points de lucidité"), 772, 782);
+    ctx.font = policeTexte(28); ctx.fillStyle = "#686866"; ctx.fillText(T("de maîtrise, sur 1 000"), 308, 782); ctx.fillText(T("points de lucidité"), 772, 782);
     // À gauche, les six domaines : emblème, nom, valeur, barre
     ctx.textAlign = "left";
     DOMAINES.forEach(([d, nom], i) => {
@@ -1709,13 +1709,13 @@ function partagerGrade(avecPseudo) {
     ctx.textAlign = "center"; ctx.font = policeTexte(24); ctx.fillStyle = "#1c1b19";
     ctx.fillText(T("Les 14 derniers jours"), 772, 838);
     peindreJours(ctx, f.jours, f.objectif, 588, 858, 368, 150);
-    ctx.font = policeTexte(22); ctx.fillStyle = "#6b6862"; ctx.fillText(T("en pointillé : l'objectif du jour ({0} points)", f.objectif), 772, 1042);
+    ctx.font = policeTexte(22); ctx.fillStyle = "#686866"; ctx.fillText(T("en pointillé : l'objectif du jour ({0} points)", f.objectif), 772, 1042);
     // Les médailles des distinctions
     ctx.fillStyle = "#1c1b19"; ctx.font = "700 " + policeTexte(30);
     ctx.fillText(T("{0} sur {1}", pluriel(f.nombre, "distinction"), DISTINCTIONS.length), 540, 1088);
     // Deux rangées de 19 au pas de 44, centrées (1 080 − 19 × 44) / 2 = 122 ; finies à 1 190
     peindreMedailles(ctx, f.medailles, 122, 1102, 44);
-    ctx.textAlign = "left"; ctx.font = "italic 26px Newsreader, Georgia, serif"; ctx.fillStyle = "#6b6862";
+    ctx.textAlign = "left"; ctx.font = "italic 26px Newsreader, Georgia, serif"; ctx.fillStyle = "#686866";
     // Ni certification ni classement : la maîtrise est calculée sur l'appareil, sans contrôle possible (SECURITE.md)
     ctx.fillText(T("La réussite aux jeux du site, pas l'intelligence ; ni un diplôme, ni une certification."), 96, 1224, 888);   // l'adresse est à 1 270
     frise(1290);

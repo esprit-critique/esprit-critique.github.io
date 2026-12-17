@@ -1782,6 +1782,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .renvois { list-style: none; margin: 0 0 20px; padding: 0; }
 .renvois li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
 .renvoi-motif { flex: 0 0 11em; font-size: 14px; color: var(--discret); }
+.renvoi-suite { flex: 1 1 14em; min-width: 0; }
 .renvoi-voir { font-family: var(--titre); color: var(--discret); }
 .renvoi { display: inline-block; min-height: 44px; padding-block: 10px; font-family: var(--titre); font-size: 18px; }   /* inline-block : un flex mangerait l'espace après la virgule */
 .renvoi > span:first-child { font-variant-numeric: oldstyle-nums; }

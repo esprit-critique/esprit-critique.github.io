@@ -1446,7 +1446,10 @@ function afficherAccueil() {
       if (cote) { cote.firstChild.textContent += ", "; lien.appendChild(cote); }
       lien.appendChild(texteNoeud(titre));
       const li = el("li");
-      li.append(el("span", "renvoi-motif", surtitre), " ", el("i", "renvoi-voir", "Voir"), " ", lien);
+      // « Voir » et le lien dans un même bloc : à 390 px, « Voir » ne reste pas seul en bout de ligne
+      const suite = el("span", "renvoi-suite");
+      suite.append(el("i", "renvoi-voir", "Voir"), " ", lien);
+      li.append(el("span", "renvoi-motif", surtitre), " ", suite);
       liste.appendChild(li);
     });
     zone.appendChild(liste);
