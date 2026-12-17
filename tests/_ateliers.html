@@ -1122,7 +1122,7 @@ f.onload = async () => {
     ok("page ateliers : lien vers le portrait", !!vue().querySelector('a[href="#portrait"]'));
     ok("page ateliers : parcours affiché", /Votre parcours/.test(vue().textContent) && vue().querySelectorAll(".bilan-ateliers .tuile").length === 3);
     await aller("accueil");
-    ok("accueil : suggestion d'atelier", [...vue().querySelectorAll(".etiquette")].some(e => /Atelier/.test(e.textContent)));
+    ok("accueil : suggestion d'atelier", [...vue().querySelectorAll(".renvoi-motif")].some(e => /Atelier/.test(e.textContent)));
 
     // ---------- Emblème et annonce ----------
     d.querySelector(".marque").click();

@@ -373,9 +373,9 @@ f.onload = async () => {
     // ---------- Thème, hors ligne, repérages ----------
     d.querySelector('[data-theme-choix="dark"]').click();
     ok("thème : sombre choisi à la main", d.documentElement.dataset.theme === "dark" && JSON.parse(w.localStorage.getItem("theme")) === "dark" && d.querySelector('[data-theme-choix="dark"]').getAttribute("aria-pressed") === "true");
-    ok("thème : le fond suit le choix", w.getComputedStyle(d.body).backgroundColor === "rgb(22, 19, 15)");
+    ok("thème : le fond suit le choix", w.getComputedStyle(d.body).backgroundColor === "rgb(21, 21, 21)");
     d.querySelector('[data-theme-choix="light"]').click();
-    ok("thème : clair choisi à la main", w.getComputedStyle(d.body).backgroundColor === "rgb(246, 244, 239)");
+    ok("thème : clair choisi à la main", w.getComputedStyle(d.body).backgroundColor === "rgb(244, 244, 242)");
     d.querySelector('[data-theme-choix="auto"]').click();
     ok("thème : retour à l'automatique", !d.documentElement.dataset.theme && w.localStorage.getItem("theme") === null);
     // ---------- Relancer le hasard (tirage.js, lot 3) ----------

@@ -762,11 +762,11 @@ function piecePartagerImage(numero, niveau, note, signes, couleur) {
     ctx.fillStyle = couleur; ctx.fillRect(0, 0, 28, 1350);
     ctx.textAlign = "left"; ctx.fillStyle = couleur; ctx.font = "650 34px Newsreader, Georgia, serif";
     ctx.fillText((numero === null ? T("Pièce libre") : T("Pièce n° {0}", numero)).toUpperCase() + ", " + T("niveau {0} ({1})", niveau, NOMS_NIVEAUX[niveau]).toUpperCase(), 96, 150);
-    ctx.fillStyle = "#6b6862"; ctx.fillText(T("Document fictif").toUpperCase(), 96, 200);
+    ctx.fillStyle = "#686866"; ctx.fillText(T("Document fictif").toUpperCase(), 96, 200);
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96); ctx.fillText(T("La pièce du jour"), 96, 380);
     ctx.font = policeTitre(260); ctx.fillText(note + " / 10", 96, 700);
     ctx.font = "400 110px Newsreader, Georgia, serif"; ctx.fillText(signes || "—", 96, 900);
-    ctx.font = policeTexte(34); ctx.fillStyle = "#6b6862";
+    ctx.font = policeTexte(34); ctx.fillStyle = "#686866";
     ctx.fillText(T("● trouvé   ○ manqué   × fausse alerte"), 96, 980);
   });
 }
