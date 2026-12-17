@@ -138,6 +138,32 @@ f.onload = async () => {
     ok("audit A1 : une erreur, même anticipée, ramène en boîte 1, révision le lendemain", faux.m.b === 1 && faux.m.d === 506);
     ok("audit A1 : « au hasard » juste et due → pas de montée", L({ b: 2, d: 505, n: 3, j: 3 }, true, 505, "hasard").m.b === 2);
 
+    // ---------- Accroches factuelles de l'accueil (profil.js) ----------
+    // Chaque famille ne parle que si ses données établissent le fait ; aucun gabarit {0} laissé dans une phrase
+    const AF = ev("accrochesFactuelles"), fiches = ev("[...INDEX.keys()].slice(0, 3)");
+    const mardi = new Date(2026, 11, 15, 15, 0), vendrediSoir = new Date(2026, 11, 18, 23, 40);
+    const familles = l => new Set(l.map(a => a.famille));
+    const vide = AF({ jour: 1000 }, mardi);
+    ok("accroches : aucune sans données, un mardi après-midi", vide.length === 0, JSON.stringify(vide));
+    const plein = AF({ jour: 1000, activite: Array.from({ length: 12 }, (_, k) => 960 + k * 3),
+      erreursSures: [{ cle: fiches[0], j: 993 }, { cle: fiches[1], j: 993 }, { cle: fiches[2], j: 990 }], certitudes: { sur: [20, 14] },
+      montyHall: { 3: { garder: [1, 4], changer: [1, 1] }, 10: { garder: [0, 0], changer: [0, 0] } },
+      imprevisible: [{ j: 999, v: Object.keys(ev("DEVIN_NIVEAUX"))[0], n: 40, k: 39 }],
+      ancrages: [{ h: 2, b: 1 }, { h: 3, b: 1 }], illusions: [{ avant: 0.2, apres: 0.08 }],
+      debats: [{ s: 4, det: 1, fa: 3, r: 4 }], memoire: { [fiches[0]]: { n: 5, j: 1 }, [fiches[1]]: { n: 3, j: 1 }, [fiches[2]]: { n: 2, j: 0 } } }, vendrediSoir);
+    ok("accroches : les quatre familles parlent quand leurs données sont là", ["horloge", "heure", "confiance", "biais", "erreurs"].every(x => familles(plein).has(x)), JSON.stringify([...familles(plein)]));
+    ok("accroches : heure exacte « 23 h 40 » un vendredi soir, première visite et jours actifs", plein.some(a => /23 h 40|23:40/.test(a.phrase)) && plein.some(a => /\b40 (jours|days)\b/.test(a.phrase)) && plein.some(a => /\b12 (jours|days)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
+    ok("accroches : confiance (2 erreurs sûres la veille, 70 % quand sûr), Monty Hall, Imprévisible, ancrage, illusion, débats, notion ratée 4 fois",
+      plein.some(a => /\b2 (fois|times)\b/.test(a.phrase) && /sûr|sure/.test(a.phrase)) && plein.some(a => /70 ?%/.test(a.phrase)) && plein.some(a => /Monty Hall/.test(a.phrase))
+      && plein.some(a => /98 ?%/.test(a.phrase)) && plein.some(a => a.cle.startsWith("L'ancrage vous a eu deux fois")) && plein.some(a => /\b8 ?%/.test(a.phrase))
+      && plein.some(a => /\b3 sophism/.test(a.phrase)) && plein.some(a => /\b4 (fois|times)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
+    ok("accroches : aucun gabarit non remplacé, aucun singulier mis au pluriel", plein.every(a => !/\{\d\}/.test(a.phrase) && !/\b1 (fois|notions|parties|jours|times|games|days|concepts)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
+    const sous = AF({ jour: 1000, activite: [995, 999], erreursSures: [{ cle: "inconnue:x", j: 999 }], certitudes: { sur: [9, 1] },
+      montyHall: { 3: { garder: [0, 2], changer: [0, 0] }, 10: { garder: [0, 0], changer: [0, 0] } }, imprevisible: [{ j: 999, v: Object.keys(ev("DEVIN_NIVEAUX"))[0], n: 19, k: 19 }],
+      ancrages: [{ h: 2, b: 1 }, { h: 1, b: 2 }], illusions: [{ avant: 0.2, apres: 0.01 }], debats: [{ s: 4, det: 3, fa: 2, r: 4 }], memoire: { [fiches[0]]: { n: 3, j: 2 } } }, mardi);
+    ok("accroches : sous les seuils (2 parties de Monty Hall, 19 coups, 1 ancrage, 1 % d'écart, 1 sophisme manqué, 1 erreur par notion), rien", sous.length === 0, sous.map(a => a.phrase).join(" | "));
+    ok("accroches : la nuit, seul un fait d'heure peut remplacer la phrase de nuit", AF({ jour: 1000 }, new Date(2026, 11, 15, 1, 5)).every(a => a.famille === "horloge") && AF({ jour: 1000 }, new Date(2026, 11, 15, 1, 5)).some(a => /1 h 05|1:05/.test(a.phrase)));
+
     // ---------- Barème et seuils d'étalonnage ----------
     const bascules = bareme => {
       const B = ev(bareme), l = [];
