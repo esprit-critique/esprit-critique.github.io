@@ -143,8 +143,8 @@ f.onload = async () => {
     const AF = ev("accrochesFactuelles"), fiches = ev("[...INDEX.keys()].slice(0, 3)");
     const mardi = new Date(2026, 11, 15, 15, 0), vendrediSoir = new Date(2026, 11, 18, 23, 40);
     const familles = l => new Set(l.map(a => a.famille));
-    const vide = AF({ jour: 1000 }, mardi);
-    ok("accroches : aucune sans données, un mardi après-midi", vide.length === 0, JSON.stringify(vide));
+    const afVide = AF({ jour: 1000 }, mardi);
+    ok("accroches : aucune sans données, un mardi après-midi", afVide.length === 0, JSON.stringify(afVide));
     const plein = AF({ jour: 1000, activite: Array.from({ length: 12 }, (_, k) => 960 + k * 3),
       erreursSures: [{ cle: fiches[0], j: 993 }, { cle: fiches[1], j: 993 }, { cle: fiches[2], j: 990 }], certitudes: { sur: [20, 14] },
       montyHall: { 3: { garder: [1, 4], changer: [1, 1] }, 10: { garder: [0, 0], changer: [0, 0] } },

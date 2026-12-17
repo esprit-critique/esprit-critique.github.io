@@ -1253,6 +1253,7 @@
       explication: "The rules leave only two outcomes in the cup: going through or being knocked out. The two options she names really do exhaust the possibilities. A false dilemma, by contrast, presents two options as the only ones when others exist." },
     nom: "False dilemma",
     autresNoms: "False dichotomy, Black-and-white fallacy, Faux dilemme",
+    etymologie: "Dilemma: from Greek dilēmma, from dis, “two”, and lēmma, “premise”.",
     definition: "Presenting two options as the only possible ones, when others exist.",
     forme: ["Either A or B.", "Not A.", "So B. (Although C, D… exist.)"],
     mecanisme: "The reasoning “A or B; not A; therefore B” is valid, but its premise “A or B” is false if other options exist. The choice is artificially narrowed, often to one unacceptable option and the one we want to impose.",
@@ -1263,6 +1264,8 @@
       "“Either we close the municipal swimming pool completely, or we raise everyone’s taxes.” Neither adjusted fees nor reduced hours are considered."],
     parade: "Look for intermediate or different options: “Why only these two possibilities?”",
     source: "Described in the classical logic tradition.",
+    celebre: "On 20 September 2001, before Congress, George W. Bush declared: “Every nation, in every region, now has a decision to make. Either you are with us, or you are with the terrorists.” The philosopher Paul Keeling calls it “quite simply, a false dichotomy”: the sentence leaves no room for anyone who backs neither side.",
+    celebreSource: "The White House, “Address to a Joint Session of Congress and the American People”, 20 September 2001; Paul Keeling, “The Bush Disjunction”, Philosophy Now, no. 52, 2005",
     distinction: "The false dilemma artificially reduces the options to two; the middle ground fallacy assumes the truth lies halfway between two positions."
   },
   "sophismes:juste-milieu": {
@@ -1942,7 +1945,11 @@
     "t-correlation": ["Opinion piece in a local paper", "Pupils who eat breakfast get better marks. Let’s give breakfast to everyone: marks will go up.", "The two go together, but other factors (sleep, living conditions, support at home) may explain both. A correlation alone does not show that breakfast causes good marks."],
     "t-correlation-s": ["Opinion piece in a local paper", "In our county, forty schools were drawn by lot: twenty served breakfast, twenty did not. Only the first saw morning lateness fall. Let’s extend breakfast to more schools, and keep measuring.", "Drawing lots makes the two groups of schools comparable: the difference observed can be attributed to breakfast. Nothing is wrong."],
     "t-nature": ["Label on a bottle", "100% natural, no chemicals at all: so our herbal remedy cannot have any side effects.", "Many plants are toxic, and many medicines are derived from them: being natural does not guarantee being safe. That is the appeal to nature."],
-    "t-nature-s": ["Pharmacy leaflet", "Herbal tea: natural, but not risk-free. Not recommended during pregnancy or with certain medicines: ask your pharmacist for advice.", "Being natural isn’t presented as a guarantee: the leaflet points out the risks. Nothing is wrong."]
+    "t-nature-s": ["Pharmacy leaflet", "Herbal tea: natural, but not risk-free. Not recommended during pregnancy or with certain medicines: ask your pharmacist for advice.", "Being natural isn’t presented as a guarantee: the leaflet points out the risks. Nothing is wrong."],
+    "t-disponibilite": ["Message from a colleague", "This summer we’re driving, not flying. Since last month’s crash, it’s all I see on the news: flying has just become too risky.", "What makes flying “too risky” in his eyes is a recent accident that keeps being put in front of him, not a comparison of the risks of the two journeys. Judging how frequent a danger is by the examples that come to mind is the availability heuristic."],
+    "t-disponibilite-s": ["Message from a colleague", "Plane or car this summer? To settle it, I looked up the accident figures per kilometre travelled for both, over ten years, published by the transport safety agency. We’ll decide based on that, not on last month’s crash.", "The risk is judged on comparable figures over a long period, not on the accident that comes to mind: nothing is wrong."],
+    "t-ignorance": ["Message in the building’s group chat", "My car got scratched in the car park. I asked the neighbour on the third floor to prove it wasn’t him: he couldn’t. As far as I’m concerned, case closed.", "The neighbour is declared guilty because he can’t prove his innocence: the absence of evidence to the contrary stands in for evidence, and the burden of proof is reversed. That is the appeal to ignorance."],
+    "t-ignorance-s": ["Message in the building’s group chat", "My car got scratched in the car park. The entrance camera shows a scooter whose handlebar scrapes the door at 6:12 pm, at exactly the height of the scratch. I’ve filed a complaint and attached the video.", "The conclusion rests on positive evidence, the video, not on the absence of evidence to the contrary: nothing is wrong."]
   };
   TRANSFERT.forEach(d => { const e = TRANSFERT_EN[d.id]; if (e) [d.genre, d.texte, d.explication] = e; });
 })();

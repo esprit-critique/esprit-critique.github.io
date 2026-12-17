@@ -41,6 +41,14 @@ dans `theme-color` (pages, générateur, `app.js`), le manifeste et les images d
 claire en sombre, où l'ombre ne se voit pas). Contraste : 4,5:1 pour le texte (3:1 en grands caractères), vérifié par
 le contrôle d'affichage (`contraste-faible`).
 
+**Papier millimétré** : le fond de la page (`body`) est un cahier d'expérience, en dégradés CSS (aucune image) :
+carreau de 8 px (`--grille-fine`), trait marqué tous les 40 px (`--grille-forte`), depuis le haut gauche de la page.
+Clair : encre du texte à 5 % et 9 % ; sombre : #e4e4e0 à 3,5 % et 7 %. La colonne `.conteneur` (en-tête, contenu,
+pied) est une feuille unie `--fond`, cernée d'un filet `--trait-doux` ; ses bords tombent sur un trait marqué à 1 280
+et 1 440 px. Règle : **aucun texte sur la grille** (tout élément hors de la feuille porte son propre fond uni). La
+grille ne se voit qu'à côté de la feuille (pas à 390 px, où la feuille prend toute la largeur) ; supprimée à
+l'impression, avec `prefers-contrast: more` et en `forced-colors: active`.
+
 - **Le spectre** : les 14 couleurs de catégorie (`donnees.js`), dans l'ordre des catégories, biais puis sophismes.
   Elles ne se côtoient que dans le codex ; partout ailleurs, une seule couleur de
   catégorie par carte.
@@ -79,15 +87,19 @@ Rayons : seulement `--rayon`, `--rayon-bouton`, `--rayon-carte` et `50 %` pour u
 
 ## Cartes à jouer
 
-- **Une carte seulement pour ce qui se joue** : fiche, tirage, situation, défi ou pièce du jour, carte d'atelier.
-  Le reste n'est pas mis en boîte (décembre 2026) :
+- **Jouable = carte** : tout ce qui se joue est en carte, avec le même traitement (bordure, rayon, fond, marges
+  intérieures) : fiche, tirage, situation, défi ou pièce du jour, vrai ou faux du jour, « Vu ailleurs », carte
+  d'atelier. Le reste n'est pas mis en boîte (décembre 2026) :
   - le guide se lit comme un livre : articles sans fond ni filet, séparés par le trait de Müller-Lyer ; sommaire en
     table des matières (points de conduite, numéros alignés à droite) ;
-  - sur l'accueil, l'illusion, le vrai ou faux et « Le saviez-vous ? » sont des colonnes d'almanach entre deux filets
-    de 1 px ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
+  - sur l'accueil, ce qui se lit seulement (l'illusion, « Le saviez-vous ? ») est une colonne d'almanach entre deux
+    filets de 1 px ; jamais de double trait : le filet tombe du côté où le voisin est une carte, dont la bordure en
+    tient lieu ; « À explorer » est une liste de renvois d'index (« Voir B 10, Ancrage »), une ligne par renvoi ;
   - les chiffres (`.tuiles`) forment une ligne de registre, séparés par un filet vertical fin ; la série de jours est
     un simple chiffre.
   Un lien qui perd sa boîte garde sa cible de 44 px.
+- Deux boutons d'une même carte qui proposent deux suites (« Réviser maintenant », « Ajouter mes révisions à mon
+  agenda ») ont la même largeur et la même hauteur : côte à côte s'ils tiennent, l'un sous l'autre sinon.
 - Coins de `--rayon-carte`, filet de 1 px sur les quatre côtés, élévation `--ombre-1`, `--ombre-2` au survol, sans
   soulèvement.
 - **Pas de barre de couleur sur un bord** (ni carte, ni liste, ni citation) : c'est le premier tic cité des interfaces

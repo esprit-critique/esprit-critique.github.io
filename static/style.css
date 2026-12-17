@@ -52,6 +52,9 @@
   --police: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, Menlo, monospace;
   --hauteur-nav: 62px;
+  /* Papier millimétré du fond (DESIGN.md) : encre du texte, très diluée */
+  --grille-fine: rgba(28, 27, 25, 0.05);
+  --grille-forte: rgba(28, 27, 25, 0.09);
 }
 
 /* Mode sombre : gris neutres, comme le papier de laboratoire du mode clair.
@@ -77,6 +80,8 @@
     --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
@@ -99,6 +104,8 @@
       --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -112,7 +119,19 @@ body {
   line-height: 1.55;
   background: var(--fond);
   color: var(--texte);
+  /* Papier millimétré : carreau de 8 px, trait marqué tous les 40 px, depuis le haut gauche de la page. Dégradés
+     CSS plutôt qu'une image : rien à charger, rien à autoriser dans la CSP */
+  background-image:
+    linear-gradient(to right, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to right, var(--grille-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-fine) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
 }
+/* Aucun texte sur la grille : la colonne (en-tête, contenu, pied) est une feuille unie posée sur le cahier. Ses bords
+   tombent sur un trait marqué à 1 280 et 1 440 px ((1 280 − 1 120) / 2 = 80 = 2 × 40) */
+.conteneur { background: var(--fond); box-shadow: 0 0 0 1px var(--trait-doux); }
+@media print, (prefers-contrast: more), (forced-colors: active) { body { background-image: none; } .conteneur { box-shadow: none; } }
 
 /* Les contrôles de formulaire prennent la police et la couleur du texte : sans cela, en thème sombre, la saisie
    d'une zone de texte resterait noire sur fond sombre */
@@ -1217,11 +1236,15 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Question du jour (accueil) */
 .vf-jour .choix { margin-bottom: 8px; }
-/* Accueil : illusion, vrai ou faux et « Le saviez-vous ? » sont des colonnes d'almanach, entre deux filets, pas des
-   cartes ; seules les cartes à jouer (situation, défi ou pièce, tirage, fiche) gardent leur carte */
-.carte:is(.illusion-jour, .vf-jour, .saviez-vous) {
+/* Accueil, règle « jouable = carte » : ce qui se joue (situation, pièce ou défi, vrai ou faux, Vu ailleurs, tirage)
+   est en carte ; ce qui se lit seulement (illusion du jour, « Le saviez-vous ? ») est une colonne d'almanach entre
+   deux filets */
+.carte:is(.illusion-jour, .saviez-vous) {
   background: none; border: 0; border-block: 1px solid var(--trait); border-radius: 0; box-shadow: none; padding: 16px 0;
 }
+/* Pas de double trait : à côté d'une carte, sa bordure tient lieu de filet */
+.carte:is(.illusion-jour, .saviez-vous):has(+ .carte) { border-bottom: 0; }
+.carte + .carte:is(.illusion-jour, .saviez-vous) { border-top: 0; }
 
 /* ===================== Guide et données ===================== */
 
@@ -1766,7 +1789,8 @@ label[for] { display: block; margin: 0 0 8px; }
   /* « Par où commencer » et le Grand test côte à côte ; le reste sur toute la largeur */
   #vue-ateliers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
   #vue-ateliers > * { grid-column: 1 / -1; }
-  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-top: 0; }
+  /* Mêmes marges aux deux cartes côte à côte : elles finissent au même niveau */
+  #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-block: 0 24px; }
 }
 
 /* États vides dessinés (app.js, dessinVide) */
@@ -1959,6 +1983,10 @@ label[for] { display: block; margin: 0 0 8px; }
 .distinction-nom { margin: 0 0 4px; font-family: var(--titre); font-weight: 600; }
 .objectif-jour { display: flex; gap: 12px; align-items: center; }
 .objectif-jour p { margin: 0; }
+/* Carte « Révisions » : deux boutons de même largeur et de même hauteur (rangées de 1fr), côte à côte s'ils tiennent */
+.actions-revision { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin: 0 0 12px; }
+.anneau-objectif { flex: none; }
+.anneau-objectif-part { font-size: 10px; font-weight: 600; fill: var(--texte); }
 .maitrise-jeu { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait); }
 .face-au-hasard { margin: 12px 0; }
 
