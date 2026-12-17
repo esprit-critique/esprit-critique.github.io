@@ -58,8 +58,8 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
   <link rel="icon" href="{lien('favicon.svg?v=3')}" type="image/svg+xml">
   <link rel="icon" href="{lien('icone-32.png?v=3')}" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{lien('icone.png?v=3')}">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 {THEME}  <link rel="preload" href="{lien('polices/newsreader-latin-opsz-normal.woff2')}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{lien('style.css')}">
 </head>
@@ -521,8 +521,8 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
   <link rel="icon" href="{racine}favicon.svg?v=3" type="image/svg+xml">
   <link rel="icon" href="{racine}icone-32.png?v=3" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{racine}icone.png?v=3">
-  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 {THEME}  <link rel="preload" href="{racine}polices/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{racine}style.css">
   <link rel="stylesheet" href="{racine}fiches.css">

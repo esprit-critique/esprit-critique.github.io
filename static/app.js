@@ -3220,7 +3220,7 @@ function appliquerTheme(choix) {
   document.querySelectorAll("[data-theme-choix]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoix === (choix || "auto"))));
   // Couleur de la barre du navigateur, sur téléphone
   const sombre = choix === "dark" || (choix !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = sombre ? "#16130f" : "#f6f4ef"; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = sombre ? "#151515" : "#f4f4f2"; });
 }
 document.querySelectorAll("[data-theme-choix]").forEach(b => b.addEventListener("click", () => {
   const choix = b.dataset.themeChoix;

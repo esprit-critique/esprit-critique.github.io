@@ -640,7 +640,7 @@ function dessinerPersonnageCanvas(ctx, etat, x, y, cote, pied) {
   p.valeurs.forEach(([d, v], i) => {
     const [a0, a1] = anglesArcPersonnage(i);
     ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(60, 60, 56, a0, a1); ctx.strokeStyle = "#ebe7df"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(60, 60, 56, a0, a1); ctx.strokeStyle = "#e7e7e4"; ctx.stroke();
     if (v > 0) { ctx.beginPath(); ctx.arc(60, 60, 56, a0, a0 + (a1 - a0) * Math.min(1000, v) / 1000); ctx.strokeStyle = DOMAINES_PERSONNAGE[d][0]; ctx.stroke(); }
   });
   ctx.beginPath(); ctx.arc(60, 60, rayon, 0, 2 * Math.PI); ctx.fillStyle = TERRE_PERSONNAGE; ctx.fill();
@@ -1376,7 +1376,7 @@ async function partagerImage(nomFichier, dessiner) {
   const toile = document.createElement("canvas");
   toile.width = 1080; toile.height = 1350;
   const ctx = toile.getContext("2d");
-  ctx.fillStyle = "#f6f4ef"; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#f4f4f2"; ctx.fillRect(0, 0, 1080, 1350);
   dessiner(ctx);
   ctx.fillStyle = "#6b6862"; ctx.font = "34px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left";
   ctx.fillText("esprit-critique.github.io" + (LANGUE === "en" ? "/en/" : ""), 96, 1270);
@@ -1640,10 +1640,10 @@ function peindreEmblemeDomaine(ctx, d, x, y, r) {
 }
 function peindreEchelleGrades(ctx, rang, x, y, largeur) {
   ctx.save(); ctx.translate(x, y); const k = largeur / 300; ctx.scale(k, k);
-  ctx.strokeStyle = "#dcd7cc"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 12); ctx.lineTo(288, 12); ctx.stroke();
+  ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 12); ctx.lineTo(288, 12); ctx.stroke();
   formesEchelleGrades(rang, 300).forEach(f => {
     ctx.beginPath(); ctx.arc(f.x, 12, f.r, 0, 2 * Math.PI);
-    if (f.etat === "futur") { ctx.fillStyle = "#fffefb"; ctx.fill(); ctx.strokeStyle = "#dcd7cc"; ctx.lineWidth = 1.5; ctx.stroke(); }
+    if (f.etat === "futur") { ctx.fillStyle = "#fcfcfb"; ctx.fill(); ctx.strokeStyle = "#d9d9d6"; ctx.lineWidth = 1.5; ctx.stroke(); }
     else { ctx.fillStyle = TERRE_PERSONNAGE; ctx.fill(); if (f.etat === "actuel") { ctx.strokeStyle = FIGURE_PERSONNAGE; ctx.lineWidth = 2.5; ctx.stroke(); } }
   });
   ctx.restore();
@@ -1651,7 +1651,7 @@ function peindreEchelleGrades(ctx, rang, x, y, largeur) {
 function peindreJours(ctx, jours, objectif, x, y, largeur, hauteur) {
   const f = formesJours(jours, objectif, largeur, hauteur);
   ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = "#dcd7cc"; ctx.fillRect(0, hauteur, largeur, 2);
+  ctx.fillStyle = "#d9d9d6"; ctx.fillRect(0, hauteur, largeur, 2);
   f.barres.forEach(b => { if (b.h) { ctx.fillStyle = b.aujourdhui ? FIGURE_PERSONNAGE : TERRE_PERSONNAGE; ctx.fillRect(b.x, hauteur - b.h, b.l, b.h); } });
   ctx.setLineDash([8, 6]); ctx.strokeStyle = "#6b6862"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, f.objectif); ctx.lineTo(largeur, f.objectif); ctx.stroke();
   ctx.restore();
@@ -1702,7 +1702,7 @@ function partagerGrade(avecPseudo) {
       peindreEmblemeDomaine(ctx, d, 114, y + 16, 17);
       ctx.font = policeTexte(24); ctx.fillStyle = "#1c1b19"; ctx.fillText(T(nom), 142, y + 12);
       ctx.textAlign = "right"; ctx.fillText(String(v), 520, y + 12); ctx.textAlign = "left";
-      ctx.fillStyle = "#ebe7df"; ctx.fillRect(142, y + 20, 378, 8);
+      ctx.fillStyle = "#e7e7e4"; ctx.fillRect(142, y + 20, 378, 8);
       ctx.fillStyle = DOMAINES_PERSONNAGE[d][0]; ctx.fillRect(142, y + 20, 378 * Math.min(1000, v) / 1000, 8);
     });
     // À droite, les quatorze derniers jours

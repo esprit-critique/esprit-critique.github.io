@@ -19,16 +19,16 @@
 }
 
 :root {
-  --fond: #f6f4ef;
-  --carte: #fffefb;
+  --fond: #f4f4f2;
+  --carte: #fcfcfb;
   --texte: #1c1b19;
-  --discret: #6b6862;
-  --trait: #dcd7cc;
-  --trait-doux: #ebe7df;
+  --discret: #686866;
+  --trait: #d9d9d6;
+  --trait-doux: #e7e7e4;
   --accent: #1d4f91;
   --accent-doux: #e8edf5;
   --sur-accent: #ffffff;
-  --encadre: #f1eee7;
+  --encadre: #ececea;
   --vert: #2d6a3e;
   --vert-doux: #e5efe6;
   --rouge: #a5281b;
@@ -40,8 +40,8 @@
   --rayon-carte: 6px;
   --carte-haute: #ffffff;
   /* Une ombre courte et nette, comme une carte posée sur la table : pas de halo flou (DESIGN.md) */
-  --ombre-1: 0 1px 2px rgba(48, 36, 18, 0.07);
-  --ombre-2: 0 2px 6px rgba(48, 36, 18, 0.12);
+  --ombre-1: 0 1px 2px rgba(20, 20, 20, 0.07);
+  --ombre-2: 0 2px 6px rgba(20, 20, 20, 0.12);
   --duree-courte: 160ms;
   --duree: 280ms;
   --duree-longue: 560ms;
@@ -59,44 +59,44 @@
    surfaces de plus en plus claires pour marquer la profondeur, couleurs d'accent adoucies (≥ 7,5:1). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --fond: #16130f;
-    --carte: #1f1b16;
-    --texte: #e7dfd1;
-    --discret: #aba191;
-    --trait: #3b342b;
-    --trait-doux: #2a251f;
+    --fond: #151515;
+    --carte: #1e1e1d;
+    --texte: #e4e4e0;
+    --discret: #a8a8a4;
+    --trait: #383837;
+    --trait-doux: #292928;
     --accent: #93b4e0;
     --accent-doux: #222a35;
-    --sur-accent: #16130f;
-    --encadre: #28231d;
+    --sur-accent: #151515;
+    --encadre: #272726;
     --vert: #8fc79a;
     --vert-doux: #1f2b20;
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
-    --carte-haute: #29241d;
+    --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
 :root[data-theme="dark"] {
-    --fond: #16130f;
-    --carte: #1f1b16;
-    --texte: #e7dfd1;
-    --discret: #aba191;
-    --trait: #3b342b;
-    --trait-doux: #2a251f;
+    --fond: #151515;
+    --carte: #1e1e1d;
+    --texte: #e4e4e0;
+    --discret: #a8a8a4;
+    --trait: #383837;
+    --trait-doux: #292928;
     --accent: #93b4e0;
     --accent-doux: #222a35;
-    --sur-accent: #16130f;
-    --encadre: #28231d;
+    --sur-accent: #151515;
+    --encadre: #272726;
     --vert: #8fc79a;
     --vert-doux: #1f2b20;
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
-      --carte-haute: #29241d;
+      --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
 }
@@ -545,7 +545,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
-    --sur-c: #16130f;
+    --sur-c: #151515;
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
@@ -554,7 +554,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
     --c-fort: color-mix(in srgb, var(--c, #1d4f91) 72%, white);
     --c-texte: color-mix(in srgb, var(--c, #1d4f91) 55%, white);
     --c-clair: color-mix(in srgb, var(--c, #1d4f91) 22%, var(--carte));
-    --sur-c: #16130f;
+    --sur-c: #151515;
   }
 
 .carte h2 { font-family: var(--titre); font-size: 21px; line-height: 1.2; margin: 0 0 4px; }
@@ -1425,8 +1425,8 @@ label[for] { display: block; margin: 0 0 8px; }
      sombre devenait invisible). :root répété : plus fort que les sélecteurs du mode sombre */
   :root:root:root {
     color-scheme: light;
-    --fond: #ffffff; --carte: #ffffff; --carte-haute: #ffffff; --texte: #1c1b19; --discret: #6b6862; --trait: #dcd7cc;
-    --trait-doux: #ebe7df; --accent: #1d4f91; --accent-doux: #e8edf5; --sur-accent: #ffffff; --encadre: #f1eee7;
+    --fond: #ffffff; --carte: #ffffff; --carte-haute: #ffffff; --texte: #1c1b19; --discret: #686866; --trait: #d9d9d6;
+    --trait-doux: #e7e7e4; --accent: #1d4f91; --accent-doux: #e8edf5; --sur-accent: #ffffff; --encadre: #ececea;
     --vert: #2d6a3e; --vert-doux: #e5efe6; --rouge: #a5281b; --rouge-doux: #f6e4e1; --orange: #c7782a;
   }
   :root:root:root .carte {
@@ -2154,9 +2154,9 @@ label[for] { display: block; margin: 0 0 8px; }
   display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #16130f; }
+  :root:not([data-theme="light"]) .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #151515; }
 }
-:root[data-theme="dark"] .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #16130f; }
+:root[data-theme="dark"] .pdj-mise { --c-fort: color-mix(in srgb, var(--c) 72%, white); --c-texte: color-mix(in srgb, var(--c) 55%, white); --c-clair: color-mix(in srgb, var(--c) 22%, var(--carte)); --sur-c: #151515; }
 .pdj-barre { position: sticky; top: 0; z-index: 4; background: var(--fond); padding: 8px 0; margin: -8px 0; }
 .pdj-etapes { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--discret); }
 .pdj-etapes li { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--trait); border-radius: var(--rayon); }
