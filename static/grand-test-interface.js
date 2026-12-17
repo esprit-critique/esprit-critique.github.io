@@ -234,7 +234,7 @@ function barreProgression(t, ecran) {
   const a = avancement(t);
   const bloc = el("div", "gt-progression");
   const etape = ecran.etape !== undefined ? ETAPES_GT[ecran.etape] : null;
-  bloc.appendChild(el("p", "surtitre", etape ? T("Test {0} · étape {1} : {2}", nomModeTitre(t.mode), ecran.etape, T(etape.titre)) : T("Test {0} · résultats", nomModeTitre(t.mode))));
+  bloc.appendChild(el("p", "etiquette", etape ? T("Test {0}, étape {1} : {2}", nomModeTitre(t.mode), ecran.etape, T(etape.titre)) : T("Test {0} : résultats", nomModeTitre(t.mode))));
   const jauge = el("div", "jauge");
   jauge.setAttribute("role", "progressbar");
   jauge.setAttribute("aria-label", "Avancement du test");
@@ -1256,7 +1256,7 @@ function carteSensibilisation(t, cle) {
   const c = cartes[graineDe(t.id + ":" + cle) % cartes.length];
   const bloc = el("aside", "gt-carte");
   bloc.setAttribute("aria-label", "Le saviez-vous ?");
-  bloc.append(el("p", "surtitre", "Le saviez-vous ?"), paragraphe(c.texte),
+  bloc.append(el("h3", null, "Le saviez-vous ?"), paragraphe(c.texte),
     el("p", "source", T("Source : {0}. Statut : {1}.", c.source + (c.date !== "—" ? " (" + c.date + ")" : ""), T(c.statut)) + (c.limite && c.limite !== "—" ? " " + T("Limite : {0}", c.limite) : "")));
   return bloc;
 }
@@ -1359,7 +1359,7 @@ function carteGrandTest() {
   const cadre = el("div", "picto-cadre");
   cadre.appendChild(pictogramme(atelier.picto));
   const corps = el("div", "atelier-corps");
-  corps.append(el("p", "surtitre", "Le Grand test"), el("h2", null, "Cinq façons de raisonner, mesurées séparément"),
+  corps.append(el("h2", null, "Le Grand test : cinq façons de raisonner, mesurées séparément"),
     el("p", null, "Sans score global ni classement, et tout reste dans votre navigateur (sauf synchronisation chiffrée). Express : 12 à 15 minutes. Complet : environ 45 à 60 minutes, en une ou plusieurs fois."));
   if (faits.length && !enCours) corps.appendChild(el("p", "source", T("Dernier test terminé le {0}.", new Date(faits[faits.length - 1].dateFin).toLocaleDateString(LOCALE))));
   corps.appendChild(el("span", "bouton", enCours ? T("Reprendre le test {0}", nomMode(enCours.mode)) : faits.length ? T("Refaire le test") : T("Commencer")));

@@ -277,7 +277,7 @@ function devinPartie(zone, niveau) {
 
   function afficher() {
     const h = partie.historique, s = devinScore(partie);
-    compteur.textContent = T("Coup {0} / {1}", Math.min(h.length + 1, coups), coups) + " · " + T("niveau {0}", niveau);
+    compteur.textContent = T("Coup {0} / {1}", Math.min(h.length + 1, coups), coups) + ", " + T("niveau {0}", niveau);
     rempli.style.width = (100 * h.length / coups) + "%";
     // Pendant la partie : le score de la machine, et ce qu'il serait face à un joueur parfaitement au hasard
     tableau.replaceChildren(el("span", "devin-score", h.length ? T("{0} / {1}", s.k, s.n) : "0"),
@@ -306,7 +306,7 @@ function devinPartie(zone, niveau) {
       const fouillee = coup.a.includes(c), ici = c === x;
       b.classList.toggle("fouillee", fouillee);
       b.classList.toggle("ici", ici);
-      b.querySelector(".devin-marque").textContent = typo([ici ? T("vous") : "", fouillee ? T("fouillée") : ""].filter(Boolean).join(" · "));
+      b.querySelector(".devin-marque").textContent = typo([ici ? T("vous") : "", fouillee ? T("fouillée") : ""].filter(Boolean).join(", "));
     });
     const marque = el("span", coup.ok ? "devine" : null, tache === "cachette" ? String(x + 1) : devinNom(tache, x).charAt(0).toUpperCase());
     trace.appendChild(marque);
@@ -373,7 +373,7 @@ function devinBilan(zone, partie) {
     ecrire("devinHabitudes", toutes);
   }
 
-  zone.append(el("p", "consigne", T("Bilan · niveau {0}, {1}", niveau, T(DEVIN_PRESENTATION[niveau][0]).toLowerCase())),
+  zone.append(el("p", "consigne", T("Bilan du niveau {0} ({1})", niveau, T(DEVIN_PRESENTATION[niveau][0]).toLowerCase())),
     el("p", "grand-score", T("{0} / {1}", s.k, s.n)), place);
   const attendu = s.n * s.hasard;
   zone.appendChild(paragraphe(T(tache === "pfc" ? "Manches où la machine vous a deviné : {0} sur {1} ({2}). Face à un joueur parfaitement au hasard, elle en devinerait {3} en moyenne ({4})." : "Coups où la machine vous a deviné : {0} sur {1} ({2}). Face à un joueur parfaitement au hasard, elle en devinerait {3} en moyenne ({4}).",

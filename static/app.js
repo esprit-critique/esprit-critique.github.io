@@ -304,14 +304,14 @@ function afficherAccueilSobre(zone) {
   const dejaRepondu = memo && memo.jour === aujourdHui() ? q.options.find(o => o.id === memo.choix) : null;
   const nonLue = [...INDEX.entries()].find(([cle]) => !(lire("fichesLues", []) || []).includes(cle));
   if (dues) {
-    carte.append(el("p", "surtitre", "À faire maintenant"), el("h2", null, T("{0} à revoir", pluriel(dues, "notion"))),
+    carte.append(el("h2", null, T("{0} à revoir", pluriel(dues, "notion"))),
       el("p", "source", T("Une séance courte : les révisions dues, puis des notions proches mélangées ; {0} questions au plus, et vous pouvez vous arrêter à tout moment.", TAILLE_SEANCE)));
     const b = el("button", "bouton", "Commencer");
     b.type = "button";
     b.addEventListener("click", lancerSeance);
     carte.appendChild(b);
   } else if (!dejaRepondu) {
-    carte.appendChild(el("p", "surtitre", "Situation du jour"));
+    carte.appendChild(el("h2", null, "Situation du jour"));
     rendreQuestion(carte, q, null, option => {
       if (dejaJoueAilleurs("jour", m => m.jour)) return;
       ecrire("jour", { jour: aujourdHui(), choix: option.id });
@@ -327,7 +327,7 @@ function afficherAccueilSobre(zone) {
     });
   } else if (nonLue) {
     const { type, fiche } = nonLue[1];
-    carte.append(el("p", "surtitre", "À lire"), el("h2", null, fiche.nom), el("p", "source", "Aucune révision due aujourd'hui. Une fiche que vous n'avez pas encore lue :"));
+    carte.append(el("h2", null, T("À lire : {0}", fiche.nom)), el("p", "source", "Aucune révision due aujourd'hui. Une fiche que vous n'avez pas encore lue :"));
     carte.appendChild(lienVers("#" + type + "/" + fiche.id, "Lire la fiche", "bouton"));
   } else {
     carte.append(el("h2", null, "Rien de prévu aujourd'hui"), el("p", "source", "Aucune révision due, toutes les fiches lues. Une séance de notions proches reste possible."));
@@ -587,8 +587,8 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
   if (q.libre) return rendreQuestionLibre(carte, q, reponseDejaDonnee, surReponse, actions);
   carte.style.setProperty("--c", "#2a8a5c");
   carte.appendChild(el("p", "consigne", q.consigne || TYPES[q.type].consigneQuiz));
-  if (q.inverse) carte.append(el("p", "surtitre", q.fiche.nom), el("p", "cas", q.cas));
-  else if (q.paire) carte.append(el("p", "surtitre", "Situation A"), el("p", "cas", q.cas), el("p", "surtitre", "Situation B"), el("p", "cas", q.paire.cas));
+  if (q.inverse) carte.append(el("p", "etiquette", q.fiche.nom), el("p", "cas", q.cas));
+  else if (q.paire) carte.append(el("p", "etiquette", "Situation A"), el("p", "cas", q.cas), el("p", "etiquette", "Situation B"), el("p", "cas", q.paire.cas));
   else carte.appendChild(el("p", "cas", q.cas));
 
   const boutons = q.options.map((option, i) => {
@@ -1099,7 +1099,7 @@ function carteDefiDuJour() {
 
   const resultat = score => {
     carte.replaceChildren();
-    carte.append(el("p", "surtitre", "Défi du jour"), el("p", "grand-score", score + " / 10"),
+    carte.append(el("h2", null, "Défi du jour"), el("p", "grand-score", score + " / 10"),
       el("p", "source", "Un nouveau défi demain, le même pour tout le monde."));
     const partager = el("button", "bouton secondaire", "Partager mon résultat");
     partager.addEventListener("click", async () => {
@@ -1119,7 +1119,7 @@ function carteDefiDuJour() {
   };
 
   if (memo && memo.jour === jour) { resultat(memo.score); return carte; }
-  carte.append(el("p", "surtitre", "Défi du jour"), el("h2", null, "Dix questions difficiles"),
+  carte.append(el("h2", null, "Défi du jour : dix questions difficiles"),
     el("p", "source", "Monde en chiffres, vrai ou faux, citations et chronologie, aux niveaux 2 et 3. Une seule tentative par jour, et les mêmes questions pour tout le monde."));
   const commencer = el("button", "bouton", "Relever le défi");
   commencer.addEventListener("click", () => {
@@ -1127,7 +1127,7 @@ function carteDefiDuJour() {
     carte.replaceChildren();
     // Partie en cours : le changement de jour (minuit, retour sur la page) attend qu'elle soit finie pour redessiner
     carte.classList.add("partie-en-cours");
-    carte.append(el("p", "surtitre", "Défi du jour"), zone);
+    carte.append(el("h2", null, "Défi du jour"), zone);
     // La tentative compte dès le début (0 / 10 si la partie est quittée) : sinon, recharger la page après avoir lu les
     // corrections permettait de rejouer le défi en connaissant les réponses (audit du 10 décembre 2026, T7)
     ecrire("defiJour", { jour, score: 0 });
@@ -1188,7 +1188,7 @@ function ouverture() {
 function carteSaviezVous() {
   if ((lire("profil", {}) || {}).piege) return null;
   const carte = el("article", "carte saviez-vous");
-  carte.append(el("p", "surtitre", "Le saviez-vous ?"), el("h2", null, "Des animaux ont survécu dans le vide spatial, sans aucune protection."),
+  carte.append(el("h2", null, "Le saviez-vous ? Des animaux ont survécu dans le vide spatial, sans aucune protection."),
     el("p", null, "En 2007, des chercheurs ont exposé de minuscules animaux au vide de l'espace, pendant un vol en orbite autour de la Terre. Une partie d'entre eux a survécu. C'est scientifiquement démontré."));
   const actions = el("div", "actions");
   [["etonne", "Étonnant !"], ["savait", "Je le savais"], ["source", "D'où vient ce fait ?"]].forEach(([reaction, texte]) => {
@@ -1252,7 +1252,7 @@ function afficherAccueil() {
   const salut = salutation(nouveau);
   // Nouveau venu : le titre dit ce qu'est le site (le plus lourd de l'écran ne disait que bonjour) ; la salutation
   // rejoint la ligne de la date. Ensuite, le titre redevient la salutation du jour (DESIGN.md, « Accueil »)
-  if (nouveau) ligneDate.appendChild(texteNoeud(" · " + salut.titre));
+  if (nouveau) ligneDate.appendChild(texteNoeud(". " + salut.titre));
   const avatar = lienVers("#profil/reglages", undefined, "lien-avatar");
   avatar.setAttribute("aria-label", T("Modifier votre personnage"));
   avatar.appendChild(personnageDuJoueur(88));
@@ -1315,7 +1315,7 @@ function afficherAccueil() {
   ]);
 
   // Situation du jour : la même pour tout le monde, une par jour
-  carteJour.appendChild(el("p", "surtitre", "Situation du jour"));
+  carteJour.appendChild(el("h2", null, "Situation du jour"));
   rendreQuestion(carteJour, q, dejaRepondu, option => {
     if (dejaJoueAilleurs("jour", m => m.jour)) return;
     ecrire("jour", { jour: aujourdHui(), choix: option.id });
@@ -1348,7 +1348,6 @@ function afficherAccueil() {
   const dues = clesAReviser().length;
   const carteRevision = el("article", "carte");
   carteRevision.style.setProperty("--c", "#2a8a5c");
-  carteRevision.appendChild(el("p", "surtitre", "Révisions"));
   if (dues > 0) {
     carteRevision.appendChild(el("h2", null, T("{0} à revoir aujourd'hui", pluriel(dues, "notion"))));
     carteRevision.appendChild(el("p", "source", "Les notions reviennent après 1, 3, 7, 14 puis 30 jours, tant que vous y répondez correctement le jour venu. Une bonne réponse avant ce jour compte, mais ne fait pas avancer la notion : c'est l'espacement qui aide à retenir."));
@@ -1390,7 +1389,7 @@ function afficherAccueil() {
   // Progression
   const stats = statistiques();
   const carteProgression = el("article", "carte");
-  carteProgression.appendChild(el("p", "surtitre", "Votre progression"));
+  carteProgression.appendChild(el("h2", null, "Votre progression"));
   const tuiles = el("div", "tuiles");
   [
     [acquis.size + " / " + INDEX.size, T("fiches acquises")],
@@ -1456,7 +1455,7 @@ function afficherAccueil() {
 function programmeDuJour(cartes) {
   const bloc = el("nav", "programme");
   bloc.setAttribute("aria-label", "Le programme du jour");
-  bloc.appendChild(el("p", "surtitre", T("Le programme du jour : {0} sur 3", cartes.filter(([, fait]) => fait).length)));
+  bloc.appendChild(el("h2", null, T("Le programme du jour : {0} sur 3", cartes.filter(([, fait]) => fait).length)));
   const liste = el("div", "programme-cases");
   cartes.forEach(([titre, fait, carte]) => {
     const b = el("button", "programme-case" + (fait ? " fait" : ""));
@@ -1488,7 +1487,7 @@ function carteVraiFauxDuJour() {
   const memo = lire("vfJour", null);
   const carte = el("article", "carte vf-jour");
   carte.style.setProperty("--c", "#5b5bb5");
-  carte.appendChild(el("p", "surtitre", "Vrai ou faux du jour"));
+  carte.appendChild(el("h2", null, "Vrai ou faux du jour"));
   carte.appendChild(el("p", "cas", a.texte));
   const boutons = [["Vrai", true], ["Faux", false]].map(([texte, valeur]) => {
     const b = el("button", "choix", texte);
@@ -1542,7 +1541,7 @@ function carteVuAilleurs(choisi) {
   const { type, fiche } = INDEX.get(d.cle);
   const carte = el("article", "carte vu-ailleurs");
   carte.style.setProperty("--c", "#8a5a2b");
-  carte.append(el("p", "surtitre", "Vu ailleurs"), el("p", "source", T("{0}, document fictif", d.genre)));
+  carte.append(el("h2", null, "Vu ailleurs"), el("p", "source", T("{0}, document fictif", d.genre)));
   d.texte.split("\n").forEach(ligne => carte.appendChild(el("p", "cas", ligne)));
   carte.appendChild(el("p", "consigne", "Qu'en pensez-vous ?"));
   const boutons = [];
@@ -1816,7 +1815,7 @@ function afficherFiche(type, fiche) {
   const badge = el("span", "badge", "✓ Acquise");
   const etiquette = el("span", "etiquette-numero");
   // L'indice « B 10 » en coin, comme sur une carte à jouer ; le badge « Acquise » suit l'étiquette
-  etiquette.append(el("span", "etiquette", conf.singulier + " · " + fiche.categorie), badge);
+  etiquette.append(el("span", "etiquette", conf.singulier + " — " + fiche.categorie), badge);
   entete.appendChild(etiquette);
   carte.appendChild(numeroFiche(type, fiche, "numero-fiche indice-coin"));
   // En-tête de la fiche, fermé par le trait de Müller-Lyer : la définition en est le chapô
@@ -1903,10 +1902,10 @@ function afficherFiche(type, fiche) {
   pied.appendChild(bouton);
   const m = memoire[cle];
   if (m) {
-    const info = el("span", "memoire-fiche", T("Quiz : {0} / {1}", m.j, m.n) + " · " + T("mémorisation"));
+    const info = el("span", "memoire-fiche", T("Quiz : {0} / {1}", m.j, m.n) + ", " + T("mémorisation"));
     info.appendChild(niveauMemoire(m.b));
     const ecart = m.d - aujourdHui();
-    info.appendChild(texteNoeud(" · " + (ecart <= 0 ? T("à revoir aujourd'hui") : T("à revoir dans {0}", pluriel(ecart, "jour")))));
+    info.appendChild(texteNoeud(", " + (ecart <= 0 ? T("à revoir aujourd'hui") : T("à revoir dans {0}", pluriel(ecart, "jour")))));
     pied.appendChild(info);
   }
   carte.appendChild(pied);
@@ -1931,7 +1930,7 @@ function afficherFiche(type, fiche) {
   const allerA = cible => () => cible.scrollIntoView({ behavior: animationsReduites() ? "auto" : "smooth", block: "start" });
   const rail = el("aside", "rail-fiche");
   rail.setAttribute("aria-label", "Sommaire de la fiche");
-  rail.appendChild(el("p", "surtitre", "Sur cette fiche"));
+  rail.appendChild(el("h2", "etiquette", "Sur cette fiche"));
   const sommaire = el("ul", "sommaire-fiche");
   carte.querySelectorAll("h2:not(.invisible)").forEach(h => {
     const b = el("button", "lien", h.textContent);
@@ -2773,7 +2772,7 @@ function afficherPage() {
   }
   rechercheEnFiches = dansFiches;
 
-  document.title = (titre ? T(titre) + " · " : "") + "Esprit critique";
+  document.title = (titre ? T(titre) + " – " : "") + "Esprit critique";
   const autreVue = precedent.vue !== null && (precedent.vue !== vue || precedent.id !== id);
   precedent = { vue, id, titre };
   // Retour arrière (ou avant) vers une page déjà vue : la position notée dans son entrée d'historique (noterPosition).

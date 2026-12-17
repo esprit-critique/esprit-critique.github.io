@@ -155,7 +155,7 @@ function carteIllusionDuJour() {
   const afficher = () => {
     const ill = ILLUSIONS_DU_JOUR[indice];
     carte.replaceChildren();
-    carte.appendChild(el("p", "surtitre", T("L'illusion du jour : {0}", T(ill.titre))));
+    carte.appendChild(el("h2", null, T("L'illusion du jour : {0}", T(ill.titre))));
     carte.appendChild(el("p", "illusion-question", ill.question));
     const dessin = svg("svg", { viewBox: "0 0 320 200", class: "illusion-dessin", role: "img", "aria-label": T(ill.question) });
     ill.dessiner(dessin);

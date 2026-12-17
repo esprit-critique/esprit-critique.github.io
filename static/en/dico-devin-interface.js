@@ -198,7 +198,7 @@ EN_AJOUTER([
   ["Coup {0}.", "Move {0}."],
   ["Sur vos {0} derniers coups, une habitude ressort : « {1} ».", "Over your last {0} moves, a habit stands out: “{1}”."],
   ["Habitude corrigée : « {0} » ne se voit plus sur vos {1} derniers coups.", "Habit corrected: “{0}” no longer shows over your last {1} moves."],
-  ["Bilan · niveau {0}, {1}", "Summary · level {0}, {1}"],
+  ["Bilan du niveau {0} ({1})", "Level {0} summary ({1})"],
   ["Manches où la machine vous a deviné : {0} sur {1} ({2}). Face à un joueur parfaitement au hasard, elle en devinerait {3} en moyenne ({4}).", "Rounds in which the machine guessed you: {0} out of {1} ({2}). Against a perfectly random player, it would guess {3} on average ({4})."],
   ["Coups où la machine vous a deviné : {0} sur {1} ({2}). Face à un joueur parfaitement au hasard, elle en devinerait {3} en moyenne ({4}).", "Moves on which the machine guessed you: {0} out of {1} ({2}). Against a perfectly random player, it would guess {3} on average ({4})."],
   ["La machine vous a lu : elle fait bien mieux que le hasard.", "The machine has read you: it does far better than chance."],

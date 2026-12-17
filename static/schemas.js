@@ -214,7 +214,7 @@ const SCHEMAS = {
         ecrireTexte(svg, 22 + 2 * v + 6, yb + 12, v + PC + " (" + f + ")", "sch-petit");
       });
     });
-    ecrireTexte(svg, 8, 206, "A : chirurgie ouverte · B : néphrolithotomie percutanée", "sch-petit");
+    ecrireTexte(svg, 8, 206, "A : chirurgie ouverte ; B : néphrolithotomie percutanée", "sch-petit");
     return {
       svg,
       legende: "Calculs rénaux (Charig et al., 1986). A réussit mieux pour les petits comme pour les gros calculs, mais moins bien au total : A a surtout été utilisé pour les gros calculs, plus difficiles à traiter."
@@ -352,7 +352,7 @@ const SCHEMAS = {
     };
     dessiner(18, "Épreuve courte", false);
     dessiner(178, "Épreuve longue", true);
-    ecrireTexte(svg, 160, 156, "hauteur : inconfort ressenti · largeur : durée", "sch-petit", "middle");
+    ecrireTexte(svg, 160, 156, "hauteur : inconfort ressenti ; largeur : durée", "sch-petit", "middle");
     return {
       svg,
       legende: "Kahneman et al. (1993) : la seconde épreuve contient plus d'inconfort au total, mais se termine un peu moins mal. Invités à refaire l'une des deux, la majorité des participants choisit la plus longue."

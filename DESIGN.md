@@ -20,7 +20,7 @@ signature ; l'illusion du jour ; quatorze glyphes de catégorie ; des états vid
   latin. Pour les titres, les situations du quiz, les citations, les étiquettes et les verdicts.
   Taille optique automatique (`font-optical-sizing: auto`) sur les titres.
 - **`--police`** : police système, pour tout le texte courant, les boutons et les champs.
-- **Étiquettes** (surtitres, étiquettes de catégorie, intertitres de fiche, consignes) : casse normale (première
+- **Étiquettes** (cote de catégorie des fiches, étiquettes de carte, intertitres de fiche, consignes) : casse normale (première
   lettre en capitale, posée par `::first-letter`), 14 px, graisse 600, sans espacement ajouté, couleur `--discret` ou
   de catégorie. Pas de capitales espacées : elles crient et se lisent moins bien (passe « unslop », novembre 2026).
 - **Graisses** : 400, 500 et 600, jamais au-delà. Les titres (`h1` à `h4`) sont à 600 ; les grands titres et grands
@@ -113,10 +113,16 @@ l'ouverture de l'accueil ; toucher l'un ou l'autre révèle les repères vertica
   messages des exercices gardent les leurs : ils sont le contenu étudié.
 - Un titre, une étiquette, un bouton ne prennent pas de point final (« Bonne soirée », pas « Bonne soirée. »).
 - Libellés courts : « Chercher », pas « Chercher partout… ».
+- **Ponctuation française, pas de point médian** : « · » ne sépare pas des mots (« Question 3 / 10, niveau 2 »,
+  « Changer d'avis : thèse 1 sur 3 », « 50 % (au hasard) ») ; virgule, deux-points, parenthèses ou phrase. Le
+  pied-de-mouche ¶ est le seul séparateur ornemental, réservé aux listes de liens du pied de page (`aria-hidden`) ;
+  les titres d'onglet prennent un tiret demi-cadratin (« Biais – Esprit critique »).
 - **Pas de titre suivi d'une phrase grise qui l'explique** (motif typique des interfaces générées, retiré en décembre
-  2026). Les faits passent au-dessus du titre, en étiquette (`surtitre` : « 53 ateliers · 11 thèmes », « Auto-évaluation ·
-  rien n'est enregistré ») ; une consigne va dans la carte où elle sert ; une carte d'atelier ou de parcours a son titre
-  sur sa ligne et son résumé dessous, dans la couleur du texte (le titre courant le noyait dans le résumé) ; une mesure à faire du portrait a pour titre sa question.
+  2026). **Pas de surtitre décoratif** au-dessus d'un titre (retiré en décembre 2026) : le nom d'une carte est son
+  titre (`h2` ou `h3`, « Situation du jour », « Défi du jour : dix questions difficiles ») ; un fait utile se dit en
+  phrase sous le titre de la page (`page-intro` : « 53 ateliers en 11 thèmes. », « Auto-évaluation : rien n'est
+  enregistré. ») ; seule la cote des fiches (« Biais — Mémoire », avec « B 10 ») reste au-dessus du titre ; une consigne va dans la carte où elle sert ; une carte d'atelier ou de parcours a son titre
+  sur sa ligne et son résumé dessous, dans la couleur du texte (le titre courant le noyait dans le résumé) ; une mesure à faire du portrait a pour titre son nom, et sa question dessous.
   Exceptions : l'accueil (salutation et phrase), le contenu des fiches et du guide (intertitres de texte), les états
   vides (dessin, phrase, action), le Grand test (carte de mise en avant). La phrase qui résume le site est en tête du
   guide (`phraseDuSite()`).
@@ -286,8 +292,8 @@ autre illusion ». Chaque illusion a une légende d'une ou deux phrases et une s
 Écran `#piece` (`static/piece-interface.js`, classes `pdj-`), derrière le drapeau `PIECE_VISIBLE`.
 
 - **La feuille** : surface `--carte`, filet de 1 px, `--ombre-2`, coins de `--rayon-carte`, 680 px au plus ; une seule
-  couleur de catégorie, celle du monde (`--c`). Étiquette en tête, au style des étiquettes : « Pièce n° 12 · Niveau 3,
-  expert · Document fictif ». Dès 1 040 px : la feuille à gauche, la barre d'étapes et le rail d'expertise à droite
+  couleur de catégorie, celle du monde (`--c`). Étiquette en tête, au style des étiquettes : « Pièce n° 12, niveau 3
+  (expert), document fictif ». Dès 1 040 px : la feuille à gauche, la barre d'étapes et le rail d'expertise à droite
   (rail collant) ; sur téléphone, la barre d'étapes colle en haut de l'écran, avec le seul nom de l'étape courante.
 - **Six habillages**, avec les seules polices et les seuls jetons du site : brève (rubrique, titre Newsreader, chapô
   21 px, figure en trois parties touchables, signature), publicité (aplat `--c-clair`, chiffre-clé en grand,

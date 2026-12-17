@@ -1123,7 +1123,7 @@ function changerAvis(zone, relancer) {
     if (t >= tours.length) return bilanAvis();
     const [cle, these, sens] = tours[t], x = element(cle);
     const args = melanger([{ texte: x.arg, sophisme: x.s }, { texte: x.autre[0], sophisme: x.autre[1] }, { texte: x.rep[0], solide: true, pourquoi: x.rep[1] }]);
-    zone.append(el("p", "surtitre", T("Changer d'avis · thèse {0} sur {1}", t + 1, tours.length)), el("p", "cas", these));
+    zone.append(el("p", "consigne", T("Changer d'avis : thèse {0} sur {1}", t + 1, tours.length)), el("p", "cas", these));
     const curseur = el("input", "curseur");
     curseur.type = "range"; curseur.min = 0; curseur.max = 100; curseur.step = 5; curseur.value = 50;
     curseur.setAttribute("aria-label", T("Votre accord avec la thèse"));
@@ -1217,7 +1217,7 @@ EXPERIENCES.push(
             zone.insertBefore(chrono, zone.children[1]);
           }
         }
-        zone.appendChild(el("p", "consigne", T("{0} · niveau {1}", T(debat.titre), debat.niveau)));
+        zone.appendChild(el("p", "consigne", T("{0} (niveau {1})", T(debat.titre), debat.niveau)));
         zone.appendChild(paragraphe(debat.contexte, "source"));
         // Les deux répliques précédentes, pour suivre l'échange
         const k = debat.repliques.indexOf(r);
