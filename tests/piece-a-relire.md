@@ -388,6 +388,77 @@ Textes (français, puis anglais) :
 À trancher en relisant : l'effet « contredite » (le titre affirme un effet net que les chiffres démentent) plutôt que
 « non établie » ; le seuil de 0,1 unité, choisi pour être minuscule dans les quatre mondes.
 
+## 14. Procédés de publication hors du texte (17 décembre 2026) : PROPOSITION, à relire par le propriétaire
+
+Motif 9 (`tests/priorites-remarques.md`, `tests/motifs-reponses.md`) : dans une publication de réseau, le texte porte
+le piège trop souvent, parce que 10 procédés sur 11 l'y posent ; « marquer le texte » devient une stratégie. Trois
+procédés dont la zone piégée est ailleurs (image, légende, réponse). **Rien n'est en service** : `static/` est
+inchangé ; à la mise en service, `depuis:` (lendemain de la publication) et `PIECE_VERSION` comme aux sections 11 à 13.
+Situations fictives : rien à sourcer. Format : R = publication (`reseau`).
+
+| Id | Famille | Formats (zone, preuves) | Niv. | Preuve sur la page | Piège si | F / M / f | Voisins | Effet | Incompatibles | Mondes (champ) | Fiche |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `image-fenetre` | G | R (image-chiffre ; image-legende) | 2 | la légende donne la première et la dernière année de la série, dans l'autre sens | l'image ne garde que les dernières années (≤ 1/3 de la période), qui vont dans le sens contraire de la tendance longue | 2 / 3 / 4 ans sur 12 | `pourcentage-sans-base`, `capture-perimee` | contredite | `pourcentage-sans-base`, `capture-perimee`, `attaque-source` et les procédés posés dans le texte | tous | `sophismes:cherry-picking` |
+| `capture-perimee` | S | R (image-legende ; date) | 3 | la date de la publication, plusieurs années après la dernière année de la légende | le texte dit « aujourd'hui » ; les années de la légende s'arrêtent au moins 5 ans avant la publication | 10 / 7 / 5 ans | `image-fenetre`, `attaque-source` | non-etablie | `image-fenetre`, `attaque-source`, `post-hoc`, `pourcentage-sans-base` | tous | — |
+| `homme-de-paille` | R | R (reponse-3 ; reponse-2) | 2 | la réponse critiquée, juste au-dessus, demande seulement un relevé indépendant | l'auteur de la publication lui prête l'idée que les chiffres sont inventés | — | `attaque-source`, `contradiction` | aucun | — | tous | `sophismes:homme-de-paille` |
+
+Textes (français, puis anglais) :
+
+- `image-fenetre`
+  - Nom : « Image qui part d'une année choisie » / “An image that starts from a chosen year”.
+  - Ce qui trompe : « L'image ne montre que les dernières années : sur toute la période, que donne sa légende, la
+    tendance va dans l'autre sens. » / “The image only shows the last few years: over the whole period, given in its
+    caption, the trend goes the other way.”
+  - Zone piégée (image) : « {v1} → {v2} ({a1} → {a2}) » / “{0} → {1} ({2} → {3})”, par exemple « 412 → 371 (2023 → 2025) ».
+  - Le texte reprend l'image (conclusion tolérée) : « {Mesure} : en baisse depuis {a1}. La tendance est claire ! » /
+    “{0}: down since {1}. The trend is clear!”
+  - Preuve : la légende inchangée (« Données … : 280 en 2014, 371 en 2025. ») ; la pièce rectifiée rend à l'image toute la période.
+  - Effet sur la conclusion : contredite (la tendance annoncée est l'inverse de celle de la période entière).
+- `capture-perimee`
+  - Nom : « Image d'anciens chiffres présentée comme actuelle » / “An image of old figures presented as current”.
+  - Ce qui trompe : « Les chiffres de l'image s'arrêtent plusieurs années avant la publication : ils ne disent pas où
+    l'on en est aujourd'hui. » / “The figures in the image stop several years before the post: they do not say where
+    things stand today.”
+  - Zone piégée (légende) : la légende ordinaire, années reculées de 5 à 10 ans (« Données … : 280 en 2007, 371 en 2018. »).
+  - Le texte perd ses années (conclusion tolérée) : « {Mesure} : de {v1} à {v2} {unité}. Voilà où on en est
+    aujourd'hui ! » / “{0}: from {1} to {2} {3}. That is where things stand today!”
+  - Preuve : la zone date (« Publié le … »), qui existe déjà.
+  - Effet sur la conclusion : non établie (rien ne dit ce qu'est devenue la mesure depuis).
+- `homme-de-paille`
+  - Nom : « Critique déformée pour mieux la rejeter » / “A criticism distorted to dismiss it”.
+  - Ce qui trompe : « L'auteur répond à une critique que personne n'a faite : la réponse qu'il cite demandait seulement
+    un relevé indépendant. » / “The author answers a criticism nobody made: the reply he quotes only asked for an
+    independent count.”
+  - Zone piégée (troisième réponse, du compte de la publication) : « @{compte} : @{critique} prétend donc que les
+    chiffres {de l'acteur} sont inventés ? Ridicule. » / “@{0}: so @{1} claims the figures {2} are made up? Ridiculous.”
+  - Preuve : la deuxième réponse reprend le texte du leurre `critique-methode` (« ces chiffres viennent … ; j'aimerais
+    les voir confirmés par un relevé indépendant »), posé ici comme preuve.
+  - Effet sur la conclusion : aucun (les chiffres du texte restent établis ; seule la réplique est fautive). Aide aussi
+    la part visée de 20 % de pièces « sans effet ».
+
+Mesure (Node, 730 pièces du jour par niveau, jours 20800 à 21529, prototype jetable hors de `static/` avec ces trois
+procédés en service dès le premier jour) : part des pièges posés dans le texte, parmi les pièges des publications.
+
+| Niveau | Aujourd'hui | Avec les trois procédés | Pièges hors du texte (avec) |
+|---|---|---|---|
+| 2 | 100 / 140 = 71 % | 75 / 140 = 54 % | image 46, réponse 19 |
+| 3 | 91 / 115 = 79 % | 61 / 124 = 49 % | légende 27, image 20, réponse 16 |
+| 4 | 148 / 196 = 76 % | 114 / 202 = 56 % | légende 43, image 41, réponse 33 |
+
+À trancher en relisant, et à régler à l'intégration (le prototype passe 126 vérifications sur 132 du banc
+`piece-moteur`) :
+- `image-fenetre` réécrit le texte pour qu'il affirme la tendance de l'image : il doit donc être incompatible avec les
+  dix procédés posés dans le texte (sinon il efface leur piège), ce qui le laisse seul sur sa pièce. Autre choix : ne
+  pas toucher au texte, et l'effet devient « aucun » (l'image contredit un texte juste).
+- `capture-perimee` : `detecte` doit viser la légende (drapeau `capture`), sinon il prend la source datée des autres
+  formats pour un piège ; la question « Chiffrer » (variation entre les deux valeurs de la légende) reste juste, les
+  valeurs ne changeant pas.
+- Au niveau 4, avec trois procédés de plus, le banc « chaque procédé vu au moins une fois tous les 60 jours » échoue
+  (`homme-de-paille`, `attaque-source`, `intention-cachee` absents plus de 60 jours) : la fenêtre ou l'avance de
+  rotation est à revoir.
+- Les autres échecs du prototype viennent de l'absence de ces procédés dans le catalogue relu (effets, oracle) : ils
+  tombent avec cette section une fois relue.
+
 ## Textes ajoutés au lot P4 (1er décembre 2026), français et anglais
 
 | Endroit | Français | Anglais |
