@@ -808,6 +808,9 @@ const PHRASES_OBJECTIF = ["Objectif du jour dans la poche. Tout ce qui suit, c'e
   "Objectif atteint. Votre cortex mérite une ovation (modérée : on reste critiques).",
   "Objectif du jour rempli. La suite, c'est du bonus, et du bonus bien mérité.",
   "Objectif atteint. Méfiez-vous quand même de l'impression de tout savoir : elle arrive vite.",
+  // Source : Cepeda et al. (2006), Psychological Bulletin, 132(3), 354-380, doi:10.1037/0033-2909.132.3.354
+  // (effet d'espacement, 839 comparaisons) ; confirmé par Dunlosky et al. (2013), Psychological Science in the
+  // Public Interest, 14(1), 4-58.
   "Objectif du jour atteint. Vous pouvez vous arrêter là : la régularité bat l'acharnement."];
 const PHRASES_REVISIONS = ["{0} notions frappent à la porte de votre mémoire. On leur ouvre ?",
   "{0} notions arrivent à échéance : c'est leur moment pour s'ancrer.",
@@ -821,11 +824,79 @@ const PHRASES_PARCOURS = ["Votre parcours « {0} » vous attend juste en dessous
   "Prochaine étape de « {0} » : elle est juste en dessous, prête quand vous l'êtes.",
   "« {0} » continue. Encore une étape, et vous en saurez un peu plus que tout à l'heure.",
   "« {0} » : une étape de plus, et c'est un réflexe de plus."];
+// Source : Frenda et al. (2014), Psychological Science, 25(9), 1674-1681, doi:10.1177/0956797614534694
+// (24 h sans sommeil : plus de faux souvenirs après désinformation) ; Jolley et al. (2026), Journal of Health
+// Psychology, 31(1), 296-313, doi:10.1177/13591053251320598 (mauvais sommeil corrélé à la croyance aux théories
+// du complot). Hypothèse plausible, non établie (tests/propositions-phrases-profil.md) ; texte gardé par décision
+// du propriétaire.
 const PHRASES_NUIT = ["Il est tard : les questions seront encore là demain, promis.",
   "Une partie de nuit ? Méfiez-vous : à cette heure-ci, tout semble convaincant.",
   "Les biais ne dorment jamais. Vous, en revanche, vous devriez peut-être.",
   "Il est tard. Votre esprit critique aussi a besoin de sommeil.",
   "À cette heure-ci, une théorie bizarre paraît plus convaincante. C'est le moment idéal pour ne pas la croire."];
+
+// Accroches factuelles : chacune ne s'affiche que si les données locales (ou l'horloge) établissent ce qu'elle dit,
+// jamais une supposition sur l'état du joueur (fatigue, humeur). Code pur, sans DOM (banc progression).
+// donnees : { jour, activite, memoire, certitudes, erreursSures, montyHall, imprevisible, ancrages, illusions, debats }
+// famille : horloge (heure exacte), heure (calendrier), confiance, biais, erreurs
+// Renvoie [{ famille, cle (texte français, pour le tirage stable), phrase (traduite, remplie) }].
+function accrochesFactuelles(donnees, maintenant) {
+  const d = donnees || {}, sortie = [];
+  const ajouter = (famille, cle, ...valeurs) => sortie.push({ famille, cle, phrase: T(cle, ...valeurs) });
+  const pctDe = x => Math.round(100 * x) + PC;
+  const nomFiche = cle => typeof INDEX !== "undefined" && INDEX.has(cle) ? INDEX.get(cle).fiche.nom : null;
+  // a. Heure et calendrier
+  const h = maintenant.getHours(), mn = String(maintenant.getMinutes()).padStart(2, "0"), semaine = maintenant.getDay();
+  if (semaine === 5 && h >= 18) ajouter("horloge", "Vendredi, {0} h {1}, et vous êtes ici. Les théories du complot n'ont qu'à bien se tenir.", h, mn);
+  else if (h >= 22 || h < 5) ajouter("horloge", "{0} h {1}, et vous vous entraînez à douter. Les rumeurs, elles, comptaient sur votre sommeil.", h, mn);
+  if (semaine === 1 && h >= 5 && h < 11) ajouter("heure", "Lundi matin, et vous commencez la semaine en vous méfiant de vous-même. Excellent début.");
+  if ((semaine === 6 || semaine === 0) && h >= 5 && h < 22) ajouter("heure", "{0}, et vous choisissez l'esprit critique. Le week-end commence bien.", T(semaine === 6 ? "Samedi" : "Dimanche"));
+  const activite = d.activite || [];
+  // activite ne garde que les jours joués, tronquée à 400 jours (app.js, noterActivite) : au-delà, son premier jour n'est plus la première visite
+  const depuis = activite.length && activite.length < 400 ? d.jour - activite[0] : 0;
+  if (depuis >= 30) ajouter("heure", "Votre premier entraînement remonte à {0} jours. Depuis, combien de vos certitudes ont tenu ?", depuis);
+  if (activite.length >= 10) ajouter("heure", "{0} jours d'entraînement au compteur. Vos biais commencent à vous trouver pénible.", activite.length);
+  // b. Excès de confiance mesuré (noterCertitude, app.js)
+  const sures = (d.erreursSures || []).filter(e => nomFiche(e.cle));
+  const veille = activite.filter(j => j < d.jour).pop();
+  // Une entrée par notion (noterCertitude) : on compte des notions, pas des réponses
+  const laVeille = sures.filter(e => e.j === veille).length;
+  if (laVeille >= 2) ajouter("confiance", "La dernière fois, vous étiez sûr de vous, et vous vous êtes trompé sur {0} notions. On vérifie aujourd'hui ?", laVeille);
+  const [nSur, jSur] = (d.certitudes || {}).sur || [0, 0];
+  if (nSur >= 10 && jSur / nSur < 0.9) ajouter("confiance", "Quand vous êtes sûr de vous au quiz, vous avez raison {0} du temps. Sûr à 100 %, vraiment ?", pctDe(jSur / nSur));
+  if (sures.length >= 3) ajouter("confiance", "{0} notions vous ont trompé alors que vous étiez sûr de vous. La certitude aussi, ça se vérifie.", sures.length);
+  if (sures.length) ajouter("confiance", "« {0} » : la dernière notion qui vous a eu alors que vous étiez sûr de vous.", nomFiche(sures[sures.length - 1].cle));
+  // c. Ses propres biais pris sur le fait (mêmes calculs que le portrait, ateliers.js)
+  const monty = d.montyHall;
+  if (monty && monty[3] && monty[10]) {
+    const tot = k => monty[3][k][1] + monty[10][k][1];
+    if (tot("garder") + tot("changer") >= 3 && tot("garder") > tot("changer"))
+      ajouter("biais", "Au Monty Hall, vous avez gardé votre porte dans {0} des parties. Les maths, elles, ont changé d'avis.", pctDe(tot("garder") / (tot("garder") + tot("changer"))));
+  }
+  const devin = typeof DEVIN_NIVEAUX === "undefined" ? [] : (d.imprevisible || []).filter(x => DEVIN_NIVEAUX[x.v] && x.n > 0 && x.k <= x.n);
+  const coups = devin.reduce((t, x) => t + x.n, 0), devines = devin.reduce((t, x) => t + x.k, 0);
+  const auHasard = devin.reduce((t, x) => t + x.n * DEVIN_NIVEAUX[x.v].fouille / DEVIN_NIVEAUX[x.v].K, 0);
+  // 20 coups au moins, et 5 points au-dessus de ce qu'elle devinerait face à un joueur au hasard
+  if (coups >= 20 && (devines - auHasard) / coups >= 0.05) ajouter("biais", "La machine a deviné {0} de vos coups. Vous êtes sûr d'être imprévisible ?", pctDe(devines / coups));
+  const ancrages = (d.ancrages || []).filter(a => a.h > 0 && a.b > 0 && isFinite(a.h / a.b));
+  const tires = ancrages.filter(a => a.h > a.b).length;   // estimation plus haute après le nombre élevé
+  if (tires === 2 && tires > ancrages.length / 2) ajouter("biais", "L'ancrage vous a eu deux fois. Jamais deux sans trois ?");
+  else if (tires >= 3) ajouter("biais", "Sur {0} parties de l'ancre, votre estimation a suivi le nombre tiré au hasard {1} fois. Vraiment sans effet, ce nombre ?", ancrages.length, tires);
+  const illusions = d.illusions || [];
+  const apres = illusions.length ? illusions.reduce((t, i) => t + i.apres, 0) / illusions.length : 0;
+  if (apres >= 0.02) ajouter("biais", "Même prévenu, votre œil se trompe encore de {0} sur l'illusion de Müller-Lyer. Il a la tête dure.", pctDe(apres));
+  const debats = d.debats || [];
+  const manques = debats.reduce((t, x) => t + Math.max(0, x.s - x.det), 0), alertes = debats.reduce((t, x) => t + x.fa, 0);
+  if (manques >= 2) ajouter("biais", "Dans les débats truqués, {0} sophismes sont passés sous votre radar. Ils ne vous attendent pas aujourd'hui.", manques);
+  if (alertes >= 3) ajouter("biais", "Vous avez crié au sophisme {0} fois contre un argument recevable. L'esprit critique, ce n'est pas voir des biais partout.", alertes);
+  // d. Erreurs répétées sur une même notion (boîtes de révision : n réponses, j justes)
+  const ratees = Object.entries(d.memoire || {}).map(([cle, m]) => [nomFiche(cle), (m.n || 0) - (m.j || 0)])
+    .filter(([nom, e]) => nom && e >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (ratees.length && ratees[0][1] === 2) ajouter("erreurs", "« {0} » vous a eu deux fois. Jamais deux sans trois ?", ratees[0][0]);
+  else if (ratees.length) ajouter("erreurs", "« {0} » vous a déjà piégé {1} fois. Aujourd'hui, c'est votre tour ?", ratees[0][0], ratees[0][1]);
+  if (ratees.length >= 3) ajouter("erreurs", "{0} notions vous ont piégé au moins deux fois. Elles ont pris leurs habitudes : à vous de les déloger.", ratees.length);
+  return sortie;
+}
 
 // Titre et phrase de l'accueil, selon l'heure, la date et la situation du joueur (la première qui s'applique)
 function salutation(nouveau) {
@@ -841,7 +912,8 @@ function salutation(nouveau) {
   // Un titre ne prend pas de point final (DESIGN.md, « Textes »)
   const titre = nom ? T("{0}, {1}", formule, nom) : formule;
   // Situation : du plus utile au plus général
-  const activite = lire("activite", []), avant = activite.filter(j => j < jour);
+  // Donnée locale modifiée à la main : une valeur qui n'est pas une liste ne doit pas bloquer l'accueil
+  const brute = lire("activite", []), activite = Array.isArray(brute) ? brute : [], avant = activite.filter(j => j < jour);
   const absence = avant.length ? jour - avant[avant.length - 1] : 0;
   const luc = (lire("lucidite", {}) || {}).jours || {};
   const aReviser = clesAReviser().length, serie = serieDeJours();
@@ -854,10 +926,21 @@ function salutation(nouveau) {
   else if (aReviser >= 3) phrase = T(varier(PHRASES_REVISIONS, 47), aReviser);
   else if (serie >= 3 && serie % 7 === 0) phrase = T(varier(PHRASES_SERIE, 53), serie);
   else if (etape) phrase = T(varier(PHRASES_PARCOURS, 59), T(etape.parcours.titre));
-  else if (moment === "nuit") phrase = T(varier(PHRASES_NUIT, 61));
   else {
-    const p = varier([...PHRASES_DU_JOUR, ...CITATIONS_ACCUEIL], 37);
-    phrase = typeof p === "string" ? T(p) : T("« {0} » — {1}", T(p.texte), p.auteur);
+    let accroches;
+    // Données locales malformées (import, ancienne version) : pas d'accroche plutôt qu'un accueil cassé
+    try { accroches = accrochesFactuelles({ jour, activite, memoire: lire("memoire", {}), certitudes: lire("certitudes", {}),
+      erreursSures: lire("erreursSures", []), montyHall: lire("montyHall", null), imprevisible: lire("imprevisible", []),
+      ancrages: lire("ancrages", []), illusions: lire("illusions", []), debats: lire("debats", []) }, maintenant)
+      .filter(a => moment !== "nuit" || a.famille === "horloge"); } catch (e) { accroches = []; }
+    // Un jour sur deux, un fait sur le joueur ; l'autre, les phrases habituelles (la nuit : un fait d'heure seulement)
+    const choisie = accroches.length && jour % 2 ? accroches.find(a => a.cle === varier(accroches.map(x => x.cle), 71)) : null;
+    if (choisie) phrase = choisie.phrase;
+    else if (moment === "nuit") phrase = T(varier(PHRASES_NUIT, 61));
+    else {
+      const p = varier([...PHRASES_DU_JOUR, ...CITATIONS_ACCUEIL], 37);
+      phrase = typeof p === "string" ? T(p) : T("« {0} » — {1}", T(p.texte), p.auteur);
+    }
   }
   return { titre, phrase };
 }
