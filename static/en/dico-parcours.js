@@ -52,7 +52,7 @@ EN_AJOUTER([
   ["Parcours guidés", "Guided paths"],
   ["{0} parcours mêlent fiches et ateliers dans un ordre conseillé, avec un début et une fin.", "{0} paths combine cards and workshops in a suggested order, with a beginning and an end."],
   ["Voir les {0} parcours", "See all {0} paths"],
-  ["1 étape sur {0}", "1 of {0} steps"],
+  ["{0} étape sur {1}", "{0} of {1} steps"],
   ["{0} étapes sur {1}", "{0} of {1} steps"],
   ["Lire la fiche « {0} »", "Read the card “{0}”"],
   ["Une première série de quiz", "A first quiz series"],

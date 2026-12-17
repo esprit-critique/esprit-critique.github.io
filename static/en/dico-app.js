@@ -209,7 +209,7 @@ EN_AJOUTER([
   ["{0} parmi les {1}", "{0} among the {1}"],
   ["résultat", "result"],
   ["L'essentiel", "The essentials"],
-  ["Revenir à la partie : {0}", "Back to the game: {0}"],
+  ["Retour à la partie : {0}", "Back to the game: {0}"],
   ["Retour à la liste des biais", "Back to the list of biases"],
   ["Retour à la liste des sophismes", "Back to the list of fallacies"],
   ["✓ Acquise", "✓ Learned"],

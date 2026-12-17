@@ -1721,7 +1721,8 @@ label[for] { display: block; margin: 0 0 8px; }
 .barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile */
 .barre-fiche { box-shadow: var(--ombre-2), 0 12px 0 4px var(--fond); }
-@media (max-width: 359px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
+/* Sous 390 px (iPhone SE et mini, 375 px), « Fiche suivante » ne tient plus dans un tiers : la barre passe à la ligne */
+@media (max-width: 389px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
 /* Téléphone : la notification en haut de l'écran ; en bas, elle couvrait l'explication d'une correction (amenée là
    par montrer()) et la barre de la fiche (audit d'expérience, décembre 2026) */
 @media (max-width: 759px) { .annonce { top: calc(env(safe-area-inset-top) + 12px); bottom: auto; transform: translate(-50%, -10px); } }

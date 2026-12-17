@@ -110,7 +110,7 @@ function etapeFaite(etape, parcours, d) {
 const donneesParcours = () => ({ fichesLues: lire("fichesLues", []), resultatsAteliers: lire("resultatsAteliers", {}), memoire: lire("memoire", {}), parcours: lire("parcours", {}) });
 const avancementParcours = (p, d) => p.etapes.filter(e => etapeFaite(e, p, d)).length;
 // « 1 étape sur 9 », « 3 étapes sur 9 »
-const etapesSur = (n, total) => n === 1 ? T("1 étape sur {0}", total) : T("{0} étapes sur {1}", n, total);
+const etapesSur = (n, total) => n <= 1 ? T("{0} étape sur {1}", n, total) : T("{0} étapes sur {1}", n, total);
 
 // Libellé et adresse d'une étape
 function descriptionEtape(etape, p) {

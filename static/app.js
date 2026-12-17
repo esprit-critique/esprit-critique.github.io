@@ -1804,7 +1804,7 @@ function afficherFiche(type, fiche) {
   // Sur ordinateur large : la carte (colonne de lecture) et un rail collant à côté
   $("vue-fiches").classList.add("large");
   // Carte ouverte depuis une partie : le retour naturel est la partie, au point où on l'a laissée
-  if (partieMiseDeCote) zone.appendChild(lienVers(partieMiseDeCote.adresse, T("Revenir à la partie : {0}", T(partieMiseDeCote.titre)), "lien retour"));
+  if (partieMiseDeCote) zone.appendChild(lienVers(partieMiseDeCote.adresse, T("Retour à la partie : {0}", T(partieMiseDeCote.titre)), "lien retour"));
   else zone.appendChild(lienVers("#" + type, type === "biais" ? "Retour à la liste des biais" : "Retour à la liste des sophismes", "lien retour"));
 
   const carte = el("article", "carte carte-fiche a-indice");
