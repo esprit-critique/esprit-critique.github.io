@@ -86,7 +86,7 @@ function blocParcoursAteliers() {
   const enCours = PARCOURS.filter(p => fait(p) > 0 && fait(p) < p.etapes.length).sort((a, b) => (b.id === d.parcours.actif) - (a.id === d.parcours.actif));
   const choix = [...enCours, ...PARCOURS.filter(p => !fait(p))].slice(0, 3);
   const bloc = el("article", "carte bloc-parcours");
-  bloc.append(el("p", "surtitre", "Parcours guidés"),
+  bloc.append(el("h2", null, "Parcours guidés"),
     el("p", null, T("{0} parcours mêlent fiches et ateliers dans un ordre conseillé, avec un début et une fin.", PARCOURS.length)));
   const liste = el("ul", "liste-parcours");
   choix.forEach(p => {
@@ -186,14 +186,14 @@ function afficherParcours(id, sous) {
   const d = donneesParcours();
   const p = PARCOURS.find(x => x.id === id);
   if (!p) {
-    // Les faits au-dessus du titre, en étiquette, plutôt qu'une phrase grise dessous (décembre 2026)
+    // Les faits sous le titre, en une phrase
     const longueurs = PARCOURS.map(x => x.etapes.length);
-    zone.append(el("p", "surtitre", T("{0} parcours · de {1} à {2} étapes · rien n'est verrouillé", PARCOURS.length, Math.min(...longueurs), Math.max(...longueurs))), el("h1", "page-titre", "Parcours"));
+    zone.append(el("h1", "page-titre", "Parcours"), el("p", "page-intro", T("{0} parcours de {1} à {2} étapes ; rien n'est verrouillé.", PARCOURS.length, Math.min(...longueurs), Math.max(...longueurs))));
     const grille = el("div", "cartes-grille");
     PARCOURS.forEach(x => {
       const n = avancementParcours(x, d), fini = n === x.etapes.length;
       const carte = lienVers("#parcours/" + x.id, undefined, "carte entree carte-parcours");
-      carte.append(el("p", "surtitre", fini ? T("Terminé") + " · " + etapesParcours(x) : n ? etapesSur(n, x.etapes.length) : etapesParcours(x)), el("h2", null, x.titre), el("p", null, x.promesse));
+      carte.append(el("h2", null, x.titre), el("p", null, x.promesse), el("p", "source", fini ? T("Terminé ({0})", etapesParcours(x)) : n ? etapesSur(n, x.etapes.length) : etapesParcours(x)));
       const barre = el("div", "barre-maitrise");
       const rempli = el("div");
       rempli.style.setProperty("--part", n / x.etapes.length);
@@ -207,7 +207,7 @@ function afficherParcours(id, sous) {
   if (sous === "quiz") { quizCible(zone, p); return; }
   crediterParcours(p, d);
   const n = avancementParcours(p, d), fini = n === p.etapes.length;
-  zone.append(lienVers("#parcours", "Retour à tous les parcours", "lien retour"), el("p", "surtitre", T("Parcours · {0}", etapesParcours(p))), el("h1", "page-titre", p.titre));
+  zone.append(lienVers("#parcours", "Retour à tous les parcours", "lien retour"), el("h1", "page-titre", p.titre));
   if (d.parcours.actif !== p.id && !fini) {
     const suivre = el("button", "bouton", "Suivre ce parcours");
     suivre.type = "button";
@@ -222,7 +222,7 @@ function afficherParcours(id, sous) {
     const li = el("li", "etape" + (fait ? " faite" : ""));
     const suivante = !fait && !suivanteMise;
     if (suivante) { li.classList.add("suivante"); suivanteMise = true; }
-    li.append(el("span", "etape-etat", T("{0} · {1}", T(PHASES_ETAPES[e[0]] || "Combiner"), fait ? T("Fait") : suivante ? T("Prochaine étape") : T("À faire"))), lienVers(adresse, texte, suivante ? "bouton" : "lien-texte"));
+    li.append(el("span", "etape-etat", T("{0} : {1}", T(PHASES_ETAPES[e[0]] || "Combiner"), (fait ? T("Fait") : suivante ? T("Prochaine étape") : T("À faire")).toLowerCase())), lienVers(adresse, texte, suivante ? "bouton" : "lien-texte"));
     chemin.appendChild(li);
   });
   zone.appendChild(chemin);
@@ -274,7 +274,7 @@ function sceau(p, taille) {
 
 // Quiz ciblé : cinq situations tirées des fiches du parcours, réussi à 4 sur 5
 function quizCible(zone, p) {
-  zone.append(lienVers("#parcours/" + p.id, T("Retour au parcours « {0} »", T(p.titre)), "lien retour"), el("p", "surtitre", T("5 situations · 4 bonnes réponses valident l'étape")), el("h1", "page-titre", "Quiz ciblé"));
+  zone.append(lienVers("#parcours/" + p.id, T("Retour au parcours « {0} »", T(p.titre)), "lien retour"), el("h1", "page-titre", "Quiz ciblé"), el("p", "page-intro", "Cinq situations : quatre bonnes réponses valident l'étape."));
   const cles = p.etapes.filter(e => e.startsWith("f:")).map(e => e.slice(2));
   const tirees = melanger(cles.length >= 5 ? cles : [...cles, ...cles, ...cles]).slice(0, 5);
   const questions = tirees.map(cle => {

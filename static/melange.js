@@ -90,7 +90,7 @@ function questionMelangee(zone) {
 function afficherScoreMelange(zone) {
   const p = zone.querySelector(".melange-score");
   const passees = melange.passees ? " " + T("Questions passées : {0}.", melange.passees) : "";
-  p.textContent = typo(T("Question {0} sur {1}", Math.min(melange.total + 1, MELANGE_LONGUEUR), MELANGE_LONGUEUR) + " · " + (melange.total
+  p.textContent = typo(T("Question {0} sur {1}", Math.min(melange.total + 1, MELANGE_LONGUEUR), MELANGE_LONGUEUR) + ". " + (melange.total
     ? T("{0} bonne(s) réponse(s) sur {1}.", melange.juste, melange.total)
     : T("Les réponses ne sont pas enregistrées : elles servent à s'entraîner.")) + passees);
 }
@@ -151,7 +151,7 @@ JEUX.push({
     const cadre = el("div", "melange");
     // Partie d'un seul thème : son nom en étiquette, au-dessus du jeu tiré
     const theme = melange.jeux !== MELANGE_JEUX ? themeAtelier(location.hash.slice(1).split("/")[2]) : null;
-    if (theme) cadre.appendChild(el("p", "surtitre", T("Thème : {0}", T(theme.titre))));
+    if (theme) cadre.appendChild(el("p", "consigne", T("Thème : {0}", T(theme.titre))));
     cadre.append(el("p", "melange-jeu"), el("div", "melange-partie"), el("p", "source melange-score"));
     zone.appendChild(cadre);
     afficherScoreMelange(cadre);

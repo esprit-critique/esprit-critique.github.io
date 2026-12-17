@@ -169,8 +169,8 @@ function afficherCartes(type) {
   const fiches = fichesFiltrees(type).length ? fichesFiltrees(type) : TYPES[type].fiches;
   const sac = sacDeTirage(fiches);
   let fiche = sac.tirer(), verso = false;
-  // Faits en étiquette au-dessus du titre, pas de phrase grise dessous (décembre 2026) ; le bouton « Retourner » dit le reste
-  zone.append(lienVers("#" + type, type === "biais" ? "Retour à la liste des biais" : "Retour à la liste des sophismes", "lien retour"), el("p", "surtitre", T("Auto-évaluation · rien n'est enregistré")), el("h1", "page-titre", "Cartes"));
+  // Le fait utile sous le titre, en phrase ; le bouton « Retourner » dit le reste
+  zone.append(lienVers("#" + type, type === "biais" ? "Retour à la liste des biais" : "Retour à la liste des sophismes", "lien retour"), el("h1", "page-titre", "Cartes"), el("p", "page-intro", "Auto-évaluation : rien n'est enregistré."));
   const carte = el("article", "carte carte-recto-verso a-indice");
   carte.setAttribute("aria-live", "polite");
   const actions = el("div", "actions actions-cartes");
@@ -190,9 +190,9 @@ function afficherCartes(type) {
     carte.style.setProperty("--c", COULEURS[fiche.categorie]);
     const situations = [fiche.cas, fiche.cas2, ...(fiche.casSup || [])].filter(Boolean);
     if (!verso) {
-      carte.append(el("p", "surtitre", T("Recto : quel {0} ?", TYPES[type].singulier)), el("p", "cas", situations[Math.floor(Math.random() * situations.length)]));
+      carte.append(el("h2", null, T("Recto : quel {0} ?", TYPES[type].singulier)), el("p", "cas", situations[Math.floor(Math.random() * situations.length)]));
     } else {
-      carte.append(numeroFiche(type, fiche, "numero-fiche indice-coin"), el("p", "surtitre", T("Verso : {0}", fiche.categorie)), el("h2", "carte-verso-nom", fiche.nom),
+      carte.append(numeroFiche(type, fiche, "numero-fiche indice-coin"), el("h2", "carte-verso-nom", fiche.nom), el("p", "source", T("Verso : {0}", fiche.categorie)),
         el("p", "fiche-definition", fiche.definition), lienVers("#" + type + "/" + fiche.id, "Lire la fiche", "lien-discret"));
     }
     retourner.textContent = typo(verso ? T("Revoir le recto") : T("Retourner"));
@@ -215,7 +215,7 @@ function carteAuHasard() {
     const { type, fiche } = INDEX.get(SAC_ACCUEIL.sac.tirer());
     carte.replaceChildren();
     carte.style.setProperty("--c", COULEURS[fiche.categorie]);
-    carte.append(numeroFiche(type, fiche, "numero-fiche indice-coin"), el("p", "surtitre", "Au hasard"),
+    carte.append(numeroFiche(type, fiche, "numero-fiche indice-coin"),
       el("h2", null, fiche.nom), el("p", "source", fiche.definition));
     const actions = el("div", "actions");
     actions.appendChild(lienVers("#" + type + "/" + fiche.id, "Lire la fiche", "bouton secondaire"));
@@ -276,8 +276,8 @@ function afficherDefiLibre(texte, scoreAmi) {
   zone.replaceChildren();
   zone.classList.remove("large");
   zone.append(lienVers("#accueil", "Retour à l'accueil", "lien retour"),
-    el("p", "surtitre", T("Défi n° {0} · le même pour tous", graine) + (ami !== null ? " · " + T("score à battre : {0} / 10", ami) : "")),
-    el("h1", "page-titre", "Défi libre"));
+    el("h1", "page-titre", "Défi libre"),
+    el("p", "page-intro", ami !== null ? T("Défi n° {0}, le même pour tous ; score à battre : {1} / 10.", graine, ami) : T("Défi n° {0}, le même pour tous.", graine)));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);
@@ -324,7 +324,7 @@ function afficherDefiLibre(texte, scoreAmi) {
     }
     const jeu = el("div");
     carte.replaceChildren();
-    carte.append(el("p", "surtitre", T("Défi libre n° {0}", graine)), jeu);
+    carte.append(jeu);
     derouler(jeu, questionsDuDefi(0, graine), questionDeDefi, resultats => {
       const score = resultats.filter(Boolean).length;
       noterActivite();
@@ -332,7 +332,7 @@ function afficherDefiLibre(texte, scoreAmi) {
       const bloque = !dejaPaye && gainBloque(lire("lucidite", {}), "defi-libre", aujourdHui(), String(graine));
       const points = dejaPaye ? 0 : gagner("defi-libre", score, String(graine));
       carte.replaceChildren();
-      carte.append(el("p", "surtitre", T("Défi libre n° {0}", graine)), el("p", "grand-score", score + " / 10"));
+      carte.append(el("p", "grand-score", score + " / 10"));
       const lignePts = (dejaPaye && !modeSobre() ? el("p", "source", "Pas de points pour cette partie : ce défi a déjà été commencé une fois. Un autre défi libre, oui.") : lignePoints(points, bloque, "deux défis libres par jour au plus."));
       if (lignePts) carte.appendChild(lignePts);
       if (ami !== null) carte.appendChild(el("p", "source", score > ami ? T("Défi relevé : vous faites mieux que le score à battre ({0} / 10).", ami)
@@ -341,7 +341,7 @@ function afficherDefiLibre(texte, scoreAmi) {
       carte.scrollIntoView({ block: "start" });
     });
   });
-  carte.append(el("p", "surtitre", T("Défi libre n° {0}", graine)), el("h2", null, "Dix questions difficiles"),
+  carte.append(el("h2", null, "Dix questions difficiles"),
     el("p", "source", "Monde en chiffres, vrai ou faux, citations et chronologie, aux niveaux 2 et 3."), commencer, actionsDefi());
 }
 
@@ -415,8 +415,8 @@ function afficherDefiPerso(code, scoreAmi) {
   if (!defi) { location.replace("#defi/perso"); return; }
   if (scoreAmi !== undefined && ami === null) { location.replace("#defi/perso/" + code); return; }
   const adresse = location.origin + location.pathname + "#defi/perso/" + code;
-  zone.querySelector("h1").before(el("p", "surtitre", T("{0} sur des fiches choisies · les mêmes pour tous", pluriel(n, "question"))
-    + (ami !== null ? " · " + T("score à battre : {0} / {1}", ami, n) : "")));
+  zone.querySelector("h1").after(el("p", "page-intro", ami !== null ? T("{0} sur des fiches choisies, les mêmes pour tous ; score à battre : {1} / {2}.", pluriel(n, "question"), ami, n)
+    : T("{0} sur des fiches choisies, les mêmes pour tous.", pluriel(n, "question"))));
   const carte = el("article", "carte defi-jour");
   carte.style.setProperty("--c", "#a8432e");
   zone.appendChild(carte);
@@ -442,13 +442,13 @@ function afficherDefiPerso(code, scoreAmi) {
   commencer.type = "button";
   commencer.addEventListener("click", () => {
     const jeu = el("div");
-    carte.replaceChildren(el("p", "surtitre", "Défi sur mesure"), jeu);
+    carte.replaceChildren(jeu);
     const alea = generateur(defi.graine);
     const questions = melanger(defi.cles, alea).map(cle => { const r = INDEX.get(cle); return creerQuestion(r.type, r.fiche, alea); });
     derouler(jeu, questions, questionDefiPerso, resultats => {
       const score = resultats.filter(Boolean).length;
       noterActivite();
-      carte.replaceChildren(el("p", "surtitre", "Défi sur mesure"), el("p", "grand-score", score + " / " + n));
+      carte.replaceChildren(el("p", "grand-score", score + " / " + n));
       if (ami !== null) carte.appendChild(el("p", "source", score > ami ? T("Défi relevé : vous faites mieux que le score à battre ({0} / {1}).", ami, n)
         : score === ami ? T("Égalité avec le score à battre ({0} / {1}).", ami, n) : T("Le score à battre tient bon : {0} / {1}.", ami, n)));
       const actions = el("div", "actions");
@@ -459,7 +459,7 @@ function afficherDefiPerso(code, scoreAmi) {
   });
   const actions = el("div", "actions");
   actions.append(commencer, boutonPartage());
-  carte.append(el("p", "surtitre", "Défi sur mesure"), el("h2", null, pluriel(n, "question")), actions);
+  carte.append(el("h2", null, pluriel(n, "question")), actions);
 }
 
 // Choix des fiches : de une à toutes, par type et par catégorie ; raccourcis pour tout cocher ou tirer au hasard

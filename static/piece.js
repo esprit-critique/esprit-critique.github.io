@@ -1046,7 +1046,7 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "chapo": return T("{0} : {1} {2} en {3}, {4} en {5}.", M, fr(d.v1), u, d.a1, fr(d.v2), d.a2);
     case "figure-axe": {
       const a = d.axe;
-      return (a.type === "barres" ? T("Graphique en barres") : T("Courbe")) + " · " + (a.inverse ? T("axe vertical gradué de {0} (en haut) à {1} (en bas)", fr(a.min), fr(a.max)) : T("axe vertical gradué de {0} à {1}", fr(a.min), fr(a.max)));
+      return (a.type === "barres" ? T("Graphique en barres") : T("Courbe")) + ", " + (a.inverse ? T("axe vertical gradué de {0} (en haut) à {1} (en bas)", fr(a.min), fr(a.max)) : T("axe vertical gradué de {0} à {1}", fr(a.min), fr(a.max)));
     }
     case "figure-trace": {
       const t = d.trace, n = t.valeurs.length;
@@ -1120,7 +1120,7 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "prix": return T("{0} € au lieu de {1} €**", fr(d.prix.prix), fr(d.prix.barre));
     case "petites-lignes": return notes;
     case "question": return T("« {0} »", T(m.sondage));
-    case "barres": return T("Oui {0} % · Non {1} % · Sans avis {2} % (axe de {3} à {4} %)", d.oui, d.non, d.sansAvis, fr(d.axe.min), fr(d.axe.max));
+    case "barres": return T("Oui {0} % ; non {1} % ; sans avis {2} % (axe de {3} à {4} %)", d.oui, d.non, d.sansAvis, fr(d.axe.min), fr(d.axe.max));
     case "commentaire": return piecePhraseTaux(T("Le oui"), d.taux) + " " + (d.taux.t2 > 50 ? T("{0} répondent donc majoritairement oui.", pieceCap(T(m.population))) : T("{0} sont donc partagés.", pieceCap(T(m.population))));
     case "fiche-effectif": case "methode-effectif": {
       if (role === "fiche-effectif") return d.solide ? T("{0} personnes interrogées : un échantillon solide.", fr(d.effectif.n)) : T("{0} personnes interrogées.", fr(d.effectif.n));
@@ -1157,9 +1157,9 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "date": return T("Publié le {0}", date(-1));
     case "resultat": case "tableau": {
       const e = m.etude, ue = T(e.unite);
-      if (d.resultat === "avantApres" || d.tableau === "avantApres") return role === "tableau" ? T("Avant : {0} · Après : {1}", fr(d.g2), fr(d.g1)) : T("{0} : {1} {2} avant, {3} après.", pieceCap(T(e.resultat)), fr(d.g2), ue, fr(d.g1));
+      if (d.resultat === "avantApres" || d.tableau === "avantApres") return role === "tableau" ? T("Avant : {0} ; après : {1}", fr(d.g2), fr(d.g1)) : T("{0} : {1} {2} avant, {3} après.", pieceCap(T(e.resultat)), fr(d.g2), ue, fr(d.g1));
       if (d.survivant) return T("{0} : {1} {2} chez les participants arrivés au bout, contre {3} au départ.", pieceCap(T(e.resultat)), fr(d.g1), ue, fr(d.g2));
-      return role === "tableau" ? T("Groupe suivi : {0} · Groupe témoin : {1}", fr(d.g1), fr(d.g2)) : T("{0} : {1} {2} dans le groupe suivi, {3} dans le groupe témoin.", pieceCap(T(e.resultat)), fr(d.g1), ue, fr(d.g2));
+      return role === "tableau" ? T("Groupe suivi : {0} ; groupe témoin : {1}", fr(d.g1), fr(d.g2)) : T("{0} : {1} {2} dans le groupe suivi, {3} dans le groupe témoin.", pieceCap(T(e.resultat)), fr(d.g1), ue, fr(d.g2));
     }
     // Une fois « sans-aveugle » en service, l'essai honnête dit aussi ce qui le protège des attentes (pièces d'avant inchangées)
     case "methode-comparaison": return { essai: pieceEnService("sans-aveugle", piece.jour) && !piece.libre
@@ -1171,7 +1171,7 @@ function pieceTexteZone(role, d, piece, m, notes) {
     case "methode-financeur": return d.financeur === "interesse" ? T("Étude indépendante, financée par {0}.", T(m.etude.financeur)) : T("Étude financée par un organisme public, sans lien avec {0}.", T(m.acteur));
     case "conclusion": return d.elargie ? T("Conclusion : {0} améliore {1} chez {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.elargi))
       : T("Conclusion : {0} améliore {1} chez les {2}.", T(m.etude.pratique), T(m.etude.resultat), T(m.etude.participants));
-    case "bandeau": if (d.compteOfficiel) return T("Le journal {0} · Notre seul compte : @{1}", T(m.acteurDe), m.compteOfficiel);
+    case "bandeau": if (d.compteOfficiel) return T("Le journal {0} — Notre seul compte : @{1}", T(m.acteurDe), m.compteOfficiel);
       return d.tonVif ? T("Le journal {0} : ça bouge, et on vous dit tout !", T(m.acteurDe)) : T("Le journal {0}", T(m.acteurDe));
     case "bilan-avant": return d.bilan === "record" ? T("Avant {0} : {1} {2}, en {3}.", T(m.intervention), fr(d.valeur), u, d.annee) : T("Avant {0} : {1} {2} en moyenne par an.", T(m.intervention), fr(d.valeur), u);
     case "bilan-apres": return T("Après : {0} {1}.", fr(d.valeur), u);

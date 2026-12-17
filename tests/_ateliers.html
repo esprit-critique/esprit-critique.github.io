@@ -62,10 +62,10 @@ f.onload = async () => {
     ok("thèmes : aucun identifiant inconnu", repartition.inconnus.length === 0, repartition.inconnus.join(", "));
     ok("thèmes : de 2 à 6 ateliers chacun", repartition.tailles.every(n => n >= 2 && n <= 6), repartition.tailles.join(" "));
     ok("page ateliers : une carte par thème, plus la Planche de Galton", vue().querySelectorAll(".carte-theme").length === nbThemes && vue().querySelectorAll(".grille-themes > .atelier:not(.carte-theme)").length === 1);
-    ok("page ateliers : le nombre de thèmes en étiquette", vue().querySelector(".surtitre").textContent.includes(nbThemes + " thèmes"));
+    ok("page ateliers : le nombre de thèmes sous le titre", vue().querySelector(".page-intro").textContent.includes(nbThemes + " thèmes"));
     ok("page ateliers : un pictogramme par carte", [...vue().querySelectorAll(".grille-themes > .atelier")].every(c => c.querySelectorAll("svg.picto path, svg.picto circle, svg.picto rect").length >= 2));
     ok("page ateliers : suggestion pour commencer", !!vue().querySelector(".conseil a"));
-    ok("page ateliers : chaque carte de thème liste ses ateliers", [...vue().querySelectorAll(".carte-theme")].every(c => c.querySelector("h2 + p").textContent.split("·").length === w.eval("ateliersDuTheme(themeAtelier('" + c.getAttribute("href").split("/")[1] + "')).length")));
+    ok("page ateliers : chaque carte de thème liste ses ateliers", [...vue().querySelectorAll(".carte-theme")].every(c => w.eval("ateliersDuTheme(themeAtelier('" + c.getAttribute("href").split("/")[1] + "'))").every(a => c.querySelector("h2 + p").textContent.includes(w.typo(w.T(a.atelier.titre))))));
     let cartesVues = 0;
     for (const t of w.eval("THEMES_ATELIERS.map(t => t.id)")) {
       await aller("ateliers/" + t);
@@ -462,7 +462,7 @@ f.onload = async () => {
     // Débat truqué de niveau 3 : nommer parmi la catégorie, deux sophismes
     w.localStorage.setItem("niveaux", JSON.stringify({ "debat-truque": { niveau: 3, mode: "choisi" } }));
     await aller("accueil"); await aller("tests/debat-truque");
-    ok("débat niveau 3 : débat de niveau 3 tiré", / · niveau 3/.test(vue().textContent));
+    ok("débat niveau 3 : débat de niveau 3 tiré", /\(niveau 3\)/.test(vue().textContent));
     let vuDouble = false;
     for (let k = 0; k < 12; k++) {
       const r = w.eval("DEBATS").find(d => vue().textContent.includes(d.titre)).repliques.find(x => vue().querySelector(".replique:not(.precedente) .cas").textContent.replace(/\s/g, "") === w.eval("typo")(x.texte).replace(/\s/g, ""));

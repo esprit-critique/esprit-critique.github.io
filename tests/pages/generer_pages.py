@@ -30,9 +30,9 @@ def typo(texte):
 
 TEXTES = {
     "fr": {"accueil": "Retour à l'accueil d'Esprit critique", "retour": "Retour au site", "pied": ("Mentions légales", "Confidentialité", "Conditions d'utilisation"),
-           "titre": "{} · Esprit critique"},
+           "titre": "{} – Esprit critique"},
     "en": {"accueil": "Back to the Esprit critique home page", "retour": "Back to the site", "pied": ("Legal notice", "Privacy", "Terms of use"),
-           "titre": "{} · Esprit critique"},
+           "titre": "{} – Esprit critique"},
 }
 
 def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr", pied=None):
@@ -52,7 +52,7 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
   <meta charset="UTF-8">
 {CSP}  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{html.escape(titre)} · Esprit critique</title>
+  <title>{html.escape(titre)} – Esprit critique</title>
   <meta name="description" content="{html.escape(description)}">
 {'' if indexer else '  <meta name="robots" content="noindex">' + chr(10)}  <link rel="canonical" href="https://esprit-critique.github.io/{dossier}{fichier if indexer else ''}">
   <link rel="icon" href="{lien('favicon.svg?v=3')}" type="image/svg+xml">
@@ -77,7 +77,7 @@ def page(fichier, titre, description, corps, racine="", indexer=True, langue="fr
       <p class="retour-site"><a class="bouton" href="{'./' if langue == 'en' else lien('./')}">{t['retour']}</a></p>
     </main>
     <footer class="pied">
-      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a>&nbsp;· <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a>&nbsp;· <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
+      <p><a href="{f1 if langue == 'en' else lien(f1)}">{t['pied'][0]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">¶</span> <a href="{f2 if langue == 'en' else lien(f2)}">{t['pied'][1]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">¶</span> <a href="{f3 if langue == 'en' else lien(f3)}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
@@ -509,7 +509,7 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
   <meta charset="UTF-8">
 {CSP}  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{titre} · Esprit critique</title>
+  <title>{titre} – Esprit critique</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{url}">
 {liens_langues}  <meta property="og:type" content="{og_type}">
@@ -537,7 +537,7 @@ def page_statique(langue, chemin, titre, description, alternes, corps, og_type="
     <main>
 {corps}    </main>
     <footer class="pied">
-      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a>&nbsp;· <a href="{accueil}{pied[1]}">{t['pied'][1]}</a>&nbsp;· <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
+      <p><a href="{accueil}{pied[0]}">{t['pied'][0]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">¶</span> <a href="{accueil}{pied[1]}">{t['pied'][1]}</a>&nbsp;<span class="pied-sep" aria-hidden="true">¶</span> <a href="{accueil}{pied[2]}">{t['pied'][2]}</a></p>
     </footer>
   </div>
 </body>
@@ -578,7 +578,7 @@ def generer_fiches():
                          f'      <article class="carte carte-fiche a-indice {classe_cat(cat)}">\n'
                          f'        <span class="numero-fiche indice-coin"><span aria-hidden="true">{numero}</span><span class="invisible">{txt(tf["numero"][type_].format(f["num"]), langue)}</span></span>\n'
                          f'        <div class="entete-fiche">\n'
-                         f'          <div class="entete-carte"><span class="etiquette-numero"><span class="etiquette">{singulier} · {txt(f["categorie"], langue)}</span></span></div>\n'
+                         f'          <div class="entete-carte"><span class="etiquette-numero"><span class="etiquette">{singulier} — {txt(f["categorie"], langue)}</span></span></div>\n'
                          f'          <h1 class="fiche-titre">{txt(f["nom"], langue)}</h1>\n'
                          + (f'          <p class="autres-noms">{txt(f["autresNoms"], langue)}</p>\n' if f.get("autresNoms") else "")
                          + (f'          <p class="etymologie">{txt(f["etymologie"], langue)}</p>\n' if f.get("etymologie") else "")

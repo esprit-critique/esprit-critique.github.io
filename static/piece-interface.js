@@ -38,8 +38,8 @@ function afficherPiece(id) {
   const tete = el("div", "pdj-tete");
   const vueOrigine = pieceEnCours.origine;
   const libreRejouee = vueOrigine === "libre" && lire("pieces", []).some(x => x && x.o === "libre" && x.g === pieceEnCours.cle.slice("libre-".length)) && !pieceEnCours.resultat;
-  tete.append(el("p", "surtitre", libreRejouee ? "Pièce libre déjà jouée : sans point" : vueOrigine === "libre" ? "Pièce libre · document fictif" : vueOrigine === "archive" ? "Archives : sans point" : "Document fictif, peut-être truqué"),
-    el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"));
+  tete.append(el("h1", "page-titre", vueOrigine === "libre" ? "Une pièce à expertiser" : vueOrigine === "archive" ? T("La pièce n° {0}", p.numero) : "La pièce du jour"),
+    el("p", "page-intro", libreRejouee ? "Pièce libre déjà jouée : sans point." : vueOrigine === "libre" ? "Pièce libre, document fictif." : vueOrigine === "archive" ? "Archives : sans point." : "Document fictif, peut-être truqué."));
   // Pas de phrase grise sous le titre : la barre d'étapes (Repérer, Nommer…) et sa consigne disent quoi faire
   const mise = el("div", "pdj-mise");
   mise.style.setProperty("--c", p.couleur);
@@ -67,9 +67,9 @@ function pieceFeuille(p, verso) {
   const feuille = el("article", "pdj-feuille pdj-" + p.format);
   const dossier = p.feuille !== undefined;
   feuille.setAttribute("aria-label", dossier ? T("Pièce {0} du dossier", p.feuille + 1) + (verso ? ", " + T("rectifiée") : "") : verso ? T("Pièce rectifiée") : T("Pièce à expertiser"));
-  feuille.appendChild(el("p", "pdj-etiquette", (dossier ? T("Pièce {0} sur 2 : {1}", p.feuille + 1, pieceMinuscule(T(PIECE_FORMATS[p.format].nom))) + " · " : "")
-    + (p.libre ? T("Pièce libre") : dossier ? T("Dossier n° {0}", p.numero) : T("Pièce n° {0}", p.numero)) + " · "
-    + T("Niveau {0}, {1}", p.niveau, NOMS_NIVEAUX[p.niveau]) + " · " + T("Document fictif") + (verso ? " · " + T("Version rectifiée") : "")));
+  feuille.appendChild(el("p", "pdj-etiquette", [dossier ? T("Pièce {0} sur 2 : {1}", p.feuille + 1, pieceMinuscule(T(PIECE_FORMATS[p.format].nom))) : "",
+    p.libre ? (dossier ? T("pièce libre") : T("Pièce libre")) : dossier ? T("dossier n° {0}", p.numero) : T("Pièce n° {0}", p.numero),
+    T("niveau {0} ({1})", p.niveau, NOMS_NIVEAUX[p.niveau]), T("document fictif"), verso ? T("version rectifiée") : ""].filter(Boolean).join(", ")));
   const m = PIECE_MONDES.find(x => x.id === p.monde);
   const role = r => p.zones.find(z => z.role === r);
   const zone = r => { const z = role(r); return z ? pieceZone(p, z, verso) : null; };
@@ -247,7 +247,7 @@ function pieceToucher(id) {
 }
 const pieceCompte = n => n === 0 ? T("Aucune marque posée") : n === 1 ? T("1 marque posée") : T("{0} marques posées", n);
 // Le relevé en une phrase : marques, puis mentions signalées comme manquantes
-const pieceReleve = e => pieceCompte(e.ordre.length) + (e.manques.length === 1 ? " · " + T("1 mention manquante signalée") : e.manques.length > 1 ? " · " + T("{0} mentions manquantes signalées", e.manques.length) : "");
+const pieceReleve = e => pieceCompte(e.ordre.length) + (e.manques.length === 1 ? ", " + T("1 mention manquante signalée") : e.manques.length > 1 ? ", " + T("{0} mentions manquantes signalées", e.manques.length) : "");
 // Mentions que le joueur peut signaler comme manquantes : toutes celles du format (jamais seulement les absentes, qui
 // trahiraient la réponse), aux niveaux qui ont des manques
 const pieceMentionsOffertes = p => pieceMentionsDe(p);
@@ -564,7 +564,7 @@ function pieceNote(p, z, etat) {
   const g = svg("svg", { viewBox: "0 0 20 20", class: "pdj-glyphe", "aria-hidden": "true" });
   g.appendChild(svg("path", { d: PIECE_GLYPHES[etat] }));
   const rang = e.ordre.indexOf(z.id);
-  tete.append(g, texteNoeud(T(PIECE_ETATS[etat]) + (rang >= 0 ? " · " + T("marque {0}", rang + 1) : "")));
+  tete.append(g, texteNoeud(T(PIECE_ETATS[etat]) + (rang >= 0 ? ", " + T("marque {0}", rang + 1) : "")));
   note.appendChild(tete);
   if (z.etat === "piegee") {
     const P = PIECE_PROCEDES[z.procede];
@@ -610,7 +610,7 @@ function pieceNote(p, z, etat) {
   return note;
 }
 
-// Lien vers la fiche (« B 10 · Nom ») ou l'atelier lié au procédé
+// Lien vers la fiche (« B 10 — Nom ») ou l'atelier lié au procédé
 function pieceLienFiche(ref) {
   const [type, id] = ref.split(":");
   const p = el("p", "pdj-fiche");
@@ -619,7 +619,7 @@ function pieceLienFiche(ref) {
     if (a) p.appendChild(lienVers(a.adresse, T("Atelier « {0} »", T(a.atelier.titre)), "lien-texte"));
   } else {
     const f = trouverFiche(type, id);
-    if (f) p.appendChild(lienVers("#" + type + "/" + id, (type === "biais" ? "B " : "S ") + f.num + " · " + f.nom, "lien-texte"));
+    if (f) p.appendChild(lienVers("#" + type + "/" + id, (type === "biais" ? "B " : "S ") + f.num + " — " + f.nom, "lien-texte"));
   }
   return p;
 }
@@ -742,8 +742,8 @@ function pieceTextePartage() {
   return pieceTexteReleve(p.libre ? null : p.numero, p.niveau, r.note, pieceSignes(r));
 }
 function pieceTexteReleve(numero, niveau, note, signes) {
-  const tete = numero === null ? T("Pièce libre · niveau {0} · {1}/10", niveau, note) : T("Pièce n° {0} · niveau {1} · {2}/10", numero, niveau, note);
-  return tete + (signes ? "\n" + signes : "") + "\n" + T("Document fictif") + " · " + location.origin + location.pathname;
+  const tete = numero === null ? T("Pièce libre, niveau {0} : {1}/10", niveau, note) : T("Pièce n° {0}, niveau {1} : {2}/10", numero, niveau, note);
+  return tete + (signes ? "\n" + signes : "") + "\n" + T("Document fictif") + " : " + location.origin + location.pathname;
 }
 async function piecePartager(texte = pieceTextePartage()) {
   try {
@@ -761,7 +761,7 @@ function piecePartagerImage(numero, niveau, note, signes, couleur) {
   return partagerImage("esprit-critique-piece.png", ctx => {
     ctx.fillStyle = couleur; ctx.fillRect(0, 0, 28, 1350);
     ctx.textAlign = "left"; ctx.fillStyle = couleur; ctx.font = "650 34px Newsreader, Georgia, serif";
-    ctx.fillText((numero === null ? T("Pièce libre") : T("Pièce n° {0}", numero)).toUpperCase() + " · " + T("Niveau {0}, {1}", niveau, NOMS_NIVEAUX[niveau]).toUpperCase(), 96, 150);
+    ctx.fillText((numero === null ? T("Pièce libre") : T("Pièce n° {0}", numero)).toUpperCase() + ", " + T("niveau {0} ({1})", niveau, NOMS_NIVEAUX[niveau]).toUpperCase(), 96, 150);
     ctx.fillStyle = "#686866"; ctx.fillText(T("Document fictif").toUpperCase(), 96, 200);
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96); ctx.fillText(T("La pièce du jour"), 96, 380);
     ctx.font = policeTitre(260); ctx.fillText(note + " / 10", 96, 700);
@@ -784,8 +784,8 @@ function cartePieceDuJour() {
   if (niveau === 5) Object.assign(choix, { monde: choix.mondes.find(id => choix.paire.every(f => pieceMondeCompatible(PIECE_MONDES.find(m => m.id === id), f, []))) });
   const carte = el("article", "carte pdj-carte");
   carte.style.setProperty("--c", PIECE_MONDES.find(m => m.id === choix.monde).couleur);
-  carte.append(el("p", "surtitre", "La pièce du jour"),
-    el("p", "pdj-etiquette", T("Pièce n° {0}", numeroPiece(jour)) + " · " + T("Niveau {0}, {1}", niveau, NOMS_NIVEAUX[niveau]) + " · " + T("Document fictif")));
+  carte.append(el("h2", null, "La pièce du jour"),
+    el("p", "pdj-etiquette", [T("Pièce n° {0}", numeroPiece(jour)), T("niveau {0} ({1})", niveau, NOMS_NIVEAUX[niveau]), T("document fictif")].join(", ")));
   const actions = el("div", "actions");
   if (faite) {
     carte.append(el("p", "grand-score", T("{0} / 10", memo.note)));
@@ -796,7 +796,7 @@ function cartePieceDuJour() {
     partager.addEventListener("click", () => piecePartager(pieceTexteReleve(numeroPiece(jour), memo.niveau, memo.note, memo.s || "")));
     actions.append(lienVers("#piece", "Revoir la contre-expertise", "bouton"), partager);
   } else {
-    carte.append(el("h2", null, (choix.paire ? T("Dossier : {0} et {1}", pieceMinuscule(T(PIECE_FORMATS[choix.paire[0]].nom)), pieceMinuscule(T(PIECE_FORMATS[choix.paire[1]].nom))) : T(PIECE_FORMATS[choix.format].nom)) + " · " + T("environ {0} min", PIECE_DUREES[niveau])),
+    carte.append(el("p", null, (choix.paire ? T("Dossier : {0} et {1}", pieceMinuscule(T(PIECE_FORMATS[choix.paire[0]].nom)), pieceMinuscule(T(PIECE_FORMATS[choix.paire[1]].nom))) : T(PIECE_FORMATS[choix.format].nom)) + " (" + T("environ {0} min", PIECE_DUREES[niveau]) + ")"),
       el("p", "source", "Un document fictif, le même pour tout le monde à ce niveau. Repérez ce qui trompe, ou déclarez qu'il n'y a rien à signaler. Une seule tentative par jour."));
     actions.appendChild(lienVers("#piece", "Examiner la pièce", "bouton"));
   }
@@ -808,7 +808,7 @@ function cartePieceDuJour() {
 // Pièces libres au niveau choisi, records par niveau, archives des 30 derniers jours
 function atelierPiece(zone) {
   zone.replaceChildren();
-  zone.appendChild(el("p", "surtitre", T("Documents fictifs · repérer, nommer, chiffrer, conclure · partage par l'adresse")));
+  zone.appendChild(el("p", "source", "Des documents fictifs où repérer, nommer, chiffrer et conclure. Chaque pièce se partage par son adresse."));
   zone.appendChild(choixNiveau("piece", () => atelierPiece(zone)));
   const niveau = pieceNiveauJoueur();
   const lancer = el("button", "bouton", T("Une pièce libre, niveau {0}", niveau));
@@ -877,7 +877,7 @@ function pieceTableauProcedes(p) {
   if (candidats.length) {
     const [id, c] = candidats[0];
     const bloc = el("div", "pdj-angle-mort");
-    bloc.append(el("p", "surtitre", "Votre angle mort"), el("h3", "titre-section", PIECE_PROCEDES[id].nom),
+    bloc.append(el("h3", "titre-section", T("Votre angle mort : {0}", PIECE_PROCEDES[id].nom)),
       el("p", null, T("Repéré {0} fois sur {1}. Taux corrigés : {2} de détection pour ce procédé, {3} de fausses alertes sur les leurres.",
         c[1], c[0], Math.round(100 * tauxCorrige(c[1], c[0])) + PC, Math.round(100 * tauxCorrige(tl, nl)) + PC)),
       el("p", "source", T(PIECE_PROCEDES[id].trompe)));

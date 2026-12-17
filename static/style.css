@@ -380,16 +380,11 @@ main { min-height: 100svh; }
 }
 
 .page-intro { color: var(--discret); font-size: 15px; margin: 0 0 20px; }
+/* Pied-de-mouche du pied de page : ornement d'imprimerie, en retrait du texte */
+.pied-sep { color: var(--discret); }
 
-.surtitre {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--discret);
-  margin: 0 0 8px;
-}
-
-/* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais · Social ») */
-:is(.etiquette, .resultat-genre, .surtitre, .tirage-libelle, .programme-etat, .etape-etat, .pdj-etiquette, .pdj-rubrique, .pdj-intertitre)::first-letter { text-transform: uppercase; }
+/* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais — Social ») */
+:is(.etiquette, .resultat-genre, .tirage-libelle, .programme-etat, .etape-etat, .pdj-etiquette, .pdj-rubrique, .pdj-intertitre)::first-letter { text-transform: uppercase; }
 
 /* .carte h2 (marge nulle) l'emporterait sinon : « Vos records » des pièces collé aux boutons */
 h3.titre-bloc, .carte h2.titre-bloc {
@@ -1500,7 +1495,7 @@ label[for] { display: block; margin: 0 0 8px; }
 /* Étiquettes en petites capitales du caractère de titre. Newsreader (sous-ensemble latin) n'a pas de glyphes de
    petites capitales : all-small-caps serait fabriqué par chaque navigateur à sa façon. On compose donc des
    capitales réduites, d'une graisse un peu plus forte pour compenser, identiques partout. */
-.surtitre, .etiquette, .groupe-nom, .section h3, .consigne, .tirage-libelle {
+.etiquette, .groupe-nom, .section h3, .consigne, .tirage-libelle {
   font-family: var(--titre);
   font-size: 14px;
   font-weight: 600;
@@ -1677,6 +1672,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .reaction { font-family: var(--titre); font-style: italic; color: var(--discret); }
 .serie-jours { margin-left: 12px; font-size: 13px; font-weight: 600; color: var(--texte); }
 .programme { margin: 0 0 24px; }
+.programme > h2 { font-family: var(--titre); font-size: 21px; line-height: 1.2; margin: 0 0 8px; }
 /* Programme du jour : une liste à cocher, comme dans un carnet, plutôt que trois cases identiques côte à côte */
 .programme-cases { display: flex; flex-direction: column; gap: 8px; }
 /* 8 px entre deux lignes : deux contrôles ne se touchent jamais (contrôle « controle-colle ») ; filet sous chacune */
@@ -1754,7 +1750,7 @@ label[for] { display: block; margin: 0 0 8px; }
   .rail-fiche .bouton { margin-top: 12px; font-size: 14px; }
   .sommaire-fiche { list-style: none; margin: 0 0 16px; padding: 0 0 0 12px; border-left: 1px solid var(--trait); }
   .sommaire-fiche li { margin: 0 0 8px; }
-  .rail-fiche .surtitre { margin-bottom: 8px; }
+  .rail-fiche h2 { margin: 0 0 8px; }
   .sommaire-fiche .lien { font-size: 14px; text-align: left; }
   #vue-fiches.large .lien.retour { display: inline-flex; margin-left: calc((100% - var(--largeur-lecture) - 300px) / 2); }
 }

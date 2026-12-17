@@ -642,7 +642,7 @@ const JEUX = [
           const bloc = el("div", "bloc-confiance");
           bloc.appendChild(el("p", "consigne", "À quel point êtes-vous sûr ?"));
           const rangee = el("div", "rangee-confiance");
-          const libelles = { 50: "50 % · au hasard", 70: "70 %", 90: "90 %", 99: "99 % · certain" };
+          const libelles = { 50: "50 % (au hasard)", 70: "70 %", 90: "90 %", 99: "99 % (certain)" };
           const boutons = NIVEAUX_CONFIANCE.map((niveau, k) => {
             const b = boutonChoix(libelles[niveau], k);
             b.classList.add("confiance");

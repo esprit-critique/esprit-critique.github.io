@@ -1274,7 +1274,7 @@ function carteProgressionAccueil() {
   const carte = el("article", "carte carte-progression-v2");
   const tete = el("div", "profil-grade");
   tete.append(...(grade.rang ? [insigne(grade.rang, 30)] : []), el("span", null, T(grade.nom)), el("span", "grand-nombre petit", String(m.globale)));
-  carte.append(el("p", "surtitre", "Votre maîtrise"), tete);
+  carte.append(el("h2", null, "Votre maîtrise"), tete);
   if (grade.suivant) carte.appendChild(graphiqueJauge(T("Vers « {0} »", T(grade.suivant[1])), etat.meilleure, grade.seuil, grade.suivant[0], T("Encore {0} points de maîtrise.", grade.suivant[0] - etat.meilleure)));
   const obj = el("div", "objectif-jour");
   obj.append(anneau(auj / objectif, 44, "anneau-objectif"), el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
@@ -1306,7 +1306,7 @@ function carteBilanSemaine() {
   const cette = somme(jour - 7, jour), avant = somme(jour - 14, jour - 7);
   const sur = lire("certitudes", {}).sur || [0, 0];
   const carte = el("article", "carte");
-  carte.append(el("p", "surtitre", "La semaine écoulée"),
+  carte.append(el("h2", null, "La semaine écoulée"),
     el("p", null, T("{0} points de lucidité ({1} la semaine d'avant).", cette, avant)),
     el("p", "source", sur[0] ? T("Quand vous êtes sûr, vous avez raison {0} fois sur 100 (depuis le début).", Math.round(100 * sur[1] / sur[0])) : T("Indiquez votre certitude au quiz pour suivre votre étalonnage.")));
   return carte;
@@ -1326,7 +1326,7 @@ function blocMaitriseJeu(id, avant) {
   const apres = m.jeux[id] ? m.jeux[id][1] : 0;
   const bloc = el("div", "maitrise-jeu");
   const ecart = apres - avant.jeu;
-  bloc.appendChild(el("p", null, T("Maîtrise de ce jeu : {0} ({1})", apres, (ecart >= 0 ? "+" : "") + ecart) + " · " + T("maîtrise globale : {0}", m.globale)));
+  bloc.appendChild(el("p", null, T("Maîtrise de ce jeu : {0} ({1})", apres, (ecart >= 0 ? "+" : "") + ecart) + " ; " + T("maîtrise globale : {0}", m.globale)));
   bloc.appendChild(graphiqueBarres(T("Maîtrise de ce jeu, avant et après la partie"), [[T("Avant"), avant.jeu], [T("Après"), apres]], 1000, [500, 750],
     ecart > 0 ? T("Cette partie a fait monter votre maîtrise de ce jeu de {0} points.", ecart) : ecart < 0 ? T("Cette partie a fait baisser votre maîtrise de ce jeu de {0} points.", -ecart) : T("Cette partie n'a pas changé votre maîtrise de ce jeu.")));
   const r = resultatAtelier(id);
@@ -1403,7 +1403,7 @@ function partagerFiche(type, fiche) {
     ctx.fillStyle = COULEURS[fiche.categorie]; ctx.font = policeTitre(44); ctx.textAlign = "right";
     ctx.fillText((type === "biais" ? "B " : "S ") + fiche.num, 984, 150);
     ctx.textAlign = "left"; ctx.font = "650 34px Newsreader, Georgia, serif";
-    ctx.fillText((TYPES[type].singulier + " · " + fiche.categorie).toUpperCase(), 96, 150);
+    ctx.fillText((TYPES[type].singulier + " — " + fiche.categorie).toUpperCase(), 96, 150);
     ctx.fillStyle = "#1c1b19"; ctx.font = policeTitre(96);
     let y = 300;
     lignesAJuster(ctx, fiche.nom, 888).forEach(l => { ctx.fillText(l, 96, y); y += 104; });
@@ -1854,7 +1854,6 @@ function carteBienvenue(demandee) {
   let ecran = 0;
   const dessiner = () => {
     carte.replaceChildren();
-    carte.appendChild(el("p", "surtitre", T("Bienvenue · {0} sur 4", ecran + 1)));
     // Ce qu'est le site, où trouver quoi, comment s'en servir, par où commencer
     if (ecran === 0) {
       carte.append(el("h2", null, "Ce qu'est Esprit critique"),
@@ -1918,7 +1917,7 @@ function carteBienvenue(demandee) {
     passer.type = "button";
     passer.addEventListener("click", terminer);
     nav.appendChild(passer);
-    carte.appendChild(nav);
+    carte.append(el("p", "source bienvenue-etape", T("Étape {0} sur 4", ecran + 1)), nav);
     carte.querySelector("h2").tabIndex = -1;
   };
   dessiner();
