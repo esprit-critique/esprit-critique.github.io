@@ -802,8 +802,7 @@ a.bouton, label.bouton, label[for].bouton { display: inline-flex; align-items: c
 /* Un lien posé à côté d'un bouton s'aligne sur son milieu, pas sur son haut */
 .actions .lien-signaler { align-self: center; }
 
-.grand-score { font-family: var(--titre); font-size: clamp(64px, 2vw + 56px, 80px); line-height: 1; margin: 8px 0 8px; animation: score 0.45s var(--courbe) both; }
-@keyframes score { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+.grand-score { font-family: var(--titre); font-size: clamp(64px, 2vw + 56px, 80px); line-height: 1; margin: 8px 0 8px; }
 
 .liste-simple { margin: 8px 0 0; padding-left: 20px; }
 .liste-simple li { margin-bottom: 4px; }
@@ -957,10 +956,6 @@ label[for] { display: block; margin: 0 0 8px; }
 .picto .fond { fill: color-mix(in srgb, var(--c-fort, var(--accent)) var(--part-fond, 22%), var(--carte)); stroke: none; }
 .picto .pointille { stroke-dasharray: 3 3; }
 .picto .ailette-picto { stroke: var(--c-fort, var(--accent)); }
-@media (hover: hover) {
-  .atelier .picto { transition: transform 0.25s ease; }
-  .atelier:hover .picto { transform: scale(1.07); }
-}
 
 .nav-atelier { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 /* Le titre de l'atelier suivant passe à la ligne plutôt que d'être tronqué */
@@ -1057,7 +1052,7 @@ label[for] { display: block; margin: 0 0 8px; }
   border-radius: var(--rayon);
 }
 .tirage-libelle { font-size: 14px; font-weight: 600; color: var(--c-texte, var(--accent)); }
-.tirage-nombre { font-family: var(--titre); font-size: 28px; font-weight: 500; animation: score 0.45s var(--courbe) both; }
+.tirage-nombre { font-family: var(--titre); font-size: 28px; font-weight: 500; }
 
 /* Frise chronologique */
 .frise { margin: 8px 0 8px; }
@@ -1647,8 +1642,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .salut-textes .page-titre { margin: 2px 0 0; }
 .salut-textes .salut-phrase { margin-bottom: 0; }
 .lien-avatar { display: block; justify-self: start; border-radius: 50%; }
-.lien-avatar .portrait { display: block; width: 88px; height: 88px; transition: transform var(--duree-courte) var(--courbe); }
-.lien-avatar:hover .portrait { transform: scale(1.04); }
+.lien-avatar .portrait { display: block; width: 88px; height: 88px; }
 /* Téléphone : avatar plus petit */
 @media (max-width: 759px) {
   .salut-accueil { column-gap: 12px; }
@@ -1723,7 +1717,8 @@ label[for] { display: block; margin: 0 0 8px; }
 .rail-fiche { display: none; }
 .barre-fiche { position: sticky; bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom) + 8px); z-index: 5; display: flex; gap: 8px;
   margin: 12px -4px 0; padding: 8px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); box-shadow: var(--ombre-2); }
-.barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Marges latérales de 6 px : « Fiche suivante » tient entière dans le tiers de la barre à 390 px */
+.barre-fiche > * { flex: 1 1 0; min-width: 0; padding-left: 6px; padding-right: 6px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* L'espace entre la barre et les onglets est couvert du fond de page : aucun texte n'y défile */
 .barre-fiche { box-shadow: var(--ombre-2), 0 12px 0 4px var(--fond); }
 @media (max-width: 359px) { .barre-fiche { flex-wrap: wrap; } .barre-fiche > :last-child { flex-basis: 100%; } }
@@ -2027,8 +2022,6 @@ label[for] { display: block; margin: 0 0 8px; }
 
 /* Portrait du profil : bouton qui ouvre la fiche à partager */
 .bouton-portrait { flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; line-height: 0; }
-.bouton-portrait .portrait { transition: transform var(--duree-courte) var(--courbe); }
-.bouton-portrait:hover .portrait { transform: scale(1.03); }
 
 /* Fiche à partager : boîte de dialogue native, sans marge intérieure (un clic sur la boîte elle-même est un clic sur le
    fond) ; un voile sans flou : la charte proscrit le verre dépoli */
@@ -2416,9 +2409,16 @@ html.sobre .pied::before { display: none; }
 /* Parcours en cours, au bas d'une fiche qui en est une étape (app.js) */
 .parcours-fiche:not(:empty) { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait-doux); }
 .parcours-fiche .source { margin: 0 0 8px; }
-/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : filet d'accent à gauche, la
-   couleur n'étant pas seule à le distinguer (le texte dit « Parcours ») */
-.bandeau-parcours { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-doux); border-radius: 6px; }
+/* Parcours en cours, en tête des fiches et des ateliers (parcours.js, bandeauParcours) : note marginale, une manicule
+   suspendue dans le retrait plutôt qu'une barre de couleur sur un bord (DESIGN.md « Cartes à jouer ») ; le texte dit
+   « Parcours », la main n'est qu'un repère */
+.bandeau-parcours { margin: 0 0 14px; }
+.bandeau-parcours, .devin-remarque { position: relative; padding-left: 1.6em; }
+/* Le retrait reste dans la boîte : à 390 px, la main ne sort pas de la carte. Texte de remplacement vide (« / "" ») :
+   décorative, elle n'est pas lue ; la première déclaration sert aux navigateurs qui ignorent cette syntaxe. Couleur
+   --discret, au contraste du texte secondaire (4,5:1 en clair comme en sombre). */
+.bandeau-parcours::before, .devin-remarque::before { content: "\261E"; content: "\261E" / ""; position: absolute; left: 0; top: 0;
+  font-size: 1.15em; line-height: 1.35; color: var(--discret); }
 .carte + .bandeau-parcours { margin: 14px 0 0; }
 .bandeau-parcours p { margin: 0; }
 .bandeau-parcours .bandeau-parcours-liens { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
@@ -2489,7 +2489,7 @@ html.sobre .pied::before { display: none; }
 .devin-grille .choix.ici { border: 2px solid var(--texte); }
 .devin-marque { font-size: 12px; color: var(--discret); min-height: 1.3em; }
 .devin-grille .ici .devin-marque { color: var(--texte); font-weight: 600; }
-.devin-remarque { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-doux); }
+.devin-remarque { margin: 12px 0 0; }   /* note marginale à manicule : voir .bandeau-parcours */
 /* Trace : une ligne par dizaine de coups (1 à 10, 11 à 20…), la précédente et la courante, en colonnes alignées */
 .devin-trace { display: grid; grid-template-columns: repeat(10, 24px); gap: 5px; margin: 14px 0 16px; }
 .devin-trace span { width: 24px; height: 24px; line-height: 22px; text-align: center; font-size: 12px;
