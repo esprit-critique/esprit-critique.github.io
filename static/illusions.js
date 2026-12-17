@@ -70,7 +70,9 @@ const ILLUSIONS_DU_JOUR = [
         const a = Math.PI * k / 24;
         // Rayons partant d'un petit cercle vide : pas de tache d'encre au centre
         const c = Math.cos(a), s = Math.sin(a) * 0.62;
-        g.append(illTrait(160 + 14 * c, 100 + 14 * s, 160 + 170 * c, 100 + 170 * s, { class: "ill-fin leurre" }), illTrait(160 - 14 * c, 100 - 14 * s, 160 - 170 * c, 100 - 170 * s, { class: "ill-fin leurre" }));
+        // Rayons arrêtés au bord du cadre (320 × 200) : à 170 de long, les plus horizontaux en débordaient
+        const r = Math.min(170, 158 / Math.abs(c || 1e-9), 98 / Math.abs(s || 1e-9));
+        g.append(illTrait(160 + 14 * c, 100 + 14 * s, 160 + r * c, 100 + r * s, { class: "ill-fin leurre" }), illTrait(160 - 14 * c, 100 - 14 * s, 160 - r * c, 100 - r * s, { class: "ill-fin leurre" }));
       }
       g.append(svg("line", { x1: 20, y1: 70, x2: 300, y2: 70, class: "ill-fort" }), svg("line", { x1: 20, y1: 130, x2: 300, y2: 130, class: "ill-fort" }));
     }

@@ -461,8 +461,8 @@ JEUX.push(
     titre: "Graphiques trompeurs",
     resume: "Axe tronqué, fenêtre choisie, double échelle, moyenne trompeuse… Huit graphiques à lire sans se faire piéger.",
     lancer(zone) {
-      // Niveau 3 : deux graphiques sur huit (2e et 6e) combinent deux procédés, à trouver tous les deux ; il n'en existe
-      // que deux, chacun une fois par partie, et leurs graphiques ne reviennent pas parmi les questions simples
+      // Niveau 3 : deux graphiques sur huit (2e et 6e) combinent deux procédés, à trouver tous les deux ; deux doubles
+      // tirés parmi trois, chacun une fois au plus par partie, et leurs graphiques ne reviennent pas parmi les questions simples
       const doubles = melanger(Object.keys(DOUBLES_PIEGES));
       deroulerNiveaux(zone, {
         id: "graphiques", n: 8, relancer: () => JEUX.find(j => j.id === "graphiques").lancer(zone),
@@ -945,7 +945,8 @@ const PROCEDES = ["Axe vertical qui ne commence pas à zéro", "Fenêtre de temp
 // Niveau 3 : graphiques qui cumulent deux procédés. Clé : identifiant du piège dont on reprend le graphique trompeur.
 const DOUBLES_PIEGES = {
   "fenetre": { justes: [0, 1], explication: "Le graphique ne montre que six années, choisies pour leur baisse, et son axe vertical commence bien au-dessus de zéro, ce qui amplifie encore la baisse." },
-  "double-axe": { justes: [2, 0], explication: "Chaque courbe a son propre axe, et celui de gauche commence à 880 : on peut ainsi faire se croiser n'importe quelles courbes. Sur une échelle commune partant de zéro, B reste autour de 5 % de A." }
+  "double-axe": { justes: [2, 0], explication: "Chaque courbe a son propre axe, et celui de gauche commence à 880 : on peut ainsi faire se croiser n'importe quelles courbes. Sur une échelle commune partant de zéro, B reste autour de 5 % de A." },
+  "cumul-double-axe": { justes: [3, 2], explication: "La courbe de l'application additionne les téléchargements depuis 2016 : elle monte forcément, même quand chaque année en compte moins. Et chaque courbe a son propre axe, si bien qu'on peut les faire se croiser où l'on veut. Année par année et sur une même échelle, le magazine se vend toujours bien davantage." }
 };
 
 // Niveau 3 : deux procédés à cocher parmi les cinq premiers
@@ -1133,6 +1134,40 @@ const PIEGES_GRAPHIQUES = [
         procedes: [2, 0],
         verite: "Sur une échelle commune, B reste très loin derrière A : les courbes ne se croisent jamais.",
         explication: "Avec deux axes verticaux, on peut faire se croiser n'importe quelles courbes en choisissant les bornes de chaque axe. Sur une échelle commune, B reste autour de 5 % de A."
+      };
+    }
+  },
+  // Audit des motifs du 16 décembre 2026 (n° 7) : les deux autres doubles du niveau 3 comptaient tous deux « axe qui ne
+  // commence pas à zéro » ; celui-ci n'en a pas (les deux axes partent de zéro), pour que le cocher d'office ne paie plus
+  {
+    id: "cumul-double-axe",
+    creer() {
+      // Ventes annuelles du magazine en baisse lente ; téléchargements annuels de l'application dix fois moindres et en
+      // baisse eux aussi. Leur cumul, sur son propre axe, finit au-dessus du magazine sans que rien n'ait été dépassé.
+      const mag = [], appli = [];
+      let m = entier(110, 130), t = entier(11, 14);
+      for (let k = 0; k < 10; k++) { mag.push(Math.round(m)); appli.push(Math.round(t)); m *= 0.94 + Math.random() * 0.02; t *= 0.92 + Math.random() * 0.04; }
+      const cumul = appli.map((x, k) => appli.slice(0, k + 1).reduce((s, y) => s + y, 0));
+      const L = Math.ceil(cumul[9] / 10) * 10 + 10, R = Math.ceil(mag[0] / 10) * 10 + 10;
+      const yA = v => 180 - 160 * v / L, yB = v => 180 - 160 * v / R;
+      return {
+        titre: "Ventes du magazine papier et téléchargements de son application (en milliers)",
+        trompeur: () => grapheCourbe([
+          { points: cumul.map((v, k) => [2016 + k, v]), echelle: yA },
+          { points: mag.map((v, k) => [2016 + k, v]), echelle: yB, classe: "courbe-b" }
+        ], 2016, 2025, 0, L, { etiquettesX: [2016, 2020, 2025], axeDroit: { bornes: [0, R] } }),
+        honnete: () => grapheCourbe([
+          { points: appli.map((v, k) => [2016 + k, v]) },
+          { points: mag.map((v, k) => [2016 + k, v]), classe: "courbe-b" }
+        ], 2016, 2025, 0, R, { etiquettesX: [2016, 2020, 2025] }),
+        legende: "Courbe pleine : téléchargements de l'application (axe de gauche). Courbe pointillée : ventes du magazine (axe de droite). Données fictives.",
+        question: "L'application a-t-elle dépassé le magazine ?",
+        options: ["Oui, depuis que les deux courbes se sont croisées", "Non : chaque année, le magazine se vend beaucoup plus", "Oui, et son avance se creuse un peu plus chaque année"],
+        juste: 1,
+        piege: "La courbe de l'application additionne les téléchargements depuis 2016, sur un axe qui n'est pas celui du magazine.",
+        procedes: [3, 2],
+        verite: "Année par année et sur une même échelle, l'application reste loin derrière le magazine, et ses téléchargements baissent.",
+        explication: T("La courbe de l'application cumule les téléchargements depuis 2016 : elle monte forcément, alors que chaque année en compte moins ({0} mille en 2016, {1} mille en 2025). Et chaque courbe a son propre axe : on peut les faire se croiser où l'on veut.", appli[0], appli[9])
       };
     }
   },
