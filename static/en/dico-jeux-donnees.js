@@ -27,7 +27,7 @@ EN_AJOUTER([
   ["Environ 73 % de l'humanité en 2025 : 3,1 milliards de personnes dans les pays à revenu intermédiaire supérieur (Chine, Brésil…) et 2,9 milliards dans les pays à revenu intermédiaire inférieur (Inde, Nigeria…), selon la classification de la Banque mondiale.", "About 73% of humanity in 2025: 3.1 billion people in upper-middle-income countries (China, Brazil…) and 2.9 billion in lower-middle-income countries (India, Nigeria…), according to the World Bank classification."],
   ["Dans le monde, quelle part des filles achève l'école primaire ?", "Worldwide, what share of girls complete primary school?"],
   ["88 % en 2024, contre 79 % en 2000. Dans les pays à faible revenu, le taux est nettement plus bas : environ deux filles sur trois.", "88% in 2024, against 79% in 2000. In low-income countries, the rate is markedly lower: about two girls in three."],
-  ["Dans le monde, les hommes de 30 ans ont passé en moyenne 10 ans à l'école. Et les femmes du même âge ?", "Worldwide, 30-year-old men have spent an average of 10 years in school. And women of the same age?"],
+  ["Dans le monde, les hommes de 25 à 34 ans ont passé en moyenne 10 ans à l'école. Et les femmes de 25 à 34 ans ?", "Worldwide, men aged 25 to 34 have spent an average of 10 years in school. And women aged 25 to 34?"],
   ["9 ans", "9 years"],
   ["6 ans", "6 years"],
   ["3 ans", "3 years"],
