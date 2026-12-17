@@ -52,6 +52,9 @@
   --police: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, Menlo, monospace;
   --hauteur-nav: 62px;
+  /* Papier millimétré du fond (DESIGN.md) : encre du texte, très diluée */
+  --grille-fine: rgba(28, 27, 25, 0.05);
+  --grille-forte: rgba(28, 27, 25, 0.09);
 }
 
 /* Mode sombre : gris neutres, comme le papier de laboratoire du mode clair.
@@ -77,6 +80,8 @@
     --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
   }
 }
 /* Mode sombre choisi à la main (bouton du pied de page) */
@@ -99,6 +104,8 @@
       --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
+    --grille-fine: rgba(228, 228, 224, 0.035);
+    --grille-forte: rgba(228, 228, 224, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -112,7 +119,19 @@ body {
   line-height: 1.55;
   background: var(--fond);
   color: var(--texte);
+  /* Papier millimétré : carreau de 8 px, trait marqué tous les 40 px, depuis le haut gauche de la page. Dégradés
+     CSS plutôt qu'une image : rien à charger, rien à autoriser dans la CSP */
+  background-image:
+    linear-gradient(to right, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-forte) 1px, transparent 1px),
+    linear-gradient(to right, var(--grille-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grille-fine) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
 }
+/* Aucun texte sur la grille : la colonne (en-tête, contenu, pied) est une feuille unie posée sur le cahier. Ses bords
+   tombent sur un trait marqué à 1 280 et 1 440 px ((1 280 − 1 120) / 2 = 80 = 2 × 40) */
+.conteneur { background: var(--fond); box-shadow: 0 0 0 1px var(--trait-doux); }
+@media print, (prefers-contrast: more), (forced-colors: active) { body { background-image: none; } .conteneur { box-shadow: none; } }
 
 /* Les contrôles de formulaire prennent la police et la couleur du texte : sans cela, en thème sombre, la saisie
    d'une zone de texte resterait noire sur fond sombre */
