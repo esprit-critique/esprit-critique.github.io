@@ -912,7 +912,8 @@ function salutation(nouveau) {
   // Un titre ne prend pas de point final (DESIGN.md, « Textes »)
   const titre = nom ? T("{0}, {1}", formule, nom) : formule;
   // Situation : du plus utile au plus général
-  const activite = lire("activite", []), avant = activite.filter(j => j < jour);
+  // Donnée locale modifiée à la main : une valeur qui n'est pas une liste ne doit pas bloquer l'accueil
+  const brute = lire("activite", []), activite = Array.isArray(brute) ? brute : [], avant = activite.filter(j => j < jour);
   const absence = avant.length ? jour - avant[avant.length - 1] : 0;
   const luc = (lire("lucidite", {}) || {}).jours || {};
   const aReviser = clesAReviser().length, serie = serieDeJours();
