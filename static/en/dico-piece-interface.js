@@ -59,6 +59,7 @@ EN_AJOUTER([
   ["Votre réponse, en %", "Your answer, in %"],
   ["Écrivez un nombre, par exemple −12 ou 35.", "Enter a number, for example −12 or 35."],
   ["La conclusion du dossier est :", "The conclusion of the file is:"],
+  ["L'affirmation la plus forte de l'étude (titre ou conclusion) est :", "The study's strongest claim (headline or conclusion) is:"],
   ["La conclusion de la pièce est :", "The item's conclusion is:"],
   ["Pièce {0} : {1}", "Item {0}: {1}"],
   ["D'après la pièce, {0} : quelle variation entre {1} et {2}, en pourcentage ?", "According to the item, by what percentage did {0} change between {1} and {2}?"],
