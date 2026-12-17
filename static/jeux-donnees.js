@@ -38,7 +38,8 @@ const MONDE = [
   { id: "filles", niveau: 2, question: "Dans le monde, quelle part des filles achève l'école primaire ?",
     options: ["41 %", "63 %", "88 %"], juste: 2,
     explication: "88 % en 2024, contre 79 % en 2000. Dans les pays à faible revenu, le taux est nettement plus bas : environ deux filles sur trois.", public: null },
-  { id: "scolarite", niveau: 2, question: "Dans le monde, les hommes de 30 ans ont passé en moyenne 10 ans à l'école. Et les femmes du même âge ?",
+  // Gapminder disait « 30 ans », milieu de la tranche 25-34 ans des données : la question donne la tranche de l'explication.
+  { id: "scolarite", niveau: 2, question: "Dans le monde, les hommes de 25 à 34 ans ont passé en moyenne 10 ans à l'école. Et les femmes de 25 à 34 ans ?",
     options: ["9 ans", "6 ans", "3 ans"], juste: 0,
     explication: "Environ 9 ans : 9,1 ans pour les femmes de 25 à 34 ans, contre 10,2 pour les hommes (estimations de l'Institute for Health Metrics and Evaluation, reprises par Gapminder en 2017). L'écart entre hommes et femmes s'est fortement réduit.", public: 20 },
   { id: "especes", niveau: 3, question: "En 1996, le tigre, le panda géant et le rhinocéros noir étaient classés parmi les espèces menacées. Combien de ces espèces sont aujourd'hui davantage menacées qu'en 1996 ?",

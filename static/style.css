@@ -380,7 +380,7 @@ main { min-height: 100svh; }
 }
 
 .page-intro { color: var(--discret); font-size: 15px; margin: 0 0 20px; }
-/* Pied-de-mouche du pied de page : ornement d'imprimerie, en retrait du texte */
+/* Séparateur du pied de page : le « donc » ∴ des logiciens, en retrait du texte */
 .pied-sep { color: var(--discret); }
 
 /* Étiquettes en casse normale : certaines viennent de textes en minuscules (« biais — Social ») */

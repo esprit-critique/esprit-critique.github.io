@@ -126,7 +126,7 @@ l'ouverture de l'accueil ; toucher l'un ou l'autre révèle les repères vertica
 - Libellés courts : « Chercher », pas « Chercher partout… ».
 - **Ponctuation française, pas de point médian** : « · » ne sépare pas des mots (« Question 3 / 10, niveau 2 »,
   « Changer d'avis : thèse 1 sur 3 », « 50 % (au hasard) ») ; virgule, deux-points, parenthèses ou phrase. Le
-  pied-de-mouche ¶ est le seul séparateur ornemental, réservé aux listes de liens du pied de page (`aria-hidden`) ;
+  signe « donc » des logiciens ∴ est le seul séparateur ornemental, réservé aux listes de liens du pied de page (`aria-hidden`) ;
   les titres d'onglet prennent un tiret demi-cadratin (« Biais – Esprit critique »).
 - **Pas de titre suivi d'une phrase grise qui l'explique** (motif typique des interfaces générées, retiré en décembre
   2026). **Pas de surtitre décoratif** au-dessus d'un titre (retiré en décembre 2026) : le nom d'une carte est son
