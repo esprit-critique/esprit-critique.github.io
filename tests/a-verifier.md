@@ -148,8 +148,9 @@ Trente paires ajoutées à `PAIRES_CELEBRES` (`depuis: 20778`), sources citées 
 - Source secondaire : **Itza (1697)** : Penn Museum, revue *Expedition* (« A Peninsula That May Have Been an Island ») ;
   source primaire à lire : G. D. Jones, *The Conquest of the Last Maya Kingdom*, Stanford University Press, 1998.
 - Source lue seulement par extraits de moteur de recherche (pages illisibles hors navigateur) : **Colisée (80)**
-  (colosseo.it, « Blood and the Arena »), **Nokia (1865)** (Nokia, formulaire 20-F), **vote des Turques (5 décembre
-  1934)** (comptes rendus de la Grande Assemblée nationale de Turquie). À relire sur la page elle-même.
+  (colosseo.it, « Blood and the Arena »). À relire sur la page elle-même. **Nokia (1865)** et **vote des Turques (5 décembre
+  1934)** : vérifiés le 17 décembre 2026 sur deux sources secondaires lues chacun (tests/propositions-a-verifier-17.md) ;
+  **Itza (1697)** : seconde source lue le même jour (Witschey, Encyclopedia of Latin American History and Culture).
 - Dates reprises d'`EVENEMENTS` sans nouvelle lecture : Oxford (1096), Hastings, Jeanne d'Arc, Constantinople, Principia,
   indépendance des États-Unis, montgolfière, Bastille, Jenner, mort de Napoléon, train Liverpool–Manchester (relu : 15
   septembre 1830), fax, Darwin, Suez, relativité, pénicilline, premier vote des Françaises, Gagarine, Star Wars,
@@ -163,6 +164,8 @@ récente, donc pas de question dans `MONDE` :
 - Jeunes ni en emploi, ni en études, ni en formation (SL.UEM.NEET.ZS) : aucune valeur mondiale publiée.
 - Population exposée aux particules fines au-delà de la recommandation de l'OMS (EN.ATM.PM25.MC.ZS) : dernière valeur
   mondiale de 2017, sur l'ancienne recommandation ; à reprendre sur le Global Health Observatory de l'OMS.
+  Le 17 décembre 2026 : aide-mémoire de l'OMS (24 octobre 2024) lu, « In 2019, 99% of the world's population » hors des
+  lignes directrices ; vérifiable, question non écrite (tests/propositions-a-verifier-17.md).
 - Morts sur la route après 2019 (SH.STA.TRAF.P5) : dernière valeur mondiale de 2019 ; la question `route` la compare
   aux homicides de la même année.
 
@@ -170,8 +173,8 @@ récente, donc pas de question dans `MONDE` :
 
 Voir `tests/propositions-etymologies.md`. À reprendre quand une source sérieuse devient lisible depuis l'environnement
 (Merriam-Webster, Britannica et les dictionnaires latins y sont bloqués ; revérifié le même jour).
-- S17 dilemme : le TLFi donne « gr. διλημμα » sans décomposition ; di- « deux » + lêmma « prémisse » n'est lu que sur
-  des sources non retenues (Wiktionnaire) ou bloquées (Dictionary.com, Etymonline). Manque une source sérieuse.
+- S17 dilemme : vérifié et affiché le 17 décembre 2026 (Académie française, 10e éd., et Larousse, Dictionnaire de la
+  philosophie ; tests/propositions-a-verifier-17.md).
 - S23 cum hoc ergo propter hoc, « avec ceci, donc à cause de ceci » : IEP (« Fallacies ») seulement, de nouveau lisible ;
   la SEP n'en parle pas. Manque une seconde source.
 - Sans aucune source : secundum quid (S27), cryptomnésie (B27), apophénie et paréidolie (B33), reductio ad Hitlerum (S3).
