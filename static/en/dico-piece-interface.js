@@ -121,6 +121,7 @@ EN_AJOUTER([
   ["Partager", "Share"],
   ["Revoir la contre-expertise", "Review the expert review"],
   ["Dossier : {0} et {1}", "File: {0} and {1}"],
+  ["environ {0} min", "about {0} min"],
   ["Un document fictif, le même pour tout le monde à ce niveau. Repérez ce qui trompe, ou déclarez qu'il n'y a rien à signaler. Une seule tentative par jour.", "A fictional document, the same for everyone at this level. Spot what misleads, or declare there is nothing to report. One attempt per day."],
   ["Examiner la pièce", "Examine the item"],
   ["Documents fictifs · repérer, nommer, chiffrer, conclure · partage par l'adresse", "Fictional documents · spot, name, quantify, conclude · share by address"],
