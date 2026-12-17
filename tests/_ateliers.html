@@ -794,7 +794,7 @@ f.onload = async () => {
     // ---------- L'ancre ----------
     await aller("chiffres/ancre");
     for (let k = 0; k < 8; k++) {
-      visibles("button.bouton.secondaire")[0].click();
+      visibles("button.choix")[0].click();
       await pause(10);
       remplir(visibles("input.champ")[0], String(100 + k));
       visibles("[data-valider]")[0].click();
