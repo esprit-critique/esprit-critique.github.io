@@ -425,7 +425,9 @@ function pieceRail(focus) {
     }
   } else if (e.etape === "conclure") {
     h = titre("Conclure");
-    corps.appendChild(el("p", null, p.feuilles ? "La conclusion du dossier est :" : "La conclusion de la pièce est :"));
+    // Au format étude, le piège peut tenir au titre (« nettement ») quand la zone « Conclusion » reste saine, ou
+    // l'inverse (conclusion étendue) : la question vise l'affirmation la plus forte des deux
+    corps.appendChild(el("p", null, p.feuilles ? "La conclusion du dossier est :" : p.format === "etude" ? "L'affirmation la plus forte de l'étude (titre ou conclusion) est :" : "La conclusion de la pièce est :"));
     const groupe = el("div", "pdj-options");
     PIECE_VERDICTS.forEach(([id, nom]) => {
       const b = el("button", "choix", nom);

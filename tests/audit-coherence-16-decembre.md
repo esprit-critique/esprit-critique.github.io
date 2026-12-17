@@ -29,12 +29,16 @@ réponse attendue et explication lus ensemble, en français et en anglais. Const
 
 ## À trancher par le propriétaire
 
-- [ ] 1. Pièce, « effet minuscule », verdict « contredite » : le titre (« améliore nettement ») est bien contredit par
+- [x] 1. Pièce, « effet minuscule », verdict « contredite » : le titre (« améliore nettement ») est bien contredit par
       l'écart de 0,1, mais la zone « Conclusion : … améliore … », saine, ne l'est pas ; or l'étape demande « La
       conclusion de la pièce est : ». Au format étude, le joueur lit naturellement la zone « Conclusion ». Trois pistes :
       (a) verdict « non établie » pour ce procédé ; (b) poser aussi « nettement » dans la zone conclusion (elle devient
       piégée) ; (c) au format étude, demander « L'affirmation du titre est : ». Recommandé : (c), qui vaut pour tous les
       procédés « contredite » de l'étude, ou (a) si l'on veut ne toucher qu'à ce procédé.
+      Tranché le 16 décembre : (c), adapté. Le titre d'une étude est le plus souvent neutre (« X et Y : les résultats
+      d'une étude ») et « conclusion étendue » piège la zone Conclusion, pas le titre : « L'affirmation du titre est : »
+      n'aurait pas de sens. La question devient « L'affirmation la plus forte de l'étude (titre ou conclusion) est : »
+      (format étude seul, aucun verdict changé).
 
 ## Sans défaut relevé
 
