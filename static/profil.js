@@ -751,6 +751,39 @@ const PHRASES_DU_JOUR = [
   "Le plus difficile à repérer, c'est le biais qu'on partage avec tout son entourage.",
   "Se tromper est humain. S'en rendre compte, c'est de l'entraînement."
 ];
+// Citations tirées avec les phrases du jour (même rotation) : datées (« depuis »), elles ne rebattent pas les jours déjà
+// passés. Texte relu sur la source primaire (tests/propositions-citations-accueil.md, contre-vérifié) ; aucune ne
+// reprend le quiz des citations (CITATIONS, jeux-donnees.js), pour ne pas en souffler les réponses
+const CITATIONS_ACCUEIL = [
+  // The Descent of Man (1871), introduction : « ignorance more frequently begets confidence than does knowledge »
+  { id: "darwin-assurance", depuis: 20805, auteur: "Charles Darwin", texte: "L'ignorance engendre plus souvent l'assurance que ne le fait le savoir." },
+  // Novum Organum (1620), livre I, aphorisme 49 : « quod enim mavult homo verum esse, id potius credit »
+  { id: "bacon-prefere", depuis: 20805, auteur: "Francis Bacon", texte: "Ce que l'homme préférerait voir vrai, il le croit plus volontiers." },
+  // Essais, III, 11, « Des boyteux » (exemplaire de Bordeaux), orthographe modernisée
+  { id: "montaigne-infaillibles", depuis: 20805, auteur: "Montaigne", texte: "On me fait haïr les choses vraisemblables quand on me les plante pour infaillibles." },
+  // Essais, I, 26, « De l'institution des enfants » : « Il n'y a que les fols certains et resolus »
+  { id: "montaigne-fous", depuis: 20805, auteur: "Montaigne", texte: "Il n'y a que les fous certains et résolus." },
+  // La Science et l'Hypothèse (1902), introduction
+  { id: "poincare-douter", depuis: 20805, auteur: "Henri Poincaré", texte: "Douter de tout ou tout croire, ce sont deux solutions également commodes, qui l'une et l'autre nous dispensent de réfléchir." },
+  // Pensées, fragment 10 (Brunschvicg), 737 (Lafuma)
+  { id: "pascal-persuade", depuis: 20805, auteur: "Blaise Pascal", texte: "On se persuade mieux, pour l'ordinaire, par les raisons qu'on a soi-même trouvées, que par celles qui sont venues dans l'esprit des autres." },
+  // Lettre à l'Assemblée générale de l'Église d'Écosse, Musselburgh, 3 août 1650 (lettre 129, Cromwell Association) :
+  // « I beseech you, in the bowels of Christ, think it possible you may be mistaken »
+  { id: "cromwell-tromper", depuis: 20805, auteur: "Oliver Cromwell", texte: "Je vous en conjure, par les entrailles du Christ : pensez qu'il est possible que vous vous trompiez." },
+  // « Biogenesis and Abiogenesis » (1870), Collected Essays, vol. VIII, p. 244
+  { id: "huxley-tragedie", depuis: 20805, auteur: "Thomas Henry Huxley", texte: "La grande tragédie de la science : une belle hypothèse tuée par un fait laid." },
+  // The Character of Physical Law (1965), chapitre 7, p. 156 : « It does not make any difference how beautiful your
+  // guess is. It does not make any difference how smart you are, who made the guess, or what his name is – if it
+  // disagrees with experiment it is wrong »
+  { id: "feynman-experience", depuis: 20805, auteur: "Richard Feynman", texte: "Peu importe que votre hypothèse soit belle, peu importe votre intelligence ou votre nom : si elle est contredite par l'expérience, elle est fausse." },
+  // « What is Science? » (1966), The Physics Teacher, 7(6), 1969, p. 313-320 : « Science is the belief in the ignorance
+  // of experts » (Feynman y invite les enseignants à douter des experts)
+  { id: "feynman-experts", depuis: 20805, auteur: "Richard Feynman", texte: "La science, c'est croire en l'ignorance des experts." },
+  // Introduction à l'étude de la médecine expérimentale (1865), Ire partie, chapitre II, § III
+  { id: "bernard-theorie", depuis: 20805, auteur: "Claude Bernard", texte: "Il faut modifier la théorie pour l'adapter à la nature, et non la nature pour l'adapter à la théorie." },
+  // Discours de la méthode (1637), IIe partie, premier des quatre préceptes (édition Adam et Tannery)
+  { id: "descartes-precepte", depuis: 20805, auteur: "René Descartes", texte: "Ne recevoir jamais aucune chose pour vraie que je ne la connusse évidemment être telle." }
+];
 // Premier passage : quelques accroches, une par jour, pour donner le ton dès l'arrivée
 const PHRASES_NOUVEAU = [
   "Ici, on apprend à se tromper moins, en commençant par se tromper un peu.",
@@ -822,7 +855,10 @@ function salutation(nouveau) {
   else if (serie >= 3 && serie % 7 === 0) phrase = T(varier(PHRASES_SERIE, 53), serie);
   else if (etape) phrase = T(varier(PHRASES_PARCOURS, 59), T(etape.parcours.titre));
   else if (moment === "nuit") phrase = T(varier(PHRASES_NUIT, 61));
-  else phrase = T(varier(PHRASES_DU_JOUR, 37));
+  else {
+    const p = varier([...PHRASES_DU_JOUR, ...CITATIONS_ACCUEIL], 37);
+    phrase = typeof p === "string" ? T(p) : T("« {0} » — {1}", T(p.texte), p.auteur);
+  }
   return { titre, phrase };
 }
 

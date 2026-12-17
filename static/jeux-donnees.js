@@ -38,7 +38,8 @@ const MONDE = [
   { id: "filles", niveau: 2, question: "Dans le monde, quelle part des filles achève l'école primaire ?",
     options: ["41 %", "63 %", "88 %"], juste: 2,
     explication: "88 % en 2024, contre 79 % en 2000. Dans les pays à faible revenu, le taux est nettement plus bas : environ deux filles sur trois.", public: null },
-  { id: "scolarite", niveau: 2, question: "Dans le monde, les hommes de 30 ans ont passé en moyenne 10 ans à l'école. Et les femmes du même âge ?",
+  // Gapminder disait « 30 ans », milieu de la tranche 25-34 ans des données : la question donne la tranche de l'explication.
+  { id: "scolarite", niveau: 2, question: "Dans le monde, les hommes de 25 à 34 ans ont passé en moyenne 10 ans à l'école. Et les femmes de 25 à 34 ans ?",
     options: ["9 ans", "6 ans", "3 ans"], juste: 0,
     explication: "Environ 9 ans : 9,1 ans pour les femmes de 25 à 34 ans, contre 10,2 pour les hommes (estimations de l'Institute for Health Metrics and Evaluation, reprises par Gapminder en 2017). L'écart entre hommes et femmes s'est fortement réduit.", public: 20 },
   { id: "especes", niveau: 3, question: "En 1996, le tigre, le panda géant et le rhinocéros noir étaient classés parmi les espèces menacées. Combien de ces espèces sont aujourd'hui davantage menacées qu'en 1996 ?",
@@ -1262,7 +1263,8 @@ const PAIRES_CELEBRES = [
   { a: "harvard", b: "galilee", depuis: 20778, note: "Harvard a été fondée en 1636 ; Galilée est mort plus de cinq ans plus tard, en janvier 1642." },
   // Natural History Museum de Londres : dernière observation fiable du dodo en 1662
   { a: "harvard", b: "dodo", depuis: 20778, note: "Harvard existait depuis 26 ans lors de la dernière observation confirmée d'un dodo, en 1662, à l'île Maurice." },
-  // Penn Museum, revue Expedition : les Itza du Petén résistent jusqu'en 1697 (G. D. Jones, « The Conquest of the Last Maya Kingdom »)
+  // Penn Museum, revue Expedition : les Itza du Petén résistent jusqu'en 1697 (G. D. Jones, « The Conquest of the Last Maya Kingdom ») ;
+  // W. R. T. Witschey, « Tayasal », Encyclopedia of Latin American History and Culture : conquête achevée le 13 mars 1697
   { a: "principia", b: "itza", depuis: 20778, note: "Les Itza, au Guatemala, ont résisté à la conquête espagnole jusqu'en 1697, dix ans après la publication des Principia de Newton." },
   // Musée Anna Göldi et Dictionnaire historique de la Suisse : exécution en 1782, réhabilitation par le parlement glaronais en 2008
   { a: "independance", b: "goldi", depuis: 20778, note: "Anna Göldi a été exécutée comme sorcière à Glaris, en Suisse, en 1782, six ans après la déclaration d'indépendance des États-Unis. Le parlement du canton l'a réhabilitée en 2008." },
@@ -1279,7 +1281,8 @@ const PAIRES_CELEBRES = [
   { a: "fax", b: "neptune", depuis: 20778, note: "Le principe du fax a été breveté en 1843, trois ans avant la découverte de Neptune." },
   // Musée de Néandertal (Mettmann) : ossements trouvés en août 1856
   { a: "neandertal", b: "darwin", depuis: 20778, note: "Les ossements de l'homme de Néandertal ont été trouvés en août 1856, trois ans avant la publication de « L'Origine des espèces »." },
-  // Nokia, rapport annuel (formulaire 20-F) : fabrique de pâte à papier fondée en 1865 par Fredrik Idestam
+  // Nokia, rapport annuel (formulaire 20-F) : fabrique de pâte à papier fondée en 1865 par Fredrik Idestam ; vérifié via
+  // thisisFINLAND (ministère finlandais des Affaires étrangères) et Science Museum Group (notice « Nokia AB »), lus
   { a: "nokia", b: "suez", depuis: 20778, note: "Nokia est née en 1865 comme fabrique de pâte à papier en Finlande, quatre ans avant l'ouverture du canal de Suez." },
   // Nintendo (nintendo.co.jp) : cartes hanafuda dès 1889 ; musée Van Gogh : mort en juillet 1890
   { a: "nintendo", b: "van-gogh", depuis: 20778, note: "Nintendo, qui fabriquait alors des cartes à jouer, a été fondée en 1889 ; Van Gogh est mort en juillet 1890." },
@@ -1289,7 +1292,8 @@ const PAIRES_CELEBRES = [
   { a: "relativite", b: "chine-empire", depuis: 20778, note: "La Chine avait encore un empereur quand Einstein a publié la relativité restreinte, en 1905 : le dernier a abdiqué en 1912." },
   // Famille royale britannique (royal.uk) : naissance le 21 avril 1926
   { a: "elizabeth", b: "penicilline", depuis: 20778, note: "Elizabeth II est née en avril 1926, deux ans avant la découverte de la pénicilline." },
-  // Grande Assemblée nationale de Turquie (tbmm.gov.tr) : droit de vote et d'éligibilité aux législatives le 5 décembre 1934
+  // Grande Assemblée nationale de Turquie (tbmm.gov.tr) : droit de vote et d'éligibilité aux législatives le 5 décembre 1934 ;
+  // vérifié via ONU Femmes (2016) et bianet (2022), qui citent la révision du 5 décembre 1934
   { a: "turquie", b: "vote-francaises", depuis: 20778, note: "Les Turques ont obtenu le droit de vote aux élections législatives le 5 décembre 1934, plus de dix ans avant le premier vote des Françaises." },
   // Musée national d'Australie : mort du dernier thylacine connu le 7 septembre 1936 ; NASA : Pluton découverte en 1930
   { a: "pluton", b: "thylacine", depuis: 20778, note: "Le dernier thylacine connu est mort au zoo de Hobart le 7 septembre 1936, six ans après la découverte de Pluton." },
