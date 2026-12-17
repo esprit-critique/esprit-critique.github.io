@@ -200,7 +200,7 @@ elle, les barres ne se lisent plus du tout, et le manque sauterait aux yeux. L'e
 - `cumul` : un total cumulé ne peut que monter ; les valeurs de chaque année, elles, baissent.
 - `pictogramme` : l'image grandit en largeur et en hauteur, et sa surface exagère le rapport des valeurs.
 - `axe-inverse` : l'axe est gradué de haut en bas ; ce qui semble monter descend.
-- `relatif-sans-absolu` : une baisse de moitié d'un risque minuscule reste minuscule ; l'écart réel est donné ailleurs.
+- `relatif-sans-absolu` : une baisse de moitié d'un risque minuscule reste minuscule ; seuls les nombres de cas, avec et sans, disent l'écart réel.
 - `pourcentage-sans-base` : un pourcentage spectaculaire calculé sur quelques unités ne dit presque rien.
 - `points-pourcentage` : passer de 10 % à 15 %, c'est 5 points de plus, mais une hausse de 50 %.
 - `moyenne-mediane` : quelques valeurs extrêmes tirent la moyenne ; le cas typique est la médiane, citée sur la pièce.
@@ -598,7 +598,7 @@ qui font foi. Les barres verticales des textes sont remplacées par « / » pour
 | Axe inversé | Inverted axis |
 | L'axe est gradué de haut en bas : ce qui semble monter descend. | The axis runs from top to bottom: what seems to rise is falling. |
 | Risque relatif sans le risque absolu | Relative risk without the absolute risk |
-| Une baisse de moitié d'un risque minuscule reste minuscule : l'écart réel est donné ailleurs. | Halving a tiny risk still leaves a tiny risk: the real difference is given elsewhere. |
+| Une baisse de moitié d'un risque minuscule reste minuscule : seuls les nombres de cas, avec et sans, disent l'écart réel. | Halving a tiny risk still leaves a tiny risk: only the numbers of cases, with and without, show the real difference. |
 | Pourcentage sur une base minuscule | Percentage of a tiny base |
 | Un pourcentage spectaculaire calculé sur quelques unités ne dit presque rien. | A spectacular percentage calculated on a handful of cases says almost nothing. |
 | Pour cent et points de pourcentage confondus | Percent and percentage points confused |

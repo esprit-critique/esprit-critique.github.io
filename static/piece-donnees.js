@@ -226,7 +226,7 @@ const PIECE_PROCEDES = {
   "relatif-sans-absolu": { nom: "Risque relatif sans le risque absolu", famille: "C", niveau: 2, effet: "aucun", fiche: "biais:cadrage", requiert: "risque",
     formats: { publicite: ["chiffre-cle", "petites-lignes"] }, voisins: ["pourcentage-sans-base", "points-pourcentage"], incompatibles: ["pourcentage-sans-base"],
     intensites: { forte: 0.1, moyenne: 0.5, faible: 1 },
-    trompe: "Une baisse de moitié d'un risque minuscule reste minuscule : l'écart réel est donné ailleurs." },
+    trompe: "Une baisse de moitié d'un risque minuscule reste minuscule : seuls les nombres de cas, avec et sans, disent l'écart réel." },
   "pourcentage-sans-base": { nom: "Pourcentage sur une base minuscule", famille: "C", niveau: 2, effet: "non-etablie", fiche: "biais:taille-echantillon", requiert: "debutant",
     formats: { publicite: ["chiffre-cle", "petites-lignes"], reseau: ["image-chiffre", "reponse"] }, voisins: ["relatif-sans-absolu", "petit-echantillon"], incompatibles: ["relatif-sans-absolu"],
     intensites: { forte: 5, moyenne: 10, faible: 20 },
