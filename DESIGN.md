@@ -41,6 +41,14 @@ dans `theme-color` (pages, générateur, `app.js`), le manifeste et les images d
 claire en sombre, où l'ombre ne se voit pas). Contraste : 4,5:1 pour le texte (3:1 en grands caractères), vérifié par
 le contrôle d'affichage (`contraste-faible`).
 
+**Papier millimétré** : le fond de la page (`body`) est un cahier d'expérience, en dégradés CSS (aucune image) :
+carreau de 8 px (`--grille-fine`), trait marqué tous les 40 px (`--grille-forte`), depuis le haut gauche de la page.
+Clair : encre du texte à 5 % et 9 % ; sombre : #e4e4e0 à 3,5 % et 7 %. La colonne `.conteneur` (en-tête, contenu,
+pied) est une feuille unie `--fond`, cernée d'un filet `--trait-doux` ; ses bords tombent sur un trait marqué à 1 280
+et 1 440 px. Règle : **aucun texte sur la grille** (tout élément hors de la feuille porte son propre fond uni). La
+grille ne se voit qu'à côté de la feuille (pas à 390 px, où la feuille prend toute la largeur) ; supprimée à
+l'impression, avec `prefers-contrast: more` et en `forced-colors: active`.
+
 - **Le spectre** : les 14 couleurs de catégorie (`donnees.js`), dans l'ordre des catégories, biais puis sophismes.
   Elles ne se côtoient que dans le codex ; partout ailleurs, une seule couleur de
   catégorie par carte.
