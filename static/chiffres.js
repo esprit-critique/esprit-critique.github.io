@@ -866,9 +866,10 @@ const JEUX = [
         roue.append(el("span", "tirage-libelle", "Nombre tiré au hasard"), el("span", "tirage-nombre", fr(t.ancre)));
         zone.appendChild(roue);
         zone.appendChild(el("p", "cas", T("{0} : plus ou moins de {1} ?", T(t.q.q), fr(t.ancre) + (t.q.unite ? " " + T(t.q.unite) : ""))));
-        const actions = el("div", "actions");
-        ["Moins", "Plus"].forEach(libelle => {
-          const b = el("button", "bouton secondaire", libelle);
+        const actions = el("div");
+        // Boutons de choix numérotés, comme les autres ateliers : touches 1 et 2
+        ["Moins", "Plus"].forEach((libelle, k) => {
+          const b = boutonChoix(libelle, k);
           b.addEventListener("click", () => {
             actions.remove();
             zone.appendChild(paragraphe("Votre estimation :"));
