@@ -154,7 +154,7 @@ f.onload = async () => {
     ok("accroches : les quatre familles parlent quand leurs données sont là", ["horloge", "heure", "confiance", "biais", "erreurs"].every(x => familles(plein).has(x)), JSON.stringify([...familles(plein)]));
     ok("accroches : heure exacte « 23 h 40 » un vendredi soir, première visite et jours actifs", plein.some(a => /23 h 40|23:40/.test(a.phrase)) && plein.some(a => /\b40 (jours|days)\b/.test(a.phrase)) && plein.some(a => /\b12 (jours|days)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
     ok("accroches : confiance (2 erreurs sûres la veille, 70 % quand sûr), Monty Hall, Imprévisible, ancrage, illusion, débats, notion ratée 4 fois",
-      plein.some(a => /\b2 (fois|times)\b/.test(a.phrase) && /sûr|sure/.test(a.phrase)) && plein.some(a => /70 ?%/.test(a.phrase)) && plein.some(a => /Monty Hall/.test(a.phrase))
+      plein.some(a => /\b2 (notions|concepts)\b/.test(a.phrase) && /sûr|sure/.test(a.phrase)) && plein.some(a => /70 ?%/.test(a.phrase)) && plein.some(a => /Monty Hall/.test(a.phrase))
       && plein.some(a => /98 ?%/.test(a.phrase)) && plein.some(a => a.cle.startsWith("L'ancrage vous a eu deux fois")) && plein.some(a => /\b8 ?%/.test(a.phrase))
       && plein.some(a => /\b3 sophism/.test(a.phrase)) && plein.some(a => /\b4 (fois|times)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
     ok("accroches : aucun gabarit non remplacé, aucun singulier mis au pluriel", plein.every(a => !/\{\d\}/.test(a.phrase) && !/\b1 (fois|notions|parties|jours|times|games|days|concepts)\b/.test(a.phrase)), plein.map(a => a.phrase).join(" | "));
@@ -162,6 +162,10 @@ f.onload = async () => {
       montyHall: { 3: { garder: [0, 2], changer: [0, 0] }, 10: { garder: [0, 0], changer: [0, 0] } }, imprevisible: [{ j: 999, v: Object.keys(ev("DEVIN_NIVEAUX"))[0], n: 19, k: 19 }],
       ancrages: [{ h: 2, b: 1 }, { h: 1, b: 2 }], illusions: [{ avant: 0.2, apres: 0.01 }], debats: [{ s: 4, det: 3, fa: 2, r: 4 }], memoire: { [fiches[0]]: { n: 3, j: 2 } } }, mardi);
     ok("accroches : sous les seuils (2 parties de Monty Hall, 19 coups, 1 ancrage, 1 % d'écart, 1 sophisme manqué, 1 erreur par notion), rien", sous.length === 0, sous.map(a => a.phrase).join(" | "));
+    ok("accroches : données locales malformées → l'accueil garde une phrase, sans erreur", (() => {
+      ["certitudes", "montyHall"].forEach((k, i) => w.localStorage.setItem(k, JSON.stringify([{ sur: 5 }, { 3: {}, 10: {} }][i])));
+      try { return !!ev("salutation")(false).phrase; } catch (e) { return false; } finally { ["certitudes", "montyHall"].forEach(k => w.localStorage.removeItem(k)); }
+    })());
     ok("accroches : la nuit, seul un fait d'heure peut remplacer la phrase de nuit", AF({ jour: 1000 }, new Date(2026, 11, 15, 1, 5)).every(a => a.famille === "horloge") && AF({ jour: 1000 }, new Date(2026, 11, 15, 1, 5)).some(a => /1 h 05|1:05/.test(a.phrase)));
 
     // ---------- Barème et seuils d'étalonnage ----------

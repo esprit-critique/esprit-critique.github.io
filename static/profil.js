@@ -852,19 +852,20 @@ function accrochesFactuelles(donnees, maintenant) {
   if (semaine === 1 && h >= 5 && h < 11) ajouter("heure", "Lundi matin, et vous commencez la semaine en vous méfiant de vous-même. Excellent début.");
   if ((semaine === 6 || semaine === 0) && h >= 5 && h < 22) ajouter("heure", "{0}, et vous choisissez l'esprit critique. Le week-end commence bien.", T(semaine === 6 ? "Samedi" : "Dimanche"));
   const activite = d.activite || [];
-  // activite est tronquée à 400 jours (app.js, noterActivite) : au-delà, son premier jour n'est plus la première visite
+  // activite ne garde que les jours joués, tronquée à 400 jours (app.js, noterActivite) : au-delà, son premier jour n'est plus la première visite
   const depuis = activite.length && activite.length < 400 ? d.jour - activite[0] : 0;
-  if (depuis >= 30) ajouter("heure", "Votre première visite remonte à {0} jours. Depuis, combien de vos certitudes ont tenu ?", depuis);
+  if (depuis >= 30) ajouter("heure", "Votre premier entraînement remonte à {0} jours. Depuis, combien de vos certitudes ont tenu ?", depuis);
   if (activite.length >= 10) ajouter("heure", "{0} jours d'entraînement au compteur. Vos biais commencent à vous trouver pénible.", activite.length);
   // b. Excès de confiance mesuré (noterCertitude, app.js)
   const sures = (d.erreursSures || []).filter(e => nomFiche(e.cle));
   const veille = activite.filter(j => j < d.jour).pop();
+  // Une entrée par notion (noterCertitude) : on compte des notions, pas des réponses
   const laVeille = sures.filter(e => e.j === veille).length;
-  if (laVeille >= 2) ajouter("confiance", "La dernière fois, vous étiez sûr de vous, et vous aviez tort {0} fois. On vérifie aujourd'hui ?", laVeille);
+  if (laVeille >= 2) ajouter("confiance", "La dernière fois, vous étiez sûr de vous, et vous vous êtes trompé sur {0} notions. On vérifie aujourd'hui ?", laVeille);
   const [nSur, jSur] = (d.certitudes || {}).sur || [0, 0];
   if (nSur >= 10 && jSur / nSur < 0.9) ajouter("confiance", "Quand vous êtes sûr de vous au quiz, vous avez raison {0} du temps. Sûr à 100 %, vraiment ?", pctDe(jSur / nSur));
   if (sures.length >= 3) ajouter("confiance", "{0} notions vous ont trompé alors que vous étiez sûr de vous. La certitude aussi, ça se vérifie.", sures.length);
-  if (sures.length) ajouter("confiance", "Dernière erreur commise en étant sûr : « {0} ». Elle attend sa revanche.", nomFiche(sures[sures.length - 1].cle));
+  if (sures.length) ajouter("confiance", "« {0} » : la dernière notion qui vous a eu alors que vous étiez sûr de vous.", nomFiche(sures[sures.length - 1].cle));
   // c. Ses propres biais pris sur le fait (mêmes calculs que le portrait, ateliers.js)
   const monty = d.montyHall;
   if (monty && monty[3] && monty[10]) {
@@ -879,7 +880,7 @@ function accrochesFactuelles(donnees, maintenant) {
   if (coups >= 20 && (devines - auHasard) / coups >= 0.05) ajouter("biais", "La machine a deviné {0} de vos coups. Vous êtes sûr d'être imprévisible ?", pctDe(devines / coups));
   const ancrages = (d.ancrages || []).filter(a => a.h > 0 && a.b > 0 && isFinite(a.h / a.b));
   const tires = ancrages.filter(a => a.h > a.b).length;   // estimation plus haute après le nombre élevé
-  if (tires === 2) ajouter("biais", "L'ancrage vous a eu deux fois. Jamais deux sans trois ?");
+  if (tires === 2 && tires > ancrages.length / 2) ajouter("biais", "L'ancrage vous a eu deux fois. Jamais deux sans trois ?");
   else if (tires >= 3) ajouter("biais", "Sur {0} parties de l'ancre, votre estimation a suivi le nombre tiré au hasard {1} fois. Vraiment sans effet, ce nombre ?", ancrages.length, tires);
   const illusions = d.illusions || [];
   const apres = illusions.length ? illusions.reduce((t, i) => t + i.apres, 0) / illusions.length : 0;
@@ -925,10 +926,12 @@ function salutation(nouveau) {
   else if (serie >= 3 && serie % 7 === 0) phrase = T(varier(PHRASES_SERIE, 53), serie);
   else if (etape) phrase = T(varier(PHRASES_PARCOURS, 59), T(etape.parcours.titre));
   else {
-    const accroches = accrochesFactuelles({ jour, activite, memoire: lire("memoire", {}), certitudes: lire("certitudes", {}),
+    let accroches;
+    // Données locales malformées (import, ancienne version) : pas d'accroche plutôt qu'un accueil cassé
+    try { accroches = accrochesFactuelles({ jour, activite, memoire: lire("memoire", {}), certitudes: lire("certitudes", {}),
       erreursSures: lire("erreursSures", []), montyHall: lire("montyHall", null), imprevisible: lire("imprevisible", []),
       ancrages: lire("ancrages", []), illusions: lire("illusions", []), debats: lire("debats", []) }, maintenant)
-      .filter(a => moment !== "nuit" || a.famille === "horloge");
+      .filter(a => moment !== "nuit" || a.famille === "horloge"); } catch (e) { accroches = []; }
     // Un jour sur deux, un fait sur le joueur ; l'autre, les phrases habituelles (la nuit : un fait d'heure seulement)
     const choisie = accroches.length && jour % 2 ? accroches.find(a => a.cle === varier(accroches.map(x => x.cle), 71)) : null;
     if (choisie) phrase = choisie.phrase;
