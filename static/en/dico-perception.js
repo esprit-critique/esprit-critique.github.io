@@ -137,7 +137,7 @@ EN_AJOUTER([
   ["Ponzo (rails)", "Ponzo (rails)"],
   ["l'illusion dite de Ponzo", "the so-called Ponzo illusion"],
   ["Réglez le trait du bas pour qu'il paraisse exactement aussi long que celui du haut.", "Adjust the bottom line so that it looks exactly as long as the top one."],
-  ["Deux traits de même longueur, placés entre deux lignes qui se rapprochent comme des rails vus au loin : celui qui est près du point de rencontre paraît plus long. C'est l'illusion dite de Ponzo.", "Two lines of the same length, placed between two lines that converge like railway tracks seen in the distance: the one nearer the meeting point looks longer. This is the so-called Ponzo illusion."],
+  ["Deux traits de même longueur, placés entre deux lignes qui se rapprochent comme des rails vus au loin : celui qui est près du point de rencontre paraît plus long. C'est l'illusion dite de Ponzo. Elle porte le nom de Mario Ponzo, qui s'en servit en 1912 pour étudier pourquoi la Lune et le Soleil paraissent plus grands à l'horizon.", "Two lines of the same length, placed between two lines that converge like railway tracks seen in the distance: the one nearer the meeting point looks longer. This is the so-called Ponzo illusion. It is named after Mario Ponzo, who used it in 1912 to study why the Moon and the Sun look larger on the horizon."],
   ["Delbœuf (anneau)", "Delbœuf (ring)"],
   ["Delbœuf (1865)", "Delbœuf (1865)"],
   ["Réglez le disque de droite pour qu'il paraisse exactement de la même taille que celui de gauche, entouré d'un anneau.", "Adjust the disc on the right so that it looks exactly the same size as the one on the left, surrounded by a ring."],

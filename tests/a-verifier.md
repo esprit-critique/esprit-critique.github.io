@@ -29,6 +29,11 @@ Nouvel essai le 19 novembre 2026 : archive.org n'a, des *Archives italiennes de 
 68-69 datés d'après 1910, et des numérisations Google du XIXe siècle (deux parcourues, sans Ponzo) ; tome 58 toujours
 introuvable. Pistes restantes : HathiTrust, Biodiversity Heritage Library, Gallica. Essayées le 15 décembre 2026 : les trois
 refusent la lecture automatique (403) ; à consulter à la main.
+Le 18 décembre 2026 (tests/propositions-a-verifier-18.md) : l'usage de 1912 pour la grandeur des astres à l'horizon est
+établi par deux articles revus concordants (Bertamini 2023, PMC10607661 ; Mruczek et al. 2022, PMC9519898), qui citent
+Ponzo, Arch. ital. biol., 58, 327-329 ; ajouté à l'explication de la figure réglable (static/perception.js) selon la règle
+des deux sources secondaires. L'article de 1912 reste non lu : à lire à la main pour confirmer. Que Ponzo ne l'ait pas
+découverte repose sur Bertamini seul : non affiché.
 
 ## Synchronisation : textes à relire avant d'activer SYNCHRO_URL (refonte, lot 6, 11 novembre 2026)
 
@@ -126,8 +131,9 @@ la page Springer : inclure des détails séduisants peut gêner l'apprentissage 
 n'est affiché), Gollwitzer et Sheeran 2006 (résumé sur Semantic Scholar, copie libre sur KOPS, Constance : 94 tests,
 d = 0,65) et Sheeran, Listrom et Gollwitzer 2024 (résumé sur Semantic Scholar et OpenAlex : 642 tests,
 0,27 ≤ d ≤ 0,66). Les tailles d'effet ne sont pas affichées, seulement le nombre de tests.
-Reste non lu : Hanus et Fox 2015 (ScienceDirect, ResearchGate et les catalogues qui reprennent le résumé refusent la
-lecture automatique, 403 ; Crossref, OpenAlex et Semantic Scholar n'ont pas le résumé) : non cité.
+Hanus et Fox 2015 : intégré le 18 décembre 2026, sans chiffre et en disant le résultat discuté, vérifié via Balci et
+al. (2022) et Nadi-Ravandi et Batooli (2022) (tests/propositions-a-verifier-18.md). Résumé de l'éditeur et corrigendum de
+2018 (doi:10.1016/j.compedu.2018.09.019) toujours non lus.
 - Leroy (2009), « Why is it so hard to do my work? The challenge of attention residue… », *Organizational Behavior
   and Human Decision Processes*, 109(2), 168-181 : le résidu d'attention d'une tâche inachevée.
 - Hanus et Fox (2015), *Computers & Education*, 80, 152-161 : badges et classement en cours.
@@ -147,8 +153,8 @@ Trente paires ajoutées à `PAIRES_CELEBRES` (`depuis: 20778`), sources citées 
   Aînés selon la Plateforme ouverte du patrimoine, 1815 selon le Musée des arts décoratifs ; Waterloo est en 1815.
 - Source secondaire : **Itza (1697)** : Penn Museum, revue *Expedition* (« A Peninsula That May Have Been an Island ») ;
   source primaire à lire : G. D. Jones, *The Conquest of the Last Maya Kingdom*, Stanford University Press, 1998.
-- Source lue seulement par extraits de moteur de recherche (pages illisibles hors navigateur) : **Colisée (80)**
-  (colosseo.it, « Blood and the Arena »). À relire sur la page elle-même. **Nokia (1865)** et **vote des Turques (5 décembre
+- **Colisée (80)** : lu sur la page elle-même (colosseo.it) et concordant avec Dion Cassius, le 18 décembre 2026
+  (tests/propositions-a-verifier-18.md). **Nokia (1865)** et **vote des Turques (5 décembre
   1934)** : vérifiés le 17 décembre 2026 sur deux sources secondaires lues chacun (tests/propositions-a-verifier-17.md) ;
   **Itza (1697)** : seconde source lue le même jour (Witschey, Encyclopedia of Latin American History and Culture).
 - Dates reprises d'`EVENEMENTS` sans nouvelle lecture : Oxford (1096), Hastings, Jeanne d'Arc, Constantinople, Principia,
@@ -175,9 +181,9 @@ Voir `tests/propositions-etymologies.md`. À reprendre quand une source sérieus
 (Merriam-Webster, Britannica et les dictionnaires latins y sont bloqués ; revérifié le même jour).
 - S17 dilemme : vérifié et affiché le 17 décembre 2026 (Académie française, 10e éd., et Larousse, Dictionnaire de la
   philosophie ; tests/propositions-a-verifier-17.md).
-- S23 cum hoc ergo propter hoc, « avec ceci, donc à cause de ceci » : IEP (« Fallacies ») seulement, de nouveau lisible ;
-  la SEP n'en parle pas. Manque une seconde source.
-- Sans aucune source : secundum quid (S27), cryptomnésie (B27), apophénie et paréidolie (B33), reductio ad Hitlerum (S3).
+- S23 cum hoc ergo propter hoc, S3 reductio ad Hitlerum (Strauss, 1953, lu) et paréidolie (B33, eidôlon seulement) :
+  vérifiés et affichés le 18 décembre 2026 (tests/propositions-a-verifier-18.md).
+- Sans aucune source : secundum quid (S27), cryptomnésie (B27), apophénie (B33) ; préfixe para- de paréidolie.
 
 ## Atelier « Imprévisible ? » : sources non lues (3 décembre 2026, non affichées)
 
@@ -190,6 +196,11 @@ Rien n'en est affiché ; l'atelier s'en passe.
   évitement des cases des bouts parmi quatre cases en ligne, non vu dans une source lue (les extraits disent seulement
   que la case centrale distinctive est la plus choisie). À lire : le chapitre, ou Crawford et Iriberri, *American
   Economic Review*, 2007.
+  Le 18 décembre 2026 (tests/propositions-a-verifier-18.md) : l'évitement des bouts est de Christenfeld (1995), non lu ;
+  texte corrigé et validé, prêt si un atelier en veut un (aucun ne l'attend : non affiché) : « Dans les cases A, B, A, A,
+  cacheurs et chercheurs choisissent le A du milieu plus d'une fois sur quatre, plus souvent que le hasard, et les
+  chercheurs plus encore (Rubinstein, Tversky et Heller, 1996). » Vérifié via Crawford (2018) et Hargreaves Heap et al.
+  (2014), qui citent RTH.
 - Monte-Carlo, 18 août 1913 (le noir sort 26 fois de suite à la roulette) : retiré le 6 décembre 2026 de la fiche
   `erreur-du-joueur` et du problème `monte-carlo` (static/experiences.js). Aucune source de 1913 trouvée ; tout remonte
   à Huff et Geis, How to Take a Chance (1959), non lu (tests/propositions-sources-cas-1.md). À lire : ce livre, ou la

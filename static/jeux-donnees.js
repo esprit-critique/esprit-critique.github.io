@@ -1251,7 +1251,8 @@ const PAIRES_CELEBRES = [
   // Chaque date nouvelle a été lue sur la source citée en commentaire.
   // Ministère de la Culture, archeologie.culture.gouv.fr/chauvet et /lascaux : « il y a 36 000 ans », « il y a 21 000 ans »
   { a: "chauvet", b: "lascaux", depuis: 20778, note: "Les peintures de la grotte Chauvet datent d'il y a environ 36 000 ans, celles de Lascaux d'il y a environ 21 000 ans : Chauvet, découverte en 1994, est bien plus ancienne que Lascaux, découverte en 1940." },
-  // Parc archéologique du Colisée (colosseo.it) : jeux inauguraux de Titus de juin à septembre 80 ; Pompéi : 79
+  // Parc archéologique du Colisée (colosseo.it, lu sur la page le 18 décembre 2026, concorde avec Dion Cassius, LXVI,
+  // 24-26) : jeux inauguraux de Titus de juin à septembre 80 ; Pompéi : 79
   { a: "pompei", b: "colisee", depuis: 20778, note: "Le Colisée a été inauguré par l'empereur Titus en 80, l'année qui a suivi l'éruption du Vésuve qui a enseveli Pompéi." },
   // Kuitems et al., Nature, 2021, « Evidence for European presence in the Americas in AD 1021 » ; université de Groningue
   { a: "vikings", b: "hastings", depuis: 20778, note: "Des bois coupés par des Vikings à Terre-Neuve ont été datés de l'an 1021 (Nature, 2021) : 45 ans avant la bataille d'Hastings, et près de cinq siècles avant Colomb." },
