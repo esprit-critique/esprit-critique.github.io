@@ -303,7 +303,13 @@ function afficherAccueilSobre(zone) {
   const q = situationDuJour(), memo = lire("jour", null);
   const dejaRepondu = memo && memo.jour === aujourdHui() ? q.options.find(o => o.id === memo.choix) : null;
   const nonLue = [...INDEX.entries()].find(([cle]) => !(lire("fichesLues", []) || []).includes(cle));
-  if (dues) {
+  const pj = lire("activite", []).length ? parcoursJourEtat() : null;
+  if (pj && !parcoursJourFini(pj)) {
+    // Mode sobre : la prochaine étape du parcours du jour est l'unique action (sans liste ni points)
+    const e = pj.e[pj.en];
+    carte.append(el("h2", null, parcoursJourTitre(e)), el("p", "source", parcoursJourRaison(e)));
+    carte.appendChild(lienVers("#parcours/jour", T("Continuer : étape {0} sur {1}", pj.en + 1, pj.e.length), "bouton"));
+  } else if (dues) {
     carte.append(el("h2", null, T("{0} à revoir", pluriel(dues, "notion"))),
       el("p", "source", T("Une séance courte : les révisions dues, puis des notions proches mélangées ; {0} questions au plus, et vous pouvez vous arrêter à tout moment.", TAILLE_SEANCE)));
     const b = el("button", "bouton", "Commencer");
@@ -1268,11 +1274,8 @@ function afficherAccueil() {
   // Nouveau venu : l'action principale tout de suite, au-dessus de la présentation (elle n'apparaissait qu'à son
   // 4e écran). Même effet que le bouton de la présentation : le parcours devient actif, la présentation est close
   if (nouveau) {
-    const commencer = lienVers("#parcours/premiers-pas", T("Commencer : {0}", T("Premiers pas")), "bouton");
-    commencer.addEventListener("click", () => {
-      ecrire("parcours", { ...lire("parcours", {}), actif: "premiers-pas" });
-      ecrire("profil", { ...(lire("profil", {}) || {}), accueilFait: true });
-    });
+    const commencer = lienVers("#parcours/jour", T("Commencer : découverte, jour {0}", 1), "bouton");
+    commencer.addEventListener("click", () => { ecrire("profil", { ...(lire("profil", {}) || {}), accueilFait: true }); });
     appel.append(commencer, lienVers("#quiz", "Plutôt le quiz", "bouton secondaire"));
     tete.appendChild(appel);
   }
@@ -1281,14 +1284,13 @@ function afficherAccueil() {
   // Les cinq premiers jours d'activité, un bouton pour revoir la présentation ; ensuite, elle reste dans le guide
   else if (lire("activite", []).length < 5) tete.appendChild(lienVers("#accueil/presentation", "Présenter le site", "bouton secondaire presenter-site"));
   const nbAReviser = clesAReviser().length;
-  const etape = prochaineEtape();
+  // Le parcours du jour (dans « Le programme du jour », plus bas) a pris la place de l'action du parcours thématique
+  // et du bouton « Suivre un parcours » ; sa prochaine étape thématique entre dans le plan (créneau « Découvrir »)
   if (nouveau) { /* appel déjà posé, au-dessus de la présentation */ }
-  else if (etape) appel.appendChild(lienVers(etape.adresse, T("Votre parcours, « {0} » : {1}", T(etape.parcours.titre), etape.texte), "bouton"));
   else appel.appendChild(nbAReviser
     ? lienVers("#quiz/reviser", T("Réviser les notions dues ({0})", nbAReviser), "bouton")
     : lienVers("#quiz", libelleEntreeQuiz(), "bouton"));
   if (!nouveau) appel.appendChild(lienVers("#" + (lire("typeFiches", "biais") === "sophismes" ? "sophismes" : "biais"), T("Parcourir les {0} fiches", BIAIS.length + SOPHISMES.length), "bouton secondaire"));
-  if (!nouveau && !etape) appel.appendChild(lienVers("#parcours", T("Suivre un parcours"), "bouton secondaire"));
   if (!nouveau) tete.appendChild(appel);
   zone.appendChild(tete);
 
@@ -1476,6 +1478,9 @@ function programmeDuJour(cartes) {
     liste.appendChild(b);
   });
   bloc.appendChild(liste);
+  // Le parcours du jour, fondu dans le même bloc (décision du propriétaire : un seul « programme du jour ») ; un
+  // nouveau venu ne voit la liste qu'après sa première activité (accueil allégé)
+  if (lire("activite", []).length) bloc.appendChild(parcoursJourAccueil());
   return bloc;
 }
 
@@ -1977,6 +1982,9 @@ function afficherFiche(type, fiche) {
   // semblait ignorée (la lecture ne compte qu'après un temps minimal) et rien sur la fiche ne menait à la suite du parcours
   const parcoursFiche = el("div", "parcours-fiche");
   const majParcoursFiche = () => {
+    // Fiche étape du parcours du jour : le même bandeau au pied (la suite après la lecture), et rien qui mène ailleurs
+    const pj = typeof bandeauParcoursJour === "function" ? bandeauParcoursJour("#" + type + "/" + fiche.id) : null;
+    if (pj) { parcoursFiche.replaceChildren(pj); return; }
     const d = typeof donneesParcours === "function" ? donneesParcours() : null;
     const p = d && PARCOURS.find(x => x.id === d.parcours.actif && x.etapes.includes("f:" + cle));
     if (!p) { parcoursFiche.replaceChildren(); return; }
@@ -2021,7 +2029,8 @@ function afficherFiche(type, fiche) {
     if (champ) champ.focus({ preventScroll: true });
   });
   barre.append(acquise, repere);
-  if (suivante) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante"), "bouton"));
+  // Pas de « Fiche suivante » sur une fiche étape du parcours du jour : la suite est celle du parcours
+  if (suivante && !(typeof bandeauParcoursJour === "function" && bandeauParcoursJour("#" + type + "/" + fiche.id))) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante"), "bouton"));
   colonne.appendChild(barre);
 
   ecrire("derniereFiche", cle);
@@ -2185,9 +2194,11 @@ function sauverQuizEnCours() {
 // Rend vrai si une série du jour a été retrouvée ; une série illisible (fiche disparue…) est oubliée
 function reprendreQuizEnCours() {
   const s = lire("quizEnCours", null);
-  if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono" && m !== "meme" && m !== "inverse"))) { effacer("quizEnCours"); return false; }
+  if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || s.mode === "jour" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono" && m !== "meme" && m !== "inverse"))) { effacer("quizEnCours"); return false; }
   // Seulement la série du mode affiché (une séance n'est jamais écrite dans modeQuiz : elle se reprend telle quelle)
-  if (s.mode !== quiz.mode && s.mode !== "seance") return false;
+  if (s.mode !== quiz.mode && s.mode !== "seance" && s.mode !== "jour") return false;
+  // Série du parcours du jour : seulement s'il a été lancé depuis le parcours (parcours.js), pas depuis l'onglet Quiz
+  if (s.mode === "jour" && parcoursJourQuiz() < 0) return false;
   const serie = (s.q || []).map(e => {
     const r = INDEX.get(e.f), options = (e.o || []).map(k => INDEX.get(k));
     if (!r || !options.length || options.some(x => !x)) return null;
@@ -2253,6 +2264,14 @@ function nouvelleSerie() {
     quiz.index = 0;
     quiz.bonnes = 0;
     return;
+  }
+  // Parcours du jour (parcours.js) : la série de l'étape en cours ; sans étape de quiz, retour au mode choisi
+  if (quiz.mode === "jour") {
+    quiz.serie = serieParcoursJour();
+    quiz.index = 0;
+    quiz.bonnes = 0;
+    if (quiz.serie.length) return;
+    quiz.mode = lire("modeQuiz", "tout");
   }
   if (quiz.mode === "inverse") {
     quiz.serie = serieInverse();
@@ -2484,6 +2503,7 @@ function afficherBilan(zone) {
     quiz.pointsGagnes = gagner("quiz", totalSerie(quiz.points || []), String(Date.now()));
   }
   if (quiz.mode === "seance") { bilanSeance(zone); return; }
+  if (quiz.mode === "jour") { bilanQuizJour(zone); return; }
   const ratees = quiz.serie.filter(q => q.paire || q.inverse ? q.reponse !== reponseAttendue(q) : !q.saine && q.reponse !== q.fiche && !(defendableDe(q) && q.reponse === defendableDe(q).fiche));
   const faussesAlertes = quiz.serie.filter(q => q.saine && q.reponse !== reponseAttendue(q));
   const records = lire("records", {});
@@ -2727,6 +2747,8 @@ function afficherPage() {
     // Une séance (mode sobre) ne se relance pas depuis l'onglet Quiz : finie, ou mode sobre quitté, on revient au mode
     // choisi par l'utilisateur (« seance » n'est jamais écrit dans modeQuiz)
     if (quiz.mode === "seance" && (quiz.index >= quiz.serie.length || !modeSobre())) { quiz.mode = lire("modeQuiz", "tout"); quiz.serie = []; }
+    // Série du parcours du jour finie : l'onglet Quiz revient au mode choisi (« jour » n'est jamais écrit dans modeQuiz)
+    if (quiz.mode === "jour" && quiz.index >= quiz.serie.length && quiz.serie.length) { quiz.mode = lire("modeQuiz", "tout"); quiz.serie = []; }
     // Nouvelle série si aucune n'est en cours, ou si la précédente est terminée
     // Après un rechargement, la série du jour laissée en cours est reprise (reprendreQuizEnCours)
     if ((quiz.serie.length === 0 && !reprendreQuizEnCours()) || (precedent.vue !== "quiz" && quiz.index >= quiz.serie.length)) nouvelleSerie();
@@ -2786,6 +2808,7 @@ function afficherPage() {
   rechercheEnFiches = dansFiches;
 
   document.title = (titre ? T(titre) + " – " : "") + "Esprit critique";
+  parcoursJourChrome("#" + adresse);   // barre du parcours du jour à la place de l'en-tête, sur ses pages
   const autreVue = precedent.vue !== null && (precedent.vue !== vue || precedent.id !== id);
   precedent = { vue, id, titre };
   // Retour arrière (ou avant) vers une page déjà vue : la position notée dans son entrée d'historique (noterPosition).
