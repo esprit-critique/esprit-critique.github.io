@@ -107,6 +107,15 @@ d'avis » (réviser sa position face à un bon argument) ; « Vu ailleurs » et 
       tout. Puis, le 11 décembre (décision du matin) : les 40 dernières (lots 3 et 4, contre-vérifiés : 11 validées,
       29 corrigées) ; les 90 fiches ont leur situation saine.
 
+## Priorité du 18 décembre 2026 : parcours du jour
+
+- [ ] Parcours du jour adaptatif, fondu dans « Le programme du jour » de l'accueil : cahier des charges et décisions
+      du propriétaire dans tests/parcours-jour-cahier.md. En lots : moteur pur et banc Node d'abord (avec l'aperçu
+      tests/parcours-jour-apercu.md à faire relire), puis clé et sauvegarde, puis interface.
+- [ ] Pièce du jour : dire pourquoi le procédé trompe quand on le trouve (demande du 18 décembre 2026).
+- [ ] Accroches factuelles : duels, fourchettes, hasard écrit, vigilance, réponses de « Pensée ».
+- [ ] Faits de tests/a-verifier.md : nouvelle recherche, vérification indépendante.
+
 ## Hors code
 
 - [x] Relecture scientifique : faite par le propriétaire (7 décembre 2026).
