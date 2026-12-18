@@ -24,7 +24,8 @@ Non retenue pour l'illusion du jour : l'article de Mario Ponzo de 1911 souvent c
 en 1912 pour expliquer l'illusion de la Lune : « Rapports entre quelques illusions visuelles de contraste angulaire et
 l'appréciation de grandeur des astres à l'horizon », Archives italiennes de biologie, 58, 1912, non trouvé en ligne le
 18 novembre 2026). La piste Bertamini et Wade (2023, *Perception*) ne convient pas : elle traduit un autre article de
-Ponzo (1928, sur la numérosité). À ajouter seulement avec l'article de 1912 lu.
+Ponzo (1928, sur la numérosité). À ajouter seulement avec l'article de 1912 lu. 18 décembre 2026 : archive.org n'a aucun tome de 1912-1913 (années 1882-1905 puis 1957-1985) ; la mention
+actuelle reste fondée sur deux sources secondaires concordantes.
 Nouvel essai le 19 novembre 2026 : archive.org n'a, des *Archives italiennes de biologie*, que les tomes 60, 62 et
 68-69 datés d'après 1910, et des numérisations Google du XIXe siècle (deux parcourues, sans Ponzo) ; tome 58 toujours
 introuvable. Pistes restantes : HathiTrust, Biodiversity Heritage Library, Gallica. Essayées le 15 décembre 2026 : les trois

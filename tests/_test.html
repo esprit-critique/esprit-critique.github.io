@@ -633,6 +633,7 @@ f.onload = async () => {
       ok("vu ailleurs : nommée juste, enregistrée (r = 2) et corrigée", w.eval("lire('transfert', {})['t-tu-quoque'].r") === 2 && /Bien vu/.test(carteVu().querySelector(".verdict").textContent) && [...carteVu().querySelectorAll("button")].every(b => b.disabled));
       await aller("fiches"); await aller("accueil");
       ok("vu ailleurs : le même document, corrigé, jusqu'au lendemain", !!carteVu() && !!carteVu().querySelector(".verdict"));
+      ok("vu ailleurs : après rechargement, le bouton choisi reste marqué", w.eval("lire('transfert', {})['t-tu-quoque'].c") === "c" && boutonVu("Quelque chose cloche").classList.contains("juste"));
       ok("vu ailleurs : un autre jour, pas deux fois le même", w.eval("documentVuAilleurs(aujourdHui() + 1)") === null);
       if (sauveMemoire !== null) w.localStorage.setItem("memoire", sauveMemoire); else w.localStorage.removeItem("memoire");
       if (sauveTransfert !== null) w.localStorage.setItem("transfert", sauveTransfert); else w.localStorage.removeItem("transfert");

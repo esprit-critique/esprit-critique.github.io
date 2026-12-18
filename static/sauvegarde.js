@@ -87,7 +87,7 @@ const SCHEMAS_SAUVEGARDE = {
     "!": ["j", "mode", "index", "q"] },
   // Situations saines et option « aucune erreur » du quiz (app.js, noterVigilance)
   vigilance: { s: "paire", m: "paire" },
-  transfert: ["dico", { j: "jour", r: "entier", "!": ["j", "r"] }, 200],
+  transfert: ["dico", { j: "jour", r: "entier", c: "texte", "!": ["j", "r"] }, 200],
   // Parcours du jour (parcours-jour.js) : plan du jour, étapes faites, facteurs de durée, historique, découverte.
   // La cible d'une étape (fiche, atelier ou contenu du quiz) est libre ici : l'interface ignore un identifiant inconnu.
   parcoursJour: { j: "jour", e: ["liste", { g: "texte", c: "libre", r: "texte", v: ["liste", "libre", 4], m: "nombre", dom: "texte", "!": ["g", "r"] }, 5],
