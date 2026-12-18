@@ -2023,8 +2023,8 @@ function carteBienvenue(demandee) {
     } else {
       carte.append(el("h2", null, "Par où commencer ?"), el("p", "source", "« Premiers pas » fait le tour du site en une vingtaine de minutes : une illusion, deux fiches, un test de réflexion, deux quiz. Rien n'est verrouillé : tout reste ouvert."));
       const actions = el("div", "actions");
-      const parcours = lienVers("#parcours/premiers-pas", T("Commencer : {0}", T("Premiers pas")), "bouton");
-      parcours.addEventListener("click", () => { ecrire("parcours", { ...lire("parcours", {}), actif: "premiers-pas" }); terminer(); });
+      const parcours = lienVers("#parcours/jour", T("Commencer : découverte, jour {0}", 1), "bouton");
+      parcours.addEventListener("click", () => terminer());
       const quiz = lienVers("#quiz", "Plutôt le quiz", "bouton secondaire");
       quiz.addEventListener("click", terminer);
       actions.append(parcours, quiz);

@@ -91,9 +91,9 @@ const SCHEMAS_SAUVEGARDE = {
   // Parcours du jour (parcours-jour.js) : plan du jour, étapes faites, facteurs de durée, historique, découverte.
   // La cible d'une étape (fiche, atelier ou contenu du quiz) est libre ici : l'interface ignore un identifiant inconnu.
   parcoursJour: { j: "jour", e: ["liste", { g: "texte", c: "libre", r: "texte", v: ["liste", "libre", 4], m: "nombre", dom: "texte", "!": ["g", "r"] }, 5],
-    f: ["liste", "entier", 5], o: "booleen", r: { q: "nombre", f: "nombre", a: "nombre" }, k: "nombre",
+    f: ["liste", "entier", 5], fi: ["liste", "entier", 5], o: "booleen", r: { q: "nombre", f: "nombre", a: "nombre" }, k: "nombre",
     h: ["liste", ["liste", "nombre", 6], 30], d: "entier", p: ["dico", "jour", 100], mn: "nombre", justes: "entier", reponses: "entier",
-    en: "entier", gagne: "booleen", "!": ["j", "e"] },
+    gagne: "booleen", "!": ["j", "e"] },
   // Mode « Même erreur ? » du quiz (app.js) : [paires vues, paires justes], comptées dans le transfert
   memeErreur: "paire",
   profil: { pseudo: "texte", accueilFait: "booleen", piege: "texte", personnage: { forme: "texte", genre: "texte", equipement: "texte", fond: "texte" } },

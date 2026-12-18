@@ -2574,3 +2574,31 @@ html.sobre .pied::before { display: none; }
 .devin-part { text-align: right; font-variant-numeric: tabular-nums; }
 .devin-titre { font-family: var(--titre); font-size: 21px; margin: 28px 0 12px; }
 .zone-jeu > .devin-titre:first-of-type { margin-top: 16px; }
+
+/* ===================== Parcours du jour (parcours.js) ===================== */
+/* Pendant le parcours, l'en-tête et les onglets du site laissent la place à une barre d'avancement : on reste dans le
+   parcours de A à Z ; « Quitter » ramène à l'accueil. Barre collante (sticky), fond opaque et couche propre : même
+   raison que la barre d'onglets sur iPhone (fond flouté recalculé quand la barre d'adresse de Safari bouge). */
+body.pj-actif .entete { display: none; }
+.pj-barre { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px max(16px, env(safe-area-inset-left)); background: var(--fond); transform: translateZ(0); border-bottom: 1px solid var(--trait); }
+.pj-titre { margin: 0; font-weight: 600; font-size: 15px; }
+.pj-points { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.pj-point { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--discret); }
+.pj-point.fait { background: var(--vert); border-color: var(--vert); }
+.pj-point.courant { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-doux); }
+.pj-quitter { min-height: 44px; display: inline-flex; align-items: center; }
+.pj-liste { margin: 16px 0; padding-left: 1.6em; }
+.pj-etape { margin-bottom: 10px; }
+.pj-etape-tete, .pj-liste-courte .pj-etape { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+.pj-etape-titre { font-weight: 600; }
+.pj-etape-etat { font-size: 14px; font-weight: 600; color: var(--discret); white-space: nowrap; }
+.pj-etape.fait .pj-etape-etat { color: var(--vert); }
+.pj-etape.courant .pj-etape-etat { color: var(--accent); }
+.pj-etape .source { margin: 2px 0 0; }
+.pj-accueil { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait); }
+.pj-accueil-titre { font-family: var(--titre); font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+.pj-liste-courte { margin: 8px 0 12px; }
+.pj-bilan-tete { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.pj-anneau .anneau-valeur { stroke: var(--vert); }
+.pj-transition { border-left: 4px solid var(--accent); }

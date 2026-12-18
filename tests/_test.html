@@ -876,6 +876,137 @@ f.onload = async () => {
       .filter(a => { const [t, id] = a.getAttribute("href").slice(1).split("/"); return !w.eval("INDEX").has(t + ":" + id); });
     ok("liens du guide vers les fiches : tous valides", liensCasses.length === 0);
 
+    // ---------- Parcours du jour, de A à Z (parcours.js, parcours-jour.js) ----------
+    // Le stockage est gardé puis rétabli : les sections suivantes travaillent sur la progression d'avant
+    const sauvePJ = Object.fromEntries(Object.keys(w.localStorage).map(k => [k, w.localStorage.getItem(k)]));
+    const lirePJ = () => JSON.parse(w.localStorage.getItem("parcoursJour") || "null");
+    const enteteCachee = () => w.getComputedStyle(d.querySelector(".entete")).display === "none";
+    const repondreTout = async (max = 30) => {
+      for (let i = 0; i < max && vue().querySelector(".choix:not(:disabled)"); i++) {
+        vue().querySelector(".choix:not(:disabled)").click();
+        const c = vue().querySelector(".certitude [data-niveau]");
+        if (c) c.click();
+        const s = vue().querySelector("[data-suivant]");
+        if (s && !/Continuer le parcours/.test(s.textContent)) s.click();
+        await pause(5);
+      }
+    };
+    const jourPJ = w.aujourdHui();
+    // Joueur d'avant le parcours du jour (12 notions, dont 6 dues) : pas de découverte
+    const memPJ = {};
+    [...w.eval("INDEX").keys()].slice(0, 12).forEach((k, i) => { memPJ[k] = { b: 1 + i % 3, d: i < 6 ? jourPJ - (i % 3) : jourPJ + 3, n: 2, j: 1 }; });
+    ["parcoursJour", "quizEnCours", "partieEnCours"].forEach(k => w.localStorage.removeItem(k));
+    w.localStorage.setItem("memoire", JSON.stringify(memPJ));
+    w.localStorage.setItem("activite", JSON.stringify([jourPJ - 2, jourPJ - 1]));
+    w.eval("Object.keys(memoire).forEach(k => delete memoire[k]); Object.assign(memoire, JSON.parse(localStorage.getItem('memoire')))");
+    await aller("accueil");
+    ok("parcours du jour : dans « Le programme du jour » de l'accueil, liste et bouton", !!vue().querySelector(".programme .pj-accueil ol li") && !!vue().querySelector('.pj-accueil a[href="#parcours/jour"]'));
+    ok("parcours du jour : plus de bouton « Suivre un parcours » sur l'accueil", ![...vue().querySelectorAll(".appel-action a")].some(a => a.getAttribute("href") === "#parcours"));
+    await aller("parcours/jour");
+    let etatPJ = lirePJ();
+    ok("parcours du jour : plan du jour, sans découverte pour un ancien joueur, 1 à 5 étapes", etatPJ && etatPJ.j === jourPJ && etatPJ.e.length >= 1 && etatPJ.e.length <= 5 && !etatPJ.e.some(e => e.r === "decouverte"), JSON.stringify(etatPJ && etatPJ.e.map(e => [e.g, e.r])));
+    ok("parcours du jour : la page cache l'en-tête et montre la barre d'avancement", d.body.classList.contains("pj-actif") && enteteCachee() && !d.getElementById("pj-barre").hidden);
+    ok("parcours du jour : chaque étape dit pourquoi, sans gabarit laissé", vue().querySelectorAll(".pj-etape .source").length === etatPJ.e.length && !/\{\d\}/.test(vue().textContent));
+    let tours = 0, repriseVue = false, abandonVu = false;
+    while (tours++ < 7) {
+      const go = [...vue().querySelectorAll("button")].find(b => /C'est parti|Let’s go|Reprendre|Resume/.test(b.textContent));
+      if (!go) break;
+      const en = w.eval("parcoursJourEtat()").en, e = lirePJ().e[en];
+      go.click();
+      await pause(150);
+      if (e.g === "q") {
+        ok("parcours du jour : l'étape de quiz s'ouvre en mode « jour », sous la barre", w.location.hash === "#quiz" && w.eval("quiz.mode") === "jour" && d.body.classList.contains("pj-actif") && enteteCachee());
+        if (!repriseVue) {
+          // Reprise exacte : une réponse, rechargement, même série à la même question
+          vue().querySelector(".choix:not(:disabled)").click();
+          const c = vue().querySelector(".certitude [data-niveau]"); if (c) c.click();
+          vue().querySelector("[data-suivant]").click();
+          await pause(20);
+          const index = w.eval("quiz.index"), taille = w.eval("quiz.serie.length");
+          w.location.reload();
+          await new Promise(res => { f.onload = res; });
+          await pause(200);
+          d = f.contentDocument;
+          w.addEventListener("error", x => erreursJS.push(x.message));
+          ok("parcours du jour : après rechargement, le quiz reprend à la même question", w.eval("quiz.mode") === "jour" && w.eval("quiz.index") === index && w.eval("quiz.serie.length") === taille && d.body.classList.contains("pj-actif"), `${w.eval("quiz.mode")} ${w.eval("quiz.index")}/${index}`);
+          repriseVue = true;
+        }
+        await repondreTout();
+        ok("parcours du jour : fin du quiz, étape faite et bouton pour continuer", /Étape faite|Step done/.test(vue().textContent) && lirePJ().f.includes(en));
+        [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+      } else if (e.g === "f") {
+        ok("parcours du jour : la fiche s'ouvre avec le bandeau du parcours du jour", w.location.hash === "#" + e.c.replace(":", "/") && !!vue().querySelector(".bandeau-pj") && d.body.classList.contains("pj-actif"));
+        [...vue().querySelectorAll(".bandeau-pj button")][0].click();
+        await pause(150);
+        ok("parcours du jour : deux situations sur la fiche lue", w.eval("quiz.mode") === "jour" && w.eval("quiz.serie.length") === 2 && w.eval("quiz.serie.every(q => q.fiche.id === '" + e.c.split(":")[1] + "')"));
+        await repondreTout();
+        ok("parcours du jour : fiche vérifiée, étape faite", lirePJ().f.includes(en));
+        [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+      } else {
+        ok("parcours du jour : l'atelier s'ouvre avec le bandeau du parcours du jour", !!vue().querySelector(".bandeau-pj") && d.body.classList.contains("pj-actif"), w.location.hash);
+        if (!abandonVu) {
+          w.noterPartie(e.c, 0, 0, 1, null, { abandon: true });
+          await pause(30);
+          ok("parcours du jour : une partie abandonnée ne valide pas l'étape", !lirePJ().f.includes(en));
+          abandonVu = true;
+        }
+        w.noterPartie(e.c, 3, 5, 1);
+        await pause(60);
+        ok("parcours du jour : partie finie, étape faite et bandeau « Continuer le parcours »", lirePJ().f.includes(en) && /Continuer le parcours|Continue the path/.test(vue().querySelector(".bandeau-pj").textContent));
+        vue().querySelector('.bandeau-pj a[href="#parcours/jour"]').click();
+      }
+      await pause(150);
+      if (w.location.hash !== "#parcours/jour") await aller("parcours/jour");
+      if (w.eval("parcoursJourEtat()").en >= 0) ok("parcours du jour : écran de transition entre deux étapes", !!vue().querySelector(".pj-transition h2"));
+    }
+    etatPJ = lirePJ();
+    ok("parcours du jour : fait de A à Z", etatPJ.f.length === etatPJ.e.filter(e => e.g !== "rien").length && tours <= 7, JSON.stringify(etatPJ.f) + " / " + etatPJ.e.length);
+    ok("parcours du jour : bilan avec la toile des domaines, sans gabarit laissé", !!vue().querySelector(".pj-bilan .toile-svg") && !/\{\d\}/.test(vue().textContent) && /fini|finished/.test(d.getElementById("pj-barre").textContent));
+    ok("parcours du jour : 20 points une seule fois", etatPJ.gagne === true);
+    const lucPJ = JSON.parse(w.localStorage.getItem("lucidite") || "{}");
+    w.parcoursJourFinir(0); w.parcoursJourAtelierFini("inexistant");
+    ok("parcours du jour : un second appel ne redonne pas de points", JSON.stringify(JSON.parse(w.localStorage.getItem("lucidite") || "{}").total) === JSON.stringify(lucPJ.total));
+    d.querySelector(".pj-quitter").click();
+    await pause(150);
+    ok("parcours du jour : « Quitter » ramène à l'accueil et rend l'en-tête", w.location.hash === "#accueil" && !d.body.classList.contains("pj-actif") && !enteteCachee());
+    // Étape de fiche forcée (le plan tiré n'en a pas toujours) : fiche, bandeau, deux situations, retour au parcours
+    const ficheNonLue = [...w.eval("INDEX").keys()].find(k => !(JSON.parse(w.localStorage.getItem("fichesLues") || "[]")).includes(k) && !memPJ[k] && k !== w.eval("cleFiche(situationDuJour().type, situationDuJour().fiche)"));
+    w.localStorage.setItem("parcoursJour", JSON.stringify({ ...etatPJ, e: [{ g: "f", c: ficheNonLue, r: "nouvelle", v: [], m: 3.3 }], f: [], fi: [], gagne: false, o: false }));
+    await aller("parcours/jour");
+    [...vue().querySelectorAll("button")].find(b => /C'est parti|Let’s go/.test(b.textContent)).click();
+    await pause(150);
+    ok("parcours du jour : la fiche s'ouvre avec le bandeau du parcours du jour", w.location.hash === "#" + ficheNonLue.replace(":", "/") && !!vue().querySelector(".bandeau-pj button") && d.body.classList.contains("pj-actif") && enteteCachee(), w.location.hash);
+    vue().querySelector(".bandeau-pj button").click();
+    await pause(150);
+    ok("parcours du jour : deux situations sur la fiche, sous la barre", w.eval("quiz.mode") === "jour" && w.eval("quiz.serie.length") === 2 && w.eval("quiz.serie.every(q => '" + ficheNonLue + "'.endsWith(':' + q.fiche.id))") && d.body.classList.contains("pj-actif"));
+    await repondreTout();
+    ok("parcours du jour : fiche vérifiée, étape faite, bilan au retour", lirePJ().f.includes(0) && lirePJ().gagne === true);
+    [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+    await pause(150);
+    ok("parcours du jour : retour à la page du parcours, bilan affiché", w.location.hash === "#parcours/jour" && !!vue().querySelector(".pj-bilan"));
+    etatPJ = lirePJ();
+    // Minuit : le plan de la veille passe à l'historique, un nouveau plan est calculé ; un autre onglet relit la clé
+    w.localStorage.setItem("parcoursJour", JSON.stringify({ ...etatPJ, j: jourPJ - 1 }));
+    await aller("guide");
+    await aller("parcours/jour");
+    const lendemain = lirePJ();
+    ok("parcours du jour : changement de jour, nouveau plan et historique", lendemain.j === jourPJ && lendemain.h.some(x => x[0] === jourPJ - 1) && !(lendemain.fi || []).length && !lendemain.gagne, JSON.stringify(lendemain).slice(0, 200));
+    ok("parcours du jour : l'état passe la validation de la sauvegarde sans perte", JSON.stringify(w.validerSauvegarde({ parcoursJour: lendemain }).valides.parcoursJour) === JSON.stringify(lendemain));
+    // Nouveau venu : découverte, et le lien « Je connais déjà » passe au plan adapté
+    ["parcoursJour", "memoire", "resultatsAteliers", "quizEnCours"].forEach(k => w.localStorage.removeItem(k));
+    w.eval("Object.keys(memoire).forEach(k => delete memoire[k])");
+    w.localStorage.setItem("activite", JSON.stringify([jourPJ - 1]));
+    await aller("accueil");
+    await aller("parcours/jour");
+    ok("parcours du jour : un nouveau venu commence par la découverte", lirePJ().e.every(e => e.r === "decouverte") && lirePJ().d === 0);
+    [...vue().querySelectorAll("button")].find(b => /Je connais déjà|already know/.test(b.textContent)).click();
+    await pause(100);
+    ok("parcours du jour : « Je connais déjà » passe au parcours adapté", lirePJ().d === 3 && !lirePJ().e.some(e => e.r === "decouverte") && lirePJ().j === jourPJ);
+    w.localStorage.clear();
+    Object.entries(sauvePJ).forEach(([k, v]) => w.localStorage.setItem(k, v));
+    w.eval("Object.keys(memoire).forEach(k => delete memoire[k]); Object.assign(memoire, JSON.parse(localStorage.getItem('memoire') || '{}'))");
+    await aller("accueil");
+
     // ---------- Import d'une sauvegarde : fichiers mal formés ou piégés ----------
     const importer = contenu => {
       w.confirm = () => true;
