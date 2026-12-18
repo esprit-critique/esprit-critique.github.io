@@ -313,7 +313,7 @@ function afficherAccueilSobre(zone) {
   } else if (!dejaRepondu) {
     carte.appendChild(el("h2", null, "Situation du jour"));
     rendreQuestion(carte, q, null, option => {
-      if (dejaJoueAilleurs("jour", m => m.jour)) return;
+      if (dejaJoueAilleurs("jour", m => m.jour)) return q.options.find(o => o.id === lire("jour").choix);   // jouée dans un autre onglet : corriger la réponse enregistrée
       ecrire("jour", { jour: aujourdHui(), choix: option.id });
       enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
       gagner("situation-jour", option === q.fiche);
@@ -597,8 +597,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
     b.addEventListener("click", () => {
       if (carte.dataset.repondu) return;
       if (!q.certitude) {
-        surReponse(option);
-        corriger(option);
+        corriger(surReponse(option) || option);   // surReponse renvoie le choix enregistré si la partie a été jouée ailleurs
         return;
       }
       carte.dataset.repondu = "1";
@@ -620,8 +619,7 @@ function rendreQuestion(carte, q, reponseDejaDonnee, surReponse, actions) {
       b.append(el("kbd", null, String(7 + k)), el("span", null, libelle));
       b.addEventListener("click", () => {
         bloc.remove();
-        surReponse(option, niveau);
-        corriger(option);
+        corriger(surReponse(option, niveau) || option);
       });
       rangee.appendChild(b);
     });
@@ -929,8 +927,7 @@ function rendreQuestionLibre(carte, q, reponseDejaDonnee, surReponse, actions) {
   valider.addEventListener("click", () => {
     if (!champ.value.trim()) { champ.focus(); return; }
     const reponse = ficheDeReponse(champ.value) || { nom: champ.value.trim() };
-    surReponse(reponse);
-    corriger(reponse);
+    corriger(surReponse(reponse) || reponse);
   });
 
   function corriger(reponse) {
@@ -1317,7 +1314,7 @@ function afficherAccueil() {
   // Situation du jour : la même pour tout le monde, une par jour
   carteJour.appendChild(el("h2", null, "Situation du jour"));
   rendreQuestion(carteJour, q, dejaRepondu, option => {
-    if (dejaJoueAilleurs("jour", m => m.jour)) return;
+    if (dejaJoueAilleurs("jour", m => m.jour)) return q.options.find(o => o.id === lire("jour").choix);   // jouée dans un autre onglet : corriger la réponse enregistrée
     ecrire("jour", { jour: aujourdHui(), choix: option.id });
     enregistrerReponse(cleFiche(q.type, q.fiche), option === q.fiche);
     gagner("situation-jour", option === q.fiche);
@@ -1502,7 +1499,7 @@ function carteVraiFauxDuJour() {
   const boutons = [["Vrai", true], ["Faux", false]].map(([texte, valeur]) => {
     const b = el("button", "choix", texte);
     b.addEventListener("click", () => {
-      if (dejaJoueAilleurs("vfJour", m => m.j)) return focusSur(corriger(valeur).querySelector(".verdict"));
+      if (dejaJoueAilleurs("vfJour", m => m.j)) return focusSur(corriger(lire("vfJour").r).querySelector(".verdict"));
       ecrire("vfJour", { j: jour, id: a.id, r: valeur });
       gagner("vf-jour", valeur === a.vrai);
       gagnerTroisCartes();
@@ -1555,16 +1552,19 @@ function carteVuAilleurs(choisi) {
   d.texte.split("\n").forEach(ligne => carte.appendChild(el("p", "cas", ligne)));
   carte.appendChild(el("p", "consigne", "Qu'en pensez-vous ?"));
   const boutons = [];
-  const bouton = (texte, action) => { const b = el("button", "choix", texte); b.addEventListener("click", action); carte.appendChild(b); boutons.push(b); return b; };
+  // Déjà répondu dans un autre onglet : montrer cette réponse-là, sans l'écraser
+  const dejaFait = () => { const f = lire("transfert", {})[d.id]; return f && f.j === jour ? f : null; };
+  const bouton = (texte, action) => { const b = el("button", "choix", texte); b.addEventListener("click", () => dejaFait() ? focusSur(corriger(dejaFait().r).querySelector(".verdict")) : action()); carte.appendChild(b); boutons.push(b); return b; };
   function finir(r) {
     ecrire("transfert", { ...lire("transfert", {}), [d.id]: { j: jour, r } });
     noterActivite();
     focusSur(corriger(r).querySelector(".verdict"));
   }
-  const tient = bouton("Ça tient", () => { tient.classList.add(d.saine ? "juste" : "faux"); finir(d.saine ? 2 : 0); });
+  // Mauvaise réponse à la première étape : l'autre bouton marqué juste, sinon la bonne réponse ne se voyait pas
+  const tient = bouton("Ça tient", () => { tient.classList.add(d.saine ? "juste" : "faux"); if (!d.saine) cloche.classList.add("juste"); finir(d.saine ? 2 : 0); });
   const cloche = bouton("Quelque chose cloche", () => {
     cloche.classList.add(d.saine ? "faux" : "choisi");
-    if (d.saine) return finir(0);
+    if (d.saine) { tient.classList.add("juste"); return finir(0); }
     // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
     boutons.forEach(b => { b.disabled = true; });
     carte.appendChild(el("p", "consigne", "Laquelle ?"));

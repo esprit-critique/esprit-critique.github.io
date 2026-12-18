@@ -97,7 +97,8 @@ function graphiqueCourbe(titre, points, max, bandes = [], message) {
   if (points.length) {
     const [jd, vd] = points[points.length - 1];
     s.appendChild(svg("circle", { cx: x(jd), cy: y(vd), r: 4, class: "point-graphique" }));
-    s.appendChild(texteSvg(Math.min(x(jd), L - 30), y(vd) - 8, String(vd), { class: "valeur-graphique", "text-anchor": "middle" }));
+    // Près du haut, la valeur passe sous le point : au-dessus, elle sortait du dessin (rognée dès 930 sur 1 000)
+    s.appendChild(texteSvg(Math.min(x(jd), L - 30), y(vd) < 20 ? y(vd) + 16 : y(vd) - 8, String(vd), { class: "valeur-graphique", "text-anchor": "middle" }));
   }
   nomsBandes.forEach(t => s.appendChild(t));
   const date = j => new Date(j * 86400000).toLocaleDateString(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" });
