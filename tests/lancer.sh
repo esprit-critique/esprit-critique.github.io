@@ -4,7 +4,7 @@
 #
 #   tests/lancer.sh                       tous les bancs, dans les quatre configurations
 #   tests/lancer.sh affichage             un seul banc (affichage, ateliers, test, niveaux, items, csp, grand, hors-ligne, calculs,
-#                                         familles, banques, recherche, aleatoire, progression, synchro, piece-moteur, rotation ou devin)
+#                                         familles, banques, recherche, aleatoire, progression, synchro, piece-moteur, rotation, devin ou parcours-jour)
 #   CONFIGS="390 clair" tests/lancer.sh   une seule configuration
 #
 # Les bancs sont copiés dans static/ le temps du test, puis enlevés ; le serveur local est arrêté à la fin.
@@ -12,7 +12,7 @@
 # Code de sortie 1 si un banc échoue (tests/verdict.py), pour l'intégration continue.
 cd "$(dirname "$0")/.."
 RACINE=$(pwd)
-BANCS=${*:-"affichage ateliers test niveaux items csp grand hors-ligne calculs familles banques recherche aleatoire progression synchro piece-moteur rotation devin piece"}
+BANCS=${*:-"affichage ateliers test niveaux items csp grand hors-ligne calculs familles banques recherche aleatoire progression synchro piece-moteur rotation devin parcours-jour piece"}
 export CHROME=${CHROME:-$(python3 tests/navigateur.py)}
 CONFIGS=${CONFIGS:-"390 clair
 390 sombre
@@ -74,7 +74,7 @@ while read -r largeur theme; do
     rapport="tests/rapports/$banc-$largeur-$theme.txt"
     page="_$banc.html"; [ "$banc" = items ] && page="niveaux.html"   # items : décompte des items par niveau
     [ "$banc" = grand ] && page="_grand-test.html"
-    case $banc in recherche|calculs|familles|banques|aleatoire|progression|synchro|piece-moteur|rotation|devin)
+    case $banc in recherche|calculs|familles|banques|aleatoire|progression|synchro|piece-moteur|rotation|devin|parcours-jour)
       # Bancs indépendants de la taille et du thème : une seule fois, dans la première configuration
       [ "$PREMIERE" = "$largeur-$theme" ] || continue
       rapport="tests/rapports/$banc.txt" ;;
@@ -96,6 +96,8 @@ while read -r largeur theme; do
       python3 tests/rotation.py "$rapport" > /dev/null   # tirage des cartes du jour, hors navigateur (Node.js)
     elif [ "$banc" = devin ]; then
       node tests/devin-moteur.js "$rapport" > /dev/null   # moteur de l'atelier « Imprévisible ? », hors navigateur
+    elif [ "$banc" = parcours-jour ]; then
+      node tests/parcours-jour.js "$rapport" > /dev/null   # moteur du parcours du jour, joueurs simulés (Node.js)
     elif [ "$banc" = piece-moteur ]; then
       python3 tests/piece_moteur.py "$rapport" > /dev/null   # pièce du jour, hors navigateur (Node.js)
     elif [ "$banc" = calculs ] || [ "$banc" = familles ] || [ "$banc" = banques ]; then
