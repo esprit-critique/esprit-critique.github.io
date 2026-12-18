@@ -227,7 +227,7 @@ const CLES_SAUVEGARDE = [
   "experiencesFaites", "jeuxFaits", "etalonnage", "points", "resultatsAteliers", "vus", "confiance",
   "fourchettes", "illusions", "montyHall", "reponsesPensee", "ancrages", "hasardEcrit", "imprevisible", "devinHabitudes", "themePays", "vfJour",
   "duels", "certitudeQuiz", "certitudes", "erreursSures", "debats", "logique", "etudes", "previsions", "niveaux", "defiJour", "chrono", "theme", "reperages", "ceciteFaite", "bingo", "decisions", "bilanFormes", "grandTest", "reglages", "fichesLues",
-  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance", "transfert", "memeErreur"
+  "maitrise", "lucidite", "distinctions", "objectif", "profil", "parcours", "jourMax", "partieEnCours", "quizEnCours", "vigilance", "transfert", "memeErreur", "parcoursJour"
 ];
 
 // Forme attendue de chaque clé, pour vérifier une sauvegarde importée : une valeur d'une autre forme
@@ -236,7 +236,7 @@ const FORMES_SAUVEGARDE = {
   tableau: ["acquis", "activite", "erreurs", "experiencesFaites", "jeuxFaits", "fourchettes", "illusions", "ancrages", "hasardEcrit", "imprevisible",
     "erreursSures", "debats", "logique", "etudes", "previsions", "reperages", "decisions", "fichesLues", "pieces", "memeErreur"],
   objet: ["memoire", "records", "jour", "etalonnage", "points", "resultatsAteliers", "vus", "confiance", "montyHall", "reponsesPensee",
-    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance", "transfert"],
+    "vfJour", "duels", "certitudes", "niveaux", "defiJour", "chrono", "bingo", "bilanFormes", "grandTest", "reglages", "maitrise", "lucidite", "distinctions", "profil", "parcours", "devinHabitudes", "pieceJour", "pieceBilan", "partieEnCours", "quizEnCours", "vigilance", "transfert", "parcoursJour"],
   nombre: ["objectif", "jourMax"],
   texte: ["derniereFiche", "modeQuiz", "typeFiches", "themePays", "theme"],
   booleen: ["certitudeQuiz", "ceciteFaite"]

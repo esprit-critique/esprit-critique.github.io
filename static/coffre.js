@@ -105,6 +105,8 @@ const REGLES_FUSION = {
   confiance: troisVoies, fourchettes: troisVoies, certitudes: troisVoies, duels: troisVoies, pieceBilan: troisVoies,
   // Compteurs [vues, justes] : sans règle, la version la plus récente l'emportait et les parties de l'autre appareil se perdaient
   memeErreur: troisVoies, vigilance: troisVoies,
+  // Parcours du jour : jour le plus récent ; à jour égal, étapes faites réunies (même plan) ou plan le plus avancé
+  parcoursJour: (a, b) => parcoursJourFusion(a, b),
   // Pièce du jour : le jour le plus récent, et à jour égal l'entrée qui a une note ; résultats : union, les 120 derniers
   pieceJour: (a, b) => (b && (!a || b.jour > a.jour || (b.jour === a.jour && typeof a.note !== "number" && typeof b.note === "number")) ? b : a),
   pieces: (a, b) => { const vus = new Map(); [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].forEach(x => vus.set(JSON.stringify(x), x)); return [...vus.values()].sort((x, y) => (x.j || 0) - (y.j || 0)).slice(-120); },
