@@ -1561,9 +1561,9 @@ function carteVuAilleurs(choisi) {
     noterActivite();
     focusSur(corriger(r).querySelector(".verdict"));
   }
-  const tient = bouton("Ça tient", () => { tient.classList.add("choisi"); finir(d.saine ? 2 : 0); });
+  const tient = bouton("Ça tient", () => { tient.classList.add(d.saine ? "juste" : "faux"); finir(d.saine ? 2 : 0); });
   const cloche = bouton("Quelque chose cloche", () => {
-    cloche.classList.add("choisi");
+    cloche.classList.add(d.saine ? "faux" : "choisi");
     if (d.saine) return finir(0);
     // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
     boutons.forEach(b => { b.disabled = true; });
@@ -1572,8 +1572,11 @@ function carteVuAilleurs(choisi) {
     // maîtrisée des quatre était la réponse (72 à 93 %, audit des motifs du 10 décembre 2026)
     const memoire = lire("memoire", {});
     const options = choisirOptions(type, fiche, generateur(jour), f => ((memoire[cleFiche(type, f)] || {}).b || 0) >= 3);
-    focusSur(options.map(o => bouton(o.nom, () => finir(o === fiche ? 2 : 1)))[0]);
-    bouton("Je ne saurais pas la nommer", () => finir(1));
+    // La bonne notion marquée juste, le choix erroné marqué faux : sans cela, une mauvaise réponse ne se voyait pas
+    const nommer = (b, r) => { finir(r); boutonsNoms.forEach(([x, o]) => { if (o === fiche) x.classList.add("juste"); }); if (r < 2 && b) b.classList.add("faux"); };
+    const boutonsNoms = options.map(o => { const b = bouton(o.nom, () => nommer(b, o === fiche ? 2 : 1)); return [b, o]; });
+    focusSur(boutonsNoms[0][0]);
+    bouton("Je ne saurais pas la nommer", () => nommer(null, 1));
   });
   function corriger(r) {
     boutons.forEach(b => { b.disabled = true; });
