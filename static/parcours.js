@@ -544,7 +544,7 @@ function bilanQuizJour(zone) {
     ratees.forEach(q => { const li = el("li"); li.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, q.fiche.nom)); ul.appendChild(li); });
     carte.appendChild(ul);
   }
-  const suite = el("button", "bouton", "Continuer le parcours");
+  const suite = el("button", "bouton", "Étape suivante");
   suite.type = "button";
   suite.dataset.suivant = "1";
   suite.addEventListener("click", () => { quitterQuizJour(false); location.hash = "parcours/jour"; });
@@ -567,9 +567,9 @@ function bandeauParcoursJour(adresse) {
   b.appendChild(el("p", null, T("Parcours du jour : étape {0} sur {1}.", rang + 1, etat.e.length) + " "
     + (fait ? T("Étape faite.") : e.g === "f" ? T("Lisez la fiche, puis vérifiez avec deux situations.") : T("Une partie complète, au niveau qui vous convient."))));
   const liens = el("p", "bandeau-parcours-liens");
-  if (fait) liens.appendChild(lienVers("#parcours/jour", "Continuer le parcours", "bouton"));
+  if (fait) liens.appendChild(lienVers("#parcours/jour", "Étape suivante", "bouton"));
   else if (e.g === "f" && courante) {
-    const v = el("button", "bouton", "Deux situations");
+    const v = el("button", "bouton", "Étape suivante : deux situations");
     v.type = "button";
     v.addEventListener("click", () => { if (!parcoursJourDebut) parcoursJourDebut = { rang, t: Date.now() }; lancerQuizJour(rang); });
     liens.appendChild(v);

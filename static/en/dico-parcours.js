@@ -115,13 +115,12 @@ EN_AJOUTER([
   ["Bon retour : une reprise plus courte, sur ce qui a pu s'effacer.", "Welcome back: a shorter restart, on what may have faded."],
   ["Rien d'urgent aujourd'hui : vos révisions sont à jour.", "Nothing urgent today: your reviews are up to date."],
   ["Étape faite", "Step done"],
-  ["Continuer le parcours", "Continue the path"],
   ["Parcours du jour", "Daily path"],
   ["Parcours du jour : étape {0} sur {1}.", "Daily path: step {0} of {1}."],
   ["Étape faite.", "Step done."],
   ["Lisez la fiche, puis vérifiez avec deux situations.", "Read the card, then check yourself with two situations."],
   ["Une partie complète, au niveau qui vous convient.", "One full game, at the level that suits you."],
-  ["Deux situations", "Two situations"],
+  ["Étape suivante : deux situations", "Next step: two situations"],
   ["Voir le parcours", "See the path"],
   ["Avancement du parcours du jour", "Daily path progress"],
   ["en cours", "in progress"],
@@ -167,6 +166,8 @@ EN_AJOUTER([
   ["Votre parcours : environ {0} min", "Your path: about {0} min"],
   ["Continuer : étape {0}", "Continue: step {0}"],
   ["Commencer le parcours", "Start the path"],
+  ["Continuer le parcours", "Continue the path"],
+  ["Deux situations", "Two situations"],
   ["Des chemins à travers les fiches et les ateliers, avec un début, un ordre et une fin. Rien n'est verrouillé : un parcours propose un ordre, il n'interdit rien.", "Routes through the cards and workshops, with a beginning, an order and an end. Nothing is locked: a path suggests an order, it forbids nothing."],
   ["Cinq situations sur les notions du parcours « {0} ». Quatre bonnes réponses sur cinq valident l'étape.", "Five situations on the concepts of the path “{0}”. Four correct answers out of five complete the step."]
 ]);
