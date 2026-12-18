@@ -1559,17 +1559,18 @@ function carteVuAilleurs(choisi) {
   const boutons = [];
   // Déjà répondu dans un autre onglet : montrer cette réponse-là, sans l'écraser
   const dejaFait = () => { const f = lire("transfert", {})[d.id]; return f && f.j === jour ? f : null; };
-  const bouton = (texte, action) => { const b = el("button", "choix", texte); b.addEventListener("click", () => dejaFait() ? focusSur(corriger(dejaFait().r).querySelector(".verdict")) : action()); carte.appendChild(b); boutons.push(b); return b; };
-  function finir(r) {
-    ecrire("transfert", { ...lire("transfert", {}), [d.id]: { j: jour, r } });
+  const bouton = (texte, action) => { const b = el("button", "choix", texte); b.addEventListener("click", () => dejaFait() ? (marquer(dejaFait().c), focusSur(corriger(dejaFait().r).querySelector(".verdict"))) : action()); carte.appendChild(b); boutons.push(b); return b; };
+  // c : bouton de la première étape (« t » ça tient, « c » quelque chose cloche), pour le remarquer après rechargement
+  function finir(r, c) {
+    ecrire("transfert", { ...lire("transfert", {}), [d.id]: { j: jour, r, c } });
     noterActivite();
     focusSur(corriger(r).querySelector(".verdict"));
   }
   // Mauvaise réponse à la première étape : l'autre bouton marqué juste, sinon la bonne réponse ne se voyait pas
-  const tient = bouton("Ça tient", () => { tient.classList.add(d.saine ? "juste" : "faux"); if (!d.saine) cloche.classList.add("juste"); finir(d.saine ? 2 : 0); });
+  const tient = bouton("Ça tient", () => { tient.classList.add(d.saine ? "juste" : "faux"); if (!d.saine) cloche.classList.add("juste"); finir(d.saine ? 2 : 0, "t"); });
   const cloche = bouton("Quelque chose cloche", () => {
     cloche.classList.add(d.saine ? "faux" : "choisi");
-    if (d.saine) { tient.classList.add("juste"); return finir(0); }
+    if (d.saine) { tient.classList.add("juste"); return finir(0, "c"); }
     // Seconde étape : nommer l'erreur, parmi des notions de la même famille (comme au quiz), ou avouer ne pas savoir
     boutons.forEach(b => { b.disabled = true; });
     carte.appendChild(el("p", "consigne", "Laquelle ?"));
@@ -1578,7 +1579,7 @@ function carteVuAilleurs(choisi) {
     const memoire = lire("memoire", {});
     const options = choisirOptions(type, fiche, generateur(jour), f => ((memoire[cleFiche(type, f)] || {}).b || 0) >= 3);
     // La bonne notion marquée juste, le choix erroné marqué faux : sans cela, une mauvaise réponse ne se voyait pas
-    const nommer = (b, r) => { finir(r); boutonsNoms.forEach(([x, o]) => { if (o === fiche) x.classList.add("juste"); }); if (r < 2 && b) b.classList.add("faux"); };
+    const nommer = (b, r) => { finir(r, "c"); boutonsNoms.forEach(([x, o]) => { if (o === fiche) x.classList.add("juste"); }); if (r < 2 && b) b.classList.add("faux"); };
     const boutonsNoms = options.map(o => { const b = bouton(o.nom, () => nommer(b, o === fiche ? 2 : 1)); return [b, o]; });
     focusSur(boutonsNoms[0][0]);
     bouton("Je ne saurais pas la nommer", () => nommer(null, 1));
@@ -1597,8 +1598,13 @@ function carteVuAilleurs(choisi) {
     carte.appendChild(retour);
     return retour;
   }
+  // Réponse déjà donnée aujourd'hui (rechargement, autre onglet) : remarquer le bouton choisi comme au premier clic
+  const marquer = c => {
+    if (c === "t") { tient.classList.add(d.saine ? "juste" : "faux"); if (!d.saine) cloche.classList.add("juste"); }
+    else if (c === "c") { cloche.classList.add(d.saine ? "faux" : "juste"); if (d.saine) tient.classList.add("juste"); }
+  };
   const fait = lire("transfert", {})[d.id];
-  if (fait && fait.j === jour) corriger(fait.r);
+  if (fait && fait.j === jour) { marquer(fait.c); corriger(fait.r); }
   return carte;
 }
 
