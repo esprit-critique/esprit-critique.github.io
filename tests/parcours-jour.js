@@ -219,6 +219,14 @@ for (let i = 0; i < 30; i++) e = X.parcoursJourMesure(e, { g: "q", m: 4 * e.r.q 
 ok("mesure : facteur personnel borné à 2", e.r.q <= 2 && e.r.q > 1.9, String(e.r.q));
 ok("étape faite ailleurs : quiz sans duel validé quand rien n'est plus dû", X.parcoursJourEtapeFaite({ g: "q", c: { r: ["biais:ancrage"], n: [], u: 0 } }, 0, { f: [] }, { "biais:ancrage": { b: 2, d: 1003 } }, 1000));
 
+// Schéma de la clé parcoursJour (sauvegarde.js) : un état réel passe intact ; une étape sans genre est écartée
+vm.runInContext(lire("sauvegarde.js") + "\n;this.S = { SCHEMAS_SAUVEGARDE, nettoyerSauvegarde };", ctx);
+const etatReel = JSON.parse(JSON.stringify(reg.etat));
+const nettoye = ctx.S.nettoyerSauvegarde(ctx.S.SCHEMAS_SAUVEGARDE.parcoursJour, etatReel);
+ok("schéma : un état réel du parcours du jour passe intact", JSON.stringify(nettoye) === JSON.stringify(etatReel), JSON.stringify(nettoye).slice(0, 160));
+const abime = ctx.S.nettoyerSauvegarde(ctx.S.SCHEMAS_SAUVEGARDE.parcoursJour, { ...etatReel, e: [{ r: "revoir" }, ...etatReel.e.slice(1)], k: "x" });
+ok("schéma : étape sans genre et facteur illisible écartés", abime && abime.e.length === etatReel.e.length - 1 && !("k" in abime), JSON.stringify(abime && abime.e.length));
+
 ok("invariants de tous les plans (doublon, identifiants, programme du jour, raison, 1 à 5 étapes)", defauts.length === 0, defauts.slice(0, 5).join(" ; "));
 
 // ---------- Aperçu lisible ----------
