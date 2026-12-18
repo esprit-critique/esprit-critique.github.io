@@ -1398,7 +1398,9 @@ function carteProgressionAccueil() {
   const obj = el("div", "objectif-jour");
   // La part atteinte écrite au centre : vide, l'anneau seul ressemblait à un bouton radio
   const rond = anneau(auj / objectif, 52, "anneau-objectif");
-  rond.appendChild(texteSvg(20, 23.5, Math.min(100, Math.round(100 * auj / objectif)) + PC, { class: "anneau-objectif-part", "text-anchor": "middle" }));
+  // Atteint : une coche, « 100 % » débordait du cercle intérieur
+  const part = Math.round(100 * auj / objectif);
+  rond.appendChild(texteSvg(20, 23.5, part >= 100 ? "✓" : part + PC, { class: "anneau-objectif-part", "text-anchor": "middle" }));
   obj.append(rond, el("p", null, T("Objectif du jour : {0} sur {1} points de lucidité", auj, objectif)));
   carte.appendChild(obj);
   if (luc.rattrapage && !luc.rattrapageVu) {
