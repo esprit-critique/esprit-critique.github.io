@@ -137,6 +137,7 @@ EN_AJOUTER([
   ["Environ {0} min.", "About {0} min."],
   ["C'est parti", "Let’s go"],
   [", {0} min", ", {0} min"],
+  ["La frise en haut : un motif = une minute prévue ; trait vert plein = fait, trait épais = en cours, pointillés = à venir.", "The frieze at the top: one key = one planned minute; solid green line = done, thick line = in progress, dotted = to come."],
   ["Reprendre : étape {0}", "Resume: step {0}"],
   ["C'est parti : étape {0}", "Let’s go: step {0}"],
   ["Je connais déjà : passer la découverte", "I already know the site: skip the discovery"],
