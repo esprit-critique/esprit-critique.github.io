@@ -660,6 +660,8 @@ function afficherParcoursJour(zone) {
     liste.appendChild(li);
   });
   zone.appendChild(liste);
+  // La frise de la barre ne s'explique pas d'elle-même (question du propriétaire, 18 décembre)
+  zone.appendChild(el("p", "source", T("La frise en haut : un motif = une minute prévue ; trait vert plein = fait, trait épais = en cours, pointillés = à venir.")));
   if (!fini && derniere < 0) {
     const go = el("button", "bouton", etat.o ? T("Reprendre : étape {0}", etat.en + 1) : T("C'est parti : étape {0}", etat.en + 1));
     go.type = "button";
