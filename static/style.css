@@ -34,6 +34,7 @@
   --rouge: #a5281b;
   --rouge-doux: #f6e4e1;
   --orange: #c7782a;
+  --orange-texte: #a35f1d;   /* l'orange des graphiques n'atteint que 3,1:1 sur le fond : trop pâle pour du texte */
   --rayon: 4px;
   /* Version 2 (DESIGN.md) : cartes à jouer, élévation, mouvement, largeurs */
   --rayon-bouton: 4px;
@@ -77,6 +78,7 @@
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
+    --orange-texte: #e2a867;
     --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
@@ -101,6 +103,7 @@
     --rouge: #ee9582;
     --rouge-doux: #3a221c;
     --orange: #e2a867;
+    --orange-texte: #e2a867;
       --carte-haute: #29292a;
     --ombre-1: 0 0 0 1px rgba(0, 0, 0, 0.12);
     --ombre-2: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.28);
@@ -1161,7 +1164,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .courbe { stroke: var(--c-fort, var(--accent)); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
 .courbe-b { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
 .courbe-fenetre { stroke: var(--rouge); stroke-width: 4; fill: none; opacity: 0.8; }
-.graphe-texte-b { fill: var(--orange); font-size: 10px; }
+.graphe-texte-b { fill: var(--orange-texte); font-size: 10px; }
 .bidon path, .bidon rect { fill: var(--c-clair, var(--accent-doux)); stroke: var(--c-fort, var(--accent)); stroke-width: 2; }
 .risque-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .risque-duo .source { grid-column: 1 / -1; margin: 0; }
@@ -1298,6 +1301,7 @@ label[for] { display: block; margin: 0 0 8px; }
 .guide .sommaire a::before {
   content: ""; order: 1; flex: 1; height: 0.9em; min-width: 16px; opacity: 0.7;
   background: radial-gradient(circle, var(--discret) 0.7px, transparent 1px) left bottom / 6px 4px repeat-x;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;   /* sinon le navigateur n'imprime pas ce fond : plus de points de conduite */
 }
 /* Numéro décoratif : la seconde déclaration le tait aux lecteurs d'écran là où la syntaxe « / "" » est comprise */
 .guide .sommaire a::after {
@@ -1787,7 +1791,7 @@ label[for] { display: block; margin: 0 0 8px; }
 @media (min-width: 1040px) {
   #vue-ateliers > .page-intro { max-width: 68ch; }
   /* « Par où commencer » et le Grand test côte à côte ; le reste sur toute la largeur */
-  #vue-ateliers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
+  #vue-ateliers:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: stretch; }   /* 12 px : le même écart que les grilles de cartes en dessous */
   #vue-ateliers > * { grid-column: 1 / -1; }
   /* Mêmes marges aux deux cartes côte à côte : elles finissent au même niveau */
   #vue-ateliers > .bilan-ateliers, #vue-ateliers > .gt-vedette { grid-column: auto; margin-block: 0 24px; }
@@ -1899,6 +1903,8 @@ label[for] { display: block; margin: 0 0 8px; }
 /* Message d'un graphique (graphiques.js, messageGraphique) : la conclusion à en tirer, lue avant le dessin */
 .graphique-message { font-weight: 600; margin: 0 0 8px; }
 .graphique svg { display: block; width: 100%; height: auto; max-width: 560px; }
+/* Dessins de 320 à 360 de large : agrandis à 560 px, leurs libellés de 11 dépassaient le texte (17 à 19 px) ; à 400 px, 12 à 14 px */
+.graphique .courbe-svg, .graphique .hasard-svg, .graphique .barres-svg { max-width: 400px; }
 .graphique-donnees { font-size: 13px; margin-top: 4px; }
 .tableau-donnees { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
 .tableau-donnees th, .tableau-donnees td { border-bottom: 1px solid var(--trait); padding: 4px 12px 4px 0; text-align: left; }
