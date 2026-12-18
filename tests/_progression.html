@@ -162,6 +162,13 @@ f.onload = async () => {
       montyHall: { 3: { garder: [0, 2], changer: [0, 0] }, 10: { garder: [0, 0], changer: [0, 0] } }, imprevisible: [{ j: 999, v: Object.keys(ev("DEVIN_NIVEAUX"))[0], n: 19, k: 19 }],
       ancrages: [{ h: 2, b: 1 }, { h: 1, b: 2 }], illusions: [{ avant: 0.2, apres: 0.01 }], debats: [{ s: 4, det: 3, fa: 2, r: 4 }], memoire: { [fiches[0]]: { n: 3, j: 2 } } }, mardi);
     ok("accroches : sous les seuils (2 parties de Monty Hall, 19 coups, 1 ancrage, 1 % d'écart, 1 sophisme manqué, 1 erreur par notion), rien", sous.length === 0, sous.map(a => a.phrase).join(" | "));
+    const nouvelles = AF({ jour: 1000, fourchettes: [20, 12], hasardEcrit: [{ j: 999, c: 30, l: 3 }, { j: 998, c: 28, l: 4 }],
+      vigilance: { s: [10, 5], m: [12, 4] }, duels: { [fiches[0]]: [5, 1], [fiches[1]]: [3, 2] }, reponsesPensee: { poulet: 1, tas: 2, x: 0 } }, mardi);
+    ok("accroches : fourchettes (60 %), hasard écrit (4 d'affilée au plus), vigilance (5 saines accusées, 4 erreurs manquées), duel (4 sur 5), 3 expériences de pensée",
+      nouvelles.length === 6 && nouvelles.some(a => /60 ?%/.test(a.phrase)) && nouvelles.some(a => /\b4\b/.test(a.phrase) && /50/.test(a.phrase))
+      && nouvelles.some(a => /\b10\b/.test(a.phrase) && /\b5\b/.test(a.phrase)) && nouvelles.some(a => /\b4 (fois sur|times out of) 5\b/.test(a.phrase)) && nouvelles.some(a => /\b3 /.test(a.phrase)), nouvelles.map(a => a.phrase).join(" | "));
+    ok("accroches : nouvelles sources sous les seuils, rien", AF({ jour: 1000, fourchettes: [9, 1], hasardEcrit: [{ j: 999, c: 30, l: 5 }], vigilance: { s: [4, 0], m: [9, 9] },
+      duels: { [fiches[0]]: [2, 0] }, reponsesPensee: { a: 0, b: 1 } }, mardi).length === 0);
     ok("accroches : données locales malformées → l'accueil garde une phrase, sans erreur", (() => {
       ["certitudes", "montyHall"].forEach((k, i) => w.localStorage.setItem(k, JSON.stringify([{ sur: 5 }, { 3: {}, 10: {} }][i])));
       try { return !!ev("salutation")(false).phrase; } catch (e) { return false; } finally { ["certitudes", "montyHall"].forEach(k => w.localStorage.removeItem(k)); }
