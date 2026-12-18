@@ -570,6 +570,8 @@ function pieceNote(p, z, etat) {
     const P = PIECE_PROCEDES[z.procede];
     note.appendChild(el("p", "pdj-note-nom", P.nom));
     note.appendChild(el("p", null, P.trompe));
+    // Le mécanisme chez le lecteur : sans lui, la correction disait ce qui était faux, pas pourquoi on s'y laisse prendre
+    note.appendChild(el("p", "pdj-piege", T("Pourquoi ça trompe : {0}", T(P.piege))));
     const preuves = (z.preuves || []).map(id => p.zones.find(x => x.id === id)).filter(Boolean);
     if (preuves.length) {
       const ligne = el("p", "pdj-preuve", "La preuve est ici : ");
