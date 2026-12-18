@@ -268,3 +268,40 @@ Réponses du propriétaire, 18 décembre 2026 :
 5. Récompense : 20 points par jour, une fois par jour.
 6. Durée : ajustée par le site seulement, aucun réglage manuel.
 7. Parcours thématique suivi : oui, sa prochaine étape prend le créneau « Découvrir ».
+
+Seconde série de réponses, 18 décembre 2026 (priorité du propriétaire : qu'on puisse le faire de A à Z, et qu'on se
+sente vraiment dans le parcours, à la différence des parcours thématiques) :
+
+8. Forme : une page dédiée `#parcours-jour` qui joue les étapes l'une après l'autre au même endroit (quiz, fiche,
+   atelier). On ne repasse jamais par l'accueil entre deux étapes.
+9. Entre deux étapes : un court écran de transition (ce qu'on vient de faire, l'étape suivante et sa raison, bouton
+   « C'est parti »).
+10. Quitter au milieu : reprise exacte le même jour (même question du quiz, même partie d'atelier si possible).
+11. « Découvrir » : la fiche entière dans le parcours, puis 2 situations pour vérifier ; la notion entre en révision.
+12. Fin : écran de bilan avec temps passé, notions revues, domaines avant et après, demain, 20 points, et des
+    graphiques soignés, scientifiques et précis (le propriétaire aime les graphes en pentagone, comme la toile du
+    profil).
+13. Atelier : une partie complète au niveau de l'escalier ; elle compte pour la maîtrise comme d'habitude.
+14. Ambiance : barre d'avancement fixe ; en-tête du site masqué pendant le parcours (un bouton « Quitter » reste) ;
+    fil conducteur (phrase d'ouverture qui relie les étapes quand elles partagent un thème) ; petite célébration
+    sobre à la fin (anneau qui se remplit, sans animation si `prefers-reduced-motion`).
+15. Preuves : simulation Node ; parcours joué en entier dans Chrome (390 et 1 280 px, clair et sombre, reprise après
+    rechargement, minuit) ; anciens bugs rejoués (liste ci-dessous) ; agent vérificateur en lecture seule avant
+    fusion ; tests/safari.sh sur le Mac du propriétaire.
+
+### Anciens bugs d'outils semblables, à rejouer en tests
+
+Relevés dans l'historique git et la mémoire du projet :
+
+- Réponse donnée dans un autre onglet : écrasée, ou verdict qui suit le nouveau clic (f994b2d, PR #256).
+- Accueil non redessiné à minuit quand l'écran reste allumé ; défi faux à minuit (579257f, fc164b9).
+- Bandeau de tirage qui restait en rouvrant la même fiche (300e566) : le bandeau du parcours doit disparaître en
+  quittant le parcours.
+- Safari faisait glisser l'étape suivante hors de vue (9e04266) : ramener l'étape à l'écran sans `scrollIntoView`
+  brutal ; pas de `<button>` au fil d'un texte (mémoire « Safari sur iPhone »).
+- Bouton choisi non marqué, bonne réponse non montrée, verdict incohérent (PR #255, #256) : chaque étape de quiz et
+  les 2 questions de la fiche montrent juste et faux.
+- Réponse marquée perdue au rechargement (« Vu ailleurs », non corrigé) : la reprise exacte doit garder le choix.
+- Texte SVG coupé aux valeurs extrêmes (courbe du profil à 1 000, PR #256) : graphiques du bilan testés à 0 et au
+  maximum, en anglais aussi.
+- Durées estimées trompeuses des parcours (4d2a79b) : la durée affichée doit venir de l'estimation mesurée.
