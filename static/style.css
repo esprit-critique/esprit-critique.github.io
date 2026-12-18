@@ -2583,7 +2583,21 @@ body.pj-actif .entete { display: none; }
 .pj-barre { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 8px max(16px, env(safe-area-inset-left)); background: var(--fond); transform: translateZ(0); border-bottom: 1px solid var(--trait); }
 .pj-titre { margin: 0; font-weight: 600; font-size: 15px; }
-.pj-points { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: 1; }
+.pj-points { margin: 0; padding: 0; list-style: none; }
+/* Frise grecque d'avancement : la forme du trait (plein ou pointillé) dit l'état, la couleur ne fait que le souligner */
+/* Hauteur fixe, largeur tirée du viewBox : la frise garde ses proportions */
+.pj-frise { flex: 0 1 auto; width: auto; max-width: 50vw; height: 14px; overflow: visible; }
+.pj-titre { flex: none; }
+.pj-quitter { margin-left: auto; }
+.pj-frise path { fill: none; stroke-width: 1.5; stroke-linecap: square; }
+.pj-frise .frise-fait path { stroke: var(--vert); }
+.pj-frise .frise-courant path { stroke: var(--accent); stroke-width: 2.2; }
+.pj-frise .frise-avenir path, .pj-frise-bilan .frise-avenir path { stroke: var(--discret); stroke-dasharray: 2 3; fill: none; }
+.pj-frise-bilan { width: 100%; max-width: 520px; height: auto; display: block; overflow: visible; }
+.pj-frise-bilan path { fill: none; stroke-width: 1.5; stroke-linecap: square; }
+.pj-frise-bilan .frise-prevu path { stroke: var(--discret); }
+.pj-frise-bilan .frise-mesure path { stroke: var(--vert); stroke-width: 2; }
+.pj-frise-num { font-weight: 600; }
 .pj-point { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--discret); }
 .pj-point.fait { background: var(--vert); border-color: var(--vert); }
 .pj-point.courant { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-doux); }
@@ -2596,12 +2610,18 @@ body.pj-actif .entete { display: none; }
 .pj-etape.fait .pj-etape-etat { color: var(--vert); }
 .pj-etape.courant .pj-etape-etat { color: var(--accent); }
 .pj-etape .source { margin: 2px 0 0; }
-.pj-accueil { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--trait); }
-.pj-accueil-titre { font-family: var(--titre); font-size: 18px; font-weight: 500; margin: 0 0 4px; }
-.pj-liste-courte { margin: 8px 0 12px; }
+/* Sous les cartes du jour, sans second filet : le filet de la dernière ligne sépare déjà */
+.pj-accueil { margin-top: 20px; }
+.pj-accueil-titre { font-size: 14px; font-weight: 600; color: var(--discret); margin: 0 0 4px; }
+.pj-liste-courte { margin: 0 0 16px; padding: 0; list-style: none; }
+/* Ligne d'information, pas un bouton : pas de survol */
+.pj-ligne:hover, .pj-ligne:active { background: none; }
 .pj-bilan-tete { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
 .pj-anneau .anneau-valeur { stroke: var(--vert); }
 .pj-transition { border-left: 4px solid var(--accent); }
 /* Focus et ancres sous la barre collante du parcours (l'en-tête, dont la hauteur sert d'habitude, est masqué) */
 html.pj-actif { scroll-padding-top: 72px; }
+/* La barre remplace l'en-tête : de l'air dessous, et un titre de page plus modeste */
+body.pj-actif main { padding-top: 24px; }
+body.pj-actif .page-titre { font-size: clamp(30px, 6vw, 44px); }
 .pj-guide a { display: inline-flex; align-items: center; min-height: 44px; }

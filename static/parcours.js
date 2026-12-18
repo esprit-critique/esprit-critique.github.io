@@ -446,7 +446,12 @@ function parcoursJourLancer() {
 function parcoursJourFinir(rang, justes, reponses) {
   let etat = parcoursJourEtat();
   if (!(rang >= 0 && rang < etat.e.length) || (etat.fi || []).includes(rang)) return etat;
-  if (parcoursJourDebut && parcoursJourDebut.rang === rang) etat = parcoursJourMesure(etat, etat.e[rang], (Date.now() - parcoursJourDebut.t) / 60000);
+  if (parcoursJourDebut && parcoursJourDebut.rang === rang) {
+    const avant = etat.mn || 0;
+    etat = parcoursJourMesure(etat, etat.e[rang], (Date.now() - parcoursJourDebut.t) / 60000);
+    // Mesure retenue (une pause probable est ignorée par parcoursJourMesure) : gardée par étape pour la frise du bilan
+    if ((etat.mn || 0) > avant) { const t = (etat.t || []).slice(0, etat.e.length); while (t.length < etat.e.length) t.push(0); t[rang] = Math.round(((etat.mn || 0) - avant) * 10) / 10; etat = { ...etat, t }; }
+  }
   parcoursJourDebut = null;
   const { q, ...sansQuiz } = etat;
   parcoursJourEcrire({ ...(q === rang ? sansQuiz : etat), f: [...new Set([...etat.f, rang])].sort((a, b) => a - b), fi: [...(etat.fi || []), rang], o: true,
@@ -598,7 +603,7 @@ function parcoursJourChrome(adresse) {
   const points = el("ol", "pj-points");
   etat.e.forEach((e, i) => {
     const fait = (etat.f || []).includes(i), courant = i === etat.en;
-    const li = el("li", "pj-point" + (fait ? " fait" : "") + (courant ? " courant" : ""));
+    const li = el("li", "invisible");
     li.appendChild(el("span", "invisible", T("Étape {0} : {1}", i + 1, T(fait ? "faite" : courant ? "en cours" : "à faire"))));
     points.appendChild(li);
   });
@@ -606,7 +611,9 @@ function parcoursJourChrome(adresse) {
   const quitter = lienVers("#accueil", "Quitter", "lien-texte pj-quitter");
   // Quitter : le quiz du parcours laissé en cours se reprendra depuis la page du parcours, pas depuis l'onglet Quiz
   quitter.addEventListener("click", () => quitterQuizJour(true));
-  barre.append(el("p", "pj-titre", fini ? T("Parcours du jour : fini") : T("Parcours du jour : étape {0} sur {1}", etat.en + 1, etat.e.length)), points, quitter);
+  const frise = parcoursJourFrise(etat.e.map((e, i) => [e.m, (etat.f || []).includes(i) ? "fait" : i === etat.en ? "courant" : "avenir"]), 12, 10);
+  frise.setAttribute("aria-hidden", "true");
+  barre.append(el("p", "pj-titre", fini ? T("Parcours du jour : fini") : T("Parcours du jour : étape {0} sur {1}", etat.en + 1, etat.e.length)), points, frise, quitter);
 }
 
 // Phrase d'ouverture : le fil qui relie les étapes du jour
@@ -702,6 +709,7 @@ function bilanParcoursJour(etat) {
   if (touches.length) carte.appendChild(el("p", null, T("Domaines touchés : {0}.", touches.join(" ; "))));
   carte.appendChild(graphiqueToile(T("Vos six domaines, avant et après le parcours"), DOMAINES.map(([, nom]) => T(nom)), DOMAINES.map(([d]) => m[d]), avant, 1000,
     avant ? T("Trait plein : maintenant. Pointillés : votre dernière photo, avant aujourd'hui.") : null));
+  carte.appendChild(parcoursJourGraphiqueFrise(etat));
   // Les sept derniers plans : étapes faites sur proposées
   const h = [...(etat.h || []).slice(-6), [etat.j, etat.e.length, etat.f.length]];
   if (h.length > 1) carte.appendChild(graphiqueBarres(T("Vos derniers parcours : étapes faites"),
@@ -712,6 +720,71 @@ function bilanParcoursJour(etat) {
   return carte;
 }
 
+// Frise grecque : un méandre par minute ; les étapes se suivent, séparées par un trait. etapes = [[minutes, état]] ;
+// états « fait » (trait plein vert), « courant » (plein, couleur d'accent), « avenir » (pointillé : la forme, pas
+// seulement la couleur, dit ce qui reste) ; « mesure » et « prevu » pour le bilan
+function parcoursJourFrise(etapes, u, h, y0) {
+  y0 = y0 || 0;
+  const unites = etapes.map(([m]) => Math.max(1, Math.round(m || 0)));
+  const total = unites.reduce((a, b) => a + b, 0), ecart = u / 2;
+  const s = svg("svg", { viewBox: `0 0 ${total * u + (etapes.length - 1) * ecart} ${h + 2 + y0}`, class: "pj-frise" });
+  let x = 0;
+  etapes.forEach(([, etat], i) => {
+    const g = svg("g", { class: "frise-" + etat });
+    let d = `M${x} ${y0 + h} h${unites[i] * u}`;
+    for (let k = 0; k < unites[i]; k++) {
+      const a = x + k * u, p = u / 20;   // motif dessiné sur 20 × 16, mis à l'échelle
+      d += ` M${a + 2 * p} ${y0 + h} V${y0 + 1} H${a + 17 * p} V${y0 + h * 0.75} H${a + 8 * p} V${y0 + h * 0.4} H${a + 13 * p}`;
+    }
+    g.appendChild(svg("path", { d }));
+    s.appendChild(g);
+    x += unites[i] * u + ecart;
+  });
+  return s;
+}
+
+// Bilan : la frise prévue et, si le temps a été mesuré, la frise réelle, sur la même échelle (un motif = une minute)
+function parcoursJourGraphiqueFrise(etat) {
+  const t = etat.t || [], mesure = etat.e.some((_, i) => t[i] > 0);
+  const u = 16, h = 14, gauche = 74, ligne = 40;
+  const lignes = [[T("Prévu"), etat.e.map(e => [e.m, "prevu"])]];
+  if (mesure) lignes.push([T("Mesuré"), etat.e.map((e, i) => [t[i] || 0, t[i] > 0 ? "mesure" : "avenir"])]);
+  const largeurs = lignes.map(([, l]) => l.reduce((a, [m]) => a + Math.max(1, Math.round(m || 0)) * u, 0) + (l.length - 1) * u / 2);
+  const L = Math.max(...largeurs), max = Math.ceil(Math.max(...lignes.map(([, l]) => l.reduce((a, [m]) => a + Math.max(1, Math.round(m || 0)), 0))));
+  const s = svg("svg", { viewBox: `0 0 ${gauche + L + 28} ${lignes.length * ligne + 22}`, class: "pj-frise-bilan", role: "img",
+    "aria-label": T("Durée de chaque étape, prévue et mesurée") });
+  lignes.forEach(([nom, etapes], r) => {
+    const y = r * ligne + 14;
+    const libelle = svg("text", { x: 0, y: y + h, class: "graphe-texte" });
+    libelle.textContent = nom;
+    s.appendChild(libelle);
+    const f = parcoursJourFrise(etapes, u, h);
+    const g = svg("g", { transform: `translate(${gauche} ${y})` });
+    [...f.childNodes].forEach(n => g.appendChild(n));
+    // Numéro de chaque étape au-dessus de son début
+    let x = 0;
+    etapes.forEach(([m], i) => {
+      const n = svg("text", { x, y: -3, class: "graphe-texte pj-frise-num" });
+      n.textContent = String(i + 1);
+      g.appendChild(n);
+      x += Math.max(1, Math.round(m || 0)) * u + u / 2;
+    });
+    s.appendChild(g);
+  });
+  // Échelle en minutes, sous les frises (sans les écarts entre étapes : graduations indicatives toutes les 5 min)
+  const yA = lignes.length * ligne + 8;
+  s.appendChild(svg("line", { x1: gauche, y1: yA, x2: gauche + max * u, y2: yA, class: "grille-toile" }));
+  for (let m = 0; m <= max; m += 5) {
+    const tx = svg("text", { x: gauche + m * u, y: yA + 13, class: "graphe-texte", "text-anchor": m ? "middle" : "start" });
+    tx.textContent = T("{0} min", m);
+    s.appendChild(tx);
+  }
+  const noms = etat.e.map(e => parcoursJourConnue(e) ? parcoursJourTitre(e) : "—");
+  return blocGraphique(T("Votre parcours, minute par minute"), s, [T("Étape"), T("Prévu (min)"), T("Mesuré (min)")],
+    etat.e.map((e, i) => [(i + 1) + ". " + noms[i], Math.round(e.m), t[i] > 0 ? t[i] : "—"]), "pj-graphique-frise",
+    T("Un motif de la frise = une minute. Les étapes sont numérotées dans l'ordre du parcours."));
+}
+
 // Accueil : le parcours sous les trois cartes du jour, dans « Le programme du jour »
 function parcoursJourAccueil() {
   const etat = parcoursJourEtat();
@@ -719,12 +792,13 @@ function parcoursJourAccueil() {
   const fini = parcoursJourFini(etat), vide = !parcoursJourReelles(etat).length;
   if (vide) { bloc.append(el("p", "pj-accueil-titre", T("Rien d'urgent aujourd'hui")), el("p", "source", T("Rien d'urgent aujourd'hui : vos révisions sont à jour."))); return bloc; }
   bloc.appendChild(el("p", "pj-accueil-titre", fini ? T("Votre parcours : fini") : T("Votre parcours : environ {0} min", parcoursJourMinutes(etat))));
-  const ol = el("ol", "pj-liste pj-liste-courte");
+  const ol = el("ol", "programme-cases pj-liste-courte");
   etat.e.forEach((e, i) => {
     if (!parcoursJourConnue(e)) return;
     const fait = etat.f.includes(i);
-    const li = el("li", "pj-etape" + (fait ? " fait" : ""));
-    li.append(el("span", "pj-etape-titre", parcoursJourTitre(e)), el("span", "pj-etape-etat", T(fait ? "Fait" : "À faire")));
+    // Mêmes lignes à cocher que les trois cartes du jour : un seul programme, pas deux listes de styles différents
+    const li = el("li", "programme-case pj-ligne" + (fait ? " fait" : ""));
+    li.append(el("span", "programme-titre", parcoursJourTitre(e)), el("span", "programme-etat", T(fait ? "Fait" : "À faire")));
     ol.appendChild(li);
   });
   bloc.appendChild(ol);

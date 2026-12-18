@@ -913,6 +913,12 @@ f.onload = async () => {
     let etatPJ = lirePJ();
     ok("parcours du jour : plan du jour, sans découverte pour un ancien joueur, 1 à 5 étapes", etatPJ && etatPJ.j === jourPJ && etatPJ.e.length >= 1 && etatPJ.e.length <= 5 && !etatPJ.e.some(e => e.r === "decouverte"), JSON.stringify(etatPJ && etatPJ.e.map(e => [e.g, e.r])));
     ok("parcours du jour : la page cache l'en-tête et montre la barre d'avancement", d.body.classList.contains("pj-actif") && enteteCachee() && !d.getElementById("pj-barre").hidden);
+    { // Frise grecque : une étape par groupe, l'en cours d'un trait propre, et rien qui déborde de la barre
+      const fr = d.querySelector("#pj-barre .pj-frise"), barre = d.getElementById("pj-barre");
+      const r = fr && fr.getBoundingClientRect(), rb = barre.getBoundingClientRect();
+      ok("parcours du jour : frise grecque dans la barre, un groupe par étape, dans les limites de la barre", !!fr && fr.querySelectorAll("g").length === lirePJ().e.length
+        && fr.querySelectorAll("g.frise-courant").length === 1 && r.width > 20 && r.right <= rb.right + 1 && r.left >= rb.left - 1, fr ? `${Math.round(r.left)}-${Math.round(r.right)} / ${Math.round(rb.right)}` : "absente");
+    }
     ok("parcours du jour : chaque étape dit pourquoi, sans gabarit laissé", vue().querySelectorAll(".pj-etape .source").length === etatPJ.e.length && !/\{\d\}/.test(vue().textContent));
     let tours = 0, repriseVue = false, abandonVu = false;
     while (tours++ < 7) {
@@ -980,6 +986,9 @@ f.onload = async () => {
     }
     etatPJ = lirePJ();
     ok("parcours du jour : fait de A à Z", etatPJ.f.length === etatPJ.e.filter(e => e.g !== "rien").length && tours <= 7, JSON.stringify(etatPJ.f) + " / " + etatPJ.e.length);
+    { const fb = vue().querySelector(".pj-bilan .pj-frise-bilan");
+      ok("parcours du jour : bilan avec la frise minute par minute (prévu, et mesuré quand le temps l'a été) et son tableau", !!fb && fb.querySelectorAll("g.frise-prevu").length === lirePJ().e.length
+        && !!vue().querySelector(".pj-graphique-frise .tableau-donnees") && [...fb.querySelectorAll("text")].every(t => { const b = t.getBBox(); const v = fb.viewBox.baseVal; return b.x >= v.x - 1 && b.x + b.width <= v.x + v.width + 1; }), fb ? fb.getAttribute("viewBox") : "absente"); }
     ok("parcours du jour : bilan avec la toile des domaines, sans gabarit laissé", !!vue().querySelector(".pj-bilan .toile-svg") && !/\{\d\}/.test(vue().textContent) && /fini|finished/.test(d.getElementById("pj-barre").textContent));
     ok("parcours du jour : 20 points une seule fois", etatPJ.gagne === true);
     const lucPJ = JSON.parse(w.localStorage.getItem("lucidite") || "{}");
