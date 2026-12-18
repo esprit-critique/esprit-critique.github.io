@@ -889,12 +889,30 @@ function accrochesFactuelles(donnees, maintenant) {
   const manques = debats.reduce((t, x) => t + Math.max(0, x.s - x.det), 0), alertes = debats.reduce((t, x) => t + x.fa, 0);
   if (manques >= 2) ajouter("biais", "Dans les débats truqués, {0} sophismes sont passés sous votre radar. Ils ne vous attendent pas aujourd'hui.", manques);
   if (alertes >= 3) ajouter("biais", "Vous avez crié au sophisme {0} fois contre un argument recevable. L'esprit critique, ce n'est pas voir des biais partout.", alertes);
+  // Fourchettes « à 90 % » (noterFourchettes) : 10 au moins, et nettement moins de 9 sur 10 justes
+  const [nF, dF] = Array.isArray(d.fourchettes) ? d.fourchettes : [0, 0];
+  if (nF >= 10 && dF / nF < 0.8) ajouter("biais", "Vos fourchettes « sûres à 90 % » ont contenu la bonne réponse {0} du temps. Le monde est plus large que vos fourchettes.", pctDe(dF / nF));
+  // Suites écrites « au hasard » (perception.js) : jamais 5 identiques d'affilée, ce qu'une vraie pièce fait le plus souvent sur 50 lancers
+  const suites = (d.hasardEcrit || []).filter(x => x && x.l > 0);
+  if (suites.length && typeof probaSeriesAuPlus === "function" && Math.max(...suites.map(x => x.l)) <= 4)
+    ajouter("biais", "Pour imiter le hasard, vous n'avez jamais écrit plus de {0} faces identiques d'affilée. Une vraie pièce en aligne 5 ou plus dans {1} des suites de 50.", Math.max(...suites.map(x => x.l)), pctDe(1 - probaSeriesAuPlus(50, 4)));
+  // Vigilance au quiz (noterVigilance) : s = [saines vues, reconnues saines], m = [questions fautives, « aucune erreur » répondu]
+  const vig = d.vigilance || {}, [nS, kS] = Array.isArray(vig.s) ? vig.s : [0, 0], [nM, kM] = Array.isArray(vig.m) ? vig.m : [0, 0];
+  if (nS >= 5 && (nS - kS) / nS >= 0.4) ajouter("biais", "Sur {0} situations sans aucune erreur, vous en avez accusé {1}. Douter de tout n'est pas douter juste.", nS, nS - kS);
+  if (nM >= 10 && kM >= 3) ajouter("biais", "{0} fois au quiz, vous n'avez vu aucune erreur là où il y en avait une. Elles savent se faire discrètes.", kM);
   // d. Erreurs répétées sur une même notion (boîtes de révision : n réponses, j justes)
   const ratees = Object.entries(d.memoire || {}).map(([cle, m]) => [nomFiche(cle), (m.n || 0) - (m.j || 0)])
     .filter(([nom, e]) => nom && e >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   if (ratees.length && ratees[0][1] === 2) ajouter("erreurs", "« {0} » vous a eu deux fois. Jamais deux sans trois ?", ratees[0][0]);
   else if (ratees.length) ajouter("erreurs", "« {0} » vous a déjà piégé {1} fois. Aujourd'hui, c'est votre tour ?", ratees[0][0], ratees[0][1]);
+  // Duels de notions proches (noterDuel) : la notion la plus souvent confondue, 3 duels au moins
+  const duel = Object.entries(d.duels || {}).filter(([cle, x]) => nomFiche(cle) && Array.isArray(x) && x[0] >= 3 && x[0] - x[1] >= 2 && x[1] / x[0] < 0.5)
+    .sort((a, b) => (b[1][0] - b[1][1]) - (a[1][0] - a[1][1]) || a[0].localeCompare(b[0]))[0];
+  if (duel) ajouter("erreurs", "Face à sa voisine, « {0} » vous a échappé {1} fois sur {2}. Deux notions proches, ça se départage.", nomFiche(duel[0]), duel[1][0] - duel[1][1], duel[1][0]);
   if (ratees.length >= 3) ajouter("erreurs", "{0} notions vous ont piégé au moins deux fois. Elles ont pris leurs habitudes : à vous de les déloger.", ratees.length);
+  // Expériences de pensée tranchées (reponsesPensee) : pas de bonne réponse, mais l'avis donné vaut d'être relu
+  const pensees = Object.keys(d.reponsesPensee || {}).length;
+  if (pensees >= 3) ajouter("heure", "Vous avez tranché {0} expériences de pensée. Votre avis a-t-il changé depuis ?", pensees);
   return sortie;
 }
 
@@ -931,7 +949,9 @@ function salutation(nouveau) {
     // Données locales malformées (import, ancienne version) : pas d'accroche plutôt qu'un accueil cassé
     try { accroches = accrochesFactuelles({ jour, activite, memoire: lire("memoire", {}), certitudes: lire("certitudes", {}),
       erreursSures: lire("erreursSures", []), montyHall: lire("montyHall", null), imprevisible: lire("imprevisible", []),
-      ancrages: lire("ancrages", []), illusions: lire("illusions", []), debats: lire("debats", []) }, maintenant)
+      ancrages: lire("ancrages", []), illusions: lire("illusions", []), debats: lire("debats", []),
+      fourchettes: lire("fourchettes", null), hasardEcrit: lire("hasardEcrit", []), vigilance: lire("vigilance", {}), duels: lire("duels", {}),
+      reponsesPensee: lire("reponsesPensee", {}) }, maintenant)
       .filter(a => moment !== "nuit" || a.famille === "horloge"); } catch (e) { accroches = []; }
     // Un jour sur deux, un fait sur le joueur ; l'autre, les phrases habituelles (la nuit : un fait d'heure seulement)
     const choisie = accroches.length && jour % 2 ? accroches.find(a => a.cle === varier(accroches.map(x => x.cle), 71)) : null;
