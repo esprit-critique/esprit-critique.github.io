@@ -809,6 +809,8 @@ const BIAIS = [
     num: 33,
     nom: "Apophénie",
     autresNoms: "Paréidolie (pour les images et les sons)",
+    // Vérifié dans Larousse et Dictionary.com ; para- n'y est pas glosé : tests/propositions-a-verifier-18.md
+    etymologie: "Paréidolie : du grec eidôlon, « image ».",
     categorie: "Croyances",
     definition: "Percevoir des motifs ou des liens significatifs dans des données aléatoires ou sans rapport entre elles.",
     mecanisme: "Le cerveau détecte en permanence des régularités. Selon une explication évolutionniste courante, manquer un motif réel, comme un prédateur dans les herbes, coûtait plus cher que d'en voir un qui n'existe pas : le système serait donc réglé pour produire des faux positifs.",
@@ -1313,6 +1315,9 @@ const SOPHISMES = [
     num: 3,
     nom: "Déshonneur par association",
     autresNoms: "Reductio ad Hitlerum, culpabilité par association",
+    // Strauss, Natural Right and History, 1953, p. 42-43, lu sur archive.org ; ni « inventée » ni « 1951 » (l'article
+    // de Measure n'est cité que par Wikipédia) : tests/propositions-a-verifier-18.md
+    etymologie: "Reductio ad Hitlerum : expression de Leo Strauss (Droit naturel et histoire, 1953), formée sur reductio ad absurdum, « réduction à l'absurde » : réfuter une idée parce que Hitler l'a partagée.",
     categorie: "Attaque personnelle",
     definition: "Discréditer une idée parce qu'elle est aussi défendue par une personne ou un groupe jugé détestable.",
     forme: ["X défend P.", "X est infréquentable.", "Donc P est faux."],
@@ -1325,7 +1330,7 @@ const SOPHISMES = [
     casSup: ["« Ce projet de piste cyclable est soutenu par un parti que je déteste ; il ne peut donc pas être bon. »",
       "« Cet écrivain est apprécié par des personnes peu recommandables : ses romans sont forcément douteux. »"],
     parade: "Distinguer l'idée de ceux qui la portent : « Qui d'autre la défend n'est pas la question. Quels sont les arguments contre ? »",
-    source: "L'expression « reductio ad Hitlerum » est de Leo Strauss (1951). La « loi de Godwin » (1990) en est une observation humoristique.",
+    source: "L'expression « reductio ad Hitlerum » figure chez Leo Strauss, Droit naturel et histoire (1953), p. 42-43. La « loi de Godwin » (1990) en est une observation humoristique.",
     // Cas contre-vérifié le 4 décembre 2026 sur ses sources : tests/propositions-cas-celebres-3.md
     celebre: "Depuis au moins la fin des années 1960, l'industrie du tabac et des groupes qu'elle finance rappellent que l'Allemagne nazie luttait contre le tabac, pour présenter les mesures de santé publique et leurs défenseurs comme « nazis » ou « fascistes » ; au Royaume-Uni, le groupe FOREST, financé par l'industrie, dénonce un « fascisme sanitaire ». L'historien Robert Proctor, auteur de The Nazi War on Cancer (1999), souligne que les mesures prises par les nazis ne rendent pas pour autant la lutte contre le tabac fasciste.",
     celebreSource: "Schneider et Glantz, « “Nicotine Nazis strike again” », Tobacco Control, 2008 ; Bachinger, McKee et Gilmore, Public Health, 2008",
@@ -1784,6 +1789,8 @@ const SOPHISMES = [
     num: 23,
     nom: "Corrélation prise pour causalité",
     autresNoms: "Cum hoc ergo propter hoc",
+    // IEP (« Fallacies ») et Seifert et al., Cognitive Research, 2022 (PMC8755867) : tests/propositions-a-verifier-18.md
+    etymologie: "Cum hoc ergo propter hoc : en latin, « avec ceci, donc à cause de ceci ».",
     categorie: "Causalité",
     definition: "Conclure que deux phénomènes sont liés par une relation de cause à effet parce qu'ils varient ensemble.",
     forme: ["A et B varient ensemble.", "Donc A cause B."],

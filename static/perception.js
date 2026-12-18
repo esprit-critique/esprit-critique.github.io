@@ -524,8 +524,10 @@ JEUX.push(
 // consigne et explication. L'élément réglable est toujours à droite ou en bas.
 // Delbœuf, 1865 : vérifié via Nicolas (American Journal of Psychology, 1995, PMID 8585601) et Urale et Schwarzkopf
 // (Perception, 2023, PMC10291393), qui citent Delbœuf, Bulletins de l'Académie royale de Belgique, 19, 1865 (et non 1892).
-// Ponzo : ni date ni découvreur affichés. Ponzo n'a pas découvert l'illusion qui porte son nom (Bertamini et Wade,
+// Ponzo : aucun découvreur affiché. Ponzo n'a pas découvert l'illusion qui porte son nom (Bertamini et Wade,
 // Perception, 2023, PMID 37248612 ; Bertamini 2023, PMC10607661 : un seul auteur, d'où la prudence) ; « dite de Ponzo ».
+// Usage de 1912 : vérifié via Bertamini (2023, PMC10607661) et Mruczek et al. (Frontiers in Human Neuroscience, 2022,
+// PMC9519898), qui citent Ponzo (1912), Arch. ital. biol., 58, 327-329, non lu (tests/propositions-a-verifier-18.md).
 const FIGURES_ILLUSION = {
   muller: { nom: "Müller-Lyer (traits)", origine: "Müller-Lyer (1889)",
     consigne: "Déplacez le curseur jusqu'à ce que le trait du bas paraisse exactement aussi long que celui du haut." },
@@ -537,7 +539,7 @@ const FIGURES_ILLUSION = {
     explication: "Un trait vertical paraît plus long qu'un trait horizontal de même longueur, surtout quand il coupe celui-ci en son milieu. C'est l'illusion verticale-horizontale." },
   ponzo: { nom: "Ponzo (rails)", origine: "l'illusion dite de Ponzo",
     consigne: "Réglez le trait du bas pour qu'il paraisse exactement aussi long que celui du haut.",
-    explication: "Deux traits de même longueur, placés entre deux lignes qui se rapprochent comme des rails vus au loin : celui qui est près du point de rencontre paraît plus long. C'est l'illusion dite de Ponzo." },
+    explication: "Deux traits de même longueur, placés entre deux lignes qui se rapprochent comme des rails vus au loin : celui qui est près du point de rencontre paraît plus long. C'est l'illusion dite de Ponzo. Elle porte le nom de Mario Ponzo, qui s'en servit en 1912 pour étudier pourquoi la Lune et le Soleil paraissent plus grands à l'horizon." },
   delboeuf: { nom: "Delbœuf (anneau)", origine: "Delbœuf (1865)",
     consigne: "Réglez le disque de droite pour qu'il paraisse exactement de la même taille que celui de gauche, entouré d'un anneau.",
     explication: "Un cercle entouré d'un anneau proche paraît plus grand qu'un cercle identique laissé seul. C'est l'illusion de Delbœuf, cousine de celle d'Ebbinghaus." },
