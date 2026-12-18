@@ -2602,3 +2602,6 @@ body.pj-actif .entete { display: none; }
 .pj-bilan-tete { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
 .pj-anneau .anneau-valeur { stroke: var(--vert); }
 .pj-transition { border-left: 4px solid var(--accent); }
+/* Focus et ancres sous la barre collante du parcours (l'en-tête, dont la hauteur sert d'habitude, est masqué) */
+html.pj-actif { scroll-padding-top: 72px; }
+.pj-guide a { display: inline-flex; align-items: center; min-height: 44px; }

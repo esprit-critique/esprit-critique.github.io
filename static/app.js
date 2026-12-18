@@ -1982,6 +1982,9 @@ function afficherFiche(type, fiche) {
   // semblait ignorée (la lecture ne compte qu'après un temps minimal) et rien sur la fiche ne menait à la suite du parcours
   const parcoursFiche = el("div", "parcours-fiche");
   const majParcoursFiche = () => {
+    // Fiche étape du parcours du jour : le même bandeau au pied (la suite après la lecture), et rien qui mène ailleurs
+    const pj = typeof bandeauParcoursJour === "function" ? bandeauParcoursJour("#" + type + "/" + fiche.id) : null;
+    if (pj) { parcoursFiche.replaceChildren(pj); return; }
     const d = typeof donneesParcours === "function" ? donneesParcours() : null;
     const p = d && PARCOURS.find(x => x.id === d.parcours.actif && x.etapes.includes("f:" + cle));
     if (!p) { parcoursFiche.replaceChildren(); return; }
@@ -2026,7 +2029,8 @@ function afficherFiche(type, fiche) {
     if (champ) champ.focus({ preventScroll: true });
   });
   barre.append(acquise, repere);
-  if (suivante) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante"), "bouton"));
+  // Pas de « Fiche suivante » sur une fiche étape du parcours du jour : la suite est celle du parcours
+  if (suivante && !(typeof bandeauParcoursJour === "function" && bandeauParcoursJour("#" + type + "/" + fiche.id))) barre.appendChild(lienVers("#" + type + "/" + suivante.id, T("Fiche suivante"), "bouton"));
   colonne.appendChild(barre);
 
   ecrire("derniereFiche", cle);
@@ -2193,6 +2197,8 @@ function reprendreQuizEnCours() {
   if (!s || s.j !== aujourdHui() || !(s.mode === "seance" || s.mode === "jour" || MODES_QUIZ.some(([m]) => m === s.mode && m !== "chrono" && m !== "meme" && m !== "inverse"))) { effacer("quizEnCours"); return false; }
   // Seulement la série du mode affiché (une séance n'est jamais écrite dans modeQuiz : elle se reprend telle quelle)
   if (s.mode !== quiz.mode && s.mode !== "seance" && s.mode !== "jour") return false;
+  // Série du parcours du jour : seulement s'il a été lancé depuis le parcours (parcours.js), pas depuis l'onglet Quiz
+  if (s.mode === "jour" && parcoursJourQuiz() < 0) return false;
   const serie = (s.q || []).map(e => {
     const r = INDEX.get(e.f), options = (e.o || []).map(k => INDEX.get(k));
     if (!r || !options.length || options.some(x => !x)) return null;

@@ -902,6 +902,13 @@ f.onload = async () => {
     await aller("accueil");
     ok("parcours du jour : dans « Le programme du jour » de l'accueil, liste et bouton", !!vue().querySelector(".programme .pj-accueil ol li") && !!vue().querySelector('.pj-accueil a[href="#parcours/jour"]'));
     ok("parcours du jour : plus de bouton « Suivre un parcours » sur l'accueil", ![...vue().querySelectorAll(".appel-action a")].some(a => a.getAttribute("href") === "#parcours"));
+    // Un quiz ordinaire laissé en cours : le parcours ne doit pas l'effacer (rapport du vérificateur, point 5)
+    w.eval('quiz.mode = "tout"; quiz.serie = []; nouvelleSerie()');
+    await aller("quiz");
+    vue().querySelector(".choix:not(:disabled)").click();
+    { const c = vue().querySelector(".certitude [data-niveau]"); if (c) c.click(); }
+    await aller("accueil");
+    const ordinaire = w.localStorage.getItem("quizEnCours");
     await aller("parcours/jour");
     let etatPJ = lirePJ();
     ok("parcours du jour : plan du jour, sans découverte pour un ancien joueur, 1 à 5 étapes", etatPJ && etatPJ.j === jourPJ && etatPJ.e.length >= 1 && etatPJ.e.length <= 5 && !etatPJ.e.some(e => e.r === "decouverte"), JSON.stringify(etatPJ && etatPJ.e.map(e => [e.g, e.r])));
@@ -929,11 +936,23 @@ f.onload = async () => {
           d = f.contentDocument;
           w.addEventListener("error", x => erreursJS.push(x.message));
           ok("parcours du jour : après rechargement, le quiz reprend à la même question", w.eval("quiz.mode") === "jour" && w.eval("quiz.index") === index && w.eval("quiz.serie.length") === taille && d.body.classList.contains("pj-actif"), `${w.eval("quiz.mode")} ${w.eval("quiz.index")}/${index}`);
+          // « Quitter », puis l'onglet Quiz : le quiz ordinaire, pas le parcours (point 4) ; « Reprendre » : même question
+          d.querySelector(".pj-quitter").click();
+          await pause(150);
+          await aller("quiz");
+          ok("parcours du jour : après « Quitter », l'onglet Quiz ne ramène pas dans le parcours", w.eval("quiz.mode") !== "jour" && !d.body.classList.contains("pj-actif") && !enteteCachee());
+          await aller("parcours/jour");
+          [...vue().querySelectorAll("button")].find(b => /Reprendre|Resume|C'est parti|Let’s go/.test(b.textContent)).click();
+          await pause(150);
+          ok("parcours du jour : « Reprendre » rouvre le quiz du parcours à la même question", w.eval("quiz.mode") === "jour" && w.eval("quiz.index") === index, `${w.eval("quiz.mode")} ${w.eval("quiz.index")}/${index}`);
           repriseVue = true;
         }
         await repondreTout();
         ok("parcours du jour : fin du quiz, étape faite et bouton pour continuer", /Étape faite|Step done/.test(vue().textContent) && lirePJ().f.includes(en));
+        ok("parcours du jour : la fin du quiz termine son étape, pas la suivante (point 1)", (lirePJ().fi || []).includes(en) && !(lirePJ().fi || []).includes(en + 1) && lirePJ().reponses > 0, JSON.stringify(lirePJ().fi));
         [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+        await pause(50);
+        ok("parcours du jour : le quiz ordinaire laissé en cours est rendu", w.localStorage.getItem("quizEnCours") === ordinaire, String(w.localStorage.getItem("quizEnCours")).slice(0, 80));
       } else if (e.g === "f") {
         ok("parcours du jour : la fiche s'ouvre avec le bandeau du parcours du jour", w.location.hash === "#" + e.c.replace(":", "/") && !!vue().querySelector(".bandeau-pj") && d.body.classList.contains("pj-actif"));
         [...vue().querySelectorAll(".bandeau-pj button")][0].click();
@@ -992,6 +1011,12 @@ f.onload = async () => {
     const lendemain = lirePJ();
     ok("parcours du jour : changement de jour, nouveau plan et historique", lendemain.j === jourPJ && lendemain.h.some(x => x[0] === jourPJ - 1) && !(lendemain.fi || []).length && !lendemain.gagne, JSON.stringify(lendemain).slice(0, 200));
     ok("parcours du jour : l'état passe la validation de la sauvegarde sans perte", JSON.stringify(w.validerSauvegarde({ parcoursJour: lendemain }).valides.parcoursJour) === JSON.stringify(lendemain));
+    // Sauvegarde importée avec une étape de forme inattendue : l'accueil s'affiche sans erreur (point 2)
+    const erreursAvant = erreursJS.length;
+    w.localStorage.setItem("parcoursJour", JSON.stringify({ j: jourPJ, e: [{ g: "q", c: "x", r: "revoir" }] }));
+    await aller("guide");
+    await aller("accueil");
+    ok("parcours du jour : étape illisible ignorée, accueil affiché sans erreur", erreursJS.length === erreursAvant && !!vue().querySelector(".programme") && !/NaN/.test(vue().textContent), erreursJS.slice(erreursAvant).join(" | "));
     // Nouveau venu : découverte, et le lien « Je connais déjà » passe au plan adapté
     ["parcoursJour", "memoire", "resultatsAteliers", "quizEnCours"].forEach(k => w.localStorage.removeItem(k));
     w.eval("Object.keys(memoire).forEach(k => delete memoire[k])");
