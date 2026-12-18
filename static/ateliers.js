@@ -379,6 +379,8 @@ function noterPartie(id, score, sur, niveau, surPoints, options = {}) {
     if (atelierMaitrise(id)) points += gagner("atelier-maitrise", 0, id);
     if (surPoints) surPoints(points, bloque, source === "atelier-note" ? "trois parties notées par atelier et par jour au plus." : "une seule fois pour cet atelier.");
   }, 0);
+  // Parcours du jour : une partie finie (jamais un abandon) valide l'étape de cet atelier
+  if (!options.abandon && typeof parcoursJourAtelierFini === "function") setTimeout(() => parcoursJourAtelierFini(id), 0);
   const r = migrerResultat(tous[id] || { n: 0, historique: [] });
   const ancienRecord = r.record;
   r.n++;

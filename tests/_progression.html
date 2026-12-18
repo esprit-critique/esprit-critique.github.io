@@ -402,11 +402,13 @@ f.onload = async () => {
     await pause(250);
     const d3 = f.contentDocument, va = d3.getElementById("vue-accueil");
     ok("mode sobre : animations réduites par défaut, classe « sobre » posée", d3.documentElement.dataset.animations === "reduites" && d3.documentElement.classList.contains("sobre"));
-    ok("mode sobre : accueil réduit à une action (révisions dues) et un lien « Autres activités »", !!va.querySelector(".accueil-sobre") && va.querySelectorAll(".bouton").length === 1
-      && /3 notions à revoir|3 concepts to review/.test(va.textContent) && !!va.querySelector("details.autres-activites"));
+    // Décision du propriétaire (18 décembre) : en mode sobre, la prochaine étape du parcours du jour est l'unique action
+    ok("mode sobre : accueil réduit à une action (étape du parcours du jour) et un lien « Autres activités »", !!va.querySelector(".accueil-sobre") && va.querySelectorAll(".bouton").length === 1
+      && /Continuer\s*:\s*étape 1 sur|Continue:\s*step 1 of/.test(va.querySelector(".accueil-sobre .bouton").textContent) && !!va.querySelector("details.autres-activites"), [...va.querySelectorAll(".bouton")].map(b => b.textContent).join(" | "));
     ok("mode sobre : ni série de jours, ni colonne latérale, ni salutation, ni carte de bienvenue, ni illusion du jour",
       !va.querySelector(".serie-jours, .colonne-laterale, .salut-accueil, .carte-bienvenue, .carte-progression-v2"), va.textContent.slice(0, 120));
-    va.querySelector(".accueil-sobre .bouton").click();
+    // La séance reste lancée par la carte « Révisions » : on l'appelle directement
+    w.eval("lancerSeance()");
     await pause(250);
     const vq = d3.getElementById("vue-quiz");
     ok("séance : au plus 12 questions, révisions dues d'abord, « S'arrêter ici » visible", w.eval("quiz.mode") === "seance" && w.eval("quiz.serie.length") <= 12
@@ -497,6 +499,7 @@ f.onload = async () => {
     w.localStorage.setItem("fichesLues", "[]");
     w.localStorage.setItem("resultatsAteliers", "{}");
     w.localStorage.setItem("parcours", JSON.stringify({ actif: "premiers-pas" }));
+    w.localStorage.removeItem("parcoursJour");   // un plan du jour qui contient la même fiche passerait avant (cahier des charges)
     w.location.hash = "biais/confirmation"; await pause(250);
     const pf = () => d2.querySelector("#vue-fiches .parcours-fiche");
     ok("fiche étape d'un parcours : « comptera comme lue », et la suite proposée", !!pf() && /comptera comme lue/.test(pf().textContent) && !!pf().querySelector('a[href="#chiffres/illusion"]'), pf() ? pf().textContent : "absent");
@@ -520,12 +523,13 @@ f.onload = async () => {
     w.location.hash = "accueil-b"; w.location.hash = "accueil";
     await pause(150);
     ok("accueil du nouveau visiteur : une fois passé, il ne revient pas", !d2.querySelector(".carte-bienvenue") && JSON.parse(w.localStorage.getItem("profil")).accueilFait === true);
-    ok("accueil d'un nouveau visiteur : orienté vers « Premiers pas »", [...d2.querySelectorAll("#vue-accueil .appel-action a")].some(a => a.getAttribute("href") === "#parcours/premiers-pas"));
+    ok("accueil d'un nouveau visiteur : orienté vers « Premiers pas »", [...d2.querySelectorAll("#vue-accueil .appel-action a")].some(a => a.getAttribute("href") === "#parcours/jour"));
     w.localStorage.setItem("parcours", JSON.stringify({ actif: "hasard" }));
     w.localStorage.setItem("activite", JSON.stringify([1]));
     w.location.hash = "accueil-parc"; w.location.hash = "accueil";
     await pause(200);
-    ok("accueil : la prochaine étape du parcours suivi est l'action principale", /Votre parcours/.test(d2.querySelector("#vue-accueil .appel-action .bouton").textContent));
+    // Le parcours thématique suivi n'a plus d'action propre sur l'accueil : sa prochaine étape entre dans le parcours du jour
+    ok("accueil : le parcours du jour remplace l'action du parcours suivi", !/Votre parcours, «|Suivre un parcours/.test(d2.getElementById("vue-accueil").textContent) && !!d2.querySelector('#vue-accueil a[href="#parcours/jour"]'), d2.getElementById("vue-accueil").textContent.slice(0, 300));
   } catch (e) {
     lignes.push("EXCEPTION " + e.message + "\n" + e.stack);
   }

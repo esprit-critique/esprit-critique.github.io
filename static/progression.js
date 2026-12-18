@@ -302,6 +302,8 @@ const SOURCES_LUCIDITE = {
   "chrono": { points: s => Math.min(40, 2 * Math.max(0, s)), parJour: 3 },
   "situation-jour": { points: juste => 5 + (juste ? 3 : 0), parJour: 1 },
   "vf-jour": { points: juste => 3 + (juste ? 2 : 0), parJour: 1 },
+  // Parcours du jour fini (parcours.js) : une fois par jour, sans dépasser ce que rapporte le jeu libre
+  "parcours-jour": { points: () => 20, parJour: 1 },
   "defi-jour": { points: score => 2 * score + 10, parJour: 1 },
   "trois-cartes": { points: () => 10, parJour: 1 },
   // Une fois par graine (audit des motifs, 10 décembre 2026) : un défi rejoué, corrections déjà lues, donnait 10/10.

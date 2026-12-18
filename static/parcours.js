@@ -155,6 +155,8 @@ function etapeApres(adresse) {
 // parcours pour lire autre chose (une fiche liée, un autre atelier) sans perdre le fil, et la suite reste à un clic.
 // Avant, la suite n'était qu'au bas des fiches qui sont des étapes, et en lien gris en haut des ateliers : peu visible.
 function bandeauParcours(adresse) {
+  const pj = bandeauParcoursJour(adresse);   // le parcours du jour passe avant le parcours thématique
+  if (pj) return pj;
   const d = donneesParcours();
   const p = PARCOURS.find(x => x.id === d.parcours.actif && avancementParcours(x, d) < x.etapes.length);
   if (!p) return null;
@@ -183,6 +185,7 @@ if (typeof PIECE_VISIBLE !== "undefined" && PIECE_VISIBLE) ["info", "chiffres"].
 function afficherParcours(id, sous) {
   const zone = $("vue-parcours");
   zone.replaceChildren();
+  if (id === "jour") { afficherParcoursJour(zone); return; }
   const d = donneesParcours();
   const p = PARCOURS.find(x => x.id === id);
   if (!p) {
@@ -317,4 +320,414 @@ function ongletParcours(panneau) {
     grille.appendChild(carte);
   });
   panneau.appendChild(grille);
+}
+
+// ===================== Parcours du jour : interface =====================
+// Moteur : parcours-jour.js ; cahier des charges et décisions : tests/parcours-jour-cahier.md. Le parcours se fait de
+// A à Z sans repasser par l'accueil : la page #parcours/jour présente le plan, les transitions et le bilan ; chaque
+// étape se joue sur sa page habituelle (quiz en mode interne « jour », fiche, atelier) sous une barre d'avancement
+// qui remplace l'en-tête du site, et revient à la page du parcours une fois faite.
+
+// Ateliers jamais proposés : jeux à plusieurs, outils, Planche de Galton, Grand test, pièce du jour (programme du jour)
+const PARCOURS_JOUR_HORS = new Set(["piece", ...ATELIERS_HORS_THEME,
+  ...THEMES_ATELIERS.filter(t => t.id === "plusieurs" || t.id === "outils").flatMap(t => t.ateliers)]);
+// Début de l'étape en cours, dans cette visite seulement : une mesure ne survit pas à une fermeture (cahier, section 3)
+let parcoursJourDebut = null;
+// L'étape en cours (en) se recalcule à chaque lecture : elle n'est pas enregistrée (-1 quand tout est fait)
+const parcoursJourEcrire = etat => { const { en, ...reste } = etat; ecrire("parcoursJour", reste); };
+const parcoursJourEnCours = etat => (etat.e || []).findIndex((e, i) => !(etat.f || []).includes(i) && e.g !== "rien" && parcoursJourConnue(e));
+const parcoursJourReelles = etat => (etat.e || []).filter(e => e.g !== "rien" && parcoursJourConnue(e));
+
+function parcoursJourContexte(jour) {
+  const memoire = lire("memoire", {}) || {}, res = lire("resultatsAteliers", {}) || {};
+  const ids = tousLesAteliers().map(a => a.atelier.id);
+  const jeux = tousLesAteliers().map(a => a.atelier).filter(a => MAITRISE_JEUX[a.id] && !PARCOURS_JOUR_HORS.has(a.id)).map(a => {
+    const r = res[a.id] || {}, L = niveauAtelier(a.id).niveau;
+    return { id: a.id, domaine: MAITRISE_JEUX[a.id][0], duree: a.duree, n: r.n || 0, nNiveau: ((r.niveaux || {})[L] || {}).n || 0,
+      dernier: typeof r.jour === "number" ? r.jour : null, experience: MAITRISE_JEUX[a.id][1] === "aucun" };
+  });
+  const q = situationDuJour(), etape = prochaineEtape();
+  const suivie = etape && /^#(biais|sophismes)\//.test(etape.adresse) ? etape.adresse.slice(1).replace("/", ":") : null;
+  return {
+    memoire, lues: lire("fichesLues", []) || [], acquis: lire("acquis", []) || [], erreursSures: lire("erreursSures", []) || [],
+    fiches: [...INDEX.entries()].map(([cle, { fiche }]) => ({ cle, categorie: fiche.categorie })), jeux,
+    domaines: maitrises(donneesProgression(), ids, INDEX.size).domaines, activite: lire("activite", []) || [],
+    exclusFiches: [cleFiche(q.type, q.fiche)], exclusJeux: [], suivie, nomSuivi: etape ? T(etape.parcours.titre) : "",
+    liens: Object.fromEntries(Object.entries(ATELIERS_DES_FICHES).map(([cle, l]) => [cle, l.map(a => a.split("/")[1])])),
+    // Migration : un joueur d'avant le parcours du jour (10 notions ou 3 ateliers) ne repasse pas par la découverte
+    ancien: Object.keys(memoire).length >= 10 || Object.keys(res).length >= 3
+  };
+}
+
+// Cible encore connue (fiche supprimée, atelier masqué : l'étape est ignorée)
+function parcoursJourConnue(e) {
+  // Sauvegarde importée : le schéma laisse la cible libre ; une étape de forme inattendue est ignorée (sinon l'accueil
+  // plantait sur c.r.every)
+  if (!e || typeof e.m !== "number" || !isFinite(e.m)) return false;
+  if (e.g === "q") return !!e.c && Array.isArray(e.c.r) && Array.isArray(e.c.n) && typeof e.c.u === "number"
+    && [...e.c.r, ...e.c.n].every(k => typeof k === "string");
+  if (e.g === "f") return INDEX.has(e.c);
+  if (e.g === "rien") return true;
+  return tousLesAteliers().some(a => a.atelier.id === e.c);
+}
+
+// État du jour : le plan gardé, ou un nouveau plan ; les étapes faites ailleurs sont validées ; en = étape en cours
+function parcoursJourEtat() {
+  const jour = aujourdHui();
+  let etat = lire("parcoursJour", null);
+  if (!etat || etat.j !== jour) etat = parcoursJourPlan(etat, jour, { ...parcoursJourContexte(jour), jour });
+  // Les étapes inconnues restent dans le plan (les rangs de f et fi ne glissent pas) ; elles sont seulement sautées
+  const memoire = lire("memoire", {}) || {};
+  const e = Array.isArray(etat.e) ? etat.e : [];
+  const f = e.map((x, i) => i).filter(i => parcoursJourConnue(e[i]) && e[i].g !== "rien" && parcoursJourEtapeFaite(e[i], i, etat, memoire, jour));
+  etat = { ...etat, e, f };
+  const suivante = parcoursJourEnCours(etat);
+  etat.en = suivante;
+  // Points du parcours fini : une fois par jour, pas en mode sobre ; ici, car une étape de quiz peut se valider par les
+  // données (plus rien de dû) avant la fin de sa série
+  if (suivante < 0 && parcoursJourReelles(etat).length && !etat.gagne) { etat.gagne = true; etat.pts = modeSobre() ? 0 : gagner("parcours-jour", 0, String(jour)) || 0; }
+  // Écrire seulement si l'état a changé : chaque écriture planifie une synchronisation
+  const { en, ...aGarder } = etat;
+  if (JSON.stringify(aGarder) !== JSON.stringify(lire("parcoursJour", null))) parcoursJourEcrire(etat);
+  return etat;
+}
+const parcoursJourFini = etat => etat.en < 0;
+const parcoursJourAdresse = e => e.g === "f" ? "#" + e.c.replace(":", "/") : e.g === "a" || e.g === "x" ? (tousLesAteliers().find(a => a.atelier.id === e.c) || {}).adresse : "#quiz";
+
+// Titre court d'une étape
+function parcoursJourTitre(e) {
+  if (e.g === "q") {
+    const n = e.c.r.length + e.c.n.length + e.c.u;
+    return e.c.r.length ? T("Réviser : {0}", pluriel(n, "question")) : T("Découvrir au quiz : {0}", pluriel(n, "question"));
+  }
+  if (e.g === "f") { const r = INDEX.get(e.c); return T("Découvrir : fiche « {0} »", r ? r.fiche.nom : e.c); }
+  if (e.g === "rien") return T("Rien d'urgent aujourd'hui");
+  const a = tousLesAteliers().find(x => x.atelier.id === e.c);
+  return T(e.g === "x" ? "Expérience : « {0} »" : "S'entraîner : « {0} »", a ? T(a.atelier.titre) : e.c);
+}
+
+// Raison, en une phrase, avec la donnée réelle (liste fermée du cahier, section 4)
+function parcoursJourRaison(e) {
+  const nomDom = d => { const x = DOMAINES.find(([id]) => id === d); return x ? T(x[1]) : d; };
+  const v = e.v || [];
+  switch (e.r) {
+    case "revoir": return v[1] ? T("Le jour prévu pour revoir ces notions, dont {0} en retard de {1} jours au plus.", v[1], v[2]) : T("Le jour prévu pour revoir ces notions.");
+    case "sur": return T("Vous vous étiez trompé en étant sûr : à revoir d'abord.");
+    case "lue": return T("Vous avez lu sa fiche : la retrouver en situation aide à la retenir.");
+    case "nouvelle": return T("Une notion que vous n'avez pas encore rencontrée.");
+    case "duel": return T("Deux notions proches, à ne pas confondre.");
+    case "bas": return T("« {0} » est votre domaine le plus bas ({1} sur 1 000).", nomDom(v[0]), v[1]);
+    case "jamais": return T("Jamais joué : il compte pour zéro dans « {0} » tant qu'on ne l'essaie pas.", nomDom(v[0]));
+    case "parties": return v[0] > 1 ? T("Encore {0} parties à ce niveau pour que votre score y compte pleinement.", v[0]) : T("Encore une partie à ce niveau pour que votre score y compte pleinement.");
+    case "absent": return T("Dernière partie dans ce domaine il y a {0} jours.", v[0]);
+    case "suivi": return T("Prochaine étape de votre parcours « {0} ».", v[0]);
+    case "liee": return T("La notion que l'atelier suivant met à l'épreuve.");
+    case "experience": return T("Une expérience que vous n'avez pas encore faite.");
+    case "decouverte": return T("Découverte, jour {0} sur 3 : le même début pour tous.", v[0]);
+    case "retour": return T("Bon retour : une reprise plus courte, sur ce qui a pu s'effacer.");
+    default: return T("Rien d'urgent aujourd'hui : vos révisions sont à jour.");
+  }
+}
+const parcoursJourMinutes = etat => Math.max(1, Math.round(etat.e.reduce((t, e) => t + e.m, 0)));
+
+// Lancer l'étape en cours depuis la page du parcours
+function parcoursJourLancer() {
+  const etat = parcoursJourEtat();
+  if (parcoursJourFini(etat)) return;
+  const e = etat.e[etat.en];
+  parcoursJourDebut = { rang: etat.en, t: Date.now() };
+  parcoursJourEcrire({ ...etat, o: true });
+  if (e.g === "q") { lancerQuizJour(etat.en); return; }
+  location.hash = parcoursJourAdresse(e).slice(1);
+}
+
+// Étape faite : mesure du temps (même visite), points du parcours fini (une fois par jour, pas en mode sobre)
+// fi : étapes terminées dans l'interface (une seule mesure et un seul décompte par étape), à côté de f, étapes faites
+function parcoursJourFinir(rang, justes, reponses) {
+  let etat = parcoursJourEtat();
+  if (!(rang >= 0 && rang < etat.e.length) || (etat.fi || []).includes(rang)) return etat;
+  if (parcoursJourDebut && parcoursJourDebut.rang === rang) etat = parcoursJourMesure(etat, etat.e[rang], (Date.now() - parcoursJourDebut.t) / 60000);
+  parcoursJourDebut = null;
+  const { q, ...sansQuiz } = etat;
+  parcoursJourEcrire({ ...(q === rang ? sansQuiz : etat), f: [...new Set([...etat.f, rang])].sort((a, b) => a - b), fi: [...(etat.fi || []), rang], o: true,
+    justes: (etat.justes || 0) + (justes || 0), reponses: (etat.reponses || 0) + (reponses || 0) });
+  return parcoursJourEtat();
+}
+
+// Atelier ou expérience fini hors abandon (noterPartie, ateliers.js) : l'étape en cours est faite
+function parcoursJourAtelierFini(id) {
+  const etat = lire("parcoursJour", null);
+  if (!etat || etat.j !== aujourdHui() || !Array.isArray(etat.e)) return;
+  const rang = (etat.e || []).findIndex((e, i) => (e.g === "a" || e.g === "x") && e.c === id && !(etat.fi || []).includes(i));
+  if (rang < 0) return;
+  parcoursJourFinir(rang);
+  document.querySelectorAll(".bandeau-pj").forEach(b => { const n = bandeauParcoursJour(location.hash); if (n) b.replaceWith(n); });
+}
+
+// Quiz en mode interne « jour » (app.js) : la série de l'étape en cours ; pour une fiche, ses deux situations
+// Rang du quiz du parcours en cours (q, retenu au lancement), s'il vaut encore pour le plan du jour
+function parcoursJourQuiz() {
+  const etat = lire("parcoursJour", null);
+  if (!etat || etat.j !== aujourdHui() || !Number.isInteger(etat.q) || (etat.fi || []).includes(etat.q)) return -1;
+  const e = (etat.e || [])[etat.q];
+  return e && (e.g === "q" || e.g === "f") && parcoursJourConnue(e) ? etat.q : -1;
+}
+function serieParcoursJour() {
+  const etat = parcoursJourEtat();
+  const e = etat.e[parcoursJourQuiz()];
+  if (!e) return [];
+  const question = (cle, rang) => {
+    const r = INDEX.get(cle);
+    if (!r) return null;
+    const q = creerQuestion(r.type, r.fiche);
+    const situations = [...(r.fiche.casSup && r.fiche.casSup.length ? r.fiche.casSup : []), r.fiche.cas, r.fiche.cas2].filter(Boolean);
+    if (rang !== undefined && situations.length) q.cas = situations[rang % situations.length];
+    return q;
+  };
+  if (e.g === "f") {
+    const r = INDEX.get(e.c);
+    return r ? [r.fiche.cas, r.fiche.cas2 || (r.fiche.casSup || [])[0]].filter(Boolean).map(cas => { const q = creerQuestion(r.type, r.fiche); q.cas = cas; return q; }) : [];
+  }
+  if (e.g !== "q") return [];
+  const memoire = lire("memoire", {}) || {};
+  // Révision : une situation qui change d'une fois à l'autre (casSup), comme la séance
+  return [...e.c.r.map(k => question(k, (memoire[k] || {}).n || 0)), ...e.c.n.map(k => question(k)), ...serieDeDuels().slice(0, e.c.u)].filter(Boolean);
+}
+// Lancer le quiz de l'étape rang. Une seule place pour une série en cours (quizEnCours) : la série ordinaire laissée
+// en cours est mise de côté (qo) et rendue en sortant ; la série du parcours quittée en route est gardée (qj, avec son
+// rang qr) et reprend où on l'avait laissée. q : rang du quiz du parcours lancé (seule condition de sa reprise).
+function lancerQuizJour(rang) {
+  const etat = parcoursJourEtat(), enCours = lire("quizEnCours", null);
+  const qo = enCours && enCours.mode !== "jour" ? enCours : etat.qo;
+  const { qj, qr, ...reste } = etat;
+  if (qr === rang && qj) ecrire("quizEnCours", qj);
+  else if (enCours && (enCours.mode !== "jour" || etat.q !== rang)) effacer("quizEnCours");
+  parcoursJourEcrire({ ...reste, q: rang, ...(qo ? { qo } : {}) });
+  quiz.mode = "jour";
+  quiz.serie = [];
+  if (!reprendreQuizEnCours()) nouvelleSerie();
+  if (location.hash === "#quiz") afficherQuiz(); else location.hash = "quiz";
+}
+// Sortie du quiz du parcours : fin de l'étape (garder = false) ou « Quitter » (garder = true : série gardée pour plus
+// tard). Le quiz revient au mode choisi, avec sa série ordinaire rendue.
+function quitterQuizJour(garder) {
+  const actif = quiz.mode === "jour";
+  if (actif) { quiz.mode = lire("modeQuiz", "tout"); quiz.serie = []; }
+  const etat = lire("parcoursJour", null);
+  if (!etat || (!actif && !Number.isInteger(etat.q))) return;
+  const { q, qo, qj, qr, ...reste } = etat;
+  const enCours = lire("quizEnCours", null);
+  const garde = garder && Number.isInteger(q) && enCours && enCours.mode === "jour" ? { qj: enCours, qr: q } : garder && qj ? { qj, qr } : {};
+  effacer("quizEnCours");
+  if (qo) ecrire("quizEnCours", qo);
+  ecrire("parcoursJour", { ...reste, ...garde });
+}
+
+// Fin de la série du mode « jour » (bilan du quiz) : l'étape est faite, retour au parcours
+function bilanQuizJour(zone) {
+  const n = quiz.serie.length;
+  // L'étape du quiz, retenue au lancement (et non l'étape en cours au moment du bilan : un quiz sans duel est déjà
+  // validé par les données à sa dernière réponse) ; rien si le plan a changé entre-temps (minuit)
+  const rang = parcoursJourQuiz();
+  if (rang >= 0) parcoursJourFinir(rang, quiz.bonnes, n);
+  const carte = el("article", "carte bilan-seance");
+  carte.append(el("p", "consigne", "Étape faite"), el("h2", null, T("{0} sur {1}", fr(quiz.bonnes), fr(n))));
+  const ratees = quiz.serie.filter(q => q.reponse !== reponseAttendue(q));
+  if (ratees.length) {
+    carte.appendChild(el("p", "consigne", "À revoir"));
+    const ul = el("ul", "liste-simple");
+    ratees.forEach(q => { const li = el("li"); li.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, q.fiche.nom)); ul.appendChild(li); });
+    carte.appendChild(ul);
+  }
+  const suite = el("button", "bouton", "Continuer le parcours");
+  suite.type = "button";
+  suite.dataset.suivant = "1";
+  suite.addEventListener("click", () => { quitterQuizJour(false); location.hash = "parcours/jour"; });
+  const actions = el("div", "actions");
+  actions.appendChild(suite);
+  carte.appendChild(actions);
+  zone.appendChild(carte);
+}
+
+// Bandeau en tête (et au bas) des fiches et des ateliers qui sont l'étape en cours ; il passe avant celui du parcours
+// thématique (bandeauParcours)
+function bandeauParcoursJour(adresse) {
+  const etat = lire("parcoursJour", null);
+  if (!etat || etat.j !== aujourdHui() || !Array.isArray(etat.e)) return null;
+  const rang = etat.e.findIndex(e => e.g !== "q" && e.g !== "rien" && parcoursJourAdresse(e) === adresse);
+  if (rang < 0) return null;
+  const e = etat.e[rang], fait = (etat.f || []).includes(rang), courante = rang === parcoursJourEnCours(etat);
+  const b = el("nav", "bandeau-parcours bandeau-pj");
+  b.setAttribute("aria-label", T("Parcours du jour"));
+  b.appendChild(el("p", null, T("Parcours du jour : étape {0} sur {1}.", rang + 1, etat.e.length) + " "
+    + (fait ? T("Étape faite.") : e.g === "f" ? T("Lisez la fiche, puis vérifiez avec deux situations.") : T("Une partie complète, au niveau qui vous convient."))));
+  const liens = el("p", "bandeau-parcours-liens");
+  if (fait) liens.appendChild(lienVers("#parcours/jour", "Continuer le parcours", "bouton"));
+  else if (e.g === "f" && courante) {
+    const v = el("button", "bouton", "Deux situations");
+    v.type = "button";
+    v.addEventListener("click", () => { if (!parcoursJourDebut) parcoursJourDebut = { rang, t: Date.now() }; lancerQuizJour(rang); });
+    liens.appendChild(v);
+  }
+  liens.appendChild(lienVers("#parcours/jour", "Voir le parcours", "lien-texte"));
+  b.appendChild(liens);
+  return b;
+}
+
+// Barre d'avancement : elle remplace l'en-tête du site pendant le parcours (page du parcours, ou page de l'étape en
+// cours). « Quitter » ramène à l'accueil ; le parcours reprend où on l'a laissé.
+function parcoursJourChrome(adresse) {
+  const lu = lire("parcoursJour", null);
+  const etat = lu && Array.isArray(lu.e) ? { ...lu, en: parcoursJourEnCours(lu) } : lu;
+  let barre = document.getElementById("pj-barre");
+  const actif = !!etat && etat.j === aujourdHui() && Array.isArray(etat.e) && (adresse === "#parcours/jour"
+    || (adresse === "#quiz" && quiz.mode === "jour")   // mode posé seulement par lancerQuizJour ou une reprise acceptée
+    || (etat.en >= 0 && etat.e[etat.en] && etat.e[etat.en].g !== "q" && parcoursJourAdresse(etat.e[etat.en]) === adresse));
+  document.body.classList.toggle("pj-actif", actif);
+  document.documentElement.classList.toggle("pj-actif", actif);   // marge de défilement sous la barre (style.css)
+  if (!actif) { if (barre) barre.hidden = true; return; }
+  if (!barre) {
+    barre = el("nav", "pj-barre");
+    barre.id = "pj-barre";
+    barre.setAttribute("aria-label", T("Avancement du parcours du jour"));
+    const main = document.querySelector("main");
+    main.parentNode.insertBefore(barre, main);
+  }
+  barre.hidden = false;
+  barre.replaceChildren();
+  const points = el("ol", "pj-points");
+  etat.e.forEach((e, i) => {
+    const fait = (etat.f || []).includes(i), courant = i === etat.en;
+    const li = el("li", "pj-point" + (fait ? " fait" : "") + (courant ? " courant" : ""));
+    li.appendChild(el("span", "invisible", T("Étape {0} : {1}", i + 1, T(fait ? "faite" : courant ? "en cours" : "à faire"))));
+    points.appendChild(li);
+  });
+  const fini = parcoursJourFini(etat);
+  const quitter = lienVers("#accueil", "Quitter", "lien-texte pj-quitter");
+  // Quitter : le quiz du parcours laissé en cours se reprendra depuis la page du parcours, pas depuis l'onglet Quiz
+  quitter.addEventListener("click", () => quitterQuizJour(true));
+  barre.append(el("p", "pj-titre", fini ? T("Parcours du jour : fini") : T("Parcours du jour : étape {0} sur {1}", etat.en + 1, etat.e.length)), points, quitter);
+}
+
+// Phrase d'ouverture : le fil qui relie les étapes du jour
+function parcoursJourFil(etat) {
+  if (etat.e.some(e => e.r === "decouverte")) return T("Découverte, jour {0} sur 3 : le même début pour tous.", etat.e[0].v[0]);
+  if (etat.e.some(e => e.r === "retour")) return T("Bon retour : une reprise plus courte, sur ce qui a pu s'effacer.");
+  const doms = etat.e.filter(e => e.dom).map(e => e.dom);
+  const nomDom = d => { const x = DOMAINES.find(([id]) => id === d); return x ? T(x[1]) : d; };
+  if (doms.length >= 2 && doms.every(d => d === doms[0])) return T("Aujourd'hui : « {0} ».", nomDom(doms[0]));
+  return T("Aujourd'hui : revoir ce qui s'efface, découvrir, puis s'entraîner là où vous êtes le plus bas.");
+}
+
+// Page #parcours/jour : plan, transition après une étape, bilan à la fin
+function afficherParcoursJour(zone) {
+  const etat = parcoursJourEtat();
+  const fini = parcoursJourFini(etat);
+  zone.appendChild(el("h1", "page-titre", "Le programme du jour"));
+  if (fini && parcoursJourReelles(etat).length) { zone.appendChild(bilanParcoursJour(etat)); return; }
+  zone.appendChild(el("p", "page-intro", T("Votre parcours : environ {0} min. {1}", parcoursJourMinutes(etat), parcoursJourFil(etat))));
+  // Transition : ce qui vient d'être fait, puis l'étape suivante et sa raison
+  const derniere = (etat.fi || []).length ? etat.fi[etat.fi.length - 1] : -1;
+  if (derniere >= 0 && !fini) {
+    const t = el("article", "carte pj-transition");
+    t.append(el("p", "consigne", T("Fait : {0}", parcoursJourTitre(etat.e[derniere]))));
+    const e = etat.e[etat.en];
+    t.append(el("h2", null, T("Étape {0} sur {1} : {2}", etat.en + 1, etat.e.length, parcoursJourTitre(e))), el("p", null, parcoursJourRaison(e)),
+      el("p", "source", T("Environ {0} min.", Math.max(1, Math.round(e.m)))));
+    const go = el("button", "bouton", "C'est parti");
+    go.type = "button";
+    go.dataset.suivant = "1";
+    go.addEventListener("click", parcoursJourLancer);
+    t.appendChild(go);
+    zone.appendChild(t);
+  }
+  const liste = el("ol", "pj-liste");
+  etat.e.forEach((e, i) => {
+    if (!parcoursJourConnue(e)) return;
+    const fait = etat.f.includes(i);
+    const li = el("li", "pj-etape" + (fait ? " fait" : "") + (i === etat.en ? " courant" : ""));
+    const tete = el("p", "pj-etape-tete");
+    tete.append(el("span", "pj-etape-titre", parcoursJourTitre(e) + (e.m ? T(", {0} min", Math.max(1, Math.round(e.m))) : "")),
+      el("span", "pj-etape-etat", T(fait ? "Fait" : i === etat.en ? "En cours" : "À faire")));
+    li.append(tete, el("p", "source", parcoursJourRaison(e)));
+    liste.appendChild(li);
+  });
+  zone.appendChild(liste);
+  if (!fini && derniere < 0) {
+    const go = el("button", "bouton", etat.o ? T("Reprendre : étape {0}", etat.en + 1) : T("C'est parti : étape {0}", etat.en + 1));
+    go.type = "button";
+    go.addEventListener("click", parcoursJourLancer);
+    zone.appendChild(go);
+  }
+  if (etat.e.some(e => e.r === "decouverte")) {
+    const passer = el("button", "lien", "Je connais déjà : passer la découverte");
+    passer.type = "button";
+    // Seule exception au plan gardé du jour : quitter la découverte recalcule le plan, cette fois adapté
+    passer.addEventListener("click", () => {
+      const jour = aujourdHui();
+      parcoursJourEcrire(parcoursJourPlan({ ...etat, d: 3, e: null, j: null }, jour, { ...parcoursJourContexte(jour), jour }));
+      afficherParcours("jour");
+    });
+    zone.appendChild(el("p", null)).appendChild(passer);
+  }
+  zone.appendChild(el("p", "source pj-guide")).appendChild(lienVers("#guide/parcours-jour", "Comment est choisi votre parcours du jour", "lien-texte"));
+}
+
+// Bilan : temps passé, notions revues, domaines avant et après (toile), plans des derniers jours, demain
+function bilanParcoursJour(etat) {
+  const carte = el("article", "carte pj-bilan");
+  const tete = el("div", "pj-bilan-tete");
+  const a = anneau(1, 72, "pj-anneau");
+  tete.append(a, el("div", null));
+  tete.lastChild.append(el("p", "consigne", "Parcours du jour fini"), el("h2", null, T("Étapes faites : {0} sur {1}", etat.f.length, etat.e.length)));
+  carte.appendChild(tete);
+  // Célébration sobre : l'anneau se remplit (animer() ne fait rien si le mouvement est réduit)
+  const valeur = a.querySelector(".anneau-valeur");
+  if (valeur) animer(valeur, [{ strokeDasharray: "0 100" }, { strokeDasharray: "100 100" }], { duration: 700 });
+  const ul = el("ul", "liste-simple");
+  if (etat.mn) ul.appendChild(el("li", null, T("Temps passé : environ {0} min.", Math.max(1, Math.round(etat.mn)))));
+  if (etat.reponses) ul.appendChild(el("li", null, T("Questions : {0} justes sur {1}.", etat.justes || 0, etat.reponses)));
+  const memoire = lire("memoire", {}) || {}, demain = aujourdHui() + 1;
+  const aRevoir = Object.keys(memoire).filter(k => INDEX.has(k) && memoire[k].d <= demain).length;
+  ul.appendChild(el("li", null, aRevoir ? T("Demain : {0} à revoir.", pluriel(aRevoir, "notion")) : T("Demain : aucune révision prévue.")));
+  if (!modeSobre() && etat.pts > 0) ul.appendChild(el("li", null, T("+{0} points de lucidité pour le parcours fini.", etat.pts)));
+  carte.appendChild(ul);
+  // Domaines : maintenant, contre la photo la plus récente d'avant aujourd'hui (maitrise.jours)
+  const ids = tousLesAteliers().map(x => x.atelier.id);
+  const m = maitrises(donneesProgression(), ids, INDEX.size).domaines;
+  const jours = (lire("maitrise", {}) || {}).jours || {};
+  const veille = Object.keys(jours).map(Number).filter(j => j < aujourdHui()).sort((x, y) => y - x)[0];
+  const avant = veille !== undefined ? DOMAINES.map(([, ], i) => jours[veille][i + 1] || 0) : null;
+  const touches = DOMAINES.map(([d, nom], i) => avant && m[d] !== avant[i] ? T("« {0} » : de {1} à {2}", T(nom), avant[i], m[d]) : null).filter(Boolean);
+  if (touches.length) carte.appendChild(el("p", null, T("Domaines touchés : {0}.", touches.join(" ; "))));
+  carte.appendChild(graphiqueToile(T("Vos six domaines, avant et après le parcours"), DOMAINES.map(([, nom]) => T(nom)), DOMAINES.map(([d]) => m[d]), avant, 1000,
+    avant ? T("Trait plein : maintenant. Pointillés : votre dernière photo, avant aujourd'hui.") : null));
+  // Les sept derniers plans : étapes faites sur proposées
+  const h = [...(etat.h || []).slice(-6), [etat.j, etat.e.length, etat.f.length]];
+  if (h.length > 1) carte.appendChild(graphiqueBarres(T("Vos derniers parcours : étapes faites"),
+    h.map(x => [x[0] === etat.j ? T("Aujourd'hui") : new Date(x[0] * 86400000).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", timeZone: "UTC" }), x[2] || 0]), 5));
+  const actions = el("div", "actions");
+  actions.append(lienVers("#accueil", "Retour à l'accueil", "bouton"), lienVers("#quiz", "Continuer librement : le quiz", "bouton secondaire"), lienVers("#ateliers", "Les ateliers", "bouton secondaire"));
+  carte.appendChild(actions);
+  return carte;
+}
+
+// Accueil : le parcours sous les trois cartes du jour, dans « Le programme du jour »
+function parcoursJourAccueil() {
+  const etat = parcoursJourEtat();
+  const bloc = el("div", "pj-accueil");
+  const fini = parcoursJourFini(etat), vide = !parcoursJourReelles(etat).length;
+  if (vide) { bloc.append(el("p", "pj-accueil-titre", T("Rien d'urgent aujourd'hui")), el("p", "source", T("Rien d'urgent aujourd'hui : vos révisions sont à jour."))); return bloc; }
+  bloc.appendChild(el("p", "pj-accueil-titre", fini ? T("Votre parcours : fini") : T("Votre parcours : environ {0} min", parcoursJourMinutes(etat))));
+  const ol = el("ol", "pj-liste pj-liste-courte");
+  etat.e.forEach((e, i) => {
+    if (!parcoursJourConnue(e)) return;
+    const fait = etat.f.includes(i);
+    const li = el("li", "pj-etape" + (fait ? " fait" : ""));
+    li.append(el("span", "pj-etape-titre", parcoursJourTitre(e)), el("span", "pj-etape-etat", T(fait ? "Fait" : "À faire")));
+    ol.appendChild(li);
+  });
+  bloc.appendChild(ol);
+  bloc.appendChild(lienVers("#parcours/jour", fini ? T("Voir le bilan") : etat.o ? T("Continuer : étape {0}", etat.en + 1) : T("Commencer le parcours"), fini ? "bouton secondaire" : "bouton"));
+  return bloc;
 }
