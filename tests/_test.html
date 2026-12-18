@@ -888,7 +888,7 @@ f.onload = async () => {
         const c = vue().querySelector(".certitude [data-niveau]");
         if (c) c.click();
         const s = vue().querySelector("[data-suivant]");
-        if (s && !/Continuer le parcours/.test(s.textContent)) s.click();
+        if (s && !/Étape suivante/.test(s.textContent)) s.click();
         await pause(5);
       }
     };
@@ -957,7 +957,7 @@ f.onload = async () => {
         await repondreTout();
         ok("parcours du jour : fin du quiz, étape faite et bouton pour continuer", /Étape faite|Step done/.test(vue().textContent) && lirePJ().f.includes(en));
         ok("parcours du jour : la fin du quiz termine son étape, pas la suivante (point 1)", (lirePJ().fi || []).includes(en) && !(lirePJ().fi || []).includes(en + 1) && lirePJ().reponses > 0, JSON.stringify(lirePJ().fi));
-        [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+        [...vue().querySelectorAll("button")].find(b => /Étape suivante|Next step/.test(b.textContent)).click();
         await pause(50);
         ok("parcours du jour : le quiz ordinaire laissé en cours est rendu", w.localStorage.getItem("quizEnCours") === ordinaire, String(w.localStorage.getItem("quizEnCours")).slice(0, 80));
       } else if (e.g === "f") {
@@ -967,7 +967,7 @@ f.onload = async () => {
         ok("parcours du jour : deux situations sur la fiche lue", w.eval("quiz.mode") === "jour" && w.eval("quiz.serie.length") === 2 && w.eval("quiz.serie.every(q => q.fiche.id === '" + e.c.split(":")[1] + "')"));
         await repondreTout();
         ok("parcours du jour : fiche vérifiée, étape faite", lirePJ().f.includes(en));
-        [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+        [...vue().querySelectorAll("button")].find(b => /Étape suivante|Next step/.test(b.textContent)).click();
       } else {
         ok("parcours du jour : l'atelier s'ouvre avec le bandeau du parcours du jour", !!vue().querySelector(".bandeau-pj") && d.body.classList.contains("pj-actif"), w.location.hash);
         if (!abandonVu) {
@@ -978,7 +978,7 @@ f.onload = async () => {
         }
         w.noterPartie(e.c, 3, 5, 1);
         await pause(60);
-        ok("parcours du jour : partie finie, étape faite et bandeau « Continuer le parcours »", lirePJ().f.includes(en) && /Continuer le parcours|Continue the path/.test(vue().querySelector(".bandeau-pj").textContent));
+        ok("parcours du jour : partie finie, étape faite et bandeau « Étape suivante »", lirePJ().f.includes(en) && /Étape suivante|Next step/.test(vue().querySelector(".bandeau-pj").textContent));
         vue().querySelector('.bandeau-pj a[href="#parcours/jour"]').click();
       }
       await pause(150);
@@ -1010,7 +1010,7 @@ f.onload = async () => {
     ok("parcours du jour : deux situations sur la fiche, sous la barre", w.eval("quiz.mode") === "jour" && w.eval("quiz.serie.length") === 2 && w.eval("quiz.serie.every(q => '" + ficheNonLue + "'.endsWith(':' + q.fiche.id))") && d.body.classList.contains("pj-actif"));
     await repondreTout();
     ok("parcours du jour : fiche vérifiée, étape faite, bilan au retour", lirePJ().f.includes(0) && lirePJ().gagne === true);
-    [...vue().querySelectorAll("button")].find(b => /Continuer le parcours|Continue the path/.test(b.textContent)).click();
+    [...vue().querySelectorAll("button")].find(b => /Étape suivante|Next step/.test(b.textContent)).click();
     await pause(150);
     ok("parcours du jour : retour à la page du parcours, bilan affiché", w.location.hash === "#parcours/jour" && !!vue().querySelector(".pj-bilan"));
     etatPJ = lirePJ();
