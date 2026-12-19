@@ -2041,7 +2041,7 @@ function carteBienvenue(demandee) {
       sobre.append(caseSobre, texteNoeud(" " + T("Ou bien le mode sobre : l'essentiel, sans points ni distractions. Réversible à tout moment dans le profil.")));
       carte.appendChild(sobre);
     } else {
-      carte.append(el("h2", null, "Par où commencer ?"), el("p", "source", "« Premiers pas » fait le tour du site en une vingtaine de minutes : une illusion, deux fiches, un test de réflexion, deux quiz. Rien n'est verrouillé : tout reste ouvert."));
+      carte.append(el("h2", null, "Par où commencer ?"), el("p", "source", "La découverte se fait en trois jours, une dizaine de minutes chacun ; aujourd'hui : une illusion, une fiche, un test de réflexion et un quiz. Rien n'est verrouillé : tout reste ouvert."));
       const actions = el("div", "actions");
       const parcours = lienVers("#parcours/jour", T("Commencer : découverte, jour {0}", 1), "bouton");
       parcours.addEventListener("click", () => terminer());

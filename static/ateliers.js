@@ -743,7 +743,9 @@ function ouvrirAtelier(conteneur, atelier, adresseCourante) {
   // Lien de droite : l'atelier suivant dans l'ordre de la page (le suivant du même thème, puis le premier du thème
   // d'après). Un parcours en cours a son propre bandeau, en haut et en bas de la page, avec l'étape suivante en bouton.
   const suivant = tous[(rang + 1) % tous.length];
-  nav.appendChild(lienVers(suivant.adresse, T("Atelier suivant : {0}", T(suivant.atelier.titre)), "lien retour atelier-suivant"));
+  // Atelier étape du parcours du jour : pas de lien vers un autre atelier (il faisait sortir du parcours)
+  if (!(rang >= 0 && typeof bandeauParcoursJour === "function" && bandeauParcoursJour(tous[rang].adresse)))
+    nav.appendChild(lienVers(suivant.adresse, T("Atelier suivant : {0}", T(suivant.atelier.titre)), "lien retour atelier-suivant"));
   conteneur.appendChild(nav);
   const enParcours = typeof bandeauParcours === "function" && rang >= 0 ? () => bandeauParcours(tous[rang].adresse) : () => null;
   const haut = enParcours();
