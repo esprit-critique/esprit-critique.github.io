@@ -467,6 +467,7 @@ function parcoursJourAtelierFini(id) {
   if (rang < 0) return;
   parcoursJourFinir(rang);
   document.querySelectorAll(".bandeau-pj").forEach(b => { const n = bandeauParcoursJour(location.hash); if (n) b.replaceWith(n); });
+  parcoursJourChrome(location.hash);
 }
 
 // Quiz en mode interne « jour » (app.js) : la série de l'étape en cours ; pour une fiche, ses deux situations
@@ -536,15 +537,17 @@ function bilanQuizJour(zone) {
   const rang = parcoursJourQuiz();
   if (rang >= 0) parcoursJourFinir(rang, quiz.bonnes, n);
   const carte = el("article", "carte bilan-seance");
-  carte.append(el("p", "consigne", "Étape faite"), el("h2", null, T("{0} sur {1}", fr(quiz.bonnes), fr(n))));
+  carte.append(el("p", "consigne", rang >= 0 ? "Étape faite" : "Série finie"), el("h2", null, T("{0} sur {1}", fr(quiz.bonnes), fr(n))));
   const ratees = quiz.serie.filter(q => q.reponse !== reponseAttendue(q));
   if (ratees.length) {
     carte.appendChild(el("p", "consigne", "À revoir"));
     const ul = el("ul", "liste-simple");
-    ratees.forEach(q => { const li = el("li"); li.appendChild(lienVers("#" + q.type + "/" + q.fiche.id, q.fiche.nom)); ul.appendChild(li); });
+    // Noms sans lien : un lien menait hors du parcours, sans retour (elles reviendront en révision)
+    ratees.forEach(q => ul.appendChild(el("li", null, q.fiche.nom)));
     carte.appendChild(ul);
   }
-  const suite = el("button", "bouton", "Étape suivante");
+  const lu = lire("parcoursJour", null), resteRien = !lu || !Array.isArray(lu.e) || parcoursJourEnCours(lu) < 0;
+  const suite = el("button", "bouton", resteRien ? "Voir le bilan" : "Étape suivante");
   suite.type = "button";
   suite.dataset.suivant = "1";
   suite.addEventListener("click", () => { quitterQuizJour(false); location.hash = "parcours/jour"; });
@@ -565,9 +568,9 @@ function bandeauParcoursJour(adresse) {
   const b = el("nav", "bandeau-parcours bandeau-pj");
   b.setAttribute("aria-label", T("Parcours du jour"));
   b.appendChild(el("p", null, T("Parcours du jour : étape {0} sur {1}.", rang + 1, etat.e.length) + " "
-    + (fait ? T("Étape faite.") : e.g === "f" ? T("Lisez la fiche, puis vérifiez avec deux situations.") : T("Une partie complète, au niveau qui vous convient."))));
+    + (fait ? T("Étape faite.") : e.g === "f" ? T("Lisez la fiche, puis vérifiez avec deux situations.") : e.g === "x" ? T("Faites l'expérience jusqu'au bout.") : T("Une partie complète, au niveau qui vous convient."))));
   const liens = el("p", "bandeau-parcours-liens");
-  if (fait) liens.appendChild(lienVers("#parcours/jour", "Étape suivante", "bouton"));
+  if (fait) liens.appendChild(lienVers("#parcours/jour", parcoursJourEnCours(etat) < 0 ? "Voir le bilan" : "Étape suivante", "bouton"));
   else if (e.g === "f" && courante) {
     const v = el("button", "bouton", "Étape suivante : deux situations");
     v.type = "button";
@@ -611,7 +614,7 @@ function parcoursJourChrome(adresse) {
   const quitter = lienVers("#accueil", "Quitter", "lien-texte pj-quitter");
   // Quitter : le quiz du parcours laissé en cours se reprendra depuis la page du parcours, pas depuis l'onglet Quiz
   quitter.addEventListener("click", () => quitterQuizJour(true));
-  const frise = parcoursJourFrise(etat.e.map((e, i) => [e.m, (etat.f || []).includes(i) ? "fait" : i === etat.en ? "courant" : "avenir"]), 12, 10);
+  const frise = !parcoursJourReelles(etat).length ? el("span") : parcoursJourFrise(etat.e.map((e, i) => [e.m, (etat.f || []).includes(i) ? "fait" : i === etat.en ? "courant" : "avenir"]), 12, 10);
   frise.setAttribute("aria-hidden", "true");
   barre.append(el("p", "pj-titre", fini ? T("Parcours du jour : fini") : T("Parcours du jour : étape {0} sur {1}", etat.en + 1, etat.e.length)), points, frise, quitter);
 }
@@ -632,6 +635,14 @@ function afficherParcoursJour(zone) {
   const fini = parcoursJourFini(etat);
   zone.appendChild(el("h1", "page-titre", "Le programme du jour"));
   if (fini && parcoursJourReelles(etat).length) { zone.appendChild(bilanParcoursJour(etat)); return; }
+  if (!parcoursJourReelles(etat).length) {
+    // Rien d'urgent : une phrase et de quoi continuer librement (l'ancienne page n'avait aucun bouton)
+    zone.appendChild(el("p", "page-intro", T("Rien d'urgent aujourd'hui : vos révisions sont à jour.")));
+    const actions = el("div", "actions");
+    actions.append(lienVers("#accueil", "Retour à l'accueil", "bouton"), lienVers("#quiz", "Continuer librement : le quiz", "bouton secondaire"), lienVers("#ateliers", "Les ateliers", "bouton secondaire"));
+    zone.appendChild(actions);
+    return;
+  }
   zone.appendChild(el("p", "page-intro", T("Votre parcours : environ {0} min. {1}", parcoursJourMinutes(etat), parcoursJourFil(etat))));
   // Transition : ce qui vient d'être fait, puis l'étape suivante et sa raison
   const derniere = (etat.fi || []).length ? etat.fi[etat.fi.length - 1] : -1;
@@ -676,6 +687,9 @@ function afficherParcoursJour(zone) {
       const jour = aujourdHui();
       parcoursJourEcrire(parcoursJourPlan({ ...etat, d: 3, e: null, j: null }, jour, { ...parcoursJourContexte(jour), jour }));
       afficherParcours("jour");
+      parcoursJourChrome("#parcours/jour");
+      const titre = zone.querySelector(".page-titre");   // le bouton a disparu : le focus va au titre
+      if (titre) focusSur(titre);
     });
     zone.appendChild(el("p", null)).appendChild(passer);
   }

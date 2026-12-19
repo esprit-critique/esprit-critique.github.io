@@ -1965,11 +1965,15 @@ function afficherFiche(type, fiche) {
     sommaire.appendChild(li);
   });
   rail.appendChild(sommaire);
-  if (suivante) rail.appendChild(lienVers("#" + type + "/" + suivante.id, T("Carte suivante : {0}", suivante.nom), "bouton secondaire large"));
-  const hasard = el("button", "bouton secondaire large", "Une carte au hasard");
-  hasard.type = "button";
-  hasard.addEventListener("click", () => tirerCarte(TIRAGE.actif ? undefined : "tout"));
-  rail.appendChild(hasard);
+  // Fiche étape du parcours du jour : ni carte suivante ni carte au hasard, qui faisaient sortir du parcours
+  const etapeDuJour = typeof bandeauParcoursJour === "function" && !!bandeauParcoursJour("#" + type + "/" + fiche.id);
+  if (suivante && !etapeDuJour) rail.appendChild(lienVers("#" + type + "/" + suivante.id, T("Carte suivante : {0}", suivante.nom), "bouton secondaire large"));
+  if (!etapeDuJour) {
+    const hasard = el("button", "bouton secondaire large", "Une carte au hasard");
+    hasard.type = "button";
+    hasard.addEventListener("click", () => tirerCarte(TIRAGE.actif ? undefined : "tout"));
+    rail.appendChild(hasard);
+  }
   // Image de la carte, à partager (profil.js)
   const partage = el("button", "bouton secondaire", "Partager cette carte");
   partage.type = "button";
@@ -2355,6 +2359,7 @@ function afficherFiltresQuiz() {
   const zone = $("filtres-quiz");
   zone.replaceChildren();
   document.querySelectorAll(".option-certitude, .autres-modes").forEach(o => o.remove());
+  if (quiz.mode === "jour") return;   // quiz du parcours du jour : une puce en lançait un autre et perdait la série
   // Une rangée pour ce que l'on révise (tout, biais, sophismes, notions dues) ; les autres façons de jouer repliées
   // dessous : sept puces mêlées repoussaient la question sous le pli du téléphone (audit d'expérience, décembre 2026).
   // Mode sobre : pas de « Chrono » (choix de conception : le site entraîne la réflexion lente, pas la vitesse)
